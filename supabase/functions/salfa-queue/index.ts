@@ -129,7 +129,8 @@ Deno.serve(async (req) => {
     if (body.action === "manual" || body.action === "manual_set") {
       // numbers typed in from TikTok Studio (until the TikTok stats API is connected)
       if (body.action === "manual_set") {
-        const key = String(body.key || ""), value = Math.floor(Number(body.value));
+        const key = String(body.key || ""), raw = Number(body.value);
+        const value = key === "yt_watch_hours" ? Math.round(raw * 10) / 10 : Math.floor(raw); // watch hours keep one decimal (column numeric(14,1))
         if (!["tiktok_followers", "tiktok_likes", "yt_watch_hours", "yt_shorts_views_90d"].includes(key) || !Number.isFinite(value) || value < 0 || value >= 1e9) return json({ error: "رقم مو صحيح" }, 400);
         const { error: ue } = await admin.from("salfa_manual_stats").upsert({ key, value, at: new Date().toISOString() });
         if (ue) throw new Error(ue.message); // never report «saved» when the row was refused
