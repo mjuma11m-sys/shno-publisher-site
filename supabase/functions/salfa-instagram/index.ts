@@ -7,7 +7,9 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const BASE = "https://salfa-studio.vercel.app";
-const G = "https://graph.instagram.com/v21.0";
+// Two kinds of token work: Instagram Login (graph.instagram.com, refreshed weekly) and Facebook Login for Business /
+// system-user tokens from the «Unified login» setup newer Meta apps get (graph.facebook.com, IG account linked to a Page).
+let G = "https://graph.instagram.com/v21.0";
 const ORIGINS = ["https://salfa-studio.vercel.app", "https://mjuma11m-sys.github.io"];
 const SLOT_MIN = 21 * 60 + 13; // Bahrain local minutes
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -61,6 +63,7 @@ const bhNow = () => { const d = new Date(Date.now() + 3 * 3600e3); return { day:
 
 async function token() {
   const { data } = await admin.from("salfa_ig_token").select("*").eq("id", 1).maybeSingle();
+  G = `https://${data?.host || "graph.instagram.com"}/v21.0`;
   return { t: data?.access_token || env("IG_ACCESS_TOKEN"), uid: data?.ig_user_id || env("IG_USER_ID"), row: data };
 }
 async function ig(path: string, params: Record<string, string>, method = "GET") {
@@ -74,13 +77,27 @@ async function ig(path: string, params: Record<string, string>, method = "GET") 
 
 async function connect(raw: string) {
   const t = String(raw || "").trim();
-  if (!/^[A-Za-z0-9_\-|.]{40,600}$/.test(t)) throw new Error("الرمز مو بالشكل الصحيح");
-  const me = await ig("/me", { fields: "user_id,username", access_token: t });
-  await admin.from("salfa_ig_token").upsert({ id: 1, access_token: t, ig_user_id: String(me.user_id), username: me.username,
-    expires_at: new Date(Date.now() + 59 * 864e5).toISOString(), refreshed_at: new Date().toISOString() });
-  return me.username as string;
+  if (!/^[A-Za-z0-9_\-|.]{40,1000}$/.test(t)) throw new Error("الرمز مو بالشكل الصحيح");
+  // 1) Instagram Login token
+  G = "https://graph.instagram.com/v21.0";
+  const me = await ig("/me", { fields: "user_id,username", access_token: t }).catch(() => null);
+  if (me?.user_id) {
+    await admin.from("salfa_ig_token").upsert({ id: 1, host: "graph.instagram.com", access_token: t, ig_user_id: String(me.user_id), username: me.username,
+      expires_at: new Date(Date.now() + 59 * 864e5).toISOString(), refreshed_at: new Date().toISOString() });
+    return me.username as string;
+  }
+  // 2) Facebook Login for Business / system-user token: find the Instagram account linked to one of its Pages
+  G = "https://graph.facebook.com/v21.0";
+  const pages = await ig("/me/accounts", { fields: "name,instagram_business_account{id,username}", limit: "50", access_token: t });
+  const accts = (pages.data || []).map((p: { instagram_business_account?: { id: string; username: string } }) => p.instagram_business_account).filter(Boolean);
+  const a = accts.find((x: { username: string }) => x.username === "hayati.bh") || accts[0];
+  if (!a) throw new Error("الرمز شغال بس ما لقيت حساب إنستغرام مربوط بصفحة فيسبوك. اربط @hayati.bh بصفحة فيسبوك وأعطِ الرمز صلاحية instagram_content_publish");
+  await admin.from("salfa_ig_token").upsert({ id: 1, host: "graph.facebook.com", access_token: t, ig_user_id: String(a.id), username: a.username,
+    expires_at: null, refreshed_at: new Date().toISOString() });
+  return a.username as string;
 }
-async function refresh(row: { access_token?: string; refreshed_at?: string } | null) {
+async function refresh(row: { access_token?: string; refreshed_at?: string; host?: string } | null) {
+  if (row?.host === "graph.facebook.com") return; // system-user / Page tokens don't use the Instagram refresh endpoint
   if (!row?.access_token || (row.refreshed_at && Date.now() - Date.parse(row.refreshed_at) < 6 * 864e5)) return;
   try {
     const j = await ig("/refresh_access_token", { grant_type: "ig_refresh_token", access_token: row.access_token }).catch(() => null);
