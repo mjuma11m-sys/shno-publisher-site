@@ -135,9 +135,11 @@ async function run() {
         const m = await ig(`/${pub.id}`, { fields: "permalink", access_token: t }).catch(() => ({}));
         await admin.from("hayati_ig_posts").update({ status: "published", ig_media_id: pub.id, permalink: m.permalink || null, published_at: new Date().toISOString() }).eq("id", p.id);
         log.push(`published ${p.item_id}`);
+        if (String(p.item_id).startsWith("upl-")) await uploadResult(String(p.item_id).slice(4), { ig: { media_id: pub.id, url: m.permalink || null } });
       } else if (s.status_code === "ERROR" || s.status_code === "EXPIRED" || p.tries >= 18) {
         await admin.from("hayati_ig_posts").update({ status: "failed", error: String(s.status || s.status_code).slice(0, 300) }).eq("id", p.id);
         log.push(`failed ${p.item_id}`);
+        if (String(p.item_id).startsWith("upl-")) await admin.from("salfa_uploads").update({ status: "failed", note: "إنستغرام: " + String(s.status || s.status_code).slice(0, 120) }).eq("id", String(p.item_id).slice(4));
       } else await admin.from("hayati_ig_posts").update({ tries: p.tries + 1 }).eq("id", p.id);
     } catch (e) {
       await admin.from("hayati_ig_posts").update({ tries: p.tries + 1, error: String((e as Error).message).slice(0, 300), status: p.tries >= 18 ? "failed" : "processing" }).eq("id", p.id);
@@ -146,7 +148,7 @@ async function run() {
   // 2) start today's reel when due (one a day, after 21:13 Bahrain, only while the «حياتي» switch is on)
   const st = await queueState();
   const now = bhNow();
-  const today = st.posts.some((p) => ((p.published_at || p.created_at) as string) && // one attempt a day, failed ones too (no retry loop)
+  const today = st.posts.filter((p) => !String(p.item_id).startsWith("upl-")).some((p) => ((p.published_at || p.created_at) as string) && // one attempt a day, failed ones too (no retry loop)
     new Date(Date.parse((p.published_at || p.created_at) as string) + 3 * 3600e3).toISOString().slice(0, 10) === now.day);
   if (!st.on) log.push("paused");
   else if (today) log.push("already posted today");
@@ -173,7 +175,40 @@ async function run() {
       }
     }
   }
+  // 3) DW-145: studio «📤 رفع» rows that include Instagram (already fully checked by salfa-queue). One per run, never twice:
+  //    the item id «upl-<uuid>» in hayati_ig_posts is the guard, whatever status the row has now.
+  if (st.on) {
+    const { data: ups } = await admin.from("salfa_uploads").select("id, media_url, cover_url, platforms, ig, status").contains("platforms", ["ig"]).not("status", "in", "(cancelled,failed)").order("created_at").limit(5);
+    for (const u of ups || []) {
+      const key = `upl-${u.id}`;
+      const { data: seen } = await admin.from("hayati_ig_posts").select("id").eq("item_id", key).limit(1);
+      if (seen && seen.length) continue;
+      const cap = String(u.ig?.caption || ""); const b = !cap || cap.length > 2200 ? "الكابشن فاضي أو أطول من 2200" : (cap.match(/قيد التطوير|نسخة تجريبية|يقرر|عد تنازلي/) || [null])[0] ? "كلمة ممنوعة بالكابشن" : null;
+      if (b) { await admin.from("salfa_uploads").update({ status: "failed", note: "إنستغرام: " + b }).eq("id", u.id); log.push(`held ${key}: ${b}`); break; }
+      const params: Record<string, string> = { media_type: "REELS", video_url: u.media_url, caption: cap, share_to_feed: u.ig?.share_to_feed === false ? "false" : "true", access_token: t };
+      if (u.cover_url) params.cover_url = u.cover_url;
+      try {
+        const c = await ig(`/${uid}/media`, params, "POST");
+        await admin.from("hayati_ig_posts").insert({ item_id: key, kind: "reel", media_path: u.media_url, caption: cap, status: "processing", container_id: c.id });
+        if (u.status === "ready") await admin.from("salfa_uploads").update({ status: "publishing" }).eq("id", u.id).eq("status", "ready");
+        log.push(`container ${key}`);
+      } catch (e) {
+        await admin.from("hayati_ig_posts").insert({ item_id: key, kind: "reel", media_path: u.media_url, caption: cap, status: "failed", error: String((e as Error).message).slice(0, 300) });
+        await admin.from("salfa_uploads").update({ status: "failed", note: "إنستغرام: " + String((e as Error).message).slice(0, 120) }).eq("id", u.id);
+        log.push(`error ${key}: ${(e as Error).message}`);
+      }
+      break;
+    }
+  }
   return { ok: true, log };
+}
+// merge one platform's result into a studio upload; done when every chosen platform has a result
+async function uploadResult(id: string, part: Record<string, unknown>) {
+  const { data: u } = await admin.from("salfa_uploads").select("platforms, result, status").eq("id", id).maybeSingle();
+  if (!u) return;
+  const result = { ...(u.result || {}), ...part };
+  const done = (u.platforms as string[]).every((p) => p in result);
+  await admin.from("salfa_uploads").update({ result, ...(done && u.status !== "cancelled" ? { status: "done" } : {}) }).eq("id", id);
 }
 
 async function status() {
