@@ -33,6 +33,7 @@
 .task{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:.95rem}
 .desk{cursor:pointer;transition:transform .2s ease}
 .desk:hover{transform:translateY(-4px)}
+#iso.notags .desk:not(.sel):not(:hover):not(:focus-visible) .tag{opacity:0}
 .desk.sel .tag rect.bg{stroke:#ffbe28;stroke-width:3}
 .desk:focus{outline:none}.desk:focus-visible .tag rect.bg{stroke:#ffbe28;stroke-width:3}
 @keyframes type{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
@@ -48,7 +49,7 @@
 <section class="office" aria-label="مكتب سالفة ستوديو">
  <div class="stage">
   <div class="stage-top"><h2>مكتب سالفة ستوديو<small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span></div></div>
+   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><button id="names2" type="button" aria-pressed="false" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
   <svg id="iso" viewBox="20 40 1360 900" role="group" aria-label="مخطط المكتب وفريق الوكلاء"></svg>
   <div id="roster" class="roster"></div>
   <div class="hint">اضغط على أي موظف تشوف شغله</div>
@@ -79,37 +80,40 @@ function box(g,x,y,w,d,z0,h,top,left,right){
  el("polygon",{points:P([iso(x,y,z0+h),iso(x+w,y,z0+h),iso(x+w,y+d,z0+h),iso(x,y+d,z0+h)]),fill:top},g);
 }
 function defs(){const d=el("defs",{});
- d.innerHTML=`<pattern id="wood" width="64" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-63.4) scale(1,1)"><rect width="64" height="32" fill="#c99a62"/><rect y="15" width="64" height="2" fill="#b98a54"/><rect x="30" width="2" height="16" fill="#b98a54"/><rect x="10" y="16" width="2" height="16" fill="#b98a54"/></pattern>
- <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#6aa9e0"/></linearGradient>
+ d.innerHTML=`<pattern id="wood" width="64" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-63.4) scale(1,1)"><rect width="64" height="32" fill="#d9c09a"/><rect y="0" width="64" height="15" fill="#dcc4a0"/><rect y="15" width="64" height="1" fill="#a98a62"/><rect x="30" width="1.2" height="15" fill="#a98a62"/><rect x="10" y="16" width="1.2" height="16" fill="#a98a62"/><rect y="6" width="64" height=".6" fill="#c9ad85" opacity=".6"/><rect y="24" width="64" height=".6" fill="#c9ad85" opacity=".6"/></pattern>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0ea"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient>
  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
  <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter>`;}
 function room(D){
  // walls
- el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,0,WH),iso(0,0,WH)]),fill:"#e9e4dc"});
+ el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,0,WH),iso(0,0,WH)]),fill:"url(#win)"});
+ [[0.3,70],[0.9,110],[1.5,85],[2.2,130],[2.9,95],[3.6,150],[4.4,105],[5.1,125],[5.9,90],[6.6,140],[7.4,100],[8.2,120],[9.0,80]].forEach(([tx,th],k)=>el("polygon",{points:P([iso(tx,0,0),iso(tx+0.45,0,0),iso(tx+0.45,0,th),iso(tx,0,th)]),fill:["#7d8fa3","#90a2b5","#6f8296"][k%3],opacity:.85}));
+ for(let i=0;i<=N;i+=1.4){el("line",{x1:iso(i,0)[0],y1:iso(i,0)[1],x2:iso(i,0,WH)[0],y2:iso(i,0,WH)[1],stroke:"#2a2f36","stroke-width":3})}
  el("polygon",{points:P([iso(0,0),iso(0,N),iso(0,N,WH),iso(0,0,WH)]),fill:"#d8d2c8"});
  el("polygon",{points:P([iso(0,0,WH),iso(N,0,WH),iso(N,0,WH+10),iso(0,0,WH+10)]),fill:"#cfc8bd"});
  el("polygon",{points:P([iso(0,0,WH),iso(0,N,WH),iso(0,N,WH+10),iso(0,0,WH+10)]),fill:"#c4bcb0"});
  // windows on back-right wall
- for(let i=0.8;i<N-1;i+=2.2){const a=i,b=i+1.5;el("polygon",{points:P([iso(a,0,60),iso(b,0,60),iso(b,0,145),iso(a,0,145)]),fill:"url(#win)",stroke:"#8b8173","stroke-width":4});
-  el("line",{x1:iso((a+b)/2,0,60)[0],y1:iso((a+b)/2,0,60)[1],x2:iso((a+b)/2,0,145)[0],y2:iso((a+b)/2,0,145)[1],stroke:"#8b8173","stroke-width":3});}
+ 
  // left wall: logo sign + bookshelf + clock
- const s=[iso(0,1.2,95),iso(0,4.2,95),iso(0,4.2,140),iso(0,1.2,140)];el("polygon",{points:P(s),fill:"#0b1222"});
+ for(let z=0.6;z<4.8;z+=0.12)el("polygon",{points:P([iso(0,z,8),iso(0,z+0.08,8),iso(0,z+0.08,WH-8),iso(0,z,WH-8)]),fill:"#5a3e2b"});
+ const s=[iso(0,1.2,95),iso(0,4.2,95),iso(0,4.2,140),iso(0,1.2,140)];el("polygon",{points:P(s),fill:"rgba(11,18,34,.0)"});
+ {const lp=iso(0,4.6,150);el("image",{href:"assets/icon-192.png",x:-22,y:-22,width:44,height:44,transform:`translate(${lp[0]} ${lp[1]}) skewY(-26.57)`})}
  const sc=iso(0,2.7,117);el("text",{x:0,y:7,fill:"#ffbe28","font-family":"Tajawal","font-weight":"900","font-size":"22","text-anchor":"middle",transform:`translate(${sc[0]} ${sc[1]}) skewY(-26.57)`}).textContent="سالفة ستوديو";
- const bs=[[0,5.4],[0,7.6]];box(svg,0,5.4,0.35,2.2,0,120,"#8a6a4a","#7a5b3d","#6b4f34");
- for(let r=0;r<4;r++){for(let k=0;k<7;k++){const cols=["#ef5350","#3b82f6","#ffbe28","#10b981","#8b5cf6"];const y0=5.55+k*0.29;el("polygon",{points:P([iso(0.36,y0,10+r*28),iso(0.36,y0+0.22,10+r*28),iso(0.36,y0+0.22,32+r*28),iso(0.36,y0,32+r*28)]),fill:cols[(r+k)%5]});}}
+ const bs=[[0,5.4],[0,7.6]];box(svg,0,5.4,0.35,2.2,0,120,"#c4a07a","#b8946a","#a5835c");
+ for(let r=0;r<4;r++){for(let k=0;k<7;k++){const cols=["#7c2d12","#1e3a5f","#d6c7a1","#2f4f3f","#3b3b3b","#8a6d3b"];const y0=5.55+k*0.29;el("polygon",{points:P([iso(0.36,y0,10+r*28),iso(0.36,y0+0.22,10+r*28),iso(0.36,y0+0.22,32+r*28),iso(0.36,y0,32+r*28)]),fill:cols[(r+k)%6]});}}
  const ck=iso(0,8.9,125);el("circle",{cx:ck[0],cy:ck[1],r:16,fill:"#fff",stroke:"#555","stroke-width":3});el("line",{x1:ck[0],y1:ck[1],x2:ck[0],y2:ck[1]-10,stroke:"#333","stroke-width":2});el("line",{x1:ck[0],y1:ck[1],x2:ck[0]+7,y2:ck[1]+3,stroke:"#333","stroke-width":2});
  // floor
- el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,N),iso(0,N)]),fill:"#c99a62"});
- for(let i=0;i<=N*2;i++){const t=i/2;el("line",{x1:iso(t,0)[0],y1:iso(t,0)[1],x2:iso(t,N)[0],y2:iso(t,N)[1],stroke:"#b88852","stroke-width":1.2,opacity:.8});}
+ el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,N),iso(0,N)]),fill:"#d9c09a"});
+ for(let i=0;i<=N*2;i++){const t=i/2;el("line",{x1:iso(t,0)[0],y1:iso(t,0)[1],x2:iso(t,N)[0],y2:iso(t,N)[1],stroke:"#b39370","stroke-width":0.8,opacity:.5});}
  // zone rugs with border
  const Z={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};
- D.zones.forEach(z=>{const r=Z[z.id];if(!r)return;el("polygon",{points:P([iso(r[0],r[1]),iso(r[2],r[1]),iso(r[2],r[3]),iso(r[0],r[3])]),fill:z.color,opacity:.82,stroke:mix(z.color,.75),"stroke-width":5,"stroke-linejoin":"round"});
+ D.zones.forEach(z=>{const r=Z[z.id];if(!r)return;el("polygon",{points:P([iso(r[0],r[1]),iso(r[2],r[1]),iso(r[2],r[3]),iso(r[0],r[3])]),fill:mix(z.color,.7),opacity:.5,stroke:z.color,"stroke-width":2.5,"stroke-linejoin":"round"});
   const c=iso(r[2]-0.15,(r[1]+r[3])/2);});
  // meeting table (center front) + plants
  el("ellipse",{cx:iso(5,5)[0],cy:iso(5,5)[1]+6,rx:40,ry:20,fill:"#000",opacity:.18,filter:"url(#soft)"});
 }
-function person(g,cx,cy,a,i,col){
- const skin=SKIN[i%SKIN.length],hair=HAIR[i%HAIR.length];
+function person(g,cx,cy,a,i,zc){
+ const skin=SKIN[i%SKIN.length],hair=HAIR[i%HAIR.length],thobe=i%5===0||i%5===3,col=thobe?"#f4f3ef":["#f5f5f2","#8fa9c7","#2c3e5a","#d8d2c4","#5d6b78"][i%5];
  // chair
  el("ellipse",{cx:cx,cy:cy+16,rx:20,ry:9,fill:"#000",opacity:.18},g);
  
@@ -118,7 +122,9 @@ function person(g,cx,cy,a,i,col){
  const b=el("g",{class:"body"},g);
  el("path",{d:`M${cx-13} ${cy+4} Q${cx-14} ${cy-22} ${cx} ${cy-24} Q${cx+14} ${cy-22} ${cx+13} ${cy+4} Z`,fill:col},b);
  el("circle",{cx:cx,cy:cy-36,r:12,fill:skin},b);
- el("path",{d:`M${cx-12.5} ${cy-34} Q${cx-13} ${cy-50} ${cx} ${cy-50} Q${cx+13} ${cy-50} ${cx+12.5} ${cy-34} Q${cx} ${cy-29} ${cx-12.5} ${cy-34} Z`,fill:hair},b);
+ if(thobe){el("path",{d:`M${cx-14} ${cy-34} Q${cx-15} ${cy-52} ${cx} ${cy-52} Q${cx+15} ${cy-52} ${cx+14} ${cy-34} L${cx+12} ${cy-18} L${cx-12} ${cy-18} Z`,fill:"#ffffff",stroke:"#e3e3e3","stroke-width":1},b);el("ellipse",{cx:cx,cy:cy-46,rx:11,ry:3.2,fill:"none",stroke:"#111","stroke-width":2.6},b)}
+ else el("path",{d:`M${cx-12.5} ${cy-34} Q${cx-13} ${cy-50} ${cx} ${cy-50} Q${cx+13} ${cy-50} ${cx+12.5} ${cy-34} Q${cx} ${cy-29} ${cx-12.5} ${cy-34} Z`,fill:hair},b);
+ el("circle",{cx:cx+7,cy:cy-6,r:2.6,fill:zc},b);
  el("rect",{x:cx-4,y:cy-26,width:8,height:4,rx:2,fill:skin},b);
  const ar=el("g",{class:"arms"},g);
  el("path",{d:`M${cx-12} ${cy-14} Q${cx-18} ${cy-26} ${cx-10} ${cy-34}`,stroke:col,"stroke-width":6,fill:"none","stroke-linecap":"round"},ar);
@@ -131,16 +137,18 @@ function desk(a,i,D,zc){
  // shadow
  const sh=iso(x+w/2,y+d/2);el("ellipse",{cx:sh[0],cy:sh[1]+6,rx:62,ry:22,fill:"#000",opacity:.16,filter:"url(#soft)"},g);
  // desk legs + top
- [[x+0.05,y+d-0.08],[x+w-0.12,y+d-0.08]].forEach(p=>box(g,p[0],p[1],0.07,0.07,0,H,"#9aa3b2","#8a93a3","#7a8394"));
- box(g,x,y,w,d,H,6,"#f7f8fa","#dfe3ea","#c9ced8");
+ [[x+0.05,y+d-0.08],[x+w-0.12,y+d-0.08]].forEach(p=>box(g,p[0],p[1],0.07,0.07,0,H,"#eceef1","#d9dce0","#c7cbd0"));
+ box(g,x,y,w,d,H,6,"#d6b88e","#bf9f74","#a98a62");
  // monitor
  const mx=x+w/2-0.3,my=y+0.08;box(g,mx+0.27,my+0.05,0.06,0.06,H+6,14,"#555","#444","#333");
  const m=[iso(mx,my,H+20),iso(mx+0.6,my,H+20),iso(mx+0.6,my,H+52),iso(mx,my,H+52)];el("polygon",{points:P(m),fill:"#111827"},g);
  const m2=[iso(mx+0.04,my,H+23),iso(mx+0.56,my,H+23),iso(mx+0.56,my,H+49),iso(mx+0.04,my,H+49)];
- el("polygon",{class:"screen",points:P(m2),fill:a.status==="blocked"?"#7f1d1d":a.status==="idle"?"#334155":"#2563eb"},g);
+ el("polygon",{class:"screen",points:P(m2),fill:"#0e1420"},g);
+ el("polygon",{points:P([iso(mx+0.04,my,H+45),iso(mx+0.56,my,H+45),iso(mx+0.56,my,H+49),iso(mx+0.04,my,H+49)]),fill:a.status==="blocked"?"#b91c1c":a.status==="idle"?"#3a4656":a.status==="scheduled"?"#b7791f":"#2f6fdb"},g);
+ for(let k=0;k<4;k++)el("polygon",{points:P([iso(mx+0.12,my,H+28+k*4.5),iso(mx+0.12+0.12+((k*7)%5)*0.06,my,H+28+k*4.5),iso(mx+0.12+0.12+((k*7)%5)*0.06,my,H+30+k*4.5),iso(mx+0.12,my,H+30+k*4.5)]),fill:"rgba(200,215,235,.5)"},g);
  // keyboard + mug
  el("polygon",{points:P([iso(x+0.5,y+0.42,H+6),iso(x+1.0,y+0.42,H+6),iso(x+1.0,y+0.56,H+6),iso(x+0.5,y+0.56,H+6)]),fill:"#cfd4dc"},g);
- const mg=iso(x+1.3,y+0.45,H+6);el("rect",{x:mg[0]-5,y:mg[1]-12,width:10,height:12,rx:2,fill:zc},g);
+ const mg=iso(x+1.3,y+0.45,H+6);el("rect",{x:mg[0]-5,y:mg[1]-12,width:10,height:12,rx:2,fill:(i%2?"#ffffff":"#2c3e5a")},g);
  // person in front of the desk, back to the viewer
  const pc=iso(x+w/2-0.1,y+d+0.32);person(g,pc[0],pc[1],a,i,zc);
  // name tag
@@ -178,6 +186,7 @@ function render(D){
  document.getElementById("upd").textContent="تحديث "+D.updated.slice(5,10).split("-").reverse().join("/");
  document.getElementById("feed").innerHTML=D.feed.map(f=>`<li><span class="dot" style="background:${KC[f.k]||"#a9b6cc"}"></span><time>${f.t.slice(5,10).split("-").reverse().join("/")} · ${f.t.slice(11)}</time><span>${f.text}</span></li>`).join("");
 }
+(function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;sv.classList.add("notags");b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true")})})();
 function tick(){try{document.getElementById("clock").textContent="البحرين · "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){}}
 render(window.OFFICE);tick();setInterval(tick,30000);
 fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=d;render(d)}}).catch(()=>{});
