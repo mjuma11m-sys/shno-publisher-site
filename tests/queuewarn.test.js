@@ -17,3 +17,7 @@ assert.ok(D.d&&D.d.startsWith("يشبه منشور"),"d matches published");
 assert.ok(!D.a&&!D.e,"a,e unique");
 assert.strictEqual(ctx.dupTag("a"),"");
 console.log("queuewarn ok",JSON.stringify(D));
+// ideas: repeat warning vs published titles
+{const c=s.slice(s.indexOf("let PUBL=null"),s.indexOf("async function loadIdeas(){"));vm.runInContext(c+";this.ideaDups=ideaDups;",ctx);
+ const R=ctx.ideaDups([{id:1,title:"قصة أول نفط بالخليج",status:"pending"},{id:2,title:"ليش علم البحرين فيه 5 رؤوس؟",status:"open"},{id:3,title:"أول نفط بالخليج",status:"done"}],["أول نفط بالخليج طلع من البحرين 🛢️"]);
+ assert.ok(R[1]&&R[1].startsWith("انتشر قبل"),JSON.stringify(R));assert.ok(!R[2]&&!R[3]);console.log("ideas ok",JSON.stringify(R))}
