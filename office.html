@@ -15,6 +15,7 @@
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="40" height="40"><span>سالفة ستوديو<small>Salfa Studio</small></span></a><nav class="links" aria-label="القائمة"><a href="episodes.html">الحلقات</a><a href="search.html">بحث</a><a href="ideas.html">أفكار</a><a href="dashboard.html">لوحة التحكم</a><a href="office.html" aria-current="page">المكتب</a><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="en.html" lang="en" hreflang="en">English</a></nav><a class="login-btn" href="studio.html">🔐 دخول</a></div></header>
 <main><style>
+.stage3d.notags .tag3:not(.sel){opacity:0!important;pointer-events:none}
 @media (max-width:600px){.tag3:not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}}
 .roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
@@ -68,7 +69,7 @@
 <section class="office" aria-label="مكتب سالفة ستوديو ثلاثي الأبعاد">
  <div class="stage3d" id="stage">
   <div class="hud"><h2>مكتب سالفة ستوديو<small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span></div></div>
+   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span></div></div>
   <div class="tags" id="tags"></div>
   <div class="toast" id="toast" aria-live="polite"></div>
   <div class="hint3">اسحب للف · كبّر بالعجلة أو بإصبعين · اضغط على أي موظف</div>
@@ -82,6 +83,7 @@
 </section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 window.OFFICE={"updated": "2026-11-28T12:30:00+03:00", "zones": [{"id": "research", "name": "البحث والتحرير", "color": "#3b82f6"}, {"id": "production", "name": "الإنتاج", "color": "#f59e0b"}, {"id": "publish", "name": "النشر والاستوديو", "color": "#8b5cf6"}, {"id": "visual", "name": "الصورة والصوت", "color": "#10b981"}, {"id": "growth", "name": "النمو والأرباح", "color": "#ef4444"}, {"id": "community", "name": "المجتمع والشراكات", "color": "#06b6d4"}], "agents": [{"id": "researcher", "name": "الباحث", "en": "Researcher", "zone": "research", "x": 0.15, "y": 0.7, "status": "working", "task": "مصدرين لكل رقم", "head": true, "contract": {"kpi": "صفر تصحيحات بعد النشر", "from": "brief.md", "to": "sources.md + research.md ← الكاتب والمدقق", "done": "كل معلومة بمصدرين برابط"}, "last": "2026-11-30"}, {"id": "writer", "name": "الكاتب", "en": "Writer", "zone": "research", "x": 1.55, "y": 0.7, "status": "idle", "task": "سكربت باللهجة البحرينية", "contract": {"kpi": "نسبة المشاهدة عند النص", "from": "research.md + package.md", "to": "script.json ← المدقق ومراجع المعايير", "done": "الهوك أول 2 ث، كل جملة لها مصدر، الطول ضمن الهدف"}, "last": "2026-11-30"}, {"id": "factchecker", "name": "المدقق", "en": "Fact-checker", "zone": "research", "x": 0.15, "y": 2.0, "status": "working", "task": "مراجعة أرقام GTA 6", "contract": {"kpi": "صفر أغلاط تطلع بعد النشر", "from": "script.json + sources.md", "to": "checks.md ← الصوت", "done": "كل سطر ✅ أو انشال"}, "last": "2026-11-30"}, {"id": "standards", "name": "مراجع المعايير", "en": "Standards", "zone": "research", "x": 1.55, "y": 2.0, "status": "idle", "task": "حقوق الصور والأسماء", "contract": {"kpi": "صفر شكاوى أو حذف من المنصات", "from": "script.json + الصور", "to": "checks.md (قسم المعايير) ← الصوت", "done": "لا تشهير، لا حقوق ناقصة، الإفصاح موجود"}, "last": "2026-11-30"}, {"id": "archivist", "name": "أمين الأرشيف", "en": "Archivist", "status": "working", "task": "مكتبة صور ولقطات بحقوق واضحة", "zone": "research", "x": 0.15, "y": 3.3, "contract": {"kpi": "وقت إيجاد اللقطة (هدف ≤ 10 د للمشهد)", "from": "script.json", "to": "shno-assets/INDEX.md + الصور ← المونتير", "done": "كل صورة بترخيص ومصدر بالفهرس"}, "last": "2026-11-28"}, {"id": "showrunner", "name": "المنتج المنفذ", "en": "Showrunner", "zone": "production", "x": 3.35, "y": 0.7, "status": "working", "task": "خطة حلقة «مثلث برمودا»", "head": true, "contract": {"kpi": "نسبة الحلقات اللي تطلع بموعدها", "from": "رادار الترند + كتاب اللعب", "to": "brief.md ← مدير التغليف والباحث", "done": "الموضوع + الزاوية + خريطة الفصول + الميزانية مكتوبة"}, "last": "2026-11-30"}, {"id": "ops", "name": "مدير العمليات", "en": "Operations lead", "status": "working", "task": "لوحة الإنتاج اليومية والإنذارات", "zone": "production", "x": 4.75, "y": 0.7, "contract": {"kpi": "وقت الحلقة من الفكرة للجاهز (هدف ≤ 48 س)", "from": "كل التقارير", "to": "shno-ops/board.md ← المالك", "done": "كل شغل له مرحلة ومسؤول وموعد، والإنذارات فوق"}, "last": "2026-11-29"}, {"id": "autopilot", "name": "الطيار الآلي", "en": "Autopilot", "zone": "production", "x": 3.35, "y": 2.0, "status": "scheduled", "task": "شورت اليوم 2:41 م", "last": "2026-11-22"}, {"id": "editor", "name": "المونتير", "en": "Editor", "zone": "production", "x": 4.75, "y": 2.0, "status": "idle", "task": "رندر وفحص الجودة", "contract": {"kpi": "نسبة النجاح بأول qa.py", "from": "الصوت + الصور + المكس", "to": "mp4 ← المشاهد الأول", "done": "qa.py PASS"}, "last": "2026-11-30"}, {"id": "longform", "name": "مونتير الحلقات الطويلة", "en": "Long-form editor", "status": "working", "task": "إيقاع حلقات 12–15 دقيقة", "zone": "production", "x": 3.35, "y": 3.3, "contract": {"kpi": "نسبة المشاهدة عند النص للحلقات الطويلة", "from": "الصوت + الصور + script.json", "to": "الحلقة mp4 + ad-breaks.txt ← المشاهد الأول", "done": "لقطة كل 4–6 ث، شاشة نهاية، qa.py PASS"}, "last": "2026-11-30"}, {"id": "shorts", "name": "صانع الشورتات", "en": "Shorts", "zone": "production", "x": 4.75, "y": 3.3, "status": "idle", "task": "3–4 شورتس من كل حلقة", "contract": {"kpi": "وسيط مشاهدة الشورتات (هدف فوق 35%)", "from": "الحلقة + package.md", "to": "3 شورتات ← المشاهد الأول ثم الطابور", "done": "≤45 ث، رقم أول، qa.py + المشاهد الأول PASS"}, "last": "2026-11-30"}, {"id": "publisher", "name": "الناشر", "en": "Publisher", "zone": "publish", "x": 6.55, "y": 0.7, "status": "working", "task": "جدولة يوتيوب وتيك توك", "head": true, "contract": {"kpi": "صفر نشر مكرر أو خطأ نشر", "from": "الكيت كامل + firstview.md PASS", "to": "ملف الرفع + رسالة كلود كروم ← المالك", "done": "كل حقل جاهز، الإفصاح Yes، الموعد مكتوب"}, "last": "2026-11-28"}, {"id": "chrome", "name": "كلود كروم", "en": "Browser agent", "zone": "publish", "x": 7.95, "y": 0.7, "status": "working", "task": "يوتيوب ستوديو: الأغلفة", "last": "2026-11-29"}, {"id": "generator", "name": "موظف التوليد", "en": "Generator", "status": "idle", "task": "طلبات الصوت وHiggsfield من تبويب التوليد", "zone": "publish", "x": 6.55, "y": 2.0, "contract": {"kpi": "نسبة الطلبات اللي تخلص بدون فشل", "from": "salfa_gen_jobs", "to": "media/gen/<id>.* ← المالك", "done": "الملف موجود والرابط شغال، والتكلفة مذكورة"}}, {"id": "motion", "name": "مخرج الموشن", "en": "Motion director", "status": "idle", "task": "طلبات «🎬 موشن» من الاستوديو", "zone": "publish", "x": 7.95, "y": 2.0, "contract": {"kpi": "وقت تسليم طلب الموشن", "from": "salfa_gen_jobs (motion)", "to": "media/gen/<id>.mp4 ← المالك", "done": "يمر qa.py"}}, {"id": "designer", "name": "المصمم", "en": "Designer", "zone": "visual", "x": 0.15, "y": 5.5, "status": "working", "task": "أغلفة الحلقات بالصور الحقيقية", "head": true, "contract": {"kpi": "CTR الكفر", "from": "package.md", "to": "covers A/B ← الناشر", "done": "≤4 كلمات، تباين عالي، صورة حقيقية"}, "last": "2026-11-30"}, {"id": "illustrator", "name": "الرسام", "en": "Illustrator", "zone": "visual", "x": 1.55, "y": 5.5, "status": "working", "task": "صور حقيقية (NASA/Commons) + رسم بالموشن المجاني · Higgsfield لـ GTA بس", "contract": {"kpi": "نسبة المشاهد الجاهزة بأول محاولة", "from": "script.json", "to": "صور المشاهد ← المونتير", "done": "أسلوب ثابت، بلا AI لغير GTA"}}, {"id": "sound", "name": "مهندس الصوت", "en": "Sound", "zone": "visual", "x": 0.15, "y": 6.8, "status": "idle", "task": "موسيقى ومؤثرات لكل فصل", "contract": {"kpi": "LUFS −14 ±1 بكل فيديو", "from": "script.json + الصوت", "to": "مكس الصوت ← المونتير", "done": "بلا قص مفاجئ، الموسيقى تحت الكلام"}}, {"zone": "visual", "id": "hyperframes", "name": "مخرج الإنفوجرافيك", "en": "HyperFrames", "x": 1.55, "y": 6.8, "status": "working", "task": "قالب «رقم اليوم» بـ HyperFrames (مجاني)", "contract": {"kpi": "نسبة المشاهدة لشورتات الأرقام", "from": "script.json + الأرقام", "to": "mp4 ← المشاهد الأول", "done": "يمر qa.py والنص داخل المنطقة الآمنة"}, "last": "2026-11-28"}, {"id": "analyst", "name": "المحلل", "en": "Analyst", "zone": "growth", "x": 3.35, "y": 5.5, "status": "scheduled", "task": "التقرير الأسبوعي · السبت", "head": true, "contract": {"kpi": "دقة توقع الحلقة الجاية", "from": "stats-*.json + tiktok-posts.json", "to": "تقرير أسبوعي ← المنتج المنفذ والأكاديمية", "done": "3 توصيات بأرقام"}, "last": null}, {"id": "monetization", "name": "مدير الأرباح", "en": "Monetization lead", "status": "working", "task": "الطريق لبرنامج الشركاء وفحص الأرباح", "zone": "growth", "x": 4.75, "y": 5.5, "contract": {"kpi": "الأيام الباقية لشروط الأرباح", "from": "stats + salfa_manual_stats", "to": "shno-monetization/progress.md + فحص الأرباح ← المالك", "done": "الطول، الإعلانات، شاشة النهاية، أصلي"}, "last": "2026-11-28"}, {"id": "packager", "name": "مدير التغليف", "en": "Packaging lead", "status": "working", "task": "العنوان والكفر والهوك قبل الإنتاج", "zone": "growth", "x": 3.35, "y": 6.8, "contract": {"kpi": "نسبة النقر CTR ونسبة المشاهدة أول 3 ث", "from": "brief.md + ملف الباحث", "to": "package.md / shno-trends/<date>-package.md ← الكاتب والمصمم", "done": "عنوان + بديل + كفر ≤4 كلمات + هوكين، والصدق 10/10"}, "last": "2026-11-29"}, {"id": "trends", "name": "رادار الترند", "en": "Trend radar", "status": "working", "task": "5 مواضيع ساخنة يومياً بمصدرين", "zone": "growth", "x": 4.75, "y": 6.8, "contract": {"kpi": "كم موضوع من الرادار انتشر وجاب فوق الوسيط", "from": "الأخبار + كتاب اللعب + التقويم", "to": "shno-trends/<date>.md ← المنتج المنفذ والطيار الآلي", "done": "5 مواضيع، كل وحدة بمصدرين ومخاطرها"}, "last": "2026-11-29"}, {"id": "seo", "name": "مدير البحث", "en": "Search (SEO)", "status": "working", "task": "عناوين ووصف وهاشتاقات حسب البحث", "zone": "growth", "x": 3.35, "y": 8.1, "contract": {"kpi": "مشاهدات من البحث", "from": "package.md", "to": "العنوان والوصف والهاشتاقات بملف الرفع ← الناشر", "done": "الكلمة المبحوثة بأول 3 كلمات، المصادر بالوصف"}, "last": "2026-11-29"}, {"id": "community", "name": "مدير المجتمع", "en": "Community manager", "status": "working", "task": "مسودات الردود وأسئلة المتابعين", "zone": "community", "x": 6.55, "y": 5.5, "head": true, "contract": {"kpi": "نسبة التعليقات اللي لها مسودة رد", "from": "salfa_comment_drafts", "to": "مسودات + shno-community/ideas-*.md ← المالك والرادار", "done": "بلا أسماء، بلا وعود"}, "last": null}, {"id": "localizer", "name": "مكتب الترجمة", "en": "Localization", "status": "working", "task": "ترجمة إنقليزية للحلقات والشورتات", "zone": "community", "x": 7.95, "y": 5.5, "contract": {"kpi": "مشاهدات من خارج الخليج", "from": "vo/*_words.json + السكربت", "to": "subs/*.en.srt + عنوان إنقليزي ← الناشر", "done": "الأرقام نفس الأصل بالضبط"}, "last": "2026-11-28"}, {"zone": "community", "id": "tutor", "name": "مدرّس تعلّم كلود", "en": "Claude Tutor", "x": 6.55, "y": 6.8, "status": "working", "task": "دروس كلود: كل ادعاء من الصفحة الرسمية", "contract": {"kpi": "صفر ادعاء غلط عن كلود", "from": "صفحات Claude الرسمية", "to": "script.json + facts.md ← مخرج الموشن", "done": "كل ادعاء خطة/ميزة باقتباس ورابط"}, "last": "2026-11-26"}, {"id": "subscribers", "name": "مدير المشتركين", "en": "Audience growth", "zone": "growth", "status": "working", "task": "من مشاهد لمشترك: دعوة بالوقت الصح وقوائم تشغيل", "x": 4.75, "y": 8.1, "contract": {"kpi": "مشتركين جدد بالأسبوع", "from": "stats + ملفات الرفع", "to": "shno-subscribers/week-*.md + سطور الاشتراك ← الكاتب والناشر", "done": "3 اقتراحات نظيفة بلا تفاعل مزيف"}, "last": "2026-11-29"}, {"id": "firstviewer", "name": "المشاهد الأول", "en": "First viewer (final review)", "zone": "visual", "status": "working", "task": "يشوف كل فيديو قبل الطابور", "x": 0.15, "y": 8.1, "contract": {"kpi": "صفر غلط مرئي يوصل للنشر", "from": "mp4 بعد qa.py", "to": "firstview.md ← الناشر أو الطابور", "done": "شاف كل اللقطات بعينه، كل البنود ✅"}, "last": "2026-11-30"}, {"id": "security", "name": "مسؤول الأمن", "en": "Security & privacy", "zone": "publish", "status": "working", "task": "فحص أسبوعي للاستوديو وSupabase", "x": 6.55, "y": 3.3, "contract": {"kpi": "صفر تحذير أمني مفتوح أكثر من أسبوع", "from": "Supabase advisors + الريبوهات", "to": "shno-security/week-*.md ← المالك", "done": "كل بند ✅/⚠️/❌ بدليل، بلا طباعة أسرار"}, "last": null}, {"id": "sponsorships", "name": "مدير الرعايات", "en": "Sponsorships", "zone": "community", "status": "working", "task": "ملف القناة للمعلنين وقائمة شركات", "x": 7.95, "y": 6.8, "contract": {"kpi": "أول رعاية مقبولة", "from": "stats + المحتوى", "to": "shno-sponsorships/media-kit.md + prospects.md ← المالك", "done": "أرقام حقيقية بس، بلا تواصل"}, "last": null}, {"id": "bh-historian", "name": "باحث تاريخ البحرين", "en": "Bahrain historian", "zone": "research", "status": "working", "task": "المصادر الأصلية لسلسلة العيد الوطني", "x": 1.55, "y": 3.3, "contract": {"kpi": "صفر تصحيحات بمواضيع البحرين", "from": "brief.md", "to": "sources.md + research.md (مع الاختلافات) ← الكاتب", "done": "المصدر الأصلي أول، والاختلافات مكتوبة"}, "last": "2026-11-30"}, {"id": "retention", "name": "محلل الاحتفاظ", "en": "Retention analyst", "zone": "publish", "status": "working", "task": "وين الناس يطلعون من الحلقة وليش", "x": 7.95, "y": 3.3, "contract": {"kpi": "دقايق المشاهدة لكل حلقة", "from": "CSV الاحتفاظ + script.json", "to": "shno-retention/<video>.md ← الكاتب والمونتير", "done": "3 تصليحات محددة بالثواني"}, "last": "2026-11-28"}, {"id": "distribution", "name": "مدير التوزيع", "en": "Distribution", "zone": "community", "status": "working", "task": "مسودات واتساب وإنستقرام لكل حلقة", "x": 6.55, "y": 8.1, "contract": {"kpi": "زيارات من خارج يوتيوب", "from": "الحلقة + package.md", "to": "shno-distribution/<slug>.md ← المالك", "done": "نفس الأرقام والمصادر، مسودات بس"}, "last": null}], "feed": [{"t": "2026-11-29 11:34", "k": "team", "text": "رادار الترند: علم البحرين — ليش 5 رؤوس؟ (+ 40 سنة على جسر الملك فهد)"}, {"t": "2026-11-28 10:55", "k": "team", "text": "انضم 3: باحث تاريخ البحرين، محلل الاحتفاظ، مدير التوزيع — 34 موظف"}, {"t": "2026-11-28 10:45", "k": "team", "text": "انضم 3 موظفين: المشاهد الأول (مراجعة نهائية لكل فيديو)، مسؤول الأمن والخصوصية، مدير الرعايات"}, {"t": "2026-11-28 10:35", "k": "team", "text": "رادار الترند: ليش العيد الوطني 16 ديسمبر؟ + حلقة «قصة استقلال البحرين»"}, {"t": "2026-11-28 12:45", "k": "team", "text": "انضم مدير المشتركين لمكتب النمو والأرباح: هدفه 1000 مشترك حقيقي بطرق نظيفة"}, {"t": "2026-11-28 12:30", "k": "team", "text": "المكتب صار منظم: رئيس لكل مكتب (★) و4 موظفين جدد: مدير العمليات، مدير الأرباح، أمين الأرشيف، مونتير الحلقات الطويلة"}, {"t": "2026-11-28 12:00", "k": "team", "text": "توسعة المكتب: مكتبين جديدين (النمو والبيانات · المجتمع والتعليم) و5 موظفين: رادار الترند، مدير التغليف، مدير البحث، مدير المجتمع، مكتب الترجمة"}, {"t": "2026-11-27 13:30", "k": "team", "text": "الرسام رجع يشتغل: صور حقيقية ورسم بالموشن المجاني بدل انتظار رصيد Higgsfield · انضم مخرج الإنفوجرافيك ومدرّس تعلّم كلود"}, {"t": "2026-11-23 13:00", "k": "publish", "text": "«GTA 5 ضد GTA 6: أول يوم» على يوتيوب وتيك توك"}, {"t": "2026-11-23 14:41", "k": "auto", "text": "الطيار الآلي: شورت اليوم"}, {"t": "2026-11-25 21:00", "k": "publish", "text": "كرتون «شلون كان الغواص يطلّع اللؤلؤ؟»"}, {"t": "2026-11-28 11:23", "k": "report", "text": "التقرير الأسبوعي للقناة"}, {"t": "2026-12-04 20:00", "k": "publish", "text": "وثائقي «حيل المهربين في الكويت»"}, {"t": "2026-12-16 20:00", "k": "publish", "text": "«أشياء بدت بالبحرين أول»"}], "stats": {"subscribers": 19, "views": 13200, "videos": 23, "tiktok_views_7d": 59600}, "standby": [{"id": "podcast", "name": "مخرج البودكاست", "when": "لما تقرر تسجل بصوتك", "contract": {"kpi": "(بالانتظار) نسبة المشاهدة للبودكاست", "from": "تسجيل المالك", "to": "الحلقة + 3 شورتات ← المشاهد الأول", "done": "صوت نظيف −14 LUFS، مصادر للمعلومات"}}, {"id": "english", "name": "مدير القناة الإنقليزية", "when": "لما النسخ الإنقليزية تجيب تفاعل", "contract": {"kpi": "(بالانتظار) وسيط مشاهدة النسخ الإنقليزية", "from": "الشورتات القوية", "to": "نسخ إنقليزية + ملف رفع ← المالك", "done": "الأرقام نفس الأصل، إفصاح AI voice"}}, {"id": "products", "name": "مدير المنتجات", "when": "عند 1000 مشترك", "contract": {"kpi": "(بالانتظار) هامش الربح لكل منتج", "from": "stats + كتاب اللعب", "to": "3 أفكار بالتكلفة والسعر ← المالك وشركة الديوانية", "done": "الأسعار بالدينار، القرار للمالك"}}]};
 (function(){
@@ -110,83 +112,116 @@ panels(D0);clock();setInterval(clock,30000);
 if(!window.THREE){stage.insertAdjacentHTML("beforeend",`<div class="fallback">ما قدرنا نحمّل العرض الثلاثي الأبعاد. <a href="office-2d.html">افتح العرض المسطّح</a>.</div>`);return;}
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){stage.insertAdjacentHTML("beforeend",`<div class="fallback">جهازك ما يدعم WebGL. <a href="office-2d.html">افتح العرض المسطّح</a>.</div>`);return;}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputEncoding=THREE.sRGBEncoding;stage.prepend(renderer.domElement);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.prepend(renderer.domElement);
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(36,1,0.1,200);
 // day / night by Bahrain time
 const h=bahrainHour(),night=(h>=19||h<6),dusk=(h>=17&&h<19);
-const sky=night?0x0b1430:dusk?0x3b2a4a:0xbcd7f2;scene.background=new THREE.Color(night?0x0b1222:0x101a30);
-scene.fog=new THREE.Fog(scene.background,40,80);
-const hemi=new THREE.HemisphereLight(0xffffff,0x3a2c1c,night?0.45:0.85);scene.add(hemi);
-const sun=new THREE.DirectionalLight(night?0x9fb4ff:0xfff1d6,night?0.35:1.0);sun.position.set(-12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+scene.background=new THREE.Color(night?0x0a1020:0x16202e);scene.fog=new THREE.Fog(scene.background,45,90);
+if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture}
+const hemi=new THREE.HemisphereLight(0xf4f1ea,0x4a4038,night?0.35:0.6);scene.add(hemi);
+const sun=new THREE.DirectionalLight(night?0x8fa6e8:dusk?0xffc68a:0xfff4e0,night?0.25:dusk?0.9:1.25);sun.position.set(6,18,-16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.radius=4;
 Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:60});scene.add(sun);
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.75,metalness:.05},o));
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.7,metalness:.02},o));
 const box=(w,h,d,mat,x,y,z,p=scene,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;p.add(m);return m};
-const S=20,HALF=S/2;
-// floor (planks)
-const fc=document.createElement("canvas");fc.width=fc.height=512;const fx=fc.getContext("2d");fx.fillStyle="#c99a62";fx.fillRect(0,0,512,512);
-for(let i=0;i<16;i++){fx.fillStyle=i%2?"#c4945b":"#cfa16a";fx.fillRect(0,i*32,512,30);for(let j=0;j<4;j++){fx.fillStyle="#b4844d";fx.fillRect(((i*97+j*131)%512),i*32,2,30)}}
-const ft=new THREE.CanvasTexture(fc);ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(3,3);ft.encoding=THREE.sRGBEncoding;
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshStandardMaterial({map:ft,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-// walls
-const wallM=M(0xece6dc),WHt=6;
-box(S,WHt,0.3,wallM,0,WHt/2,-HALF-0.15,scene,false);box(0.3,WHt,S,M(0xdfd8cc),-HALF-0.15,WHt/2,0,scene,false);
-// windows (glow) on back wall
-for(let i=-7;i<=7;i+=4.6){const g=new THREE.Mesh(new THREE.PlaneGeometry(3,2.6),new THREE.MeshBasicMaterial({color:new THREE.Color(sky).convertSRGBToLinear()}));g.position.set(i,3.4,-HALF+0.02);scene.add(g);
- const fr=M(0x8b8173);box(3.2,0.15,0.12,fr,i,2.05,-HALF+0.06,scene,false);box(3.2,0.15,0.12,fr,i,4.75,-HALF+0.06,scene,false);box(0.12,2.8,0.12,fr,i,3.4,-HALF+0.06,scene,false);
- if(!night){const l=new THREE.PointLight(0xfff3d6,.25,10);l.position.set(i,3.2,-HALF+1.5);scene.add(l)}}
-// wall sign (canvas text)
-const sc=document.createElement("canvas");sc.width=1024;sc.height=256;const sx=sc.getContext("2d");sx.fillStyle="#0b1222";sx.fillRect(0,0,1024,256);sx.fillStyle="#ffbe28";sx.font="900 120px Tajawal, 'IBM Plex Sans Arabic', sans-serif";sx.textAlign="center";sx.textBaseline="middle";sx.direction="rtl";sx.fillText("سالفة ستوديو",512,120);sx.fillStyle="#cbd5e1";sx.font="500 40px 'IBM Plex Sans Arabic', sans-serif";sx.fillText("Salfa Studio",512,210);
-const st=new THREE.CanvasTexture(sc);st.encoding=THREE.sRGBEncoding;const sign=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:st}));sign.rotation.y=Math.PI/2;sign.position.set(-HALF+0.02,4.1,-4.5);scene.add(sign);
-// bookshelf + plants
-const shelf=new THREE.Group();scene.add(shelf);box(0.6,3.2,3.2,M(0x7a5b3d),-HALF+0.35,1.6,2,shelf);
-const BC=[0xef5350,0x3b82f6,0xffbe28,0x10b981,0x8b5cf6];for(let r=0;r<4;r++)for(let k=0;k<8;k++)box(0.4,0.55,0.28,M(BC[(r+k)%5]),-HALF+0.45,0.45+r*0.75,0.85+k*0.33,shelf);
-function plant(x,z){box(0.6,0.7,0.6,M(0xb5835a),x,0.35,z);[[0,1.2,0,.55],[.3,1.0,.2,.4],[-.3,1.0,-.2,.4],[0,1.6,0,.35]].forEach(c=>{const s=new THREE.Mesh(new THREE.SphereGeometry(c[3],16,12),M(0x2f9e5b));s.position.set(x+c[0],c[1],z+c[2]);s.castShadow=true;scene.add(s)})}
-plant(HALF-0.8,-HALF+0.8);plant(-HALF+0.8,HALF-0.8);plant(HALF-0.8,HALF-0.8);
-// meeting table (round)
-
-// zones -> rug positions (world): map grid 0..10 to -9..9
+const cyl=(rt,rb,h,mat,x,y,z,p=scene,seg=16)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;p.add(m);return m};
+const tex=(w,h,draw,rep)=>{const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t};
+const S=20,HALF=S/2,WHt=4.2;
+// floor: light oak planks with grain and staggered joints
+const ft=tex(1024,1024,(x,w,h)=>{for(let i=0;i<32;i++){const off=(i*173)%512;for(let k=-1;k<2;k++){const tone=200+((i*37+k*11)%22);x.fillStyle=`rgb(${tone},${tone-38},${tone-86})`;x.fillRect(off+k*512,i*32,512,31)}
+  for(let g=0;g<14;g++){x.strokeStyle=`rgba(120,80,40,${0.05+((i+g)%5)*0.015})`;x.beginPath();const y=i*32+3+g*2;x.moveTo(0,y);for(let s=0;s<=w;s+=64)x.lineTo(s,y+Math.sin(s*0.02+i+g)*1.2);x.stroke()}
+  x.fillStyle="rgba(70,45,25,.55)";x.fillRect(0,i*32+31,w,1);x.fillRect(off,i*32,1.5,31);x.fillRect((off+512)%1024,i*32,1.5,31)}},[4,4]);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(S,S),new THREE.MeshStandardMaterial({map:ft,roughness:.45,metalness:0}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// walls: warm plaster + baseboard; back wall = floor-to-ceiling glass with a Manama skyline outside
+const wallM=M(0xe9e4dc,{roughness:.95});
+box(0.3,WHt,S,wallM,-HALF-0.15,WHt/2,0,scene,false);box(0.04,0.14,S,M(0xf7f5f0),-HALF+0.02,0.07,0,scene,false);
+const sky=tex(2048,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);
+  if(night){g.addColorStop(0,"#050b1c");g.addColorStop(1,"#1a2440")}else if(dusk){g.addColorStop(0,"#3c4f86");g.addColorStop(.6,"#f0a36b");g.addColorStop(1,"#f6c58f")}else{g.addColorStop(0,"#8fc0ea");g.addColorStop(1,"#e6f1fa")}
+  x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle=night?"rgba(20,40,70,1)":"rgba(70,110,140,.55)";x.fillRect(0,h*0.86,w,h*0.14); // sea
+  const T=[[90,60,190],[240,46,300],[330,70,260],[470,40,170],[560,90,360],[700,55,230],[800,44,280],[900,80,330],[1040,50,200],[1150,64,390],[1290,48,250],[1380,72,300],[1520,40,180],[1610,86,350],[1760,52,240],[1880,60,290]];
+  T.forEach(([tx,tw,th],i)=>{x.fillStyle=night?"#0d1428":["#7d8fa3","#90a2b5","#6f8296"][i%3];x.fillRect(tx,h*0.86-th,tw,th);
+   if(i===4||i===9){x.beginPath();x.moveTo(tx,h*0.86-th);x.lineTo(tx+tw/2,h*0.86-th-70);x.lineTo(tx+tw,h*0.86-th);x.fill()} // twin sail towers
+   x.fillStyle=night?"rgba(255,210,120,.85)":"rgba(255,255,255,.18)";for(let fy=h*0.86-th+10;fy<h*0.86-8;fy+=14)for(let fx=tx+5;fx<tx+tw-5;fx+=10)if(!night||((fx*7+fy*3)%5<2))x.fillRect(fx,fy,5,7)})});
+const glassBack=new THREE.Mesh(new THREE.PlaneGeometry(S,WHt),new THREE.MeshBasicMaterial({map:sky}));glassBack.position.set(0,WHt/2,-HALF-0.2);scene.add(glassBack);
+const mull=M(0x2a2f36,{metalness:.6,roughness:.35});for(let i=-HALF;i<=HALF;i+=2.5)box(0.07,WHt,0.1,mull,i,WHt/2,-HALF-0.12,scene,false);box(S,0.08,0.12,mull,0,WHt-0.04,-HALF-0.12,scene,false);box(S,0.1,0.12,mull,0,0.05,-HALF-0.12,scene,false);
+if(!night){const l=new THREE.DirectionalLight(0xfff1dc,0.35);l.position.set(0,6,-25);scene.add(l)}
+// dark wood slat feature wall with the studio sign
+const slat=M(0x5a3e2b,{roughness:.6});for(let z=-8.4;z<=-0.6;z+=0.22)box(0.08,WHt-0.4,0.14,slat,-HALF+0.05,WHt/2,z,scene,false);
+const st=tex(1024,256,(x)=>{x.fillStyle="#ffbe28";x.font="900 120px Tajawal, 'IBM Plex Sans Arabic', sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("سالفة ستوديو",512,110);x.fillStyle="#e8e2d6";x.font="500 40px 'IBM Plex Sans Arabic', sans-serif";x.fillText("Salfa Studio",512,205)});
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.6),new THREE.MeshBasicMaterial({map:st,transparent:true,toneMapped:false}));sign.rotation.y=Math.PI/2;sign.position.set(-HALF+0.2,2.6,-4.5);scene.add(sign);
+// shelf with real-looking books + plants in concrete pots
+const shelf=new THREE.Group();scene.add(shelf);const oak=M(0xb8946a,{roughness:.55});
+for(let r=0;r<5;r++)box(0.45,0.04,3.2,oak,-HALF+0.3,0.15+r*0.62,2,shelf);box(0.45,2.65,0.04,oak,-HALF+0.3,1.33,0.4,shelf);box(0.45,2.65,0.04,oak,-HALF+0.3,1.33,3.6,shelf);
+const BC=[0x7c2d12,0x1e3a5f,0xd6c7a1,0x2f4f3f,0x3b3b3b,0x8a6d3b,0xe5e1d8];for(let r=0;r<4;r++){let z=0.5;while(z<3.4){const bw=0.06+((r*13+z*31)|0)%5*0.015,bh=0.38+((r+z*7)|0)%4*0.04;box(0.28,bh,bw,M(BC[((r*5+z*17)|0)%7],{roughness:.8}),-HALF+0.3,0.17+r*0.62+bh/2,z+bw/2,shelf);z+=bw+0.008}}
+function plant(x,z,s=1){cyl(0.32*s,0.26*s,0.6*s,M(0x9a958d,{roughness:1}),x,0.3*s,z);const leaf=M(0x2e6b3f,{roughness:.8});
+ for(let k=0;k<9;k++){const a=k/9*Math.PI*2,m=new THREE.Mesh(new THREE.SphereGeometry(0.22*s,10,8),leaf);m.scale.set(0.5,1.6,0.25);m.position.set(x+Math.cos(a)*0.18*s,(0.95+(k%3)*0.18)*s,z+Math.sin(a)*0.18*s);m.rotation.set(Math.sin(a)*0.5,a,Math.cos(a)*0.5);m.castShadow=true;scene.add(m)}}
+plant(HALF-0.8,-HALF+0.8,1.3);plant(-HALF+0.8,HALF-0.8,1.2);plant(HALF-0.8,HALF-0.8,1.2);plant(-HALF+0.9,-HALF+0.9,1.4);
+// ceiling: suspended linear LED lights over each zone
+const ledM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:new THREE.Color(night?0xfff0d8:0xfffaf0),emissiveIntensity:night?1.4:0.8});
+// zones -> carpet tiles (muted) + low glass partitions
 const W=(g)=>g*1.8-9;
 const ZR={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};
-D0.zones.forEach(z=>{const r=ZR[z.id];if(!r)return;const w=(r[2]-r[0])*1.8,d=(r[3]-r[1])*1.8;const rc=new THREE.Color(z.color).lerp(new THREE.Color(0xd9d4cc),0.28);const rug=new THREE.Mesh(new THREE.BoxGeometry(w,0.04,d),M(rc,{roughness:1}));rug.position.set(W((r[0]+r[2])/2),0.02,W((r[1]+r[3])/2));rug.receiveShadow=true;scene.add(rug)});
-// agents
-const SK=[0xf1c9a5,0xe0ac84,0xc68b5e,0xf3d2b3,0xd69d74],HR=[0x2b1d16,0x3d2a1e,0x1a1a1a,0x5a3b28,0x20160f];
+const cpt=tex(256,256,(x,w,h)=>{x.fillStyle="#808080";x.fillRect(0,0,w,h);for(let i=0;i<5000;i++){const v=110+Math.random()*60;x.fillStyle=`rgba(${v},${v},${v},.35)`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}x.strokeStyle="rgba(0,0,0,.12)";x.strokeRect(0,0,w,h)},[6,5]);
+const glass=new THREE.MeshStandardMaterial({color:0xdfeef5,transparent:true,opacity:0.14,roughness:0.05,metalness:0.1,depthWrite:false}),frameM=M(0xbfc4ca,{metalness:.7,roughness:.3});
+D0.zones.forEach(z=>{const r=ZR[z.id];if(!r)return;const w=(r[2]-r[0])*1.8,d=(r[3]-r[1])*1.8,cx=W((r[0]+r[2])/2),cz=W((r[1]+r[3])/2);
+ const rc=new THREE.Color(z.color).lerp(new THREE.Color(0x8a8f96),0.72);const rug=new THREE.Mesh(new THREE.BoxGeometry(w,0.02,d),new THREE.MeshStandardMaterial({color:rc.convertSRGBToLinear(),map:cpt,roughness:1}));rug.position.set(cx,0.012,cz);rug.receiveShadow=true;scene.add(rug);
+ box(w,0.025,0.06,M(z.color,{roughness:.6}),cx,0.02,cz-d/2,scene,false); // thin zone colour edge
+ const pl=new THREE.PointLight(0xfff2de,night?0.55:0.25,9,2);pl.position.set(cx,WHt-0.9,cz);scene.add(pl);
+ const pz=cz+d/2+0.15;const gp=new THREE.Mesh(new THREE.BoxGeometry(w-0.2,1.1,0.03),glass);gp.position.set(cx,0.55+0.4,pz);scene.add(gp);box(w-0.2,0.04,0.05,frameM,cx,1.52,pz,scene,false);
+ const zs=tex(512,96,(x)=>{x.fillStyle="rgba(15,20,30,.85)";x.fillRect(0,0,512,96);x.fillStyle=z.color;x.fillRect(0,0,10,96);x.fillStyle="#fff";x.font="700 44px 'IBM Plex Sans Arabic', sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(z.name,256,50)});
+ const zsm=new THREE.Mesh(new THREE.PlaneGeometry(1.8,0.34),new THREE.MeshBasicMaterial({map:zs,transparent:true}));zsm.position.set(cx,1.3,pz+0.03);scene.add(zsm)});
+// screens: UI-like canvas per status
+const SCR={};["working","idle","scheduled","blocked"].forEach(s=>{const c={working:"#2f6fdb",idle:"#26303d",scheduled:"#b7791f",blocked:"#b91c1c"}[s];
+ SCR[s]=tex(256,150,(x,w,h)=>{x.fillStyle="#0e1420";x.fillRect(0,0,w,h);x.fillStyle=c;x.fillRect(0,0,w,14);x.fillStyle="rgba(255,255,255,.08)";x.fillRect(8,22,60,h-30);
+  for(let i=0;i<9;i++){x.fillStyle=i%3?"rgba(200,215,235,.55)":c;x.fillRect(78,24+i*13,40+((i*53)%110),5)}if(s==="working"){x.fillStyle="#ffbe28";x.fillRect(78,h-16,120,6)}})});
+// people: seated, realistic proportions; some in thobe + ghutra (local office), others in shirts
+const SK=[0xe8b996,0xd49a73,0xb97a52,0xf0c9a8,0xc98e66],HR=[0x1d1410,0x2e2018,0x111111,0x3d2a1e,0x18110c],SH=[0xf5f5f2,0x8fa9c7,0x2c3e5a,0xd8d2c4,0x5d6b78,0xffffff];
 const agents=[],clickables=[];
+const deskTop=M(0xc9a57a,{roughness:.45}),metal=M(0xe3e5e8,{metalness:.6,roughness:.35}),dark=M(0x1b1e24,{roughness:.5,metalness:.2}),mesh=M(0x23262d,{roughness:.9});
 D0.agents.forEach((a,i)=>{
- const z=D0.zones.find(z=>z.id===a.zone)||{color:"#888"};const col=new THREE.Color(z.color);
+ const z=D0.zones.find(z=>z.id===a.zone)||{color:"#888"};
  const g=new THREE.Group();g.position.set(W(a.x+0.95),0,W(a.y+0.8));scene.add(g);
- // desk
- box(2.2,0.1,1.1,M(0xf7f8fa,{roughness:.4}),0,1.0,0,g);[[-1,-.45],[1,-.45],[-1,.45],[1,.45]].forEach(p=>box(0.08,1.0,0.08,M(0x9aa3b2),p[0],0.5,p[1],g));
- // monitor + screen
- box(0.08,0.35,0.08,M(0x444444),0,1.22,-0.3,g);box(1.0,0.62,0.06,M(0x111827),0,1.7,-0.32,g);
- const scrC=a.status==="blocked"?0xb91c1c:a.status==="idle"?0x334155:a.status==="scheduled"?0xb7791f:0x2563eb;
- const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.52),new THREE.MeshBasicMaterial({color:scrC}));scr.position.set(0,1.7,-0.285);g.add(scr);
- box(0.7,0.03,0.22,M(0xcfd4dc),0,1.07,0.15,g);box(0.14,0.18,0.14,M(z.color),0.8,1.14,0.1,g);
- // chair
- const chair=new THREE.Group();chair.position.set(0,0,0.95);g.add(chair);box(0.7,0.1,0.7,M(0x2b2f3a),0,0.62,0,chair);box(0.7,0.8,0.1,M(0x2b2f3a),0,1.05,0.33,chair);box(0.08,0.6,0.08,M(0x555b66),0,0.3,0,chair);
- // person (back to camera)
- const p=new THREE.Group();p.position.set(0,0.62,0.85);g.add(p);
- const body=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.32,0.75,16),M(z.color));body.position.y=0.42;body.castShadow=true;p.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(0.22,20,16),M(SK[i%5]));head.position.y=0.98;head.castShadow=true;p.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(0.235,20,16,0,Math.PI*2,0,Math.PI*0.62),M(HR[i%5]));hair.position.y=1.0;hair.rotation.x=0.35;p.add(hair);
- const armL=box(0.12,0.12,0.55,M(z.color),-0.3,0.62,-0.28,p),armR=box(0.12,0.12,0.55,M(z.color),0.3,0.62,-0.28,p);
- // status beacon
- const bc=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),new THREE.MeshBasicMaterial({color:ST[a.status][1]}));bc.position.set(0,2.35,-0.3);g.add(bc);
- if(a.status==="blocked"){const l=new THREE.PointLight(0xef5350,.8,3);l.position.set(0,2,0);g.add(l)}
- if(night){const l=new THREE.PointLight(0xffd9a0,.35,3.5);l.position.set(0.8,1.8,0);g.add(l)}
- // label
+ // desk: oak top, white A-frame legs, cable tray
+ box(2.0,0.05,0.95,deskTop,0,0.76,0,g);[-0.92,0.92].forEach(px=>{box(0.05,0.74,0.05,metal,px,0.37,-0.38,g);box(0.05,0.74,0.05,metal,px,0.37,0.38,g);box(0.05,0.05,0.8,metal,px,0.03,0,g)});box(1.8,0.05,0.05,metal,0,0.68,-0.4,g);
+ // monitor on stand, keyboard, mouse, mug
+ box(0.22,0.015,0.16,dark,0,0.79,-0.28,g);box(0.04,0.3,0.03,dark,0,0.93,-0.3,g);box(0.82,0.48,0.025,dark,0,1.2,-0.3,g);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.78,0.44),new THREE.MeshBasicMaterial({map:SCR[a.status]||SCR.idle,toneMapped:false}));scr.position.set(0,1.2,-0.286);g.add(scr);
+ box(0.44,0.015,0.14,M(0xe6e6e6),0,0.79,0.1,g);box(0.06,0.02,0.1,M(0xe6e6e6),0.32,0.79,0.12,g);
+ cyl(0.04,0.035,0.1,M(i%2?0xffffff:0x2c3e5a),-0.7,0.83,0.05,g,12);if(i%4===0){cyl(0.06,0.05,0.1,M(0x9a958d),0.75,0.83,-0.25,g,10);const lf=new THREE.Mesh(new THREE.SphereGeometry(0.09,8,6),M(0x2e6b3f));lf.position.set(0.75,0.95,-0.25);g.add(lf)}
+ // ergonomic chair: 5-star base, gas lift, seat, mesh back
+ const chair=new THREE.Group();chair.position.set(0,0,0.72);g.add(chair);for(let k=0;k<5;k++){const a2=k/5*Math.PI*2;const leg=box(0.3,0.03,0.04,dark,Math.cos(a2)*0.15,0.06,Math.sin(a2)*0.15,chair);leg.rotation.y=-a2;cyl(0.03,0.03,0.03,dark,Math.cos(a2)*0.3,0.03,Math.sin(a2)*0.3,chair,8)}
+ cyl(0.025,0.025,0.36,metal,0,0.25,0,chair,8);box(0.52,0.07,0.5,mesh,0,0.47,0,chair);box(0.48,0.62,0.04,mesh,0,0.85,0.27,chair).rotation.x=-0.1;
+ // person
+ const thobe=i%5===0||i%5===3;const shirt=thobe?0xf7f6f2:SH[i%SH.length];const cloth=M(shirt,{roughness:.85}),skin=M(SK[i%5],{roughness:.6});
+ const p=new THREE.Group();p.position.set(0,0.5,0.66);g.add(p);
+ cyl(0.13,0.17,0.24,M(thobe?0xf7f6f2:0x2d3440),0,0.04,-0.12,p).rotation.x=Math.PI/2; // lap
+ const torso=cyl(0.17,0.2,0.56,cloth,0,0.36,0,p,18);torso.scale.z=0.72;
+ [-1,1].forEach(sd=>{const sh=new THREE.Mesh(new THREE.SphereGeometry(0.09,12,10),cloth);sh.position.set(sd*0.19,0.58,0);p.add(sh)});
+ cyl(0.055,0.06,0.09,skin,0,0.69,0,p,12);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(0.115,20,16),skin);head.scale.set(0.92,1.08,1);head.position.y=0.82;head.castShadow=true;p.add(head);
+ if(thobe){const gh=new THREE.Mesh(new THREE.SphereGeometry(0.13,20,16,0,Math.PI*2,0,Math.PI*0.62),M(0xffffff,{roughness:.9}));gh.position.y=0.84;p.add(gh);
+  box(0.26,0.3,0.03,M(0xffffff,{roughness:.9}),0,0.66,0.12,p);const ag=new THREE.Mesh(new THREE.TorusGeometry(0.105,0.016,8,24),M(0x111111));ag.rotation.x=Math.PI/2;ag.position.y=0.9;p.add(ag)}
+ else{const hair=new THREE.Mesh(new THREE.SphereGeometry(0.12,20,16,0,Math.PI*2,0,Math.PI*0.5),M(HR[i%5],{roughness:.9}));hair.position.y=0.85;hair.rotation.x=0.25;p.add(hair)}
+ const arm=(sd)=>{const ag2=new THREE.Group();ag2.position.set(sd*0.2,0.56,0);p.add(ag2);const up=cyl(0.045,0.04,0.3,cloth,0,-0.13,-0.03,ag2,10);up.rotation.x=0.25;const fo=cyl(0.038,0.034,0.3,thobe?cloth:skin,0,-0.27,-0.2,ag2,10);fo.rotation.x=Math.PI/2.2;return ag2};
+ const armL=arm(-1),armR=arm(1);
+ // status LED on the monitor (replaces the floating ball)
+ const bc=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),new THREE.MeshBasicMaterial({color:ST[a.status][1],toneMapped:false}));bc.position.set(0.36,0.98,-0.28);g.add(bc);
+ if(a.status==="blocked"){const l=new THREE.PointLight(0xef5350,.5,2.5);l.position.set(0,1.3,0);g.add(l)}
+ if(night){const l=new THREE.PointLight(0xa8c6ff,.18,2);l.position.set(0,1.25,0.1);g.add(l)} // monitor glow
  const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status;tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" style="background:${ST[a.status][1]}"></span>${a.head?"★ ":""}${a.name}`;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
  const rec={a,g,p,armL,armR,head,bc,tg,phase:Math.random()*6};agents.push(rec);
  g.traverse(o=>{if(o.isMesh)o.userData.rec=rec});clickables.push(g);
  tg.addEventListener("click",()=>select(rec));
 });roster();
-// walker (كلود كروم carries videos between production and publish)
+// walker (كلود كروم carries videos between production and publish): thobe + ghutra, walking
 const chromeRec=agents.find(r=>r.a.id==="chrome");
 const walker=new THREE.Group();scene.add(walker);
-{const b=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,0.8,14),M(0xd4a373));b.position.y=0.95;b.castShadow=true;walker.add(b);
- const hd=new THREE.Mesh(new THREE.SphereGeometry(0.2,16,12),M(0xf1c9a5));hd.position.y=1.55;walker.add(hd);
- [[-.1],[.1]].forEach(l=>box(0.12,0.55,0.12,M(0x2b2f3a),l[0],0.28,0,walker));
- const pkg=box(0.35,0.25,0.25,M(0xffbe28),0,1.05,0.3,walker);}
+{const wc=M(0xf7f6f2,{roughness:.85});const b=cyl(0.17,0.24,1.1,wc,0,0.75,0,walker,18);b.scale.z=0.75;
+ cyl(0.05,0.055,0.08,M(0xd49a73),0,1.36,0,walker,10);const hd=new THREE.Mesh(new THREE.SphereGeometry(0.115,16,12),M(0xd49a73));hd.position.y=1.5;walker.add(hd);
+ const gh=new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12,0,Math.PI*2,0,Math.PI*0.62),M(0xffffff));gh.position.y=1.52;walker.add(gh);
+ const ag=new THREE.Mesh(new THREE.TorusGeometry(0.105,0.016,8,24),M(0x111111));ag.rotation.x=Math.PI/2;ag.position.y=1.58;walker.add(ag);
+ [[-.08],[.08]].forEach(l=>box(0.09,0.22,0.12,M(0x3b2a1e),l[0],0.11,0,walker));
+ const pkg=box(0.36,0.24,0.26,M(0xc9a57a),0,0.95,0.28,walker);box(0.37,0.03,0.27,M(0xffbe28),0,1.0,0.28,walker);}
 const pathPts=[[W(6.2),W(4.6)],[W(4.9),W(5.0)],[W(6.4),W(5.6)],[W(8.4),W(5.6)],[W(8.4),W(4.6)]].map(p=>new THREE.Vector3(p[0],0,p[1]));
 const curve=new THREE.CatmullRomCurve3(pathPts,true);
 // camera control (orbit lite)
@@ -207,6 +242,7 @@ function roster(){const D=window.OFFICE,R=document.getElementById("roster");if(!
  R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}">${a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const rec=agents.find(r=>r.a.id===b.dataset.id);if(!rec)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));select(rec);document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}))}
 function select(rec){selected=rec;agents.forEach(r=>r.tg.classList.toggle("sel",r===rec));show(rec.a,window.OFFICE);target.set(rec.g.position.x,0.8,rec.g.position.z);rad=Math.min(rad,22);auto=false}
+{const nb=document.getElementById("names");stage.classList.add("notags");nb.addEventListener("click",()=>{const on=stage.classList.toggle("notags");nb.setAttribute("aria-pressed",on?"false":"true")})}
 document.getElementById("tour").addEventListener("click",()=>{tour=true;auto=false;tourT=0});
 // toasts from real feed (no invented events)
 let ti=0;function toast(){const f=window.OFFICE.feed;if(!f.length)return;const it=f[ti%f.length];ti++;const d=document.createElement("div");d.textContent="📅 "+it.t.slice(5,10).split("-").reverse().join("/")+" · "+it.text;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()}
@@ -220,11 +256,11 @@ function frame(){const t=clk.getElapsedTime();
   if(RM){target.copy(goal);rad=20}else{target.lerp(goal,0.04);rad+=(20-rad)*0.03;theta+=0.003}
   if(Math.floor(tourT)!==Math.floor(tourT-st))select(r),tour=true}
  placeCam();
- agents.forEach(r=>{const w=r.a.status==="working";if(!RM){if(w){r.armL.position.y=0.62+Math.sin(t*14+r.phase)*0.03;r.armR.position.y=0.62+Math.cos(t*14+r.phase)*0.03;r.head.rotation.y=Math.sin(t*0.8+r.phase)*0.15}
-   else{r.p.rotation.y=Math.sin(t*0.4+r.phase)*0.12}r.bc.position.y=2.35+Math.sin(t*3+r.phase)*0.05}
-  v.set(r.g.position.x,2.65,r.g.position.z-0.3).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
+ agents.forEach(r=>{const w=r.a.status==="working";if(!RM){if(w){r.armL.rotation.x=Math.sin(t*14+r.phase)*0.06;r.armR.rotation.x=Math.cos(t*14+r.phase)*0.06;r.head.rotation.y=Math.sin(t*0.8+r.phase)*0.15}
+   else{r.p.rotation.y=Math.sin(t*0.4+r.phase)*0.12}r.bc.scale.setScalar(1+0.35*Math.max(0,Math.sin(t*3+r.phase)))}
+  v.set(r.g.position.x,1.75,r.g.position.z+0.6).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
   r.tg.style.left=x+"px";r.tg.style.top=y+"px";r.tg.style.opacity=v.z<1?1:0;r.tg.style.zIndex=Math.round((1-v.z)*1000)});
- if(chromeRec&&chromeRec.a.status==="working"&&!RM){const u=(t*0.04)%1;const p=curve.getPointAt(u),q=curve.getPointAt((u+0.01)%1);walker.position.copy(p);walker.lookAt(q.x,0,q.z);walker.position.y=Math.abs(Math.sin(t*8))*0.05;walker.visible=true}else walker.visible=false;
+ if(chromeRec&&chromeRec.a.status==="working"&&!RM){const u=(t*0.04)%1;const p=curve.getPointAt(u),q=curve.getPointAt((u+0.01)%1);walker.position.copy(p);walker.lookAt(q.x,0,q.z);walker.position.y=Math.abs(Math.sin(t*8))*0.03;walker.visible=true}else walker.visible=false;
  renderer.render(scene,cam);if(!document.hidden)requestAnimationFrame(frame);else paused=true}
 let paused=false;document.addEventListener("visibilitychange",()=>{if(!document.hidden&&paused){paused=false;requestAnimationFrame(frame)}});
 frame();
