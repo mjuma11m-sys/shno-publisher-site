@@ -209,10 +209,58 @@ D0.agents.forEach((a,i)=>{
  if(a.status==="blocked"){const l=new THREE.PointLight(0xef5350,.5,2.5);l.position.set(0,1.3,0);g.add(l)}
  if(night){const l=new THREE.PointLight(0xa8c6ff,.18,2);l.position.set(0,1.25,0.1);g.add(l)} // monitor glow
  const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status;tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" style="background:${ST[a.status][1]}"></span>${a.head?"★ ":""}${a.name}`;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
- const rec={a,g,p,armL,armR,head,bc,tg,phase:Math.random()*6};agents.push(rec);
+ const rec={a,g,p,armL,armR,head,bc,tg,torso,chair,thobe,shirt,skinC:SK[i%5],hairC:HR[i%5],phase:Math.random()*6,next:4+Math.random()*25,act:null};agents.push(rec);
  g.traverse(o=>{if(o.isMesh)o.userData.rec=rec});clickables.push(g);
  tg.addEventListener("click",()=>select(rec));
 });roster();
+
+// coffee corner (real destination for breaks)
+const CAFE=new THREE.Vector3(HALF-1.6,0,HALF-3.2);
+{box(2.6,0.95,0.7,M(0xf2efe9,{roughness:.4}),CAFE.x+0.3,0.475,CAFE.z+1.6);box(2.64,0.04,0.74,M(0x3a3f47,{roughness:.3,metalness:.3}),CAFE.x+0.3,0.97,CAFE.z+1.6);
+ box(0.36,0.46,0.34,dark,CAFE.x-0.4,1.22,CAFE.z+1.6);box(0.2,0.04,0.12,M(0xc0c4ca,{metalness:.7}),CAFE.x-0.4,1.05,CAFE.z+1.45);
+ cyl(0.16,0.16,1.0,M(0xe8eef4,{roughness:.3}),CAFE.x+1.3,0.5,CAFE.z+1.6);cyl(0.15,0.15,0.4,new THREE.MeshStandardMaterial({color:0x9fd3ff,transparent:true,opacity:.55,roughness:.1}),CAFE.x+1.3,1.2,CAFE.z+1.6);
+ [[0.5],[0.9]].forEach(c=>cyl(0.035,0.03,0.09,M(0xffffff),CAFE.x+c[0],1.04,CAFE.z+1.6,scene,10))}
+// standing / walking person (same clothes as the seated one)
+function standing(rec){const G=new THREE.Group();const cloth=M(rec.shirt,{roughness:.85}),skin=M(rec.skinC,{roughness:.6}),pants=M(rec.thobe?0xf7f6f2:0x2d3440,{roughness:.8});
+ const legs=[];[-1,1].forEach(sd=>{const lg=new THREE.Group();lg.position.set(sd*0.09,0.82,0);G.add(lg);cyl(0.06,0.05,0.8,rec.thobe?cloth:pants,0,-0.4,0,lg,10);box(0.1,0.06,0.22,M(0x2b2118),0,-0.8,0.05,lg);legs.push(lg)});
+ if(rec.thobe){const robe=cyl(0.18,0.27,1.05,cloth,0,0.62,0,G,18);robe.scale.z=0.75}
+ const tor=cyl(0.17,0.2,0.56,cloth,0,1.12,0,G,18);tor.scale.z=0.72;cyl(0.055,0.06,0.09,skin,0,1.45,0,G,12);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(0.115,18,14),skin);hd.scale.set(0.92,1.08,1);hd.position.y=1.58;hd.castShadow=true;G.add(hd);
+ if(rec.thobe){const gh=new THREE.Mesh(new THREE.SphereGeometry(0.13,18,14,0,Math.PI*2,0,Math.PI*0.62),M(0xffffff,{roughness:.9}));gh.position.y=1.6;G.add(gh);box(0.26,0.32,0.03,M(0xffffff,{roughness:.9}),0,1.42,0.12,G);const ag=new THREE.Mesh(new THREE.TorusGeometry(0.105,0.016,8,24),M(0x111111));ag.rotation.x=Math.PI/2;ag.position.y=1.66;G.add(ag)}
+ else{const hr=new THREE.Mesh(new THREE.SphereGeometry(0.12,18,14,0,Math.PI*2,0,Math.PI*0.5),M(rec.hairC,{roughness:.9}));hr.position.y=1.61;hr.rotation.x=0.25;G.add(hr)}
+ const arms=[];[-1,1].forEach(sd=>{const ag2=new THREE.Group();ag2.position.set(sd*0.21,1.36,0);G.add(ag2);cyl(0.045,0.038,0.62,rec.thobe?cloth:cloth,0,-0.31,0,ag2,10);arms.push(ag2)});
+ const cup=cyl(0.035,0.03,0.09,M(0xffffff),0.21,0.98,0.12,G,10);cup.visible=false;
+ G.userData={legs,arms,cup,hd};G.traverse(o=>{if(o.isMesh)o.userData.rec=rec});scene.add(G);G.visible=false;return G}
+agents.forEach(r=>{r.st=standing(r);clickables.push(r.st)});
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function deskWorld(r,dz){return new THREE.Vector3(r.g.position.x+0.9,0,r.g.position.z+dz)}
+// behaviour: each person picks a realistic action from time to time, depending on status
+function plan(r,t){const s=r.a.status,R=Math.random();
+ if(s==="working"){r.act=R<0.55?{k:"type",d:6+Math.random()*8}:R<0.75?{k:"mouse",d:3+Math.random()*4}:R<0.87?{k:"look",d:2.5+Math.random()*2,dir:Math.random()<.5?-1:1}:R<0.95?{k:"stretch",d:3}:{k:"coffee",d:0}}
+ else if(s==="blocked"){r.act=R<0.6?{k:"headhands",d:4+Math.random()*3}:{k:"look",d:3,dir:1}}
+ else if(s==="scheduled"){r.act=R<0.6?{k:"read",d:6+Math.random()*5}:R<0.85?{k:"swivel",d:4}:{k:"coffee",d:0}}
+ else{r.act=R<0.45?{k:"swivel",d:5}:R<0.75?{k:"lean",d:6}:{k:"coffee",d:0}}
+ r.act.t0=t;if(r.act.k==="coffee"){const a=deskWorld(r,0.95),b=new THREE.Vector3(CAFE.x+(Math.random()-.5)*1.4,0,CAFE.z+0.9);
+  const len=a.distanceTo(b);r.act.path=[a,b];r.act.walk=len/1.15;r.act.d=r.act.walk*2+5+Math.random()*4}}
+function seated(r,on){r.p.visible=on;r.st.visible=!on}
+function animPerson(r,t){if(RM)return;if(!r.act||t-r.act.t0>r.act.d){if(r.act&&r.act.k==="coffee"){seated(r,true);r.st.userData.cup.visible=false}plan(r,t)}
+ const A=r.act,lt=t-A.t0,k=Math.min(1,lt/0.6),out=Math.min(1,Math.max(0,(A.d-lt)/0.6)),blend=Math.min(k,out);
+ // breathing + base pose
+ r.torso.scale.y=1+Math.sin(t*1.6+r.phase)*0.012;r.p.rotation.set(0,0,0);r.armL.rotation.set(0,0,0);r.armR.rotation.set(0,0,0);r.head.rotation.set(0,0,0);r.chair.rotation.y=0;
+ if(A.k==="type"){const burst=Math.sin(t*0.9+r.phase)>-0.3?1:0;r.armL.rotation.x=Math.sin(t*17+r.phase)*0.07*burst;r.armR.rotation.x=Math.sin(t*15.3+r.phase+1)*0.07*burst;r.head.rotation.x=0.08;r.head.rotation.y=Math.sin(t*0.5+r.phase)*0.05}
+ else if(A.k==="mouse"){r.armR.rotation.z=-0.15*blend;r.armR.rotation.y=Math.sin(t*2.2)*0.08;r.head.rotation.y=Math.sin(t*0.7)*0.08}
+ else if(A.k==="look"){r.head.rotation.y=A.dir*0.7*blend;r.p.rotation.y=A.dir*0.2*blend}
+ else if(A.k==="stretch"){const u=Math.sin(Math.min(1,lt/A.d)*Math.PI);r.armL.rotation.x=-2.6*u;r.armR.rotation.x=-2.6*u;r.armL.rotation.z=0.3*u;r.armR.rotation.z=-0.3*u;r.p.rotation.x=0.18*u;r.head.rotation.x=-0.3*u}
+ else if(A.k==="headhands"){r.armL.rotation.x=-2.0*blend;r.armR.rotation.x=-2.0*blend;r.armL.rotation.z=0.5*blend;r.armR.rotation.z=-0.5*blend;r.head.rotation.x=0.35*blend}
+ else if(A.k==="read"){r.head.rotation.x=0.18;r.p.rotation.x=-0.06*blend;r.armR.rotation.z=-0.1*blend}
+ else if(A.k==="lean"){r.p.rotation.x=0.22*blend;r.head.rotation.x=-0.1*blend;r.armL.rotation.x=-0.5*blend;r.armR.rotation.x=-0.5*blend}
+ else if(A.k==="swivel"){const sw=Math.sin(lt*0.9)*0.35*blend;r.chair.rotation.y=sw;r.p.rotation.y=sw}
+ else if(A.k==="coffee"){const W2=A.walk,P=A.path,st=r.st,ud=st.userData;let pos,face,moving=true;
+  if(lt<W2){const u=ease(lt/W2);pos=P[0].clone().lerp(P[1],u);face=P[1]}
+  else if(lt<A.d-W2){pos=P[1];face=new THREE.Vector3(P[1].x,0,P[1].z+1.5);moving=false;ud.cup.visible=true}
+  else{const u=ease(Math.min(1,(lt-(A.d-W2))/W2));pos=P[1].clone().lerp(P[0],u);face=P[0];ud.cup.visible=true}
+  seated(r,false);st.position.copy(pos);st.lookAt(face.x,0,face.z);
+  const sw=moving?Math.sin(lt*7.5):0;ud.legs[0].rotation.x=sw*0.45;ud.legs[1].rotation.x=-sw*0.45;ud.arms[0].rotation.x=-sw*0.35;ud.arms[1].rotation.x=moving?sw*0.35:-1.1;st.position.y=moving?Math.abs(Math.sin(lt*7.5))*0.025:0;ud.hd.rotation.y=moving?0:Math.sin(lt*0.6)*0.3}}
 // walker (كلود كروم carries videos between production and publish): thobe + ghutra, walking
 const chromeRec=agents.find(r=>r.a.id==="chrome");
 const walker=new THREE.Group();scene.add(walker);
@@ -256,9 +304,8 @@ function frame(){const t=clk.getElapsedTime();
   if(RM){target.copy(goal);rad=20}else{target.lerp(goal,0.04);rad+=(20-rad)*0.03;theta+=0.003}
   if(Math.floor(tourT)!==Math.floor(tourT-st))select(r),tour=true}
  placeCam();
- agents.forEach(r=>{const w=r.a.status==="working";if(!RM){if(w){r.armL.rotation.x=Math.sin(t*14+r.phase)*0.06;r.armR.rotation.x=Math.cos(t*14+r.phase)*0.06;r.head.rotation.y=Math.sin(t*0.8+r.phase)*0.15}
-   else{r.p.rotation.y=Math.sin(t*0.4+r.phase)*0.12}r.bc.scale.setScalar(1+0.35*Math.max(0,Math.sin(t*3+r.phase)))}
-  v.set(r.g.position.x,1.75,r.g.position.z+0.6).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
+ agents.forEach(r=>{animPerson(r,t);if(!RM)r.bc.scale.setScalar(1+0.35*Math.max(0,Math.sin(t*3+r.phase)));
+  (r.st&&r.st.visible?v.set(r.st.position.x,2.0,r.st.position.z):v.set(r.g.position.x,1.75,r.g.position.z+0.6)).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
   r.tg.style.left=x+"px";r.tg.style.top=y+"px";r.tg.style.opacity=v.z<1?1:0;r.tg.style.zIndex=Math.round((1-v.z)*1000)});
  if(chromeRec&&chromeRec.a.status==="working"&&!RM){const u=(t*0.04)%1;const p=curve.getPointAt(u),q=curve.getPointAt((u+0.01)%1);walker.position.copy(p);walker.lookAt(q.x,0,q.z);walker.position.y=Math.abs(Math.sin(t*8))*0.03;walker.visible=true}else walker.visible=false;
  renderer.render(scene,cam);if(!document.hidden)requestAnimationFrame(frame);else paused=true}
