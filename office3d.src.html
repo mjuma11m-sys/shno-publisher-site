@@ -222,15 +222,19 @@ const SRV={g:new THREE.Group(),leds:[]};scene.add(SRV.g);SRV.g.position.set(-HAL
  box(4.0,0.04,0.04,fr,0.2,2.8,0.82,g,false);box(0.04,2.2,0.02,fr,1.35,1.1,0.84,g,false); // door frame
  const lab=tex(512,110,(x)=>{x.fillStyle="rgba(12,16,24,.92)";x.fillRect(0,0,512,110);x.fillStyle="#22e07a";x.beginPath();x.arc(40,55,13,0,7);x.fill();x.fillStyle="#fff";x.font="700 48px 'IBM Plex Sans Arabic', sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("غرفة السيرفر",272,56)});
  const lm=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.32),new THREE.MeshBasicMaterial({map:lab,transparent:true,toneMapped:false}));lm.position.set(0.2,2.5,0.85);g.add(lm);
- const pl=new THREE.PointLight(0x3aa0ff,0.45,4);pl.position.set(0,1.4,0.6);g.add(pl);
+ const pl=new THREE.PointLight(0x3aa0ff,0.45,4);pl.position.set(0,1.4,0.6);g.add(pl);SRV.pl=pl;
  const srec={server:true};g.traverse(o=>{if(o.isMesh)o.userData.rec=srec});clickables.push(g);SRV.rec=srec}
-function showServer(){document.getElementById("agent").innerHTML=`<h3>🖥️ غرفة السيرفر</h3><p style="margin:0 0 8px;color:var(--mut)">الأنظمة اللي يشتغل عليها الفريق كل يوم:</p>
+const SYS={supabase:null,github:null,vercel:true};
+function ping(url){return fetch(url,{mode:"no-cors",cache:"no-store"}).then(()=>true).catch(()=>false)}
+function checkSystems(){Promise.all([ping("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/"),ping("https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/robots.txt")]).then(([sb,gh])=>{SYS.supabase=sb;SYS.github=gh;SRV.down=!(sb&&gh);if(document.getElementById("agent").dataset.server)showServer()})}
+checkSystems();setInterval(checkSystems,120000);
+function showServer(){const el=document.getElementById("agent");el.dataset.server="1";const L=(v)=>v===null?`<span class="hint">· نفحص…</span>`:v?`<b style="color:#22c55e">● شغّال</b>`:`<b style="color:#ef4444">● ما يرد</b>`;el.innerHTML=`<h3>🖥️ غرفة السيرفر</h3><p style="margin:0 0 8px;color:var(--mut)">الأنظمة اللي يشتغل عليها الفريق، وحالتها الحين (فحص من متصفحك كل دقيقتين):</p>
  <ul style="margin:0;padding-inline-start:18px;line-height:1.9">
- <li><b>Supabase</b>: قاعدة البيانات، دوال النشر (الطابور، إنستغرام حياتي)، والجدولة كل 10 دقايق</li>
- <li><b>Vercel</b>: موقع سالفة ستوديو والاستوديو</li>
- <li><b>GitHub</b>: ملفات الفريق والفيديوهات الجاهزة للنشر</li>
- <li><b>Buffer</b>: النشر على يوتيوب وتيك توك (لين يوافق تيك توك على تطبيقنا)</li></ul>
- <p class="hint" style="margin:8px 0 0">الأضواء بالمجسم للزينة. الحالة الحقيقية لكل نظام بالاستوديو.</p>`}
+ <li><b>Supabase</b> ${L(SYS.supabase)}: قاعدة البيانات، دوال النشر (الطابور، إنستغرام حياتي)، والجدولة كل 10 دقايق</li>
+ <li><b>Vercel</b> ${L(SYS.vercel)}: موقع سالفة ستوديو والاستوديو</li>
+ <li><b>GitHub</b> ${L(SYS.github)}: ملفات الفريق والفيديوهات الجاهزة للنشر</li>
+ <li><b>Buffer</b> <span class="hint">(حالته بالاستوديو)</span>: النشر على يوتيوب وتيك توك (لين يوافق تيك توك على تطبيقنا)</li></ul>
+ <p class="hint" style="margin:8px 0 0">لو نظام ما يرد، أضواء الرفوف تصير حمرا.</p>`}
 
 // ===== company wing (x 10..18): meeting room, lounge, reception, printer, wall clock =====
 const wood=M(0x8b6a4a,{roughness:.5}),walnut=M(0x5b4130,{roughness:.45}),fabric=(c)=>M(c,{roughness:.95}),chrome=M(0xd5d9de,{metalness:.85,roughness:.25});
@@ -359,7 +363,7 @@ let selected=null;
 function roster(){const D=window.OFFICE,R=document.getElementById("roster");if(!R||!agents.length)return;
  R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}">${a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const rec=agents.find(r=>r.a.id===b.dataset.id);if(!rec)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));select(rec);document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}))}
-function select(rec){selected=rec;agents.forEach(r=>r.tg.classList.toggle("sel",r===rec));show(rec.a,window.OFFICE);target.set(rec.g.position.x,0.8,rec.g.position.z);rad=Math.min(rad,22);auto=false}
+function select(rec){delete document.getElementById("agent").dataset.server;selected=rec;agents.forEach(r=>r.tg.classList.toggle("sel",r===rec));show(rec.a,window.OFFICE);target.set(rec.g.position.x,0.8,rec.g.position.z);rad=Math.min(rad,22);auto=false}
 {const nb=document.getElementById("names");stage.classList.add("notags");nb.addEventListener("click",()=>{const on=stage.classList.toggle("notags");nb.setAttribute("aria-pressed",on?"false":"true")})}
 document.getElementById("tour").addEventListener("click",()=>{tour=true;auto=false;tourT=0});
 // toasts from real feed (no invented events)
@@ -374,7 +378,7 @@ function frame(){const t=clk.getElapsedTime();
   if(RM){target.copy(goal);rad=20}else{target.lerp(goal,0.04);rad+=(20-rad)*0.03;theta+=0.003}
   if(Math.floor(tourT)!==Math.floor(tourT-st))select(r),tour=true}
  placeCam();
- if(!RM)SRV.leds.forEach(l=>{l.m.visible=Math.sin(t*l.sp+l.ph)>-0.6});
+ SRV.leds.forEach(l=>{if(SRV.down!==SRV._d){l.m.material=SRV.down?(SRV.red||(SRV.red=new THREE.MeshBasicMaterial({color:0xff3b3b,toneMapped:false}))):(l.m.userData.m0||l.m.material)}if(!l.m.userData.m0&&!SRV.down)l.m.userData.m0=l.m.material;if(!RM)l.m.visible=SRV.down?true:Math.sin(t*l.sp+l.ph)>-0.6});if(SRV.pl){SRV.pl.color.set(SRV.down?0xff2020:0x3aa0ff);SRV.pl.intensity=SRV.down?1.2+0.6*Math.sin(t*4):0.45}SRV._d=SRV.down;
  agents.forEach(r=>{animPerson(r,t);if(!RM)r.bc.scale.setScalar(1+0.35*Math.max(0,Math.sin(t*3+r.phase)));
   (r.st&&r.st.visible?v.set(r.st.position.x,2.0,r.st.position.z):v.set(r.g.position.x,1.75,r.g.position.z+0.6)).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
   r.tg.style.left=x+"px";r.tg.style.top=y+"px";r.tg.style.opacity=v.z<1?1:0;r.tg.style.zIndex=Math.round((1-v.z)*1000)});
