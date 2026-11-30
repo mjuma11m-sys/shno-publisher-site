@@ -465,7 +465,7 @@ $("upf").addEventListener("input",upSoon);$("upf").addEventListener("change",upS
 $("u_tpl").addEventListener("click",()=>{const AI="🤖 صوت بالذكاء الاصطناعي",SP="برعاية «حياتي» على App Store · إعلان · تطبيق صاحب القناة",SUB="🔔 اشترك: https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1",APP="https://apps.apple.com/app/id6823956749";
  const add=(id,lines)=>{const el=$(id);lines.forEach(l=>{if(!el.value.includes(l.split(":")[0]))el.value=(el.value.trim()?el.value.trim()+"\n":"")+l})};
  add("y_desc",["المصادر: ",SP.replace("App Store","App Store: "+APP),SUB,AI]);add("t_cap",[AI,"📺 القصص الكاملة على يوتيوب: شنو السالفة؟",SP+" #إعلان"]);add("g_cap",[SP,"* لقطات ببيانات تجريبية",AI]);
- $("y_paid").checked=true;$("t_brand").checked=true;$("g_paid").checked=true;if(!$("u_cover").value&&/\.mp4$/.test(uv("u_media")))$("u_cover").value=uv("u_media").replace(/\.mp4$/,"-cover.jpg");upCheck()});
+ if(!uv("y_tags"))$("y_tags").value="شنو السالفة, البحرين, بالبحريني, قصص, تاريخ البحرين";$("y_paid").checked=true;$("t_brand").checked=true;$("g_paid").checked=true;if(!$("u_cover").value&&/\.mp4$/.test(uv("u_media")))$("u_cover").value=uv("u_media").replace(/\.mp4$/,"-cover.jpg");upCheck()});
 function chromeMsg(u){const y=u.yt||{};return ["رسالة لـ Claude in Chrome — خطوات يوتيوب اليدوية","القواعد: لا كلمات سر، لا موافقة على شروط أو مدفوعات.",
  `الفيديو: «${y.title||""}»`,...(u.manual||[]).map((m,i)=>`${i+1}) ${m}`),(y.cover_b?`الغلاف B: ${y.cover_b}`:""),"آخر شي: رجّع لي رابط الفيديو وأي خطوة ما مشت."].filter(Boolean).join("\n")}
 async function loadUp(){try{const r=await call({action:"upload_list"},QFN);const ST2={ready:"جاهز للنشر ⏳",publishing:"قاعد ينتشر…",done:"انتشر ✓",failed:"فشل ✗",cancelled:"ملغي"};
