@@ -12,6 +12,14 @@
 .st{padding-block:28px 8px;display:grid;gap:18px}
 .st h1{margin:0;font:900 clamp(1.6rem,3vw,2.2rem)/1.2 "Tajawal",sans-serif}
 .st .muted{color:var(--mut);margin:4px 0 0}
+.upg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}@media(max-width:900px){.upg{grid-template-columns:1fr}}
+.upf fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:10px;min-width:0}.upf legend{font-weight:800;padding:0 6px}
+.upf label.f{display:grid;gap:4px;font-size:.92rem}.upf .cnt{font-size:.75rem;color:var(--mut);justify-self:end}.upf .cnt.over{color:#ef4444}
+.upf .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.upf .chk{display:flex;gap:8px;align-items:center;font-size:.92rem}.upf .chk input{width:20px;height:20px}
+.upf input[type=url],.upf input[type=number],.upf input[type=datetime-local]{width:100%;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit}
+.upf .plat{display:flex;gap:8px;flex-wrap:wrap}.upf .plat label{border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.upk{position:sticky;top:12px;display:grid;gap:8px}.upk ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.88rem}.upk li{display:flex;gap:8px;align-items:flex-start}.upk li i{font-style:normal;flex:none}
+.upk .e{color:#ef4444}.upk .w{color:#d4a017}.upk .o{color:#22c55e}.uplist{display:grid;gap:8px;margin-top:10px}.uplist .it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
 .sbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
 .sbox h2{margin:0 0 10px;font-size:1rem}
 .sgrid2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
@@ -43,7 +51,7 @@
 .tabs3 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .tc{display:inline-block;min-width:1.4em;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.75rem;text-align:center}.tc:empty{display:none}
 #app[data-tab] [data-tp]{display:none!important}
-#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"]{display:revert!important}
+#app[data-tab="tp-up"] [data-tp="tp-up"],#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"]{display:revert!important}
 #app[data-tab="tp-post"] form[data-tp]:not([hidden]){display:grid!important}
 @media (max-width:760px){.sgrid2{grid-template-columns:1fr}}
 </style>
@@ -75,6 +83,7 @@
   </div>
   <div class="tabs3" role="tablist" aria-label="أقسام صفحة النشر">
    <button type="button" role="tab" data-t="tp-post" aria-selected="true">النشر</button>
+   <button type="button" role="tab" data-t="tp-up" aria-selected="false">📤 رفع</button>
    <button type="button" role="tab" data-t="tp-msg" aria-selected="false">الرسائل <span class="tc" id="tcm"></span></button>
    <button type="button" role="tab" data-t="tp-cmt" aria-selected="false">التعليقات <span class="tc" id="tcc"></span></button>
    <button type="button" role="tab" data-t="tp-ideas" aria-selected="false">الأفكار <span class="tc" id="tci"></span></button>
@@ -147,6 +156,70 @@
    <form id="igf" class="row" novalidate autocomplete="off" hidden><label class="f" style="flex:1 1 260px">رمز الدخول من صفحة مطوّري ميتا (تلصقه إنت، وما ينعرض مرة ثانية)<input type="password" id="igt" autocomplete="off" spellcheck="false" required></label><button class="btn2" type="submit" id="igc">اربط إنستغرام</button></form>
    <div class="row" id="igact" hidden><button class="btn3" type="button" id="igrun">شيّك الحين</button><button class="btn3" type="button" id="igout">فك الربط</button></div>
    <ol id="igl" class="aqlist"></ol><p class="msg" id="igm" role="status"></p></section>
+  <section class="sbox" data-tp="tp-up"><h2>📤 رفع فيديو (يوتيوب · تيك توك · إنستغرام)</h2>
+   <p class="hint" style="margin:0 0 12px">كل خانات صفحات الرفع بالمنصات بمكان واحد. الحفظ يتقفل لين قائمة الفحص كلها خضرا، والسيرفر يعيد الفحص. اللي يوتيوب ما يسمح فيه للمواقع (شاشة النهاية، اختبار ومقارنة، فواصل الإعلانات) يطلع لك كرسالة كروم جاهزة.</p>
+   <div class="upg"><form class="upf" id="upf" novalidate>
+    <fieldset><legend>الفيديو</legend>
+     <div class="plat" role="group" aria-label="المنصات"><label><input type="checkbox" name="pl" value="yt" checked> يوتيوب</label><label><input type="checkbox" name="pl" value="tt" checked> تيك توك</label><label><input type="checkbox" name="pl" value="ig"> إنستغرام (حياتي)</label></div>
+     <label class="f">رابط الفيديو (.mp4)<input type="url" id="u_media" placeholder="https://salfa-studio.vercel.app/media/short-178.mp4" dir="ltr"></label>
+     <div class="row2"><label class="f">الغلاف A (jpg/png)<input type="url" id="u_cover" dir="ltr" placeholder="https://…-cover.jpg"></label><label class="f">الغلاف B (اختياري · اختبار ومقارنة)<input type="url" id="u_coverb" dir="ltr"></label></div>
+     <button class="btn3" type="button" id="u_tpl">📋 عبّ قالب القناة (سطر الذكاء الاصطناعي + حياتي + الاشتراك)</button>
+    </fieldset>
+    <fieldset data-p="yt"><legend>يوتيوب</legend>
+     <label class="f">العنوان<input type="text" id="y_title" maxlength="120"><span class="cnt" data-c="y_title" data-max="100"></span></label>
+     <label class="f">الوصف<textarea id="y_desc" rows="7"></textarea><span class="cnt" data-c="y_desc" data-max="5000"></span></label>
+     <label class="f">الكلمات الدلالية (افصل بفاصلة)<input type="text" id="y_tags"><span class="cnt" data-c="y_tags" data-max="500"></span></label>
+     <div class="row2">
+      <label class="f">النوع<select id="y_type"><option value="short">شورت</option><option value="regular">فيديو عادي / حلقة</option></select></label>
+      <label class="f">الفئة<select id="y_cat"><option value="27">التعليم</option><option value="25">الأخبار والسياسة</option><option value="20">الألعاب</option><option value="22">أشخاص ومدونات</option><option value="28">العلوم والتكنولوجيا</option><option value="24">الترفيه</option></select></label>
+      <label class="f">اللغة<select id="y_lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+      <label class="f">قائمة التشغيل<input type="text" id="y_pl" placeholder="تاريخ البحرين"></label>
+     </div>
+     <div class="row2">
+      <label class="f">الجمهور (إلزامي)<select id="y_kids"><option value="">— اختار —</option><option value="no" selected>مو مخصص للأطفال</option><option value="yes">مخصص للأطفال</option></select></label>
+      <label class="f">الظهور<select id="y_vis"><option value="public">عام</option><option value="scheduled">جدولة</option><option value="unlisted">غير مدرج</option><option value="private">خاص</option></select></label>
+      <label class="f" id="y_when_w" hidden>موعد النشر (توقيت جهازك)<input type="datetime-local" id="y_when"></label>
+      <label class="f">الترخيص<select id="y_lic"><option value="youtube">ترخيص يوتيوب العادي</option><option value="creativeCommon">Creative Commons</option></select></label>
+     </div>
+     <div class="row2">
+      <label class="chk"><input type="checkbox" id="y_syn" checked> محتوى معدّل أو اصطناعي (الصوت مولّد)</label>
+      <label class="chk"><input type="checkbox" id="y_paid"> ترويج مدفوع / رعاية</label>
+      <label class="chk"><input type="checkbox" id="y_18"> تقييد العمر (+18)</label>
+      <label class="chk"><input type="checkbox" id="y_emb" checked> السماح بالتضمين</label>
+      <label class="chk"><input type="checkbox" id="y_notify" checked> إشعار المشتركين</label>
+      <label class="chk"><input type="checkbox" id="y_cmt" checked> التعليقات مفتوحة</label>
+     </div>
+     <div class="row2"><label class="f">ترجمة عربية (SRT)<input type="url" id="y_srt_ar" dir="ltr"></label><label class="f">ترجمة إنقليزية (SRT)<input type="url" id="y_srt_en" dir="ltr"></label></div>
+    </fieldset>
+    <fieldset data-p="tt"><legend>تيك توك</legend>
+     <label class="f">الكابشن<textarea id="t_cap" rows="5"></textarea><span class="cnt" data-c="t_cap" data-max="2200"></span></label>
+     <div class="row2">
+      <label class="f">فريم الغلاف (بالملي ثانية)<input type="number" id="t_cover" min="0" step="100" value="1500"></label>
+      <label class="f">مين يشوفه<select id="t_priv"><option value="PUBLIC_TO_EVERYONE">الكل</option><option value="FOLLOWER_OF_CREATOR">المتابعين</option><option value="SELF_ONLY">أنا بس</option></select></label>
+     </div>
+     <div class="row2">
+      <label class="chk"><input type="checkbox" id="t_ai" checked> علامة «AI-generated»</label>
+      <label class="chk"><input type="checkbox" id="t_brand"> محتوى تجاري: علامتك التجارية (حياتي)</label>
+      <label class="chk"><input type="checkbox" id="t_cmt" checked> التعليقات</label>
+      <label class="chk"><input type="checkbox" id="t_duet" checked> دويت</label>
+      <label class="chk"><input type="checkbox" id="t_stitch" checked> ستيتش</label>
+     </div>
+    </fieldset>
+    <fieldset data-p="ig"><legend>إنستغرام (@hayati.bh)</legend>
+     <label class="f">الكابشن<textarea id="g_cap" rows="5"></textarea><span class="cnt" data-c="g_cap" data-max="2200"></span></label>
+     <label class="f">النص البديل (وصف الفيديو للمكفوفين)<input type="text" id="g_alt"></label>
+     <div class="row2">
+      <label class="chk"><input type="checkbox" id="g_ai" checked> علامة «AI info»</label>
+      <label class="chk"><input type="checkbox" id="g_paid"> شراكة مدفوعة / إعلان</label>
+      <label class="chk"><input type="checkbox" id="g_feed" checked> يطلع بالفيد بعد</label>
+     </div>
+    </fieldset>
+    <button class="btn" type="submit" id="u_save" disabled>احفظ وجهّز للنشر</button><p class="msg" id="u_msg" role="status"></p>
+   </form>
+   <aside class="upk sbox" aria-live="polite"><h3 style="margin:0;font-size:1rem">قائمة الفحص</h3><ul id="u_chk"><li class="hint">عبّ الخانات…</li></ul>
+    <div id="u_manual" hidden><h3 style="margin:6px 0 0;font-size:.95rem">✋ خطوات يدوية (كروم)</h3><ul id="u_manl"></ul></div></aside></div>
+   <h3 style="margin:16px 0 0;font-size:1rem">الجاهز للنشر</h3><div class="uplist" id="u_list"><p class="hint">…</p></div>
+  </section>
   <section class="sbox" data-tp="tp-gen" style="display:grid;gap:12px"><h2>التوليد</h2>
    <p class="hint">اكتب شنو تبي، وكلود يسويه بالدفعة الجاية (مع النشر اليومي الساعة 8:43 بالليل، أو أسرع لو قلت له «سوّ طلبات التوليد»). اللي يخلص يطلع هني برابط.</p>
    <form id="gf" style="display:grid;gap:10px">
@@ -352,6 +425,44 @@ function renderGen(r){GM=r.models||GM;const pend=r.jobs.filter(j=>j.status==="ne
   <p style="margin:0;white-space:pre-wrap">${esc(j.prompt.slice(0,300))}</p>${j.note?`<p class="hint" style="margin:0">${esc(j.note)}</p>`:""}
   <div class="row" style="gap:8px">${j.result_url?`<a class="btn2" href="${esc(j.result_url)}" target="_blank" rel="noopener">افتح</a>`:""}${j.status==="new"?`<button class="btn3" type="button" data-gx="${esc(j.id)}">إلغاء</button>`:""}</div></li>`).join(""):'<li class="hint">ما فيه طلبات للحين.</li>';
  $("gl").querySelectorAll("[data-gx]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;try{renderGen(await call({action:"gen_cancel",id:b.dataset.gx},QFN))}catch(e){$("gmsg").className="msg err";$("gmsg").textContent=e.message}}))}
+
+// DW-145 «📤 رفع»: every field the platforms' upload pages ask for; live check from the server; save only when complete
+const UP={t:null};const uv=id=>$(id).value.trim();const uc=id=>$(id).checked;
+function upPlats(){return [...document.querySelectorAll('#upf input[name="pl"]:checked')].map(x=>x.value)}
+function upData(){const P=upPlats(),srt=[["ar",uv("y_srt_ar")],["en",uv("y_srt_en")]].filter(x=>x[1]).map(([l,u])=>({lang:l,url:u}));
+ const when=uv("y_when");return {platforms:P,media_url:uv("u_media"),cover_url:uv("u_cover"),
+ yt:{title:uv("y_title"),description:$("y_desc").value,tags:uv("y_tags").split(/[,،]/).map(x=>x.trim()).filter(Boolean),category:$("y_cat").value,language:$("y_lang").value,
+  kids:$("y_kids").value==="yes"?true:$("y_kids").value==="no"?false:null,age18:uc("y_18"),synthetic:uc("y_syn"),paid:uc("y_paid"),visibility:$("y_vis").value,
+  publish_at:when?new Date(when).toISOString():null,type:$("y_type").value,playlist:uv("y_pl"),license:$("y_lic").value,embeddable:uc("y_emb"),notify:uc("y_notify"),comments:uc("y_cmt"),captions:srt,cover_b:uv("u_coverb")||null},
+ tt:{caption:$("t_cap").value,ai_label:uc("t_ai"),privacy:$("t_priv").value,comments:uc("t_cmt"),duet:uc("t_duet"),stitch:uc("t_stitch"),cover_ms:parseInt($("t_cover").value,10),brand_own:uc("t_brand")},
+ ig:{caption:$("g_cap").value,ai_label:uc("g_ai"),paid:uc("g_paid"),alt:uv("g_alt"),share_to_feed:uc("g_feed")}}}
+function upCounts(){document.querySelectorAll("#upf .cnt").forEach(c=>{const n=[...($(c.dataset.c).value||"")].length,m=+c.dataset.max;c.textContent=n+" / "+m;c.classList.toggle("over",n>m)})}
+function upShow(){const P=upPlats();document.querySelectorAll("#upf fieldset[data-p]").forEach(f=>f.hidden=!P.includes(f.dataset.p));$("y_when_w").hidden=$("y_vis").value!=="scheduled"}
+async function upCheck(){upCounts();upShow();try{const r=await call({action:"upload_check",upload:upData()},QFN);
+ const row=(c,i,x)=>`<li class="${c}"><i>${i}</i><span>${esc(x.p)}: ${esc(x.t)}</span></li>`;
+ $("u_chk").innerHTML=(r.errors.map(x=>row("e","❌",x)).join("")+r.warns.map(x=>row("w","⚠️",x)).join("")+r.ok.map(x=>row("o","✅",x)).join(""))||'<li class="hint">—</li>';
+ $("u_manual").hidden=!r.manual.length;$("u_manl").innerHTML=r.manual.map(m=>`<li>✋ ${esc(m)}</li>`).join("");$("u_save").disabled=r.errors.length>0}
+ catch(e){$("u_chk").innerHTML=`<li class="e">${esc(e.message)}</li>`;$("u_save").disabled=true}}
+function upSoon(){clearTimeout(UP.t);UP.t=setTimeout(upCheck,500)}
+$("upf").addEventListener("input",upSoon);$("upf").addEventListener("change",upSoon);
+$("u_tpl").addEventListener("click",()=>{const AI="🤖 صوت بالذكاء الاصطناعي",SP="برعاية «حياتي» على App Store · إعلان · تطبيق صاحب القناة",SUB="🔔 اشترك: https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1",APP="https://apps.apple.com/app/id6823956749";
+ const add=(id,lines)=>{const el=$(id);lines.forEach(l=>{if(!el.value.includes(l.split(":")[0]))el.value=(el.value.trim()?el.value.trim()+"\n":"")+l})};
+ add("y_desc",["المصادر: ",SP.replace("App Store","App Store: "+APP),SUB,AI]);add("t_cap",[AI,"📺 القصص الكاملة على يوتيوب: شنو السالفة؟",SP+" #إعلان"]);add("g_cap",[SP,"* لقطات ببيانات تجريبية",AI]);
+ $("y_paid").checked=true;$("t_brand").checked=true;$("g_paid").checked=true;if(!$("u_cover").value&&/\.mp4$/.test(uv("u_media")))$("u_cover").value=uv("u_media").replace(/\.mp4$/,"-cover.jpg");upCheck()});
+function chromeMsg(u){const y=u.yt||{};return ["رسالة لـ Claude in Chrome — خطوات يوتيوب اليدوية","القواعد: لا كلمات سر، لا موافقة على شروط أو مدفوعات.",
+ `الفيديو: «${y.title||""}»`,...(u.manual||[]).map((m,i)=>`${i+1}) ${m}`),(y.cover_b?`الغلاف B: ${y.cover_b}`:""),"آخر شي: رجّع لي رابط الفيديو وأي خطوة ما مشت."].filter(Boolean).join("\n")}
+async function loadUp(){try{const r=await call({action:"upload_list"},QFN);const ST2={ready:"جاهز للنشر ⏳",publishing:"قاعد ينتشر…",done:"انتشر ✓",failed:"فشل ✗",cancelled:"ملغي"};
+ $("u_list").innerHTML=r.uploads.length?r.uploads.map(u=>`<div class="it"><b>${esc((u.yt&&u.yt.title)||(u.tt&&u.tt.caption||"").split("\n")[0].slice(0,80))}</b>
+  <span class="hint">${esc(u.platforms.map(p=>({yt:"يوتيوب",tt:"تيك توك",ig:"إنستغرام"})[p]).join(" · "))} · ${ST2[u.status]||esc(u.status)} · ${new Date(u.created_at).toLocaleString("ar-BH",{dateStyle:"short",timeStyle:"short"})}${u.note?" · "+esc(u.note):""}</span>
+  ${Object.entries(u.result||{}).map(([p,v])=>`<span class="hint">${esc(p)}: ${v&&v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.url)}</a>`:esc(JSON.stringify(v))}</span>`).join("")}
+  <div class="row" style="gap:6px">${(u.manual||[]).length?`<button class="btn3" type="button" data-cm="${u.id}">📋 انسخ رسالة كروم</button>`:""}${["ready","failed"].includes(u.status)?`<button class="btn3" type="button" data-uc="${u.id}">إلغاء</button>`:""}${u.status==="failed"?`<button class="btn3" type="button" data-ur="${u.id}">حاول مرة ثانية</button>`:""}</div></div>`).join(""):'<p class="hint">ما فيه شي محفوظ للحين.</p>';
+ $("u_list").querySelectorAll("[data-cm]").forEach(b=>b.addEventListener("click",async()=>{const u=r.uploads.find(x=>x.id===b.dataset.cm);const t=chromeMsg(u);try{await navigator.clipboard.writeText(t);b.textContent="انسخت ✓"}catch(e){prompt("انسخ:",t)}}));
+ $("u_list").querySelectorAll("[data-uc],[data-ur]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await call({action:b.dataset.uc?"upload_cancel":"upload_retry",id:b.dataset.uc||b.dataset.ur},QFN).catch(()=>{});loadUp()}))}
+ catch(e){$("u_list").innerHTML=`<p class="msg err">${esc(e.message)}</p>`}}
+$("upf").addEventListener("submit",async ev=>{ev.preventDefault();const m=$("u_msg");$("u_save").disabled=true;m.className="msg";m.textContent="نحفظ…";
+ try{const r=await call({action:"upload_save",upload:upData()},QFN);m.className="msg ok";m.textContent="انحفظ ✓ ينتشر بأقرب نشر"+(r.manual.length?" · فيه خطوات يدوية، انسخ رسالة كروم من تحت":"");loadUp()}
+ catch(e){m.className="msg err";m.textContent=e.message;upCheck()}});
+upShow();upCounts();
 async function loadGen(){try{renderGen(await call({action:"gen_list"},QFN));genUI()}catch(e){$("gmsg").className="msg err";$("gmsg").textContent=e.message}}
 $("gf").addEventListener("submit",async ev=>{ev.preventDefault();const k=genKind(),m=$("gmsg"),p=$("gp").value.trim();
  if(p.length<5){m.className="msg err";m.textContent="اكتب وصف أطول شوي";return}
@@ -407,7 +518,7 @@ async function loadHeld(){let r;try{r=await call({action:"held"},QFN)}catch(e){r
   b.disabled=true;m.className="msg";m.textContent="جاري الرفع…";
   try{const u=await call({action:"photo_url",id:h.id,type:f.type},QFN);const {error}=await SB.storage.from("salfa-photos").uploadToSignedUrl(u.path,u.token,f,{contentType:f.type});if(error)throw error;
    await call({action:"photo_done",id:h.id,path:u.path,credit:cr},QFN);m.className="msg ok";m.textContent="انرفعت ✓ النشر اليومي بيسوي الفيديو";loadHeld()}catch(e){m.className="msg err";m.textContent=e.message||"ما انرفعت"}finally{b.disabled=false}}))}
-async function load(){$("gerr").textContent="";$("conn").hidden=true;$("setup").hidden=true;try{S=await call({action:"state"})}catch(e){if(e.message==="SETUP"){$("setup").hidden=false;$("f").hidden=true;$("miss").innerHTML=(e.missing||[]).map(k=>`<li><code>${esc(k)}</code></li>`).join("");return}if(e.message==="هالصفحة لصاحب القناة بس"&&getTS()){try{localStorage.removeItem("salfa_session")}catch(x){}boot();return}if(e.message==="NOT_CONNECTED"){$("conn").hidden=false;$("f").hidden=true;$("nick").textContent="شنو السالفة؟";$("av").innerHTML='<img src="assets/icon-96.png" alt="">';loadTI();loadBuffer();loadAQ();loadHY();loadIG();loadGen();loadComments();loadManual();loadHeld();loadInbox();loadIdeas();loadHits();loadAdmins();return}$("gerr").textContent=e.message;return}
+async function load(){$("gerr").textContent="";$("conn").hidden=true;$("setup").hidden=true;try{S=await call({action:"state"})}catch(e){if(e.message==="SETUP"){$("setup").hidden=false;$("f").hidden=true;$("miss").innerHTML=(e.missing||[]).map(k=>`<li><code>${esc(k)}</code></li>`).join("");return}if(e.message==="هالصفحة لصاحب القناة بس"&&getTS()){try{localStorage.removeItem("salfa_session")}catch(x){}boot();return}if(e.message==="NOT_CONNECTED"){$("conn").hidden=false;$("f").hidden=true;$("nick").textContent="شنو السالفة؟";$("av").innerHTML='<img src="assets/icon-96.png" alt="">';loadTI();loadBuffer();loadAQ();loadHY();loadIG();loadGen();loadUp();loadComments();loadManual();loadHeld();loadInbox();loadIdeas();loadHits();loadAdmins();return}$("gerr").textContent=e.message;return}
  const c=S.creator;$("nick").textContent=c.creator_nickname||"";$("user").textContent=c.creator_username?"@"+c.creator_username:"";
  $("av").innerHTML=c.creator_avatar_url?`<img src="${esc(c.creator_avatar_url)}" alt="">`:"؟";
  let locked=false;for(const k of ["comment","duet","stitch"]){const d=!!c[k+"_disabled"];$("c-"+k).disabled=d;$("t-"+k).setAttribute("aria-disabled",d);locked=locked||d}$("lockhint").hidden=!locked;

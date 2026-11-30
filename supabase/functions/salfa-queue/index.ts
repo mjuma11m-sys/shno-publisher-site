@@ -37,6 +37,71 @@ async function isAdmin(req: Request): Promise<boolean> {
   return !!row;
 }
 
+// ---- «📤 رفع» checks (same rules for every platform; channel rules from CLAUDE.md / STYLE.md) ----
+const HTTPS = (s: unknown) => typeof s === "string" && /^https:\/\/[^\s<>"]+$/.test(s) && s.length < 600;
+const AI_LINE = /صوت\s*(مولّد\s*)?بالذكاء الاصطناعي/;
+const HAYATI_BANNED = /قيد التطوير|نسخة تجريبية|يقرر/;
+function checkUpload(u: Record<string, any>) {
+  const errors: { p: string; t: string }[] = [], warns: { p: string; t: string }[] = [], ok: { p: string; t: string }[] = [], manual: string[] = [];
+  const E = (p: string, t: string) => errors.push({ p, t }), W = (p: string, t: string) => warns.push({ p, t }), O = (p: string, t: string) => ok.push({ p, t });
+  const platforms = (Array.isArray(u.platforms) ? u.platforms : []).filter((x: string) => ["yt", "tt", "ig"].includes(x));
+  if (!platforms.length) E("عام", "اختار منصة وحدة على الأقل");
+  if (!HTTPS(u.media_url) || !/\.mp4(\?|$)/i.test(u.media_url)) E("عام", "رابط الفيديو (https و.mp4)"); else O("عام", "الفيديو");
+  const txt = [u.yt?.title, u.yt?.description, u.tt?.caption, u.ig?.caption].filter(Boolean).join("\n");
+  const hayati = /حياتي/.test(txt);
+  if (hayati && HAYATI_BANNED.test(txt)) E("عام", "«حياتي» على App Store: ممنوع «قيد التطوير / نسخة تجريبية / يقرر»");
+  if (!hayati) W("عام", "ما فيه ذكر «حياتي»: كل فيديو ينشر لازم فيه إعلان التطبيق (الـ bumper ينضاف بالنشر)");
+  const len = (s: unknown) => (typeof s === "string" ? [...s].length : 0);
+  if (platforms.includes("yt")) {
+    const y = u.yt || {};
+    if (!len(y.title) || len(y.title) > 100 || /[<>]/.test(y.title || "")) E("يوتيوب", "العنوان (1–100 حرف، بدون < >)"); else O("يوتيوب", "العنوان");
+    if (len(y.description) > 5000 || /[<>]/.test(y.description || "")) E("يوتيوب", "الوصف ≤5000 حرف بدون < >");
+    if (!AI_LINE.test(y.description || "")) E("يوتيوب", "سطر «🤖 صوت بالذكاء الاصطناعي» بالوصف");
+    if (y.synthetic !== true) E("يوتيوب", "«محتوى معدّل أو اصطناعي» = نعم (الصوت مولّد)"); else O("يوتيوب", "إفصاح الذكاء الاصطناعي");
+    if (y.kids !== true && y.kids !== false) E("يوتيوب", "الجمهور: مخصص للأطفال؟ (لازم تختار)"); else O("يوتيوب", "الجمهور");
+    if (!["public", "unlisted", "private", "scheduled"].includes(y.visibility)) E("يوتيوب", "الظهور");
+    if (y.visibility === "scheduled" && !(Date.parse(y.publish_at) > Date.now() + 10 * 60000)) E("يوتيوب", "موعد الجدولة لازم بالمستقبل");
+    if (!["short", "regular"].includes(y.type)) E("يوتيوب", "النوع: شورت أو فيديو عادي");
+    if (!/^\d{1,3}$/.test(String(y.category || ""))) E("يوتيوب", "الفئة");
+    const tagsLen = (Array.isArray(y.tags) ? y.tags : []).join(",").length;
+    if (tagsLen > 500) E("يوتيوب", "الكلمات الدلالية ≤500 حرف"); else if (!tagsLen) W("يوتيوب", "ما فيه كلمات دلالية");
+    if (!HTTPS(u.cover_url)) E("يوتيوب", "الغلاف (قاعدة: ما فيه غلاف = ما ينشر)"); else O("يوتيوب", "الغلاف");
+    if (hayati && y.paid !== true) E("يوتيوب", "«ترويج مدفوع» = نعم (فيه رعاية حياتي)");
+    if (hayati && !/إعلان/.test(y.description || "")) E("يوتيوب", "«إعلان · تطبيق صاحب القناة» بالوصف");
+    if (!/https?:\/\//.test(y.description || "") && !/المصادر|المصدر|Sources/i.test(y.description || "")) W("يوتيوب", "ما فيه مصادر بالوصف");
+    if (y.type === "regular") {
+      if (!/(^|\n)0:00/.test(y.description || "")) W("يوتيوب", "الفصول: الوصف ما يبدأ بـ 0:00");
+      if (!(Array.isArray(y.captions) && y.captions.some((c: any) => HTTPS(c?.url)))) W("يوتيوب", "ما فيه ترجمة (SRT) للحلقة");
+      manual.push("يوتيوب: شاشة النهاية (فيديو + قائمة + اشتراك) — من YouTube Studio");
+      manual.push("يوتيوب: فواصل الإعلانات بنص الحلقة (لو أطول من 8 د) — من YouTube Studio");
+    }
+    if (HTTPS(y.cover_b)) manual.push("يوتيوب: «اختبار ومقارنة» للغلافين A وB — من YouTube Studio");
+    if (y.playlist && len(y.playlist) > 150) E("يوتيوب", "اسم قائمة التشغيل طويل");
+  }
+  if (platforms.includes("tt")) {
+    const t = u.tt || {};
+    if (!len(t.caption) || len(t.caption) > 2200) E("تيك توك", "الكابشن (1–2200)"); else O("تيك توك", "الكابشن");
+    if (!AI_LINE.test(t.caption || "")) E("تيك توك", "سطر «🤖 صوت بالذكاء الاصطناعي» بالكابشن");
+    if (t.ai_label !== true) E("تيك توك", "علامة «AI-generated» = نعم"); else O("تيك توك", "علامة AI");
+    if (!["PUBLIC_TO_EVERYONE", "FOLLOWER_OF_CREATOR", "SELF_ONLY"].includes(t.privacy)) E("تيك توك", "الخصوصية");
+    if (!(Number.isInteger(t.cover_ms) && t.cover_ms >= 0 && t.cover_ms < 600000)) E("تيك توك", "فريم الغلاف (بالملي ثانية)"); else O("تيك توك", "الغلاف");
+    if (hayati && t.brand_own !== true) E("تيك توك", "«المحتوى التجاري: علامتك التجارية» = نعم (حياتي تطبيق صاحب القناة)");
+    if (hayati && !/#إعلان|إعلان/.test(t.caption || "")) E("تيك توك", "«إعلان» بالكابشن");
+    if (((t.caption || "").match(/#/g) || []).length > 6) W("تيك توك", "هاشتاقات كثيرة (أكثر من 6)");
+  }
+  if (platforms.includes("ig")) {
+    const g = u.ig || {};
+    if (!len(g.caption) || len(g.caption) > 2200) E("إنستغرام", "الكابشن (1–2200)"); else O("إنستغرام", "الكابشن");
+    if (!AI_LINE.test(g.caption || "")) E("إنستغرام", "سطر «🤖 صوت بالذكاء الاصطناعي» بالكابشن");
+    if (g.ai_label !== true) E("إنستغرام", "علامة «AI info» = نعم");
+    if (!HTTPS(u.cover_url)) E("إنستغرام", "الغلاف"); else O("إنستغرام", "الغلاف");
+    if (!len(g.alt)) W("إنستغرام", "النص البديل فاضي");
+    if (hayati && g.paid !== true) E("إنستغرام", "«شراكة مدفوعة / إعلان» = نعم");
+    if (hayati && !/\* لقطات ببيانات تجريبية/.test(g.caption || "")) W("إنستغرام", "لو فيه لقطات من التطبيق: «* لقطات ببيانات تجريبية»");
+  }
+  return { platforms, errors, warns, ok, manual };
+}
+
 const YT_CHANNEL = "UCqVPWALNBj1ceZ8LdbKtQaw";
 // Latest YouTube comment threads on the channel's videos, unanswered first (answered = the channel replied).
 async function comments() {
@@ -220,6 +285,40 @@ Deno.serve(async (req) => {
       }
       const { data } = await admin.from("salfa_gen_jobs").select("id, kind, prompt, aspect, model, status, result_url, note, at, done_at").order("at", { ascending: false }).limit(20);
       return json({ jobs: data || [], models: MODELS });
+    }
+    if (body.action && String(body.action).startsWith("upload_")) {
+      // «📤 رفع»: one form with every field YouTube / TikTok / Instagram ask for. The server re-checks everything
+      // (never trust the browser) and refuses to save while a required field is missing. The daily publish task posts "ready" rows.
+      const act = String(body.action);
+      if (act === "upload_list") {
+        const { data } = await admin.from("salfa_uploads").select("id, created_at, status, media_url, cover_url, platforms, yt, tt, ig, manual, result, note").order("created_at", { ascending: false }).limit(30);
+        return json({ uploads: data || [] });
+      }
+      if (act === "upload_cancel" || act === "upload_retry") {
+        const id = String(body.id || "");
+        if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: "bad id" }, 400);
+        if (act === "upload_cancel") await admin.from("salfa_uploads").update({ status: "cancelled" }).eq("id", id).in("status", ["ready", "failed"]);
+        else await admin.from("salfa_uploads").update({ status: "ready", note: null }).eq("id", id).eq("status", "failed");
+        return json({ ok: true });
+      }
+      const u = (body.upload || {}) as Record<string, any>;
+      const chk = checkUpload(u);
+      if (act === "upload_check") return json(chk);
+      if (act === "upload_save") {
+        if (chk.errors.length) return json({ error: "ناقص: " + chk.errors.map((e: any) => e.t).join(" · "), ...chk }, 400);
+        const P: string[] = chk.platforms;
+        const keep = (o: any, keys: string[]) => Object.fromEntries(keys.filter((k) => o && o[k] !== undefined).map((k) => [k, o[k]]));
+        const YK = ["title", "description", "tags", "category", "language", "kids", "age18", "synthetic", "paid", "visibility", "publish_at", "type", "playlist", "license", "embeddable", "notify", "comments", "captions", "cover_b"];
+        const TK = ["caption", "ai_label", "privacy", "comments", "duet", "stitch", "cover_ms", "brand_own", "brand_paid"];
+        const GK = ["caption", "ai_label", "paid", "alt", "share_to_feed", "collaborator", "location"];
+        const { data, error } = await admin.from("salfa_uploads").insert({
+          media_url: u.media_url, cover_url: u.cover_url || null, platforms: P,
+          yt: P.includes("yt") ? keep(u.yt, YK) : null, tt: P.includes("tt") ? keep(u.tt, TK) : null, ig: P.includes("ig") ? keep(u.ig, GK) : null, manual: chk.manual,
+        }).select("id").single();
+        if (error) throw new Error(error.message);
+        return json({ ok: true, id: data.id, ...chk });
+      }
+      return json({ error: "bad action" }, 400);
     }
     if (body.action === "auto") {
       // owner switch: pause or resume the daily auto-publish (the daily task reads salfa_settings.autopublish)
