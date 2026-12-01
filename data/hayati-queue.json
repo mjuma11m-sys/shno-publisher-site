@@ -22,5 +22,21 @@
   "asset": "hayati/hayati-034-r3.mp4",
   "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-034-r3.mp4",
   "cover": "https://salfa-studio.vercel.app/media/hayati/cover-r3.jpg"
+ },
+ {
+  "id": "hayati-payday",
+  "title": "من راتب لراتب مع «حياتي»",
+  "caption": "راتبك ينزل يوم 25… والميزانية تحسب من 1؟ 🤷‍♂️\nبـ «حياتي» تحدد يوم راتبك، والشهر يصير من راتب لراتب 🗓️\n💸 نزل الراتب؟ تشوف وين راح اللي قبله\n🕌 الزكاة والخُمس: تختار مذهبك، والحساب تقدير مو فتوى\n🔒 حساباتك على جهازك\n\n📱 «حياتي» على App Store للآيفون\n* لقطات ببيانات تجريبية\n\n#حياتي #البحرين #ميزانية #الراتب",
+  "asset": "hayati/hayati-payday.mp4",
+  "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-payday.mp4",
+  "cover": "https://salfa-studio.vercel.app/media/hayati/cover-payday.jpg"
+ },
+ {
+  "id": "hayati-sms",
+  "title": "الصق رسالة البنك… وتنسجل",
+  "caption": "الصق رسالة البنك… وتنسجل مصروف 📩\nتنسخ رسالة البنك ← تلصقها ← «حياتي» يطلّع المبلغ والمحل والتصنيف\nوتعرف آخر الشهر وين راحت فلوسك بالضبط\n🔒 ورقم بطاقتك ما ينحفظ كامل: يبين آخر رقمين بس\n\n📱 «حياتي» على App Store للآيفون\n* لقطات ببيانات تجريبية\n\n#حياتي #البحرين #ميزانية #تطبيقات",
+  "asset": "hayati/hayati-sms.mp4",
+  "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-sms.mp4",
+  "cover": "https://salfa-studio.vercel.app/media/hayati/cover-sms.jpg"
  }
 ]
