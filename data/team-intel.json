@@ -1,86 +1,76 @@
 {
- "median_watch": 35,
- "n": 48,
+ "median_watch": 37,
+ "n": 57,
  "rules": [
-  "الطول: **19+ ث** يمسك أكثر (وسيط 40% مقابل 35% للكل، 17 شورت).",
-  "الموضوع: **تاريخ البحرين وأصلها** أعلى مشاهدة كاملة (وسيط 39%، 8 شورت).",
-  "الهوك: **جملة خبرية** الأقوى (وسيط 38%، 19 شورت).",
-  "يوتيوب: **GTA وصناعة الألعاب** أعلى مشاهدات (وسيط 1400، 10 شورت) — الترتيب بيوتيوب غير تيك توك، فلا تحكم على موضوع من منصة وحدة.",
-  "انتبه (تيك توك): **GTA وصناعة الألعاب** الأضعف (30%) — هوك أقوى أو أقصر، مو وقف الموضوع."
+  "الطول: **≤12 ث** يمسك أكثر (وسيط 39% مقابل 37% للكل، 17 شورت).",
+  "الموضوع: **تاريخ البحرين وأصلها** أعلى مشاهدة كاملة (وسيط 42%، 10 شورت).",
+  "الهوك: **جملة خبرية** الأقوى (وسيط 39%، 21 شورت).",
+  "يوتيوب: **GTA وصناعة الألعاب** أعلى مشاهدات (وسيط 1404، 10 شورت) — الترتيب بيوتيوب غير تيك توك، فلا تحكم على موضوع من منصة وحدة.",
+  "انتبه (تيك توك): **رياضة البحرين** الأضعف (26%) — هوك أقوى أو أقصر، مو وقف الموضوع."
  ],
  "scores": {
-  "short-179": {
-   "pred": 48,
-   "weak": false,
-   "tip": ""
-  },
   "short-180": {
-   "pred": 42,
-   "weak": false,
-   "tip": ""
+   "pred": 31,
+   "weak": true,
+   "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-055": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
   "short-037": {
-   "pred": 34,
-   "weak": false,
-   "tip": ""
-  },
-  "short-040": {
-   "pred": 31,
-   "weak": true,
-   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
-  },
-  "short-061": {
-   "pred": 29,
-   "weak": true,
-   "tip": "هوك أقوى بأول ثانيتين"
-  },
-  "short-043": {
-   "pred": 40,
-   "weak": false,
-   "tip": ""
-  },
-  "short-049": {
-   "pred": 34,
-   "weak": false,
-   "tip": ""
-  },
-  "short-064": {
-   "pred": 29,
-   "weak": true,
-   "tip": "هوك أقوى بأول ثانيتين"
-  },
-  "short-052": {
-   "pred": 30,
-   "weak": true,
-   "tip": "الهوك والطول مضبوطين؛ الموضوع نفسه أضعف عندنا — خلّه بين شورتين أقوى وراقب رقمه"
-  },
-  "short-058": {
-   "pred": 40,
-   "weak": false,
-   "tip": ""
-  },
-  "short-067": {
    "pred": 36,
    "weak": false,
    "tip": ""
   },
+  "short-040": {
+   "pred": 27,
+   "weak": true,
+   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
+  },
+  "short-061": {
+   "pred": 31,
+   "weak": true,
+   "tip": "هوك أقوى بأول ثانيتين"
+  },
+  "short-043": {
+   "pred": 42,
+   "weak": false,
+   "tip": ""
+  },
+  "short-049": {
+   "pred": 36,
+   "weak": false,
+   "tip": ""
+  },
+  "short-064": {
+   "pred": 31,
+   "weak": true,
+   "tip": "هوك أقوى بأول ثانيتين"
+  },
+  "short-058": {
+   "pred": 42,
+   "weak": false,
+   "tip": ""
+  },
+  "short-067": {
+   "pred": 37,
+   "weak": false,
+   "tip": ""
+  },
   "short-097": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-121": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-070": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
@@ -90,7 +80,7 @@
    "tip": ""
   },
   "short-130": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
@@ -100,12 +90,12 @@
    "tip": ""
   },
   "short-136": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-046": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -120,27 +110,27 @@
    "tip": ""
   },
   "short-077": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
   "short-091": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-079": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-082": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
   "short-094": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -150,7 +140,7 @@
    "tip": ""
   },
   "short-033": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -160,27 +150,27 @@
    "tip": ""
   },
   "short-035": {
-   "pred": 40,
+   "pred": 41,
    "weak": false,
    "tip": ""
   },
   "short-038": {
-   "pred": 24,
+   "pred": 21,
    "weak": true,
    "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-103": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-041": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-044": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -190,7 +180,7 @@
    "tip": ""
   },
   "short-050": {
-   "pred": 40,
+   "pred": 41,
    "weak": false,
    "tip": ""
   },
@@ -200,7 +190,7 @@
    "tip": ""
   },
   "short-109": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -210,17 +200,17 @@
    "tip": ""
   },
   "short-098": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-112": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
   "short-122": {
-   "pred": 40,
+   "pred": 42,
    "weak": false,
    "tip": ""
   },
@@ -230,7 +220,7 @@
    "tip": ""
   },
   "short-115": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -245,22 +235,22 @@
    "tip": ""
   },
   "short-118": {
-   "pred": 29,
+   "pred": 31,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-047": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
   "short-074": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
   "short-127": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -270,22 +260,22 @@
    "tip": ""
   },
   "short-080": {
-   "pred": 31,
+   "pred": 27,
    "weak": true,
    "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-133": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-083": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-149": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -295,14 +285,14 @@
    "tip": ""
   },
   "short-036": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-039": {
-   "pred": 36,
-   "weak": false,
-   "tip": ""
+   "pred": 31,
+   "weak": true,
+   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-145": {
    "pred": 41,
@@ -310,47 +300,47 @@
    "tip": ""
   },
   "short-042": {
-   "pred": 31,
+   "pred": 27,
    "weak": true,
    "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-045": {
-   "pred": 36,
-   "weak": false,
-   "tip": ""
+   "pred": 30,
+   "weak": true,
+   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-152": {
-   "pred": 48,
+   "pred": 35,
    "weak": false,
    "tip": ""
   },
   "short-051": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-054": {
-   "pred": 36,
-   "weak": false,
-   "tip": ""
+   "pred": 30,
+   "weak": true,
+   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-154": {
-   "pred": 39,
-   "weak": false,
-   "tip": ""
+   "pred": 20,
+   "weak": true,
+   "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-060": {
-   "pred": 24,
+   "pred": 21,
    "weak": true,
    "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
   "short-099": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-056": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
@@ -365,7 +355,7 @@
    "tip": ""
   },
   "short-062": {
-   "pred": 30,
+   "pred": 25,
    "weak": true,
    "tip": "ابدأ بالنتيجة أو الرقم، مو اسم البطولة"
   },
@@ -375,7 +365,7 @@
    "tip": ""
   },
   "short-138": {
-   "pred": 40,
+   "pred": 41,
    "weak": false,
    "tip": ""
   },
@@ -390,7 +380,7 @@
    "tip": ""
   },
   "short-075": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -400,22 +390,22 @@
    "tip": ""
   },
   "short-081": {
-   "pred": 35,
-   "weak": false,
-   "tip": ""
-  },
-  "short-084": {
-   "pred": 35,
-   "weak": false,
-   "tip": ""
-  },
-  "short-071": {
    "pred": 36,
    "weak": false,
    "tip": ""
   },
+  "short-084": {
+   "pred": 36,
+   "weak": false,
+   "tip": ""
+  },
+  "short-071": {
+   "pred": 37,
+   "weak": false,
+   "tip": ""
+  },
   "short-150": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
@@ -430,12 +420,12 @@
    "tip": ""
   },
   "short-092": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-095": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -455,7 +445,7 @@
    "tip": ""
   },
   "short-110": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -470,7 +460,7 @@
    "tip": ""
   },
   "short-119": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
@@ -495,7 +485,7 @@
    "tip": ""
   },
   "short-155": {
-   "pred": 48,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -505,22 +495,22 @@
    "tip": ""
   },
   "short-063": {
-   "pred": 29,
+   "pred": 31,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-066": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
   "short-069": {
-   "pred": 29,
+   "pred": 31,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-072": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
@@ -535,7 +525,7 @@
    "tip": ""
   },
   "short-093": {
-   "pred": 41,
+   "pred": 40,
    "weak": false,
    "tip": ""
   },
@@ -545,12 +535,12 @@
    "tip": ""
   },
   "short-102": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
   "short-105": {
-   "pred": 46,
+   "pred": 47,
    "weak": false,
    "tip": ""
   },
@@ -565,22 +555,22 @@
    "tip": ""
   },
   "short-114": {
-   "pred": 36,
+   "pred": 37,
    "weak": false,
    "tip": ""
   },
   "short-117": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-120": {
-   "pred": 40,
+   "pred": 42,
    "weak": false,
    "tip": ""
   },
   "short-129": {
-   "pred": 29,
+   "pred": 31,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
@@ -590,7 +580,7 @@
    "tip": ""
   },
   "short-144": {
-   "pred": 35,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
@@ -600,12 +590,12 @@
    "tip": ""
   },
   "short-156": {
-   "pred": 40,
+   "pred": 41,
    "weak": false,
    "tip": ""
   },
   "short-157": {
-   "pred": 40,
+   "pred": 41,
    "weak": false,
    "tip": ""
   }
