@@ -38,5 +38,29 @@
   "asset": "hayati/hayati-sms.mp4",
   "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-sms.mp4",
   "cover": "https://salfa-studio.vercel.app/media/hayati/cover-sms.jpg"
+ },
+ {
+  "id": "hayati-live-r4",
+  "title": "تنسى تسجّل مصاريفك؟ الصق رسالة البنك بـ «حياتي»",
+  "caption": "تنسى تسجّل مصاريفك؟ 🙈\nالصق رسالة البنك بـ «حياتي» 📋\nوتنحفظ بمصاريفك بالتصنيف 🧾\nورقم البطاقة يتخفّى، وبياناتك على جوالك 🔒\n\n📱 «حياتي» على App Store للآيفون\n* لقطات ببيانات تجريبية\n🤖 صوت بالذكاء الاصطناعي\n\n#حياتي #البحرين #مصاريف #ميزانية",
+  "asset": "hayati/hayati-live-r4.mp4",
+  "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-live-r4.mp4",
+  "cover": "https://salfa-studio.vercel.app/media/hayati/cover-r4.jpg"
+ },
+ {
+  "id": "hayati-live-r5",
+  "title": "وش نطبخ اليوم؟ المطبخ بـ «حياتي»",
+  "caption": "وش نطبخ اليوم؟ 🍳\nبـ «حياتي» وصفات خليجية وعالمية، بالوقت والصعوبة 🍲\nوالمقادير على عدد الأشخاص، وتعلّم اللي عندك ✅\nالسعرات تقدير\n\n📱 «حياتي» على App Store للآيفون\n* لقطات ببيانات تجريبية\n🤖 صوت بالذكاء الاصطناعي\n\n#حياتي #البحرين #طبخ #وصفات",
+  "asset": "hayati/hayati-live-r5.mp4",
+  "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-live-r5.mp4",
+  "cover": "https://salfa-studio.vercel.app/media/hayati/cover-r5.jpg"
+ },
+ {
+  "id": "hayati-live-r6",
+  "title": "متى ينزل الراتب؟ يوم الراتب والزكاة بـ «حياتي»",
+  "caption": "متى ينزل الراتب؟ والزكاة كم؟ 💰\nحدد يوم راتبك، والشهر يمشي عليه 📅\nوالزكاة والخُمس: تقدير من مدخراتك، وراجع مرجعك 🧮\n\n📱 «حياتي» على App Store للآيفون\n* لقطات ببيانات تجريبية\n🤖 صوت بالذكاء الاصطناعي\n\n#حياتي #البحرين #الراتب #زكاة",
+  "asset": "hayati/hayati-live-r6.mp4",
+  "media": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/hayati/hayati-live-r6.mp4",
+  "cover": "https://salfa-studio.vercel.app/media/hayati/cover-r6.jpg"
  }
 ]
