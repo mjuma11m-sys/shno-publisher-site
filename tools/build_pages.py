@@ -64,3 +64,11 @@ _best = f'''<style>.best{{padding-block:28px 8px;display:grid;gap:18px}}.best h1
 <div class="bgrid">{_cards}</div></article></div>'''
 page("best.html", "أفضل ما عندنا · شنو السالفة؟", "أكثر 10 فيديوهات انشافت بقناة «شنو السالفة؟» البحرينية: تاريخ البحرين، GTA بالأرقام، والخليج — بأرقام حقيقية من يوتيوب.", _best, nav="episodes.html")
 print("best built")
+
+import subprocess
+try: subprocess.run([sys.executable, "tools/build_schedule.py"], timeout=120, check=False)  # refresh from Buffer; keeps the old file on failure
+except Exception: pass
+_sd = json.load(open("data/schedule.json")) if os.path.exists("data/schedule.json") else {"items": []}
+sched = "window.SCHED=" + json.dumps(_sd, ensure_ascii=False) + ";"
+page("schedule.html", "الجدول · Salfa Studio", "جدول نشر قناة «شنو السالفة؟»: الحلقات والبودكاست والشورتات المجدولة واللي انشرت على يوتيوب وتيك توك.",
+     open("schedule.src.html").read().replace("/*DATA*/", sched), nav="dashboard.html")

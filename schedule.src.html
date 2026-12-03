@@ -1,0 +1,69 @@
+<style>
+.sch{padding-block:28px 12px;display:grid;gap:16px}
+.sch h1{margin:0;font:900 clamp(1.6rem,3vw,2.2rem)/1.2 "Tajawal",sans-serif}
+.sch .sub{margin:4px 0 0;color:var(--mut)}
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbar button{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}
+.sbar button[aria-pressed="true"]{background:var(--ac);color:#0b1a33;border-color:var(--ac);font-weight:700}
+.sbar .wk{font-weight:700;margin-inline:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;min-width:0;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.day.today{outline:2px solid var(--ac)}
+.day h2{margin:0;font:800 .95rem/1.3 "Tajawal",sans-serif;display:flex;justify-content:space-between;gap:6px}
+.day h2 small{color:var(--mut);font-weight:500}
+.day .none{color:var(--mut);font-size:.8rem}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;text-decoration:none;color:inherit;border-radius:12px;padding:6px;border:1px solid transparent}
+a.it:hover{border-color:var(--line)}
+.it img{width:44px;height:58px;object-fit:cover;border-radius:8px;background:var(--bg2)}
+.it .ph{width:44px;height:58px;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:1.2rem}
+.it b{display:block;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it .m{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;font-size:.72rem;color:var(--mut)}
+.tag{border-radius:999px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.st-sent{color:var(--ok);border-color:currentColor}
+.st-scheduled{color:var(--ac);border-color:currentColor}
+.st-error{color:#e5484d;border-color:currentColor}
+.st-sending{color:var(--fg)}
+.legend{color:var(--mut);font-size:.85rem}
+@media (max-width:600px){.day{min-height:0}}
+</style>
+<section class="sch wrap">
+ <div><h1>📅 الجدول</h1><p class="sub">كل اللي انشر واللي مجدول على يوتيوب وتيك توك: الحلقات، البودكاست، الشورتات، وإعلانات «حياتي». بتوقيت البحرين.</p></div>
+ <div class="sbar" role="group" aria-label="الأسبوع">
+  <button id="prev" aria-label="الأسبوع اللي فات">→</button><span class="wk" id="wk" aria-live="polite"></span><button id="next" aria-label="الأسبوع الجاي">←</button><button id="now">هالأسبوع</button>
+ </div>
+ <div class="sbar" role="group" aria-label="النوع" id="filters"></div>
+ <div class="days" id="days"></div>
+ <p class="legend" id="upd"></p>
+</section>
+<script>
+/*DATA*/
+(function(){
+const D=window.SCHED||{items:[]},TZ="Asia/Bahrain";
+const K={episode:"🎬 حلقة",podcast:"🎙️ بودكاست",short:"⚡ شورت",hayati:"📱 حياتي"},P={youtube:"يوتيوب",tiktok:"تيك توك"},S={sent:"انشر",scheduled:"مجدول",sending:"قاعد ينشر",error:"فشل"};
+const fmtD=new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,weekday:"long"}),fmtN=new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,day:"numeric",month:"short"}),fmtT=new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,hour:"numeric",minute:"2-digit"});
+const key=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(d);
+let off=0,kind="all";
+const f=document.getElementById("filters");
+[["all","الكل"]].concat(Object.entries(K)).forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.k=k;b.setAttribute("aria-pressed",k===kind);b.onclick=()=>{kind=k;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));draw()};f.appendChild(b)});
+function start(){const n=new Date(),bh=new Date(n.toLocaleString("en-US",{timeZone:TZ})),dow=(bh.getDay()+1)%7;const s=new Date(n.getTime()-dow*864e5);return new Date(s.getTime()+off*7*864e5)} // week starts Saturday
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){
+ const s=start(),box=document.getElementById("days");box.textContent="";const today=key(new Date());
+ const days=[...Array(7)].map((_,i)=>new Date(s.getTime()+i*864e5));
+ document.getElementById("wk").textContent=fmtN.format(days[0])+" – "+fmtN.format(days[6]);
+ days.forEach(d=>{
+  const k=key(d),c=el("div","day"+(k===today?" today":""));const h=el("h2");h.append(el("span",null,fmtD.format(d)),el("small",null,fmtN.format(d)));c.appendChild(h);
+  const its=D.items.filter(i=>key(new Date(i.at))===k&&(kind==="all"||i.kind===kind));
+  if(!its.length)c.appendChild(el("span","none","ما فيه شي"));
+  its.forEach(i=>{const a=el(i.link?"a":"div","it");if(i.link){a.href=i.link;a.target="_blank";a.rel="noopener"}
+   if(i.thumb){const im=el("img");im.src=i.thumb;im.alt="";im.loading="lazy";im.onerror=()=>im.replaceWith(el("span","ph",K[i.kind].split(" ")[0]));a.appendChild(im)}else a.appendChild(el("span","ph",K[i.kind].split(" ")[0]));
+   const t=el("div");t.appendChild(el("b",null,i.title||K[i.kind]));const m=el("div","m");
+   m.append(el("span","tag",fmtT.format(new Date(i.at))),el("span","tag",P[i.platform]),el("span","tag",K[i.kind]),el("span","tag st-"+i.status,S[i.status]||i.status));
+   t.appendChild(m);a.appendChild(t);c.appendChild(a)});
+  box.appendChild(c)});
+}
+document.getElementById("prev").onclick=()=>{off--;draw()};document.getElementById("next").onclick=()=>{off++;draw()};document.getElementById("now").onclick=()=>{off=0;draw()};
+document.getElementById("upd").textContent=D.updated?"آخر تحديث: "+new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,dateStyle:"medium",timeStyle:"short"}).format(new Date(D.updated))+" · من Buffer":"";
+draw();
+})();
+</script>
