@@ -1740,7 +1740,7 @@
    "en": "Head of Islamic Content",
    "status": "idle",
    "task": "يختار المواضيع ويحرس الخطوط الحمرا",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1765,7 +1765,7 @@
    "en": "Sources Researcher",
    "status": "idle",
    "task": "كل رواية بمصدرها",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1789,7 +1789,7 @@
    "en": "Religious Reviewer",
    "status": "idle",
    "task": "فحص الخطوط الحمرا العشر",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1813,7 +1813,7 @@
    "en": "Occasions Calendar",
    "status": "idle",
    "task": "التقويم الهجري والتنبيهات",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1837,7 +1837,7 @@
    "en": "Islamic Writer",
    "status": "idle",
    "task": "سكربت بمحبة واحترام",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1861,7 +1861,7 @@
    "en": "Calligraphy & Visuals",
    "status": "idle",
    "task": "خط عربي ونور بدون وجوه",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1877,6 +1877,30 @@
     "from": "script.md + review.md",
     "to": "المشاهد والغلاف ← المونتير",
     "done": "كل آية مطابقة للمصحف، وكل صورة لها ترخيص، وولا وجه ممنوع"
+   }
+  },
+  {
+   "id": "logo-designer",
+   "name": "مصمم الشعارات",
+   "en": "Logo Designer",
+   "status": "working",
+   "task": "شعار «سيرة آل البيت»",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "isl-make",
+   "floor": 5,
+   "x": 2.95,
+   "y": 5.5,
+   "contract": {
+    "kpi": "الشعار يتعرف عليه بحجم 48px (اختبار القراءة ✅) ويختاره المالك من أول 3 اتجاهات",
+    "from": "المالك أو رئيس القسم (اسم + جمهور + إحساس)",
+    "to": "<brand>/logo/ الحزمة كاملة ← المالك ثم المصمم والمونتير",
+    "done": "3 اتجاهات + اختبار الأحجام الصغيرة + نسخة داكنة وفاتحة وأحادية + guide.md"
    }
   }
  ],
