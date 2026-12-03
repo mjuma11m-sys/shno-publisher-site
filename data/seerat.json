@@ -1,8 +1,8 @@
 {
  "name": "سيرة آل البيت",
- "status": "setup",
- "youtube": "",
- "handle": "",
+ "status": "live",
+ "youtube": "https://www.youtube.com/@seerat.aalalbayt",
+ "handle": "@seerat.aalalbayt",
  "buffer_channel_id": "",
  "occasions": [
   {
@@ -71,5 +71,6 @@
    "title": "بداية شهر رمضان المبارك",
    "note": ""
   }
- ]
+ ],
+ "channel_id": "UC9cRb1ZtQKdpVh8-2bLxZtw"
 }
