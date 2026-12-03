@@ -11,7 +11,8 @@ OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاص
 FLOORS = {1: ("office.html", "office-2d.html", "مكتب سالفة ستوديو"),
           2: ("studio-floor.html", "studio-2d.html", "الدور الثاني · استوديو الأنميشن والصوت"),
           3: ("films-floor.html", "films-2d.html", "الدور الثالث · استوديو الأفلام والمسلسلات"),
-          4: ("admin-floor.html", "admin-2d.html", "الدور الرابع · الإدارة والمالية")}
+          4: ("admin-floor.html", "admin-2d.html", "الدور الرابع · الإدارة والمالية"),
+          5: ("islamic-floor.html", "islamic-2d.html", "الدور الخامس · المحتوى الإسلامي")}
 def nav(f, flat):
     urls = {k: (v[1] if flat else v[0]) for k, v in FLOORS.items()}
     names = {k: v[2] for k, v in FLOORS.items()}
@@ -47,8 +48,9 @@ page("office.html", "مكتب سالفة ستوديو · Salfa Studio", OD, nav(
 page("office-2d.html", "مكتب سالفة ستوديو (مسطّح) · Salfa Studio", OD, nav(1, True) + open("office.src.html").read().replace("/*DATA*/", office), nav="office.html")
 FD = {2: "الدور الثاني بسالفة ستوديو: استوديو الرسومات وتحريك الشخصيات والصوتيات حق قناة «شنو السالفة؟».",
       3: "الدور الثالث بسالفة ستوديو: استوديو الأفلام والمسلسلات المتحركة (أفلام 3D، أنمي، كرتون) — أعمال أصلية.",
-      4: "الدور الرابع بسالفة ستوديو: السجل التجاري والقانوني، المالية والمحاسبة، علاقات العملاء، والتقنية."}
-for f in (2, 3, 4):
+      4: "الدور الرابع بسالفة ستوديو: السجل التجاري والقانوني، المالية والمحاسبة، علاقات العملاء، والتقنية.",
+      5: "الدور الخامس بسالفة ستوديو: قسم المحتوى الإسلامي — سيرة النبي ﷺ وأهل البيت (ع) والمناسبات والحكم، بمصادر موثقة ومراجعة قبل النشر."}
+for f in (2, 3, 4, 5):
     page(FLOORS[f][0], FLOORS[f][2] + " · Salfa Studio", FD[f], nav(f, False) + open("office3d.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
     page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · Salfa Studio", FD[f], nav(f, True) + open("office.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
 page("dashboard.html", "لوحة التحكم · Salfa Studio", "أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات.",
