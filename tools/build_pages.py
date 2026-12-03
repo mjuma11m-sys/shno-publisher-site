@@ -10,16 +10,45 @@ dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensur
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."
 FLOORS = {1: ("office.html", "office-2d.html", "مكتب سالفة ستوديو"),
           2: ("studio-floor.html", "studio-2d.html", "الدور الثاني · استوديو الأنميشن والصوت"),
-          3: ("films-floor.html", "films-2d.html", "الدور الثالث · استوديو الأفلام والمسلسلات")}
+          3: ("films-floor.html", "films-2d.html", "الدور الثالث · استوديو الأفلام والمسلسلات"),
+          4: ("admin-floor.html", "admin-2d.html", "الدور الرابع · الإدارة والمالية")}
 def nav(f, flat):
-    links = "".join(f"<a href='{v[1] if flat else v[0]}' style='color:{'#fff' if k == f else '#ffbe28'};text-decoration:none;font-weight:700;margin:0 4px'>{'●' if k == f else ''}الدور {['', 'الأول', 'الثاني', 'الثالث'][k]}</a>" for k, v in FLOORS.items())
-    return ("<script>document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('floorname');if(n)n.textContent=" + json.dumps(FLOORS[f][2], ensure_ascii=False)
-            + ";var l=document.getElementById('floorlink');if(l){l.outerHTML=" + json.dumps("<span>" + links + "</span>", ensure_ascii=False) + "}})</script>")
+    urls = {k: (v[1] if flat else v[0]) for k, v in FLOORS.items()}
+    names = {k: v[2] for k, v in FLOORS.items()}
+    js = """<style>
+#elev{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex}
+#elev .d{flex:1;background:linear-gradient(90deg,#9aa3ad,#d5dbe1 40%,#aab2bb);transition:transform .7s cubic-bezier(.6,0,.3,1);box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
+#elev .l{transform:translateX(-101%)}#elev .r{transform:translateX(101%)}
+#elev.shut .l,#elev.shut .r{transform:none}
+#elev .ind{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0c1422;color:#ffbe28;font:900 46px Tajawal,sans-serif;padding:8px 26px;border-radius:12px;opacity:0;transition:opacity .3s;direction:rtl}
+#elev.shut .ind{opacity:1}
+.chip2 button,.chip2 a,.liftbtn{pointer-events:auto}
+.liftbtn{background:#ffbe28;color:#0c1422;border:0;border-radius:999px;font:700 14px inherit;padding:6px 12px;cursor:pointer}
+#liftpanel{position:fixed;z-index:9998;top:84px;left:max(16px,env(safe-area-inset-left,0px));background:#1d2633;border:2px solid #9aa3ad;border-radius:14px;padding:12px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#liftpanel b{color:#cbd5e1;font-size:12px;text-align:center}
+#liftpanel button{width:200px;text-align:right;background:#0c1422;color:#fff;border:1px solid #475569;border-radius:10px;padding:8px 12px;font:600 13px inherit;cursor:pointer}
+#liftpanel button.cur{border-color:#ffbe28;color:#ffbe28}
+#liftpanel button span{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#334155;margin-left:8px;font-weight:900}
+@media (prefers-reduced-motion:reduce){#elev .d,#elev .ind{transition:none}}
+</style><script>(function(){var F=%F%,U=%U%,N=%N%;
+function lift(){var o=document.getElementById('elev');if(!o){o=document.createElement('div');o.id='elev';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';document.body.appendChild(o)}return o}
+function go(t){if(t==F)return;var o=lift();o.querySelector('.ind').textContent=(t>F?'▲ ':'▼ ')+t;void o.offsetWidth;o.classList.add('shut');try{sessionStorage.setItem('liftArrive','1')}catch(e){}setTimeout(function(){location.href=U[t]},750)}
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('floorname');if(n)n.textContent=N[F];
+var arr=false;try{arr=sessionStorage.getItem('liftArrive')==='1';sessionStorage.removeItem('liftArrive')}catch(e){}
+if(arr){var o=document.createElement('div');o.id='elev';o.className='shut';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';o.querySelector('.ind').textContent='● '+F;document.body.appendChild(o);setTimeout(function(){o.classList.remove('shut')},400);setTimeout(function(){o.remove()},1300)}
+var l=document.getElementById('floorlink');if(!l)return;var b=document.createElement('button');b.type='button';b.className='liftbtn';b.textContent='🛗 المصعد · الدور '+F;b.setAttribute('aria-expanded','false');l.replaceWith(b);
+var p=null;b.addEventListener('click',function(){if(p){p.remove();p=null;b.setAttribute('aria-expanded','false');return}
+p=document.createElement('div');p.id='liftpanel';p.setAttribute('role','menu');p.innerHTML='<b>🛗 اختر الدور</b>';
+Object.keys(U).sort(function(a,c){return c-a}).forEach(function(k){var x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');if(k==F)x.className='cur';x.innerHTML='<span>'+k+'</span>'+N[k];x.onclick=function(){go(+k)};p.appendChild(x)});
+document.body.appendChild(p);b.setAttribute('aria-expanded','true')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p){p.remove();p=null}})})})()</script>"""
+    return js.replace("%F%", str(f)).replace("%U%", json.dumps(urls)).replace("%N%", json.dumps(names, ensure_ascii=False))
 page("office.html", "مكتب سالفة ستوديو · Salfa Studio", OD, nav(1, False) + open("office3d.src.html").read().replace("/*DATA*/", office), nav="office.html")
 page("office-2d.html", "مكتب سالفة ستوديو (مسطّح) · Salfa Studio", OD, nav(1, True) + open("office.src.html").read().replace("/*DATA*/", office), nav="office.html")
 FD = {2: "الدور الثاني بسالفة ستوديو: استوديو الرسومات وتحريك الشخصيات والصوتيات حق قناة «شنو السالفة؟».",
-      3: "الدور الثالث بسالفة ستوديو: استوديو الأفلام والمسلسلات المتحركة (أفلام 3D، أنمي، كرتون) — أعمال أصلية."}
-for f in (2, 3):
+      3: "الدور الثالث بسالفة ستوديو: استوديو الأفلام والمسلسلات المتحركة (أفلام 3D، أنمي، كرتون) — أعمال أصلية.",
+      4: "الدور الرابع بسالفة ستوديو: السجل التجاري والقانوني، المالية والمحاسبة، علاقات العملاء، والتقنية."}
+for f in (2, 3, 4):
     page(FLOORS[f][0], FLOORS[f][2] + " · Salfa Studio", FD[f], nav(f, False) + open("office3d.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
     page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · Salfa Studio", FD[f], nav(f, True) + open("office.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
 page("dashboard.html", "لوحة التحكم · Salfa Studio", "أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات.",
