@@ -10,6 +10,11 @@ dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensur
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."
 page("office.html", "مكتب سالفة ستوديو · Salfa Studio", OD, open("office3d.src.html").read().replace("/*DATA*/", office), nav="office.html")
 page("office-2d.html", "مكتب سالفة ستوديو (مسطّح) · Salfa Studio", OD, open("office.src.html").read().replace("/*DATA*/", office), nav="office.html")
+F2 = "window.FLOOR=2;"
+F2JS = "<script>document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('floorname');if(n)n.textContent='الدور الثاني · استوديو الأنميشن والصوت';var l=document.getElementById('floorlink');if(l){l.textContent='⬇️ الدور الأول';l.href=l.href.indexOf('2d')>0?'office-2d.html':'office.html'}})</script>"
+SD = "الدور الثاني بسالفة ستوديو: استوديو الرسومات (أنمي، كرتون، أفلام 3D) وقسم الصوتيات حق قناة «شنو السالفة؟»."
+page("studio-floor.html", "استوديو الأنميشن والصوت · Salfa Studio", SD, F2JS + open("office3d.src.html").read().replace("/*DATA*/", F2 + office), nav="office.html")
+page("studio-2d.html", "استوديو الأنميشن والصوت (مسطّح) · Salfa Studio", SD, F2JS + open("office.src.html").read().replace("/*DATA*/", F2 + office), nav="office.html")
 page("dashboard.html", "لوحة التحكم · Salfa Studio", "أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات.",
      open("dashboard.src.html").read().replace("/*DATA*/", dash), nav="dashboard.html")
 page("about.html", "من نحن · شنو السالفة؟", "«شنو السالفة؟» قناة بحرينية تشرح القصص الكبيرة باللهجة البحرينية بمصدرين لكل رقم. شلون نشتغل، قواعدنا، وشلون نصحّح الغلط.",

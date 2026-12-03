@@ -48,8 +48,8 @@
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو">
  <div class="stage">
-  <div class="stage-top"><h2>مكتب سالفة ستوديو<small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><button id="names2" type="button" aria-pressed="false" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
+  <div class="stage-top"><h2><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
+   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><a id="floorlink" href="studio-2d.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2"><button id="names2" type="button" aria-pressed="false" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
   <svg id="iso" viewBox="20 40 1360 900" role="group" aria-label="مخطط المكتب وفريق الوكلاء"></svg>
   <div id="roster" class="roster"></div>
   <div class="hint">اضغط على أي موظف تشوف شغله</div>
@@ -63,6 +63,7 @@
 </div>
 <script>
 /*DATA*/
+(function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
 const ST={working:["يشتغل الحين","#4cc38a"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"]};
 const KC={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981"};
@@ -106,7 +107,7 @@ function room(D){
  el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,N),iso(0,N)]),fill:"#d9c09a"});
  for(let i=0;i<=N*2;i++){const t=i/2;el("line",{x1:iso(t,0)[0],y1:iso(t,0)[1],x2:iso(t,N)[0],y2:iso(t,N)[1],stroke:"#b39370","stroke-width":0.8,opacity:.5});}
  // zone rugs with border
- const Z={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};
+ const Z={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};D.zones.forEach(z=>{if(z.r)Z[z.id]=z.r});
  D.zones.forEach(z=>{const r=Z[z.id];if(!r)return;el("polygon",{points:P([iso(r[0],r[1]),iso(r[2],r[1]),iso(r[2],r[3]),iso(r[0],r[3])]),fill:mix(z.color,.7),opacity:.5,stroke:z.color,"stroke-width":2.5,"stroke-linejoin":"round"});
   const c=iso(r[2]-0.15,(r[1]+r[3])/2);});
  // meeting table (center front) + plants
@@ -189,6 +190,6 @@ function render(D){
 (function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;sv.classList.add("notags");b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true")})})();
 function tick(){try{document.getElementById("clock").textContent="البحرين · "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){}}
 render(window.OFFICE);tick();setInterval(tick,30000);
-fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=d;render(d)}}).catch(()=>{});
+fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);render(window.OFFICE)}}).catch(()=>{});
 })();
 </script>

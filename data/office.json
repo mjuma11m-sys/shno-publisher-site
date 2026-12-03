@@ -18,7 +18,7 @@
   },
   {
    "id": "visual",
-   "name": "🎨 استوديو الرسومات",
+   "name": "الجودة والمراجعة",
    "color": "#10b981"
   },
   {
@@ -28,8 +28,32 @@
   },
   {
    "id": "community",
-   "name": "المجتمع والشراكات والصوت",
+   "name": "المجتمع والشراكات",
    "color": "#06b6d4"
+  },
+  {
+   "id": "art",
+   "name": "🎨 استوديو الرسومات (أنمي · كرتون · أفلام)",
+   "color": "#ec4899",
+   "floor": 2,
+   "r": [
+    0.3,
+    0.6,
+    9.7,
+    4.6
+   ]
+  },
+  {
+   "id": "audio",
+   "name": "🎧 قسم الصوتيات",
+   "color": "#14b8a6",
+   "floor": 2,
+   "r": [
+    0.3,
+    5.4,
+    6.5,
+    9.4
+   ]
   }
  ],
  "agents": [
@@ -339,8 +363,8 @@
    "en": "Motion director",
    "status": "idle",
    "task": "طلبات «🎬 موشن» من الاستوديو",
-   "zone": "publish",
-   "x": 7.95,
+   "zone": "art",
+   "x": 4.75,
    "y": 2.0,
    "contract": {
     "kpi": "وقت تسليم طلب الموشن",
@@ -353,18 +377,19 @@
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 2
-   }
+   },
+   "floor": 2,
+   "last": "2026-12-03"
   },
   {
    "id": "designer",
    "name": "المصمم",
    "en": "Designer",
-   "zone": "visual",
-   "x": 0.15,
-   "y": 5.5,
+   "zone": "art",
+   "x": 1.55,
+   "y": 2.0,
    "status": "working",
    "task": "أغلفة الحلقات بالصور الحقيقية",
-   "head": true,
    "contract": {
     "kpi": "CTR الكفر",
     "from": "package.md",
@@ -377,15 +402,16 @@
     "points": 18,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 0
-   }
+   },
+   "floor": 2
   },
   {
    "id": "illustrator",
    "name": "الرسام",
    "en": "Illustrator",
-   "zone": "visual",
-   "x": 1.55,
-   "y": 5.5,
+   "zone": "art",
+   "x": 6.55,
+   "y": 0.7,
    "status": "working",
    "task": "صور حقيقية (NASA/Commons) + رسم بالموشن المجاني · Higgsfield لـ GTA بس",
    "contract": {
@@ -400,15 +426,16 @@
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 2
    },
-   "last": "2026-12-03"
+   "last": "2026-12-03",
+   "floor": 2
   },
   {
    "id": "sound",
    "name": "مهندس الصوت",
    "en": "Sound",
-   "zone": "community",
-   "x": 7.95,
-   "y": 8.1,
+   "zone": "audio",
+   "x": 0.15,
+   "y": 5.5,
    "status": "idle",
    "task": "موسيقى ومؤثرات لكل فصل",
    "contract": {
@@ -422,15 +449,18 @@
     "points": 0,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "floor": 2,
+   "head": true,
+   "last": null
   },
   {
-   "zone": "visual",
+   "zone": "art",
    "id": "hyperframes",
    "name": "مخرج الإنفوجرافيك",
    "en": "HyperFrames",
-   "x": 1.55,
-   "y": 6.8,
+   "x": 3.35,
+   "y": 2.0,
    "status": "working",
    "task": "قالب «رقم اليوم» بـ HyperFrames (مجاني)",
    "contract": {
@@ -445,7 +475,8 @@
     "points": 9,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 3
-   }
+   },
+   "floor": 2
   },
   {
    "id": "analyst",
@@ -664,7 +695,7 @@
    "status": "working",
    "task": "يشوف كل فيديو قبل الطابور",
    "x": 0.15,
-   "y": 8.1,
+   "y": 6.8,
    "contract": {
     "kpi": "صفر غلط مرئي يوصل للنشر",
     "from": "mp4 بعد qa.py",
@@ -821,13 +852,13 @@
    "id": "art-director",
    "name": "مدير الفن",
    "en": "Art Director",
-   "zone": "visual",
+   "zone": "art",
    "x": 0.15,
-   "y": 6.8,
+   "y": 0.7,
    "status": "working",
    "task": "دليل الأسلوب + بوابة «أعلى صورة»",
    "head": true,
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -839,18 +870,19 @@
     "from": "موجز المنتج المنفذ + script.json",
     "to": "art-brief.md + صور عدّت check_art.py ← المونتير، والنهائي ← المقيّم الصريح",
     "done": "check_art.py PASS، نفس الوجه بكل اللقطات، ولا لقطة ثابتة أطول من 6 ث بالحلقة"
-   }
+   },
+   "floor": 2
   },
   {
    "id": "characters",
    "name": "مصمم الشخصيات",
    "en": "Character Designer",
-   "zone": "visual",
-   "x": 1.55,
-   "y": 8.1,
+   "zone": "art",
+   "x": 3.35,
+   "y": 0.7,
    "status": "working",
    "task": "ورقة جاسم وسارة",
-   "last": null,
+   "last": "2026-12-03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -862,10 +894,229 @@
     "from": "مدير الفن (art-brief.md)",
     "to": "shno-art/characters/<name>/ (sheet.jpg + bible.md + refs.json) ← الرسام ومخرج البودكاست",
     "done": "الورقة فيها 3 زوايا + 4 تعابير، والمرجع ≥2560 ويعدّي check_art.py"
+   },
+   "floor": 2
+  },
+  {
+   "id": "storyboard",
+   "name": "رسام الستوري بورد",
+   "en": "Storyboard Artist",
+   "status": "idle",
+   "task": "لوحات لقطة لقطة",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "art",
+   "floor": 2,
+   "x": 1.55,
+   "y": 0.7,
+   "contract": {
+    "kpi": "صفر لقطة ترجع بسبب «ممل / نفس الزاوية»",
+    "from": "script.json + art-brief.md",
+    "to": "storyboard.md + storyboard.jpg ← مصمم الشخصيات ورسام الخلفيات والأنيميتر",
+    "done": "كل جملة لها لقطة، ولا لقطة >6 ث، والمدة الكلية تطابق الصوت ±2 ث"
+   }
+  },
+  {
+   "id": "backgrounds",
+   "name": "رسام الخلفيات",
+   "en": "Background Artist",
+   "status": "idle",
+   "task": "مكتبة الأماكن",
+   "last": null,
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "art",
+   "floor": 2,
+   "x": 4.75,
+   "y": 0.7,
+   "contract": {
+    "kpi": "نسبة الأماكن المعادة من المكتبة بدل توليد جديد",
+    "from": "storyboard.md",
+    "to": "shno-art/backgrounds/<place>/ ← الأنيميتر والمركّب",
+    "done": "≥2560، check_art.py PASS، مرجع حقيقي للمكان بـ notes.md"
+   }
+  },
+  {
+   "id": "animator",
+   "name": "الأنيميتر",
+   "en": "Animator",
+   "status": "idle",
+   "task": "تحريك ومزامنة شفايف",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "art",
+   "floor": 2,
+   "x": 7.95,
+   "y": 0.7,
+   "contract": {
+    "kpi": "صفر ثانية ثابتة بالحلقة المتحركة، وصفر لقطة مشوّهة توصل المونتير",
+    "from": "storyboard.md + الشخصيات + الخلفيات + الصوت النهائي",
+    "to": "<ep>/anim/*.mp4 ← المركّب والألوان",
+    "done": "كل لقطة متحركة، الشفايف تطابق الصوت، check_art.py PASS"
+   }
+  },
+  {
+   "id": "compositor",
+   "name": "المركّب والألوان",
+   "en": "Compositor & Colorist",
+   "status": "idle",
+   "task": "توحيد الإضاءة والألوان",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "art",
+   "floor": 2,
+   "x": 0.15,
+   "y": 2.0,
+   "contract": {
+    "kpi": "صفر «اللون يقفز» بين اللقطات بمراجعة المشاهد الأول",
+    "from": "الأنيميتر (anim/*.mp4)",
+    "to": "<ep>/final-shots/*.mp4 ← المونتير",
+    "done": "نفس الإضاءة بالمشهد كله، compare.jpg موجود، check_art.py PASS"
+   }
+  },
+  {
+   "id": "voice-director",
+   "name": "مخرج الأصوات",
+   "en": "Voice Director",
+   "status": "idle",
+   "task": "كاستنق ونطق بحريني",
+   "last": null,
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "audio",
+   "floor": 2,
+   "x": 1.55,
+   "y": 5.5,
+   "contract": {
+    "kpi": "صفر جملة بنطق غلط توصل النشر",
+    "from": "script.json + ورقة الشخصيات",
+    "to": "vo/*.wav معتمدة + takes.md ← مصمم المؤثرات ومهندس الصوت",
+    "done": "كل جملة انسمعت، النطق صح، نفس الصوت لكل شخصية"
+   }
+  },
+  {
+   "id": "foley",
+   "name": "مصمم المؤثرات",
+   "en": "Foley Artist",
+   "status": "idle",
+   "task": "جو ومؤثرات مرخّصة",
+   "last": null,
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "audio",
+   "floor": 2,
+   "x": 3.35,
+   "y": 5.5,
+   "contract": {
+    "kpi": "صفر لقطة «صامتة» (بدون جو) بالحلقة",
+    "from": "storyboard.md + الأنيميشن النهائي",
+    "to": "sfx-map.md + stems/sfx.wav ← مهندس الصوت",
+    "done": "كل لقطة لها جو، كل ملف له ترخيص بـ LICENSES.md"
+   }
+  },
+  {
+   "id": "music",
+   "name": "مشرف الموسيقى",
+   "en": "Music Supervisor",
+   "status": "idle",
+   "task": "هوية القناة الصوتية",
+   "last": null,
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "audio",
+   "floor": 2,
+   "x": 4.75,
+   "y": 5.5,
+   "contract": {
+    "kpi": "صفر مطالبة Content ID على فيديوهاتنا",
+    "from": "storyboard.md / فصول السكربت",
+    "to": "music.md + stems/music.wav ← مهندس الصوت",
+    "done": "كل مقطع له مصدر وترخيص، والهوية الصوتية موجودة بالحلقة"
+   }
+  },
+  {
+   "id": "critic",
+   "name": "ناقد المحتوى",
+   "en": "Content Critic",
+   "status": "idle",
+   "task": "درجة /10 قبل النشر",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "visual",
+   "x": 0.15,
+   "y": 5.5,
+   "contract": {
+    "kpi": "نسبة الفيديوهات اللي عدّت 8/10 من أول مرة، ومتوسط نسبة المشاهدة الكاملة للي وافقت عليها مقابل الوسيط",
+    "from": "الكاتب (السكربت) + المشاهد الأول (الفيديو بعد qa.py)",
+    "to": "shno-critic/<id>.md (درجة + 3 تصليحات + حكم) ← المنتج المنفذ والمونتير",
+    "done": "كل نقد فيه ثانية وتصليح، والحكم مبني على PLAYBOOK، والدرجة النهائية 8+"
+   }
+  },
+  {
+   "id": "honest",
+   "name": "المقيّم الصريح",
+   "en": "Honest Reviewer",
+   "status": "idle",
+   "task": "بعين المالك قبل ما يوصله",
+   "last": "2026-12-03",
+   "rank": {
+    "name": "🌱 متدرب",
+    "points": 0,
+    "perk": "شغله يمر على المشاهد الأول والناقد كامل",
+    "next": 5
+   },
+   "zone": "visual",
+   "x": 1.55,
+   "y": 5.5,
+   "contract": {
+    "kpi": "نسبة اللي وصل المالك وانقبل من أول مرة (الهدف 90%+).",
+    "from": "المونتير / مخرج البودكاست / الناقد، بعد qa.py.",
+    "to": "shno-honest/<id>.md ← المنتج المنفذ، واللي ينقبل بس يروح للمالك."
    }
   }
  ],
  "feed": [
+  {
+   "t": "2026-12-03 19:10",
+   "k": "team",
+   "text": "🎬 افتتاح الدور الثاني: استوديو الأنميشن (أنمي · كرتون · أفلام) + قسم الصوتيات"
+  },
   {
    "t": "2026-12-03 18:30",
    "k": "team",

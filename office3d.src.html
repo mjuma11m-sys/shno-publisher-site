@@ -52,8 +52,8 @@
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو ثلاثي الأبعاد">
  <div class="stage3d" id="stage">
-  <div class="hud"><h2>مكتب سالفة ستوديو<small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span></div></div>
+  <div class="hud"><h2><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
+   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2"><a id="floorlink" href="studio-floor.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span></div></div>
   <div class="tags" id="tags"></div>
   <div class="toast" id="toast" aria-live="polite"></div>
   <div class="hint3">اسحب للف · كبّر بالعجلة أو بإصبعين · اضغط على أي موظف</div>
@@ -70,6 +70,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 /*DATA*/
+(function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
 const D0=window.OFFICE;
 const ST={working:["يشتغل الحين","#4cc38a"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"]};
@@ -144,7 +145,7 @@ plant(HALF-0.8,-HALF+0.8,1.3);plant(-HALF+0.8,HALF-0.6,1.0);plant(HALF-0.8,HALF-
 const ledM=new THREE.MeshStandardMaterial({color:0xffffff,emissive:new THREE.Color(night?0xfff0d8:0xfffaf0),emissiveIntensity:night?1.4:0.8});
 // zones -> carpet tiles (muted) + low glass partitions
 const W=(g)=>g*1.8-9;
-const ZR={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};
+const ZR={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};D0.zones.forEach(z=>{if(z.r)ZR[z.id]=z.r});
 const cpt=tex(256,256,(x,w,h)=>{x.fillStyle="#808080";x.fillRect(0,0,w,h);for(let i=0;i<5000;i++){const v=110+Math.random()*60;x.fillStyle=`rgba(${v},${v},${v},.35)`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}x.strokeStyle="rgba(0,0,0,.12)";x.strokeRect(0,0,w,h)},[6,5]);
 const glass=new THREE.MeshStandardMaterial({color:0xdfeef5,transparent:true,opacity:0.14,roughness:0.05,metalness:0.1,depthWrite:false}),frameM=M(0xbfc4ca,{metalness:.7,roughness:.3});
 D0.zones.forEach(z=>{const r=ZR[z.id];if(!r)return;const w=(r[2]-r[0])*1.8,d=(r[3]-r[1])*1.8,cx=W((r[0]+r[2])/2),cz=W((r[1]+r[3])/2);
@@ -407,6 +408,6 @@ function frame(){const t=clk.getElapsedTime();
  renderer.render(scene,cam);if(!document.hidden)requestAnimationFrame(frame);else paused=true}
 let paused=false;document.addEventListener("visibilitychange",()=>{if(!document.hidden&&paused){paused=false;requestAnimationFrame(frame)}});
 frame();
-fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=d;panels(d)}}).catch(()=>{});
+fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
 })();
 </script>
