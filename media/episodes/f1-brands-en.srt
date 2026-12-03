@@ -1,13 +1,13 @@
 1
-00:00:00,331 --> 00:00:01,474
+00:00:00,331 --> 00:00:01,454
 Starting in 2027,
 
 2
-00:00:01,474 --> 00:00:04,029
+00:00:01,474 --> 00:00:04,009
 there will be a Formula 1 team called:
 
 3
-00:00:04,029 --> 00:00:05,373
+00:00:04,029 --> 00:00:05,353
 Gucci Racing Alpine.
 
 4
@@ -15,31 +15,31 @@ Gucci Racing Alpine.
 An Italian fashion house putting its name on a racing team.
 
 5
-00:00:10,320 --> 00:00:11,700
+00:00:10,320 --> 00:00:11,680
 And Gucci isn't alone.
 
 6
-00:00:11,700 --> 00:00:12,577
+00:00:11,700 --> 00:00:12,557
 Louis Vuitton,
 
 7
-00:00:12,577 --> 00:00:12,953
+00:00:12,577 --> 00:00:12,933
 Rolex,
 
 8
-00:00:12,953 --> 00:00:13,392
+00:00:12,953 --> 00:00:13,372
 Oracle,
 
 9
-00:00:13,392 --> 00:00:14,082
+00:00:13,392 --> 00:00:14,062
 Mastercard,
 
 10
-00:00:14,082 --> 00:00:14,646
+00:00:14,082 --> 00:00:14,626
 Aramco...
 
 11
-00:00:14,646 --> 00:00:20,852
+00:00:14,646 --> 00:00:20,832
 dozens of companies pay billions for a small spot on a car going three hundred kilometers per hour.
 
 12
@@ -47,15 +47,15 @@ dozens of companies pay billions for a small spot on a car going three hundred k
 Today we're looking at all these companies and finding out why each one entered.
 
 13
-00:00:31,939 --> 00:00:34,307
+00:00:31,939 --> 00:00:34,287
 Let's start with the main reason:
 
 14
-00:00:34,307 --> 00:00:35,240
+00:00:34,307 --> 00:00:35,220
 the audience.
 
 15
-00:00:35,240 --> 00:00:42,703
+00:00:35,240 --> 00:00:42,683
 Nielsen studies say that Formula 1 fans reached about eight hundred and twenty-six million fans in 2024,
 
 16
@@ -63,15 +63,15 @@ Nielsen studies say that Formula 1 fans reached about eight hundred and twenty-s
 a twelve percent increase from the previous year.
 
 17
-00:00:47,121 --> 00:00:49,683
+00:00:47,121 --> 00:00:49,663
 And every race is shown in a different continent,
 
 18
-00:00:49,683 --> 00:00:52,924
+00:00:49,683 --> 00:00:52,904
 meaning the logo on the car travels the world every two weeks.
 
 19
-00:00:52,924 --> 00:00:54,074
+00:00:52,924 --> 00:00:54,054
 But to understand now,
 
 20
@@ -79,31 +79,31 @@ But to understand now,
 we need to go back a little bit.
 
 21
-00:00:58,916 --> 00:00:59,900
+00:00:58,916 --> 00:00:59,880
 In the sixties,
 
 22
-00:00:59,900 --> 00:01:02,721
+00:00:59,900 --> 00:01:02,701
 cars were painted in their country's color:
 
 23
-00:01:02,721 --> 00:01:03,902
+00:01:02,721 --> 00:01:03,882
 green for Britain,
 
 24
-00:01:03,902 --> 00:01:05,082
+00:01:03,902 --> 00:01:05,062
 and red for Italy.
 
 25
-00:01:05,082 --> 00:01:05,804
+00:01:05,082 --> 00:01:05,784
 Until 1968,
 
 26
-00:01:05,804 --> 00:01:09,346
+00:01:05,804 --> 00:01:09,326
 when Team Lotus painted its car in a sponsor's colors,
 
 27
-00:01:09,346 --> 00:01:13,610
+00:01:09,346 --> 00:01:13,590
 becoming the first full-time team sponsored by a tobacco company.
 
 28
@@ -111,35 +111,35 @@ becoming the first full-time team sponsored by a tobacco company.
 And the same year it won the championship.
 
 29
-00:01:17,329 --> 00:01:18,005
+00:01:17,329 --> 00:01:17,985
 Ever since,
 
 30
-00:01:18,005 --> 00:01:22,251
+00:01:18,005 --> 00:01:22,231
 tobacco companies became the biggest funder of the sport for decades.
 
 31
-00:01:22,251 --> 00:01:25,634
+00:01:22,251 --> 00:01:25,614
 Until governments started banning their advertisements,
 
 32
-00:01:25,634 --> 00:01:28,834
+00:01:25,634 --> 00:01:28,814
 and by around 2005 most cigarette logos disappeared.
 
 33
-00:01:28,834 --> 00:01:30,310
+00:01:28,834 --> 00:01:30,290
 And the question became:
 
 34
-00:01:30,310 --> 00:01:31,787
+00:01:30,310 --> 00:01:31,767
 who will fill the space?
 
 35
-00:01:31,787 --> 00:01:32,464
+00:01:31,787 --> 00:01:32,444
 The answer:
 
 36
-00:01:32,464 --> 00:01:33,017
+00:01:32,464 --> 00:01:32,997
 everyone.
 
 37
@@ -147,15 +147,15 @@ everyone.
 And let's start with fashion.
 
 38
-00:01:37,895 --> 00:01:43,457
+00:01:37,895 --> 00:01:43,437
 The first fashion house to strongly associate with Formula 1 was Hugo Boss.
 
 39
-00:01:43,457 --> 00:01:46,350
+00:01:43,457 --> 00:01:46,330
 Since 1981 it dressed the McLaren team,
 
 40
-00:01:46,350 --> 00:01:49,391
+00:01:46,350 --> 00:01:49,371
 and stayed with it for over thirty years,
 
 41
@@ -163,15 +163,15 @@ and stayed with it for over thirty years,
 until moving to Mercedes in 2014.
 
 42
-00:01:52,697 --> 00:01:55,290
+00:01:52,697 --> 00:01:55,270
 And Mercedes later dressed in Tommy Hilfiger,
 
 43
-00:01:55,290 --> 00:01:58,749
+00:01:55,290 --> 00:01:58,729
 and in 2025 switched to Adidas after twelve years with Puma.
 
 44
-00:01:58,749 --> 00:02:00,824
+00:01:58,749 --> 00:02:00,804
 And Puma itself stayed with Ferrari.
 
 45
@@ -179,23 +179,23 @@ And Puma itself stayed with Ferrari.
 Meaning every big team has a big clothing brand behind it.
 
 46
-00:02:05,124 --> 00:02:07,263
+00:02:05,124 --> 00:02:07,243
 But true luxury came later.
 
 47
-00:02:07,263 --> 00:02:08,531
+00:02:07,263 --> 00:02:08,511
 In October 2024,
 
 48
-00:02:08,531 --> 00:02:08,927
+00:02:08,531 --> 00:02:08,907
 LVMH,
 
 49
-00:02:08,927 --> 00:02:10,908
+00:02:08,927 --> 00:02:10,888
 which owns Louis Vuitton,
 
 50
-00:02:10,908 --> 00:02:14,711
+00:02:10,908 --> 00:02:14,691
 announced a ten-year partnership with Formula 1.
 
 51
@@ -203,23 +203,23 @@ announced a ten-year partnership with Formula 1.
 Reports estimate it at around one billion dollars.
 
 52
-00:02:19,549 --> 00:02:21,007
+00:02:19,549 --> 00:02:20,987
 From this partnership,
 
 53
-00:02:21,007 --> 00:02:24,916
+00:02:21,007 --> 00:02:24,896
 Louis Vuitton designed a special case for each race trophy.
 
 54
-00:02:24,916 --> 00:02:29,023
+00:02:24,916 --> 00:02:29,003
 And TAG Heuer became the official timekeeper instead of Rolex,
 
 55
-00:02:29,023 --> 00:02:31,342
+00:02:29,023 --> 00:02:31,322
 which had held the role since 2013.
 
 56
-00:02:31,342 --> 00:02:35,317
+00:02:31,342 --> 00:02:35,297
 Even the champagne on the podium returned to Moët & Chandon,
 
 57
@@ -227,11 +227,11 @@ Even the champagne on the podium returned to Moët & Chandon,
 after being Ferrari Trento since 2021.
 
 58
-00:02:38,722 --> 00:02:40,741
+00:02:38,722 --> 00:02:40,721
 Watches have a story of their own.
 
 59
-00:02:40,741 --> 00:02:43,236
+00:02:40,741 --> 00:02:43,216
 Ferrari signed with Richard Mille in 2021,
 
 60
@@ -239,19 +239,19 @@ Ferrari signed with Richard Mille in 2021,
 and released a watch named after Ferrari priced at around one and a half million dollars.
 
 61
-00:02:49,442 --> 00:02:50,413
+00:02:49,442 --> 00:02:50,393
 Then came Gucci.
 
 62
-00:02:50,413 --> 00:02:51,142
+00:02:50,413 --> 00:02:51,122
 In May 2026,
 
 63
-00:02:51,142 --> 00:02:56,179
+00:02:51,142 --> 00:02:56,159
 the Alpine team announced that Gucci will become the main sponsor starting in 2027,
 
 64
-00:02:56,179 --> 00:03:01,095
+00:02:56,179 --> 00:03:01,075
 with reports estimating the deal at around one hundred and fifty million dollars.
 
 65
@@ -259,15 +259,15 @@ with reports estimating the deal at around one hundred and fifty million dollars
 This is the first time a luxury fashion house becomes the main sponsor of a team.
 
 66
-00:03:07,031 --> 00:03:07,346
+00:03:07,031 --> 00:03:07,331
 Well,
 
 67
-00:03:07,346 --> 00:03:08,857
+00:03:07,346 --> 00:03:08,837
 fashion wants the image.
 
 68
-00:03:08,857 --> 00:03:12,382
+00:03:08,857 --> 00:03:12,362
 But other companies want something completely different:
 
 69
@@ -275,19 +275,19 @@ But other companies want something completely different:
 data.
 
 70
-00:03:15,900 --> 00:03:17,651
+00:03:15,900 --> 00:03:17,631
 Formula 1 is all about numbers.
 
 71
-00:03:17,651 --> 00:03:19,402
+00:03:17,651 --> 00:03:19,382
 Hundreds of sensors on the car,
 
 72
-00:03:19,402 --> 00:03:21,153
+00:03:19,402 --> 00:03:21,133
 and data analyzed every second.
 
 73
-00:03:21,153 --> 00:03:24,429
+00:03:21,153 --> 00:03:24,409
 So it's the ideal place for a tech company wanting to say:
 
 74
@@ -295,19 +295,19 @@ So it's the ideal place for a tech company wanting to say:
 we are the fastest.
 
 75
-00:03:26,508 --> 00:03:27,029
+00:03:26,508 --> 00:03:27,009
 In 2022,
 
 76
-00:03:27,029 --> 00:03:29,894
+00:03:27,029 --> 00:03:29,874
 Oracle became the main sponsor for Red Bull,
 
 77
-00:03:29,894 --> 00:03:35,559
+00:03:29,894 --> 00:03:35,539
 with reports estimating the deal at around five hundred million dollars for five years.
 
 78
-00:03:35,559 --> 00:03:37,838
+00:03:35,559 --> 00:03:37,818
 And Ferrari signed with HP in 2024,
 
 79
@@ -315,23 +315,23 @@ And Ferrari signed with HP in 2024,
 for about one hundred million dollars a year according to reports.
 
 80
-00:03:43,063 --> 00:03:43,712
+00:03:43,063 --> 00:03:43,692
 And Amazon,
 
 81
-00:03:43,712 --> 00:03:45,304
+00:03:43,712 --> 00:03:45,284
 through its cloud services,
 
 82
-00:03:45,304 --> 00:03:49,433
+00:03:45,304 --> 00:03:49,413
 became the official cloud computing provider for Formula 1 since 2018.
 
 83
-00:03:49,433 --> 00:03:51,674
+00:03:49,433 --> 00:03:51,654
 The graphics you see on the broadcast,
 
 84
-00:03:51,674 --> 00:03:55,507
+00:03:51,674 --> 00:03:55,487
 which predict for example when a driver will catch the one ahead,
 
 85
@@ -339,11 +339,11 @@ which predict for example when a driver will catch the one ahead,
 are powered by Amazon data.
 
 86
-00:03:58,004 --> 00:03:58,648
+00:03:58,004 --> 00:03:58,628
 After tech,
 
 87
-00:03:58,648 --> 00:04:00,463
+00:03:58,648 --> 00:04:00,443
 it's time for the money itself:
 
 88
@@ -351,11 +351,11 @@ it's time for the money itself:
 banks and payment companies.
 
 89
-00:04:05,265 --> 00:04:06,396
+00:04:05,265 --> 00:04:06,376
 Starting in 2026,
 
 90
-00:04:06,396 --> 00:04:10,186
+00:04:06,396 --> 00:04:10,166
 the McLaren team was officially named McLaren Mastercard.
 
 91
@@ -363,15 +363,15 @@ the McLaren team was officially named McLaren Mastercard.
 Reports estimate the deal between ninety and one hundred million dollars a year.
 
 92
-00:04:16,335 --> 00:04:17,771
+00:04:16,335 --> 00:04:17,751
 And Audi's new team,
 
 93
-00:04:17,771 --> 00:04:21,363
+00:04:17,771 --> 00:04:21,343
 its main sponsor is a digital bank called Revolut.
 
 94
-00:04:21,363 --> 00:04:25,386
+00:04:21,363 --> 00:04:25,366
 Red Bull's sister team bears the name Visa and Cash App.
 
 95
@@ -379,19 +379,19 @@ Red Bull's sister team bears the name Visa and Cash App.
 That's three payment companies across three teams.
 
 96
-00:04:29,926 --> 00:04:30,465
+00:04:29,926 --> 00:04:30,445
 Why banks?
 
 97
-00:04:30,465 --> 00:04:33,374
+00:04:30,465 --> 00:04:33,354
 Because the Formula 1 audience is a spending audience,
 
 98
-00:04:33,374 --> 00:04:33,967
+00:04:33,374 --> 00:04:33,947
 loves tech,
 
 99
-00:04:33,967 --> 00:04:35,798
+00:04:33,967 --> 00:04:35,778
 and mostly pays with their phones.
 
 100
@@ -399,19 +399,19 @@ and mostly pays with their phones.
 So digital banks find their exact customers right here.
 
 101
-00:04:39,756 --> 00:04:41,219
+00:04:39,756 --> 00:04:41,199
 But before fashion,
 
 102
-00:04:41,219 --> 00:04:41,604
+00:04:41,219 --> 00:04:41,584
 tech,
 
 103
-00:04:41,604 --> 00:04:42,527
+00:04:41,604 --> 00:04:42,507
 and banks...
 
 104
-00:04:42,527 --> 00:04:45,067
+00:04:42,527 --> 00:04:45,047
 there was always a steady funder:
 
 105
@@ -419,7 +419,7 @@ there was always a steady funder:
 oil.
 
 106
-00:04:48,526 --> 00:04:51,300
+00:04:48,526 --> 00:04:51,280
 Malaysia's Petronas with Mercedes since 2010,
 
 107
@@ -427,11 +427,11 @@ Malaysia's Petronas with Mercedes since 2010,
 as a main sponsor supplying the team with fuel and lubricants.
 
 108
-00:04:56,075 --> 00:05:01,734
+00:04:56,075 --> 00:05:01,714
 Saudi Arabia's Aramco in March 2020 became a global partner of Formula 1 itself for ten years,
 
 109
-00:05:01,734 --> 00:05:04,744
+00:05:01,734 --> 00:05:04,724
 and later became the main sponsor of Aston Martin,
 
 110
@@ -439,23 +439,23 @@ and later became the main sponsor of Aston Martin,
 with the team officially named Aston Martin Aramco from 2024.
 
 111
-00:05:09,397 --> 00:05:10,682
+00:05:09,397 --> 00:05:10,662
 Along with Aramco,
 
 112
-00:05:10,682 --> 00:05:13,825
+00:05:10,682 --> 00:05:13,805
 other global partners like DHL for shipping,
 
 113
-00:05:13,825 --> 00:05:14,468
+00:05:13,825 --> 00:05:14,448
 Emirates,
 
 114
-00:05:14,468 --> 00:05:15,396
+00:05:14,468 --> 00:05:15,376
 and Heineken.
 
 115
-00:05:15,396 --> 00:05:19,181
+00:05:15,396 --> 00:05:19,161
 Italian Pirelli is the sole tire supplier since 2011,
 
 116
@@ -463,15 +463,15 @@ Italian Pirelli is the sole tire supplier since 2011,
 and its contract was extended until 2028.
 
 117
-00:05:23,021 --> 00:05:23,691
+00:05:23,021 --> 00:05:23,671
 So you see?
 
 118
-00:05:23,691 --> 00:05:27,162
+00:05:23,691 --> 00:05:27,142
 Almost every sector in the world is present on the track.
 
 119
-00:05:27,162 --> 00:05:29,112
+00:05:27,162 --> 00:05:29,092
 But the most important question:
 
 120
@@ -479,19 +479,19 @@ But the most important question:
 why did racing get this intense right now?
 
 121
-00:05:34,844 --> 00:05:35,565
+00:05:34,844 --> 00:05:35,545
 Reason one:
 
 122
-00:05:35,565 --> 00:05:36,941
+00:05:35,565 --> 00:05:36,921
 the audience changed.
 
 123
-00:05:36,941 --> 00:05:41,857
+00:05:36,941 --> 00:05:41,837
 Nielsen studies show that women became about forty-one percent of the fans,
 
 124
-00:05:41,857 --> 00:05:47,297
+00:05:41,857 --> 00:05:47,277
 and the fastest-growing demographic is girls from sixteen to twenty-four years old.
 
 125
@@ -499,31 +499,31 @@ and the fastest-growing demographic is girls from sixteen to twenty-four years o
 This is the exact audience fashion houses want.
 
 126
-00:05:51,361 --> 00:05:52,119
+00:05:51,361 --> 00:05:52,099
 Reason two:
 
 127
-00:05:52,119 --> 00:05:52,944
+00:05:52,119 --> 00:05:52,924
 exclusivity.
 
 128
-00:05:52,944 --> 00:05:55,216
+00:05:52,944 --> 00:05:55,196
 Only twenty drivers in the world,
 
 129
-00:05:55,216 --> 00:05:56,455
+00:05:55,216 --> 00:05:56,435
 expensive tickets,
 
 130
-00:05:56,455 --> 00:05:58,588
+00:05:56,455 --> 00:05:58,568
 and areas only a few can enter.
 
 131
-00:05:58,588 --> 00:06:00,860
+00:05:58,588 --> 00:06:00,840
 This is the same logic of luxury:
 
 132
-00:06:00,860 --> 00:06:02,787
+00:06:00,860 --> 00:06:02,767
 what not everyone can reach,
 
 133
@@ -531,43 +531,43 @@ what not everyone can reach,
 everyone wants.
 
 134
-00:06:04,779 --> 00:06:05,684
+00:06:04,779 --> 00:06:05,664
 Reason three:
 
 135
-00:06:05,684 --> 00:06:06,310
+00:06:05,684 --> 00:06:06,290
 location.
 
 136
-00:06:06,310 --> 00:06:08,260
+00:06:06,310 --> 00:06:08,240
 Formula 1 travels the world,
 
 137
-00:06:08,260 --> 00:06:10,835
+00:06:08,260 --> 00:06:10,815
 from Monaco to Miami and Las Vegas...
 
 138
-00:06:10,835 --> 00:06:11,671
+00:06:10,835 --> 00:06:11,651
 to the Gulf:
 
 139
-00:06:11,671 --> 00:06:12,228
+00:06:11,671 --> 00:06:12,208
 Bahrain,
 
 140
-00:06:12,228 --> 00:06:13,133
+00:06:12,228 --> 00:06:13,113
 Saudi Arabia,
 
 141
-00:06:13,133 --> 00:06:13,550
+00:06:13,133 --> 00:06:13,530
 Qatar,
 
 142
-00:06:13,550 --> 00:06:14,525
+00:06:13,550 --> 00:06:14,505
 and Abu Dhabi.
 
 143
-00:06:14,525 --> 00:06:18,563
+00:06:14,525 --> 00:06:18,543
 Middle Eastern fans are also growing according to Nielsen.
 
 144
@@ -579,7 +579,7 @@ Meaning the brand reaches its richest markets at the same time.
 And here we reach a point concerning us in Bahrain.
 
 146
-00:06:29,390 --> 00:06:29,864
+00:06:29,390 --> 00:06:29,844
 In 2004,
 
 147
@@ -587,19 +587,19 @@ In 2004,
 the Bahrain International Circuit hosted the first Formula 1 race in the Middle East.
 
 148
-00:06:35,819 --> 00:06:37,351
+00:06:35,819 --> 00:06:37,331
 And not just a circuit.
 
 149
-00:06:37,351 --> 00:06:38,484
+00:06:37,351 --> 00:06:38,464
 The McLaren team,
 
 150
-00:06:38,484 --> 00:06:40,617
+00:06:38,484 --> 00:06:40,597
 which became McLaren Mastercard,
 
 151
-00:06:40,617 --> 00:06:45,281
+00:06:40,617 --> 00:06:45,261
 had Bahrain's Mumtalakat holding fund enter as an investor since 2007,
 
 152
@@ -607,11 +607,11 @@ had Bahrain's Mumtalakat holding fund enter as an investor since 2007,
 and by March 2024 it came to own the entire McLaren Group.
 
 153
-00:06:50,031 --> 00:06:50,560
+00:06:50,031 --> 00:06:50,540
 In 2025,
 
 154
-00:06:50,560 --> 00:06:54,983
+00:06:50,560 --> 00:06:54,963
 a deal on the racing team valued it at around five billion dollars,
 
 155
@@ -619,7 +619,7 @@ a deal on the racing team valued it at around five billion dollars,
 and Mumtalakat remained the majority owner.
 
 156
-00:06:58,791 --> 00:07:01,906
+00:06:58,791 --> 00:07:01,886
 Meaning Mastercard pays for its name to be on the car...
 
 157
@@ -627,39 +627,39 @@ Meaning Mastercard pays for its name to be on the car...
 and the team itself is mostly owned by a Bahraini fund.
 
 158
-00:07:25,616 --> 00:07:26,477
+00:07:25,616 --> 00:07:26,457
 So in summary:
 
 159
-00:07:26,477 --> 00:07:28,750
+00:07:26,477 --> 00:07:28,730
 from a cigarette pack on a Lotus car,
 
 160
-00:07:28,750 --> 00:07:30,163
+00:07:28,750 --> 00:07:30,143
 to a Louis Vuitton bag,
 
 161
-00:07:30,163 --> 00:07:30,716
+00:07:30,163 --> 00:07:30,696
 to banks,
 
 162
-00:07:30,716 --> 00:07:31,024
+00:07:30,716 --> 00:07:31,016
 tech,
 
 163
-00:07:31,024 --> 00:07:32,130
+00:07:31,024 --> 00:07:32,110
 and oil companies,
 
 164
-00:07:32,130 --> 00:07:34,465
+00:07:32,130 --> 00:07:34,445
 to an entire team named after Gucci...
 
 165
-00:07:34,465 --> 00:07:37,230
+00:07:34,465 --> 00:07:37,210
 every company entered for a different reason,
 
 166
-00:07:37,230 --> 00:07:39,258
+00:07:37,230 --> 00:07:39,238
 but they all want the same thing:
 
 167
@@ -667,23 +667,23 @@ but they all want the same thing:
 to be part of the image.
 
 168
-00:07:41,652 --> 00:07:44,153
+00:07:41,652 --> 00:07:44,133
 And the car has stayed the same for sixty years:
 
 169
-00:07:44,153 --> 00:07:46,343
+00:07:44,153 --> 00:07:46,323
 the most expensive billboard in the world.
 
 170
-00:07:46,343 --> 00:07:47,646
+00:07:46,343 --> 00:07:47,626
 And the question for you:
 
 171
-00:07:47,646 --> 00:07:48,740
+00:07:47,646 --> 00:07:48,720
 if you had a company,
 
 172
-00:07:48,740 --> 00:07:50,200
+00:07:48,740 --> 00:07:50,180
 which team would you choose?
 
 173
@@ -691,23 +691,23 @@ which team would you choose?
 Tell us in the comments.
 
 174
-00:07:52,378 --> 00:07:55,496
+00:07:52,378 --> 00:07:55,476
 In the next episode we'll go a step further:
 
 175
-00:07:55,496 --> 00:07:57,834
+00:07:55,496 --> 00:07:57,814
 who owns every team in Formula 1?
 
 176
-00:07:57,834 --> 00:07:59,393
+00:07:57,834 --> 00:07:59,373
 From Bahraini McLaren,
 
 177
-00:07:59,393 --> 00:08:00,173
+00:07:59,393 --> 00:08:00,153
 to Ferrari,
 
 178
-00:08:00,173 --> 00:08:02,369
+00:08:00,173 --> 00:08:02,349
 to the newest team on the grid.
 
 179

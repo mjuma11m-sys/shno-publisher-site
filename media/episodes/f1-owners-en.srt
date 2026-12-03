@@ -1,17 +1,17 @@
 1
-00:00:00,343 --> 00:00:02,156
+00:00:00,343 --> 00:00:02,136
 Eleven Formula 1 teams.
 
 2
-00:00:02,156 --> 00:00:05,074
+00:00:02,156 --> 00:00:05,054
 One owned by an energy drink company.
 
 3
-00:00:05,074 --> 00:00:07,518
+00:00:05,074 --> 00:00:07,498
 One by a famous Italian family.
 
 4
-00:00:07,518 --> 00:00:08,307
+00:00:07,518 --> 00:00:08,287
 And one...
 
 5
@@ -19,19 +19,19 @@ And one...
 mostly owned by Bahrain.
 
 6
-00:00:11,197 --> 00:00:12,219
+00:00:11,197 --> 00:00:12,199
 In the last episode,
 
 7
-00:00:12,219 --> 00:00:13,754
+00:00:12,219 --> 00:00:13,734
 we learned who pays the teams.
 
 8
-00:00:13,754 --> 00:00:15,135
+00:00:13,754 --> 00:00:15,115
 Today's bigger question is:
 
 9
-00:00:15,135 --> 00:00:15,851
+00:00:15,135 --> 00:00:15,831
 who owns them?
 
 10
@@ -39,19 +39,19 @@ who owns them?
 And how much are these teams worth?
 
 11
-00:00:23,815 --> 00:00:26,158
+00:00:23,815 --> 00:00:26,138
 Before we find out who the owners are,
 
 12
-00:00:26,158 --> 00:00:29,302
+00:00:26,158 --> 00:00:29,282
 let's understand what a Formula 1 team actually is.
 
 13
-00:00:29,302 --> 00:00:30,967
+00:00:29,302 --> 00:00:30,947
 A team is not just drivers.
 
 14
-00:00:30,967 --> 00:00:33,865
+00:00:30,967 --> 00:00:33,845
 Every team has to design and build its own car,
 
 15
@@ -59,19 +59,19 @@ Every team has to design and build its own car,
 which is why teams are called constructors.
 
 16
-00:00:37,450 --> 00:00:39,904
+00:00:37,450 --> 00:00:39,884
 Behind it is a factory with hundreds of employees:
 
 17
-00:00:39,904 --> 00:00:40,395
+00:00:39,904 --> 00:00:40,375
 engineers,
 
 18
-00:00:40,395 --> 00:00:40,886
+00:00:40,395 --> 00:00:40,866
 designers,
 
 19
-00:00:40,886 --> 00:00:41,574
+00:00:40,886 --> 00:00:41,554
 and mechanics.
 
 20
@@ -79,27 +79,27 @@ and mechanics.
 Some of the big teams have close to a thousand employees or more.
 
 21
-00:00:45,820 --> 00:00:48,037
+00:00:45,820 --> 00:00:48,017
 So where do teams get their money?
 
 22
-00:00:48,037 --> 00:00:49,472
+00:00:48,037 --> 00:00:49,452
 From two main sources:
 
 23
-00:00:49,472 --> 00:00:50,059
+00:00:49,472 --> 00:00:50,039
 sponsors,
 
 24
-00:00:50,059 --> 00:00:52,798
+00:00:50,059 --> 00:00:52,778
 which we talked about in the last episode,
 
 25
-00:00:52,798 --> 00:00:53,842
+00:00:52,798 --> 00:00:53,822
 and prize money.
 
 26
-00:00:53,842 --> 00:00:58,602
+00:00:53,842 --> 00:00:58,582
 Formula 1 distributes a huge part of its revenue to the teams every year,
 
 27
@@ -107,27 +107,27 @@ Formula 1 distributes a huge part of its revenue to the teams every year,
 and reports say teams split over 1.2 billion dollars for the 2024 season.
 
 28
-00:01:04,363 --> 00:01:07,970
+00:01:04,363 --> 00:01:07,950
 The distribution depends on your standing in the Constructors' Championship:
 
 29
-00:01:07,970 --> 00:01:10,628
+00:01:07,970 --> 00:01:10,608
 the first place gets about 14% of the performance share,
 
 30
 00:01:10,628 --> 00:01:14,615
-and the tenth gets about 6% means every position in the standings is worth millions.
+and the tenth gets about 6%, meaning every position in the standings is worth millions.
 
 31
-00:01:15,612 --> 00:01:18,189
+00:01:15,612 --> 00:01:18,169
 To prevent the rich from dominating,
 
 32
-00:01:18,189 --> 00:01:20,622
+00:01:18,189 --> 00:01:20,602
 a cost cap was introduced in 2021.
 
 33
-00:01:20,622 --> 00:01:24,272
+00:01:20,622 --> 00:01:24,252
 The cap for the 2026 season is 215 million dollars,
 
 34
@@ -135,27 +135,27 @@ The cap for the 2026 season is 215 million dollars,
 after adding previously uncounted expenses.
 
 35
-00:01:28,333 --> 00:01:30,324
+00:01:28,333 --> 00:01:30,304
 So a team is ultimately a company:
 
 36
-00:01:30,324 --> 00:01:30,910
+00:01:30,324 --> 00:01:30,890
 it builds,
 
 37
-00:01:30,910 --> 00:01:32,140
+00:01:30,910 --> 00:01:32,120
 spends within limits,
 
 38
-00:01:32,140 --> 00:01:34,542
+00:01:32,140 --> 00:01:34,522
 and makes money from sponsors and prizes.
 
 39
-00:01:34,542 --> 00:01:35,655
+00:01:34,542 --> 00:01:35,635
 Like any company...
 
 40
-00:01:35,655 --> 00:01:36,475
+00:01:35,655 --> 00:01:36,455
 it has owners.
 
 41
@@ -163,27 +163,27 @@ it has owners.
 So who are they?
 
 42
-00:01:40,575 --> 00:01:41,306
+00:01:40,575 --> 00:01:41,286
 Eleven teams,
 
 43
-00:01:41,306 --> 00:01:42,712
+00:01:41,306 --> 00:01:42,692
 divided into four groups:
 
 44
-00:01:42,712 --> 00:01:43,724
+00:01:42,712 --> 00:01:43,704
 car manufacturers,
 
 45
-00:01:43,724 --> 00:01:45,355
+00:01:43,724 --> 00:01:45,335
 the brand that became a team,
 
 46
-00:01:45,355 --> 00:01:45,917
+00:01:45,355 --> 00:01:45,897
 investors,
 
 47
-00:01:45,917 --> 00:01:46,648
+00:01:45,917 --> 00:01:46,628
 and the Gulf.
 
 48
@@ -191,35 +191,35 @@ and the Gulf.
 Let's start with the car manufacturers.
 
 49
-00:01:49,746 --> 00:01:50,354
+00:01:49,746 --> 00:01:50,334
 Ferrari.
 
 50
-00:01:50,354 --> 00:01:54,832
+00:01:50,354 --> 00:01:54,812
 The oldest team in Formula 1 and a publicly traded company.
 
 51
-00:01:54,832 --> 00:01:57,261
+00:01:54,832 --> 00:01:57,241
 Its largest shareholder is Exor,
 
 52
-00:01:57,261 --> 00:01:59,689
+00:01:57,261 --> 00:01:59,669
 owned by Italy's Agnelli family.
 
 53
-00:01:59,689 --> 00:02:02,725
+00:01:59,689 --> 00:02:02,705
 After selling part of its stake in 2025,
 
 54
-00:02:02,725 --> 00:02:07,811
+00:02:02,725 --> 00:02:07,791
 it holds about 20% of the shares and about 30% of the voting power.
 
 55
-00:02:07,811 --> 00:02:09,177
+00:02:07,811 --> 00:02:09,157
 The founder's son,
 
 56
-00:02:09,177 --> 00:02:10,239
+00:02:09,177 --> 00:02:10,219
 Piero Ferrari,
 
 57
@@ -227,19 +227,19 @@ Piero Ferrari,
 owns 10%.
 
 58
-00:02:11,845 --> 00:02:12,551
+00:02:11,845 --> 00:02:12,531
 Mercedes.
 
 59
-00:02:12,551 --> 00:02:14,431
+00:02:12,551 --> 00:02:14,411
 Here is a strange story:
 
 60
-00:02:14,431 --> 00:02:19,525
+00:02:14,431 --> 00:02:19,505
 the team named Mercedes is only one-third owned by Mercedes-Benz.
 
 61
-00:02:19,525 --> 00:02:24,619
+00:02:19,525 --> 00:02:24,599
 The second third belongs to the British company INEOS since 2020,
 
 62
@@ -247,19 +247,19 @@ The second third belongs to the British company INEOS since 2020,
 and team principal Toto Wolff owns about 28%.
 
 63
-00:02:29,024 --> 00:02:30,159
+00:02:29,024 --> 00:02:30,139
 In November 2025,
 
 64
-00:02:30,159 --> 00:02:31,827
+00:02:30,159 --> 00:02:31,807
 a fourth partner entered:
 
 65
-00:02:31,827 --> 00:02:32,694
+00:02:31,827 --> 00:02:32,674
 George Kurtz,
 
 66
-00:02:32,694 --> 00:02:33,762
+00:02:32,694 --> 00:02:33,742
 with a 5% stake.
 
 67
@@ -267,15 +267,15 @@ with a 5% stake.
 The deal valued the team at about 6 billion dollars.
 
 68
-00:02:38,149 --> 00:02:38,513
+00:02:38,149 --> 00:02:38,493
 Audi.
 
 69
-00:02:38,513 --> 00:02:44,927
+00:02:38,513 --> 00:02:44,907
 The German company bought the Swiss Sauber team and entered with its own team from 2026.
 
 70
-00:02:44,927 --> 00:02:49,372
+00:02:44,927 --> 00:02:49,352
 The Qatar Investment Authority bought a large minority stake,
 
 71
@@ -283,19 +283,19 @@ The Qatar Investment Authority bought a large minority stake,
 which reports estimate at around 30%.
 
 72
-00:02:52,997 --> 00:02:53,562
+00:02:52,997 --> 00:02:53,542
 Alpine.
 
 73
-00:02:53,562 --> 00:02:56,634
+00:02:53,562 --> 00:02:56,614
 The team is owned by France's Renault,
 
 74
-00:02:56,634 --> 00:03:00,190
+00:02:56,634 --> 00:03:00,170
 but it sold about 24% to American investors,
 
 75
-00:03:00,190 --> 00:03:03,585
+00:03:00,190 --> 00:03:03,565
 reportedly for around 220 million dollars.
 
 76
@@ -303,15 +303,15 @@ reportedly for around 220 million dollars.
 This is the same team that will be named Gucci Racing Alpine starting in 2027.
 
 77
-00:03:10,811 --> 00:03:11,417
+00:03:10,811 --> 00:03:11,397
 Cadillac.
 
 78
-00:03:11,417 --> 00:03:14,513
+00:03:11,417 --> 00:03:14,493
 The newest team on the grid and the 11th team.
 
 79
-00:03:14,513 --> 00:03:17,811
+00:03:14,513 --> 00:03:17,791
 The first new team to enter Formula 1 since 2016.
 
 80
@@ -319,15 +319,15 @@ The first new team to enter Formula 1 since 2016.
 It is owned by an alliance between an American investment firm called TWG and General Motors.
 
 81
-00:03:24,969 --> 00:03:26,417
+00:03:24,969 --> 00:03:26,397
 So these are car companies,
 
 82
-00:03:26,417 --> 00:03:28,454
+00:03:26,417 --> 00:03:28,434
 it's natural for them to be in racing.
 
 83
-00:03:28,454 --> 00:03:29,687
+00:03:28,454 --> 00:03:29,667
 But the second group...
 
 84
@@ -335,19 +335,19 @@ But the second group...
 has nothing to do with cars at all.
 
 85
-00:03:34,787 --> 00:03:35,372
+00:03:34,787 --> 00:03:35,352
 Red Bull.
 
 86
-00:03:35,372 --> 00:03:39,141
+00:03:35,372 --> 00:03:39,121
 An Austrian energy drink company that owns two full teams:
 
 87
-00:03:39,141 --> 00:03:40,181
+00:03:39,141 --> 00:03:40,161
 Red Bull Racing,
 
 88
-00:03:40,181 --> 00:03:43,040
+00:03:40,181 --> 00:03:43,020
 and a second team today called Racing Bulls,
 
 89
@@ -355,23 +355,23 @@ and a second team today called Racing Bulls,
 which it bought from Minardi for the 2006 season.
 
 90
-00:03:47,128 --> 00:03:53,658
+00:03:47,128 --> 00:03:53,638
 So a company that sells cans of a drink ended up with two Formula 1 teams and won multiple world championships.
 
 91
-00:03:53,658 --> 00:03:53,893
+00:03:53,658 --> 00:03:53,958
 Why?
 
 92
-00:03:53,893 --> 00:03:56,423
+00:03:53,893 --> 00:03:56,403
 Because Red Bull doesn't just sell a drink,
 
 93
-00:03:56,423 --> 00:03:57,481
+00:03:56,423 --> 00:03:57,461
 it sells an image:
 
 94
-00:03:57,481 --> 00:03:58,658
+00:03:57,481 --> 00:03:58,638
 speed and adventure.
 
 95
@@ -379,7 +379,7 @@ speed and adventure.
 And Formula 1 is the biggest advertisement for this image.
 
 96
-00:04:03,022 --> 00:04:04,013
+00:04:03,022 --> 00:04:03,993
 And the third group:
 
 97
@@ -387,15 +387,15 @@ And the third group:
 people who saw the team like any other investment.
 
 98
-00:04:09,708 --> 00:04:10,276
+00:04:09,708 --> 00:04:10,256
 Williams.
 
 99
-00:04:10,276 --> 00:04:15,262
+00:04:10,276 --> 00:04:15,242
 A historic British team that remained owned by the Williams family for decades,
 
 100
-00:04:15,262 --> 00:04:16,398
+00:04:15,262 --> 00:04:16,378
 until August 2020,
 
 101
@@ -403,23 +403,23 @@ until August 2020,
 when it was sold to an American investment firm called Dorilton Capital for about 152 million euros.
 
 102
-00:04:23,612 --> 00:04:24,539
+00:04:23,612 --> 00:04:24,519
 Aston Martin.
 
 103
-00:04:24,539 --> 00:04:25,110
+00:04:24,539 --> 00:04:25,090
 In 2018,
 
 104
-00:04:25,110 --> 00:04:31,315
+00:04:25,110 --> 00:04:31,295
 Canadian billionaire Lawrence Stroll led a consortium that bought the Force India team,
 
 105
-00:04:31,315 --> 00:04:33,098
+00:04:31,315 --> 00:04:33,078
 renaming it Racing Point,
 
 106
-00:04:33,098 --> 00:04:35,380
+00:04:33,098 --> 00:04:35,360
 and then Aston Martin from 2021.
 
 107
@@ -427,15 +427,15 @@ and then Aston Martin from 2021.
 Its main title sponsor today is Saudi Aramco.
 
 108
-00:04:39,564 --> 00:04:39,907
+00:04:39,564 --> 00:04:39,887
 Haas.
 
 109
-00:04:39,907 --> 00:04:44,636
+00:04:39,907 --> 00:04:44,616
 The American team owned by businessman Gene Haas through his company.
 
 110
-00:04:44,636 --> 00:04:45,801
+00:04:44,636 --> 00:04:45,781
 Starting in 2026,
 
 111
@@ -443,7 +443,7 @@ Starting in 2026,
 Toyota became its title sponsor following a technical partnership that began in 2024.
 
 112
-00:04:52,552 --> 00:04:53,837
+00:04:52,552 --> 00:04:53,817
 And one team remains...
 
 113
@@ -451,19 +451,19 @@ And one team remains...
 the one that concerns us.
 
 114
-00:04:58,373 --> 00:04:58,864
+00:04:58,373 --> 00:04:58,844
 McLaren.
 
 115
-00:04:58,864 --> 00:05:02,845
+00:04:58,864 --> 00:05:02,825
 The orange British team is one of the most successful in history.
 
 116
-00:05:02,845 --> 00:05:07,439
+00:05:02,845 --> 00:05:07,419
 Bahrain's Mumtalakat sovereign wealth fund invested in it starting in 2007,
 
 117
-00:05:07,439 --> 00:05:08,542
+00:05:07,439 --> 00:05:08,522
 and by March 2024,
 
 118
@@ -471,11 +471,11 @@ and by March 2024,
 it fully owned the McLaren Group.
 
 119
-00:05:11,506 --> 00:05:12,067
+00:05:11,506 --> 00:05:12,047
 In 2025,
 
 120
-00:05:12,067 --> 00:05:16,067
+00:05:12,067 --> 00:05:16,047
 a deal valued the racing team at about 5 billion dollars,
 
 121
@@ -483,23 +483,23 @@ a deal valued the racing team at about 5 billion dollars,
 with Mumtalakat remaining the majority owner alongside a minority partner.
 
 122
-00:05:22,204 --> 00:05:24,634
+00:05:22,204 --> 00:05:24,614
 Notice the Gulf in the bigger picture:
 
 123
-00:05:24,634 --> 00:05:26,871
+00:05:24,634 --> 00:05:26,851
 Bahrain owns a majority of McLaren.
 
 124
-00:05:26,871 --> 00:05:29,044
+00:05:26,871 --> 00:05:29,024
 Qatar holds a large stake in Audi.
 
 125
-00:05:29,044 --> 00:05:32,240
+00:05:29,044 --> 00:05:32,220
 Saudi Aramco is the title sponsor of Aston Martin.
 
 126
-00:05:32,240 --> 00:05:35,564
+00:05:32,240 --> 00:05:35,544
 This means the Gulf today doesn't just host races...
 
 127
@@ -507,23 +507,23 @@ This means the Gulf today doesn't just host races...
 the Gulf is inside the teams themselves.
 
 128
-00:05:41,223 --> 00:05:43,266
+00:05:41,223 --> 00:05:43,246
 So how much are these teams worth?
 
 129
-00:05:43,266 --> 00:05:43,866
+00:05:43,266 --> 00:05:43,846
 Years ago,
 
 130
-00:05:43,866 --> 00:05:47,411
+00:05:43,866 --> 00:05:47,391
 a team like Williams was sold for around 150 million euros.
 
 131
-00:05:47,411 --> 00:05:47,771
+00:05:47,411 --> 00:05:47,751
 Today,
 
 132
-00:05:47,771 --> 00:05:51,075
+00:05:47,771 --> 00:05:51,055
 deals have valued Mercedes at around 6 billion dollars,
 
 133
@@ -531,35 +531,35 @@ deals have valued Mercedes at around 6 billion dollars,
 and McLaren at about 5 billion.
 
 134
-00:05:53,932 --> 00:05:54,613
+00:05:53,932 --> 00:05:54,593
 Why the jump?
 
 135
-00:05:54,613 --> 00:05:56,656
+00:05:54,613 --> 00:05:56,636
 Because the number of teams is limited,
 
 136
-00:05:56,656 --> 00:05:58,594
+00:05:56,656 --> 00:05:58,574
 and entering is difficult and costly.
 
 137
-00:05:58,594 --> 00:06:00,218
+00:05:58,594 --> 00:06:00,198
 Because the audience has grown,
 
 138
-00:06:00,218 --> 00:06:01,737
+00:06:00,218 --> 00:06:01,717
 and sponsors are paying more,
 
 139
-00:06:01,737 --> 00:06:03,308
+00:06:01,737 --> 00:06:03,288
 as we saw in the last episode.
 
 140
-00:06:03,308 --> 00:06:05,508
+00:06:03,308 --> 00:06:05,488
 So a team has become like a rare painting:
 
 141
-00:06:05,508 --> 00:06:06,660
+00:06:05,508 --> 00:06:06,640
 the higher the demand,
 
 142
@@ -567,27 +567,27 @@ the higher the demand,
 the higher the price.
 
 143
-00:06:28,502 --> 00:06:29,409
+00:06:28,502 --> 00:06:29,389
 In conclusion:
 
 144
-00:06:29,409 --> 00:06:30,250
+00:06:29,409 --> 00:06:30,230
 eleven teams,
 
 145
-00:06:30,250 --> 00:06:31,804
+00:06:30,250 --> 00:06:31,784
 backed by car companies,
 
 146
-00:06:31,804 --> 00:06:32,840
+00:06:31,804 --> 00:06:32,820
 a drink company,
 
 147
-00:06:32,840 --> 00:06:33,487
+00:06:32,840 --> 00:06:33,467
 investors,
 
 148
-00:06:33,487 --> 00:06:34,458
+00:06:33,487 --> 00:06:34,438
 and Gulf funds.
 
 149
@@ -595,19 +595,19 @@ and Gulf funds.
 And one of the most famous ones is mostly owned by Bahrain.
 
 150
-00:06:39,264 --> 00:06:40,319
+00:06:39,264 --> 00:06:40,299
 The question is for you:
 
 151
-00:06:40,319 --> 00:06:41,857
+00:06:40,319 --> 00:06:41,837
 if you had the money to buy a team,
 
 152
-00:06:41,857 --> 00:06:43,043
+00:06:41,857 --> 00:06:43,023
 which one would you choose?
 
 153
-00:06:43,043 --> 00:06:44,098
+00:06:43,043 --> 00:06:44,078
 Tell us in the comments:
 
 154
