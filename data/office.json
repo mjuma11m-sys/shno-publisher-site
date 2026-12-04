@@ -1740,7 +1740,7 @@
    "en": "Head of Islamic Content",
    "status": "idle",
    "task": "يختار المواضيع ويحرس الخطوط الحمرا",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1765,7 +1765,7 @@
    "en": "Sources Researcher",
    "status": "idle",
    "task": "كل رواية بمصدرها",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1789,7 +1789,7 @@
    "en": "Religious Reviewer",
    "status": "idle",
    "task": "فحص الخطوط الحمرا العشر",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1813,7 +1813,7 @@
    "en": "Occasions Calendar",
    "status": "idle",
    "task": "التقويم الهجري والتنبيهات",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1837,7 +1837,7 @@
    "en": "Islamic Writer",
    "status": "idle",
    "task": "سكربت بمحبة واحترام",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1861,7 +1861,7 @@
    "en": "Calligraphy & Visuals",
    "status": "idle",
    "task": "خط عربي ونور بدون وجوه",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1905,6 +1905,11 @@
   }
  ],
  "feed": [
+  {
+   "t": "2026-12-04 09:26",
+   "k": "team",
+   "text": "رادار الترند: أول جريدة بالبحرين 1939"
+  },
   {
    "t": "2026-12-03 20:30",
    "k": "team",
