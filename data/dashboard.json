@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-05T21:14+03:00",
+ "updated": "2026-12-06T09:21+03:00",
  "channel": {
   "subscribers": 36,
-  "views": 50090,
+  "views": 51460,
   "videos": 57,
-  "views_delta": 339,
+  "views_delta": 1370,
   "subs_delta": 0
  },
  "videos": [
@@ -12,13 +12,13 @@
    "id": "dudDdusvHw8",
    "title": "GTA 6 بـ 80 دولار والعلبة بدون قرص! 💿",
    "type": "short",
-   "views": 8606,
+   "views": 8612,
    "likes": 25,
    "comments": 0,
    "published": "2026-11-21",
-   "delta": 26,
+   "delta": 6,
    "topic": "GTA والألعاب",
-   "per_day": 614.7
+   "per_day": 574.1
   },
   {
    "id": "YQwl1MiJYKY",
@@ -30,7 +30,7 @@
    "published": "2026-11-23",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 332.9
+   "per_day": 307.3
   },
   {
    "id": "cQ6yKBx4KLY",
@@ -42,7 +42,7 @@
    "published": "2026-11-20",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 260.9
+   "per_day": 244.6
   },
   {
    "id": "IUSenn3CDlY",
@@ -54,7 +54,7 @@
    "published": "2026-11-23",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 316.2
+   "per_day": 291.8
   },
   {
    "id": "MhOtMbXRrrU",
@@ -64,9 +64,9 @@
    "likes": 13,
    "comments": 2,
    "published": "2026-11-08",
-   "delta": 1,
+   "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 66.3
+   "per_day": 63.9
   },
   {
    "id": "Dgtomveeovc",
@@ -78,7 +78,7 @@
    "published": "2026-11-08",
    "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 62.6
+   "per_day": 60.3
   },
   {
    "id": "qNikzjKCNtc",
@@ -90,7 +90,7 @@
    "published": "2026-11-24",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 136.7
+   "per_day": 125.3
   },
   {
    "id": "47jNdTR02hE",
@@ -100,9 +100,9 @@
    "likes": 15,
    "comments": 0,
    "published": "2026-11-15",
-   "delta": 1,
+   "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 65.8
+   "per_day": 62.7
   },
   {
    "id": "vQK_HP-DPiE",
@@ -114,7 +114,7 @@
    "published": "2026-11-19",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 81.9
+   "per_day": 77.1
   },
   {
    "id": "D-MDEp6pXvk",
@@ -124,9 +124,9 @@
    "likes": 5,
    "comments": 0,
    "published": "2026-11-22",
-   "delta": 2,
+   "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 99.0
+   "per_day": 91.9
   },
   {
    "id": "rb87oV2KeYA",
@@ -138,7 +138,7 @@
    "published": "2026-11-22",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 98.0
+   "per_day": 91.0
   },
   {
    "id": "YVnNwmJ-6Xw",
@@ -150,7 +150,7 @@
    "published": "2026-11-25",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 127.0
+   "per_day": 115.5
   },
   {
    "id": "eQbh6vkSU6Q",
@@ -162,7 +162,7 @@
    "published": "2026-11-17",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 67.9
+   "per_day": 64.3
   },
   {
    "id": "wqoMptARZMQ",
@@ -174,19 +174,19 @@
    "published": "2026-11-17",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 65.6
+   "per_day": 62.2
   },
   {
    "id": "pqP3ehQmA_E",
    "title": "أول سعودية بالفضاء: ريانة برناوي 🚀",
    "type": "short",
-   "views": 1129,
+   "views": 1131,
    "likes": 7,
    "comments": 0,
    "published": "2026-11-26",
-   "delta": 17,
+   "delta": 2,
    "topic": "أخرى",
-   "per_day": 125.4
+   "per_day": 113.1
   },
   {
    "id": "yNhHe_33oXo",
@@ -198,7 +198,7 @@
    "published": "2026-11-16",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 58.3
+   "per_day": 55.4
   },
   {
    "id": "6b3TJIP7qu0",
@@ -210,7 +210,7 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 63.6
+   "per_day": 60.1
   },
   {
    "id": "tleiGKGcrfA",
@@ -222,19 +222,19 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 63.3
+   "per_day": 59.8
   },
   {
    "id": "mNKGVvDmIdg",
    "title": "5 أرقام غريبة عن البحرين… أي رقم فاجأك؟",
    "type": "short",
-   "views": 1061,
+   "views": 1062,
    "likes": 11,
    "comments": 0,
    "published": "2026-12-02",
-   "delta": 8,
+   "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 353.7
+   "per_day": 265.5
   },
   {
    "id": "izszK8aE2Yg",
@@ -244,9 +244,9 @@
    "likes": 4,
    "comments": 0,
    "published": "2026-11-25",
-   "delta": 1,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 100.5
+   "per_day": 91.4
   },
   {
    "id": "J0WzDnpqrW0",
@@ -258,7 +258,7 @@
    "published": "2026-11-08",
    "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 36.5
+   "per_day": 35.2
   },
   {
    "id": "iyygLW37pwU",
@@ -268,21 +268,21 @@
    "likes": 4,
    "comments": 0,
    "published": "2026-11-28",
-   "delta": 1,
+   "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 139.6
+   "per_day": 122.1
   },
   {
    "id": "g-Aqwvp2Ts8",
    "title": "من وين النادي البحريني يجيب فلوسه؟ 💰",
    "type": "short",
-   "views": 970,
+   "views": 971,
    "likes": 5,
    "comments": 0,
    "published": "2026-12-01",
-   "delta": 0,
+   "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 242.5
+   "per_day": 194.2
   },
   {
    "id": "xpZ5Xyko8oo",
@@ -294,7 +294,7 @@
    "published": "2026-11-23",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 78.9
+   "per_day": 72.8
   },
   {
    "id": "1vJGAgUdraM",
@@ -312,13 +312,13 @@
    "id": "eeyjKZw-i7k",
    "title": "أول فورمولا 1 بالشرق الأوسط كانت بالبحرين 🏎️",
    "type": "short",
-   "views": 802,
+   "views": 806,
    "likes": 3,
    "comments": 0,
    "published": "2026-11-28",
-   "delta": 2,
+   "delta": 4,
    "topic": "تاريخ البحرين",
-   "per_day": 114.6
+   "per_day": 100.8
   },
   {
    "id": "YDYIqXrEFMI",
@@ -330,7 +330,7 @@
    "published": "2026-11-30",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 146.8
+   "per_day": 122.3
   },
   {
    "id": "sKzh_8bcwLQ",
@@ -342,7 +342,7 @@
    "published": "2026-12-02",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 223.3
+   "per_day": 167.5
   },
   {
    "id": "Nth7EGqZTBo",
@@ -354,7 +354,19 @@
    "published": "2026-11-22",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 45.0
+   "per_day": 41.8
+  },
+  {
+   "id": "w7HsRhv29sE",
+   "title": "تهريب بطائرة شراعية؟! ✈️",
+   "type": "short",
+   "views": 420,
+   "likes": 11,
+   "comments": 0,
+   "published": "2026-12-05",
+   "delta": 157,
+   "topic": "أخرى",
+   "per_day": 420.0
   },
   {
    "id": "Az24UGALWdc",
@@ -366,7 +378,7 @@
    "published": "2026-11-21",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 28.0
+   "per_day": 26.1
   },
   {
    "id": "IUaW08O3GG0",
@@ -378,7 +390,7 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 18.1
+   "per_day": 17.1
   },
   {
    "id": "lMJZqv8YDJY",
@@ -390,19 +402,7 @@
    "published": "2026-12-02",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 88.3
-  },
-  {
-   "id": "w7HsRhv29sE",
-   "title": "تهريب بطائرة شراعية؟! ✈️",
-   "type": "short",
-   "views": 263,
-   "likes": 10,
-   "comments": 0,
-   "published": "2026-12-05",
-   "delta": 0,
-   "topic": "أخرى",
-   "per_day": 263.0
+   "per_day": 66.2
   },
   {
    "id": "SaJ0t-3SZw0",
@@ -412,9 +412,9 @@
    "likes": 0,
    "comments": 0,
    "published": "2026-12-03",
-   "delta": -57,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 96.5
+   "per_day": 64.3
   },
   {
    "id": "sCMtf94yZiY",
@@ -426,7 +426,7 @@
    "published": "2026-11-26",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 20.7
+   "per_day": 18.6
   },
   {
    "id": "F_lXv1wMpPE",
@@ -436,21 +436,21 @@
    "likes": 2,
    "comments": 0,
    "published": "2026-11-08",
-   "delta": 1,
+   "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 6.3
+   "per_day": 6.1
   },
   {
    "id": "Uw1aRuP3Tjg",
    "title": "92 مليون وظيفة بتختفي لين 2030! 🤖 بس 170 مليون بتطلع… أي وحدة لك؟",
    "type": "short",
-   "views": 161,
+   "views": 162,
    "likes": 3,
    "comments": 0,
    "published": "2026-12-03",
-   "delta": 34,
+   "delta": 1,
    "topic": "أخرى",
-   "per_day": 80.5
+   "per_day": 54.0
   },
   {
    "id": "EmYkYIhy8yk",
@@ -460,21 +460,21 @@
    "likes": 1,
    "comments": 1,
    "published": "2026-11-15",
-   "delta": 3,
+   "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 7.0
+   "per_day": 6.6
   },
   {
    "id": "qJABEH2PVJI",
    "title": "3 مراوح عملاقة معلّقة بين برجين بالمنامة! 🌬️ أول ناطحة سحاب بالعالم بتوربينات رياح",
    "type": "short",
-   "views": 121,
+   "views": 124,
    "likes": 4,
    "comments": 0,
    "published": "2026-12-04",
-   "delta": 37,
+   "delta": 3,
    "topic": "تاريخ البحرين",
-   "per_day": 121.0
+   "per_day": 62.0
   },
   {
    "id": "aQrTHARZVI8",
@@ -484,9 +484,21 @@
    "likes": 1,
    "comments": 1,
    "published": "2026-11-20",
-   "delta": 2,
+   "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 7.5
+   "per_day": 7.0
+  },
+  {
+   "id": "LZGdUTK5EVw",
+   "title": "التحلية مو السبب الرئيسي",
+   "type": "short",
+   "views": 110,
+   "likes": 1,
+   "comments": 0,
+   "published": "2026-12-04",
+   "delta": 24,
+   "topic": "تاريخ البحرين",
+   "per_day": 55.0
   },
   {
    "id": "tlal_pIeshw",
@@ -498,7 +510,7 @@
    "published": "2026-11-29",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 17.7
+   "per_day": 15.1
   },
   {
    "id": "_IBpipYzEZk",
@@ -510,19 +522,19 @@
    "published": "2026-11-27",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 11.0
+   "per_day": 9.8
   },
   {
-   "id": "LZGdUTK5EVw",
-   "title": "التحلية مو السبب الرئيسي",
+   "id": "eiuhSU__pNY",
+   "title": "3 شنط عدت برشوة 30 ألف دينار وانلقت بإسطبل هجن 🐪",
    "type": "short",
-   "views": 86,
-   "likes": 1,
+   "views": 84,
+   "likes": 2,
    "comments": 0,
    "published": "2026-12-04",
-   "delta": 0,
-   "topic": "تاريخ البحرين",
-   "per_day": 86.0
+   "delta": 3,
+   "topic": "اقتصاد",
+   "per_day": 42.0
   },
   {
    "id": "cBy4uzqup7I",
@@ -534,31 +546,19 @@
    "published": "2026-11-20",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 5.5
-  },
-  {
-   "id": "eiuhSU__pNY",
-   "title": "3 شنط عدت برشوة 30 ألف دينار وانلقت بإسطبل هجن 🐪",
-   "type": "short",
-   "views": 81,
-   "likes": 2,
-   "comments": 0,
-   "published": "2026-12-04",
-   "delta": 33,
-   "topic": "اقتصاد",
-   "per_day": 81.0
+   "per_day": 5.2
   },
   {
    "id": "ruFmH60jGrw",
    "title": "ليش الدينار البحريني غالي؟ (مو لأن البحرين أغنى من أمريكا)",
    "type": "long",
-   "views": 79,
+   "views": 80,
    "likes": 2,
    "comments": 0,
    "published": "2026-11-22",
-   "delta": 8,
+   "delta": 1,
    "topic": "اقتصاد",
-   "per_day": 6.1
+   "per_day": 5.7
   },
   {
    "id": "bbfCLrRcJZk",
@@ -570,7 +570,7 @@
    "published": "2026-12-03",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 31.5
+   "per_day": 21.0
   },
   {
    "id": "xrWjkm7SN94",
@@ -582,7 +582,7 @@
    "published": "2026-11-30",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 12.4
+   "per_day": 10.3
   },
   {
    "id": "8zsSaAulBnY",
@@ -594,19 +594,19 @@
    "published": "2026-11-25",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 4.0
+   "per_day": 3.6
   },
   {
    "id": "p2YH2qZa3Vg",
    "title": "مضيق هرمز: من مملكة هرمز لإغلاق 2026… القصة كاملة",
    "type": "long",
-   "views": 30,
+   "views": 33,
    "likes": 0,
    "comments": 0,
    "published": "2026-11-29",
-   "delta": 0,
+   "delta": 3,
    "topic": "إيران والخليج",
-   "per_day": 5.0
+   "per_day": 4.7
   },
   {
    "id": "5M9vUdqWoZA",
@@ -616,9 +616,21 @@
    "likes": 0,
    "comments": 0,
    "published": "2026-11-22",
-   "delta": 2,
+   "delta": 0,
    "topic": "اقتصاد",
-   "per_day": 2.3
+   "per_day": 2.1
+  },
+  {
+   "id": "bZsq5EqoUj8",
+   "title": "ليش قوتشي ولويس فيتون دخلوا الفورمولا 1؟ البراندات والحلبة",
+   "type": "long",
+   "views": 19,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-05",
+   "delta": 18,
+   "topic": "أخرى",
+   "per_day": 19.0
   },
   {
    "id": "aXgV3zbghdc",
@@ -640,21 +652,21 @@
    "likes": 1,
    "comments": 0,
    "published": "2026-12-02",
-   "delta": 3,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 4.7
+   "per_day": 3.5
   },
   {
    "id": "3LjMR8Tlwow",
    "title": "حيل المهربين في الكويت: من إسطبل هجن لداخل السجن",
    "type": "long",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "comments": 0,
    "published": "2026-12-04",
-   "delta": 6,
+   "delta": 1,
    "topic": "أخرى",
-   "per_day": 7.0
+   "per_day": 4.0
   },
   {
    "id": "a6ZjP8sr1hQ",
@@ -666,18 +678,6 @@
    "published": "2026-11-30",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 1.2
-  },
-  {
-   "id": "bZsq5EqoUj8",
-   "title": "ليش قوتشي ولويس فيتون دخلوا الفورمولا 1؟ البراندات والحلبة",
-   "type": "long",
-   "views": 1,
-   "likes": 0,
-   "comments": 0,
-   "published": "2026-12-05",
-   "delta": 0,
-   "topic": "أخرى",
    "per_day": 1.0
   },
   {
@@ -696,7 +696,7 @@
  "topics": [
   {
    "name": "GTA والألعاب",
-   "views": 28295,
+   "views": 28301,
    "n": 11,
    "series": [
     11426,
@@ -709,12 +709,13 @@
     28227,
     28244,
     28267,
-    28295
+    28295,
+    28301
    ]
   },
   {
    "name": "تاريخ البحرين",
-   "views": 10114,
+   "views": 10147,
    "n": 13,
    "series": [
     4728,
@@ -727,12 +728,13 @@
     9663,
     9812,
     9976,
-    10114
+    10114,
+    10147
    ]
   },
   {
    "name": "أخرى",
-   "views": 6824,
+   "views": 7003,
    "n": 20,
    "series": [
     920,
@@ -743,12 +745,13 @@
     4866,
     5206,
     5666,
-    6824
+    6824,
+    7003
    ]
   },
   {
    "name": "إيران والخليج",
-   "views": 4666,
+   "views": 4669,
    "n": 5,
    "series": [
     4622,
@@ -761,7 +764,8 @@
     4662,
     4664,
     4664,
-    4666
+    4666,
+    4669
    ]
   },
   {
@@ -779,12 +783,13 @@
     1167,
     1168,
     1170,
+    1172,
     1172
    ]
   },
   {
    "name": "اقتصاد",
-   "views": 205,
+   "views": 209,
    "n": 4,
    "series": [
     1,
@@ -796,11 +801,17 @@
     98,
     105,
     162,
-    205
+    205,
+    209
    ]
   }
  ],
  "schedule": [
+  {
+   "t": "2026-12-06 09:20",
+   "k": "team",
+   "text": "رادار الترند: أول سينما بالبحرين 1937"
+  },
   {
    "t": "2026-12-05 09:20",
    "k": "team",
@@ -1004,13 +1015,9 @@
   {
    "platform": "tiktok",
    "label": "تيك توك",
-   "done": 52,
+   "done": 53,
    "total": 170,
    "next": [
-    {
-     "id": "short-040",
-     "text": "أول مدرسة نظامية حديثة بالبحرين… 1919 بالمحرق"
-    },
     {
      "id": "short-061",
      "text": "15 سفينة علقت 8 سنين بقناة السويس! 🚢"
@@ -1022,6 +1029,10 @@
     {
      "id": "short-049",
      "text": "نفط بسعر سالب 37$! شلون؟"
+    },
+    {
+     "id": "short-064",
+     "text": "+120 راكب عربي على تايتانيك! 🚢"
     }
    ]
   }
@@ -1081,22 +1092,27 @@
    "d": "2026-12-05",
    "views": 50090,
    "subs": 36
+  },
+  {
+   "d": "2026-12-06",
+   "views": 51460,
+   "subs": 36
   }
  ],
  "week_topic": {
-  "name": "تاريخ البحرين",
-  "gain": 3677,
-  "since": "2026-11-28",
-  "days": 7
+  "name": "أخرى",
+  "gain": 3153,
+  "since": "2026-12-01",
+  "days": 5
  },
  "by_type": {
   "short": {
    "n": 47,
-   "avg_per_day": 128.2
+   "avg_per_day": 117.0
   },
   "long": {
    "n": 10,
-   "avg_per_day": 6.7
+   "avg_per_day": 7.7
   }
  },
  "comments": {
@@ -1110,15 +1126,15 @@
    {
     "key": "subs_per_1k",
     "label": "مشترك لكل 1000 مشاهدة",
-    "now": 0.72,
+    "now": 0.7,
     "t30": 3,
     "t90": 5,
     "better": "up",
     "week": {
-     "subs_per_1k": 0.29,
-     "views": 6950,
-     "subs": 2,
-     "since": "2026-11-28"
+     "subs_per_1k": 0.0,
+     "views": 5821,
+     "subs": 0,
+     "since": "2026-12-01"
     }
    },
    {
@@ -1132,7 +1148,7 @@
    {
     "key": "top_share",
     "label": "حصة أكبر موضوع %",
-    "now": 55.2,
+    "now": 55.0,
     "t30": 50,
     "t90": 40,
     "better": "down",
