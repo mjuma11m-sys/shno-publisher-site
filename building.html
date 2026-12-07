@@ -16,6 +16,9 @@ canvas#c{display:block;width:100vw;height:100vh;touch-action:none}
 .d{width:9px;height:9px;border-radius:50%;display:inline-block;background:#4cc38a;box-shadow:0 0 8px #4cc38a;animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.35}}
 #where{font-size:15px}
+.camb{cursor:pointer;color:var(--ink);font:inherit;font-size:13px}
+.camb.on{border-color:var(--gold);color:var(--gold)}
+canvas#c.drag{cursor:grabbing}
 #mini{position:fixed;left:12px;bottom:12px;width:210px;height:210px;border-radius:14px;background:#0b1226d9;border:1px solid #263257;z-index:5}
 #cross{top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff8;border-radius:50%}
 #hint{bottom:14px;right:50%;transform:translateX(50%);font-size:13px;color:#dfe6f5;background:#0b1226cc;border-radius:999px;padding:7px 14px;white-space:nowrap}
@@ -66,6 +69,9 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
     <span class="pill" id="clock">البحرين</span>
     <span class="pill" id="gpu" title="كرت الشاشة اللي قاعد يرسم">🎮 …</span>
+    <button class="pill camb" id="bCam" title="V">🎥 كاميرا حرة</button>
+    <button class="pill camb" id="bZin" title="العجلة">🔍＋</button>
+    <button class="pill camb" id="bZout" title="العجلة">🔍－</button>
   </div>
 </div>
 <canvas id="mini" width="420" height="420"></canvas>
@@ -80,7 +86,8 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
   <p>شركتك كاملة بالـ 3D. ادخل وامشِ بين الأدوار والمكاتب، شوف منو يشتغل الحين، وأصدر أوامرك لأي موظف.</p>
   <div class="keys">
     <kbd>W A S D</kbd><span>المشي (أو الأسهم) · <kbd>Shift</kbd> للركض</span>
-    <kbd>الماوس</kbd><span>تلفّت</span>
+    <kbd>الماوس</kbd><span>اسحب وتلفّت · العجلة تقرّب وتبعّد</span>
+    <kbd>V</kbd><span>كاميرا حرة: لف حول المبنى أو شوف الدور من فوق</span>
     <kbd>E</kbd><span>كلّم الموظف اللي قدامك / المصعد</span>
     <kbd>M</kbd><span>المصعد من أي مكان</span>
     <kbd>Esc</kbd><span>طلّع الماوس</span>
@@ -97,6 +104,14 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+import { Water } from "three/addons/objects/Water.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 /* ---------- config ---------- */
 const DATA_URLS = ["data/office.json", "https://salfa-studio.vercel.app/data/office.json"];
@@ -130,13 +145,22 @@ scene.background = new THREE.Color(0xbfd3e6);
 scene.fog = new THREE.Fog(0xbfd3e6, 60, 220);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+let skyHDR = null;
+const LM = {k: 1.6};   // Blender's diffuse bake is irradiance/pi; three multiplies by albedo/pi
+function loadLightmap(file, mat) {
+  new RGBELoader().load(ASSETS + "tex/" + file, t => { t.channel = 0; t.flipY = false; t.repeat.set(1, -1); t.offset.set(0, 1);
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.colorSpace = THREE.LinearSRGBColorSpace;
+    mat.lightMap = t; mat.lightMapIntensity = LM.k; mat.needsUpdate = true; });
+}   // real sky (Poly Haven, clear noon): lights everything and is what the glass reflects
+new RGBELoader().load(ASSETS + "tex/sky_1k.hdr", t => { t.mapping = THREE.EquirectangularReflectionMapping; skyHDR = t;
+  scene.background = t; scene.environment = pmrem.fromEquirectangular(t).texture; });
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 2000);
 camera.rotation.order = "YXZ";
 
-scene.add(new THREE.HemisphereLight(0xeef4ff, 0x8a7a66, 0.9));
+const hemi = new THREE.HemisphereLight(0xeef4ff, 0x8a7a66, 0.9); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
 sun.position.set(-30, 60, 25); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
 Object.assign(sun.shadow.camera, {left:-24, right:24, top:24, bottom:-24, near:1, far:150});
 scene.add(sun, sun.target);
 
@@ -144,6 +168,12 @@ scene.add(sun, sun.target);
 const tl = new THREE.TextureLoader();
 const tex = (f, rep, srgb = true) => { const t = tl.load(ASSETS + "tex/" + f); t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(rep, rep); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+function pbr(id, rx, ry, extra = {}) {
+  const t = (k, srgb) => { const x = tl.load(ASSETS + "tex/" + id + "_" + k + ".jpg"); x.wrapS = x.wrapT = THREE.RepeatWrapping;
+    x.repeat.set(rx, ry); x.anisotropy = 8; if (srgb) x.colorSpace = THREE.SRGBColorSpace; return x; };
+  return new THREE.MeshStandardMaterial({map:t("diff", true), normalMap:t("nor"), roughnessMap:t("rough"), roughness:1, ...extra});
+}
+let water = null;
 const M = {
   floor: new THREE.MeshStandardMaterial({map:tex("floor_diff.jpg", 14), normalMap:tex("floor_nor.jpg", 14, false), roughness:.55}),
   street: new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 30), roughness:.9, color:0xb8b8b8}),
@@ -160,6 +190,8 @@ const M = {
   oak: new THREE.MeshStandardMaterial({map:tex("oak_diff.jpg", 1), roughness:.5}),
 };
 
+loadLightmap("lm_floor.hdr", M.floor);
+loadLightmap("lm_ceiling.hdr", M.ceil);
 /* ---------- helpers ---------- */
 const g2w = (x, y) => new THREE.Vector3(x * S, 0, y * S);
 function box(w, h, d, mat, x, y, z, parent, shadow = true) {
@@ -261,18 +293,26 @@ function towerMat(seed, base, band, rx = 4) {
   const t = glassTex(seed, base, band); t.repeat.set(rx, 1);
   return new THREE.MeshPhysicalMaterial({map:t, roughness:.08, metalness:.55, envMapIntensity:1.5});
 }
+function bahrainFlag() {
+  const c = document.createElement("canvas"); c.width = 360; c.height = 220; const x = c.getContext("2d");
+  x.fillStyle = "#ce1126"; x.fillRect(0, 0, 360, 220); x.fillStyle = "#ffffff"; x.beginPath(); x.moveTo(0, 0); x.lineTo(90, 0);
+  for (let i = 0; i < 5; i++) { x.lineTo(130, 22 + i * 44); x.lineTo(90, 44 + i * 44); } x.lineTo(0, 220); x.closePath(); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 function signPlate(text, w, h, font = 90) {
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:label(text, {font}), transparent:true, side:THREE.DoubleSide}));
 }
 function buildManama({cx, cz, ax, bx, az, bz, W, D, flat}) {
-  scene.background = new THREE.Color(0xa9cbe3); scene.fog.color.set(0xd8e4ea);
+  if (!skyHDR) scene.background = new THREE.Color(0xa9cbe3); scene.fog.color.set(0xdfe7ea);
   sun.color.set(0xffe6c4); sun.intensity = 2.8;
   // the Gulf: sea to the north, a corniche promenade with palms along it
-  const sea = new THREE.MeshPhysicalMaterial({color:0x2a8f98, roughness:.12, metalness:.25, envMapIntensity:1.3, clearcoat:.6});
-  flat(1400, 700, sea, cx, bz + 400, -.4);
-  flat(600, 22, new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 40), color:0xe6dccb, roughness:.85}), cx, bz + 39, -.005);
+  const wn = tl.load(ASSETS + "tex/waternormals.jpg", t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+  water = new Water(new THREE.PlaneGeometry(1400, 700), {textureWidth:1024, textureHeight:1024, waterNormals:wn,
+    sunDirection:sun.position.clone().normalize(), sunColor:0xfff1d6, waterColor:0x0f5560, distortionScale:2.6, fog:true});
+  water.rotation.x = -Math.PI / 2; water.position.set(cx, -.4, bz + 400); water.material.uniforms.size.value = 3.5; outside.add(water);
+  flat(600, 22, pbr("concrete_pavers", 150, 5.5, {color:0xf0e6d6}), cx, bz + 39, -.005);
   box(600, .9, .3, new THREE.MeshStandardMaterial({color:0xf2efe8, roughness:.6}), cx, -.05, bz + 50.2, outside, false);
-  for (let i = -12; i <= 12; i++) palm(cx + i * 12, bz + 36, 7 + hash("c" + i) * 3);
+  for (let i = -12; i <= 12; i++) { const px = cx + i * 12; if (px > ax - 190 && px < ax) continue; palm(px, bz + 36, 7 + hash("c" + i) * 3); }
   // King Faisal Highway in front of the entrance
   const sg = new THREE.Group(); sg.position.set(cx + 18, 0, az - 15.6); outside.add(sg);
   box(.12, 3.2, .12, M.steel, -1.6, 1.6, 0, sg); box(.12, 3.2, .12, M.steel, 1.6, 1.6, 0, sg);
@@ -302,8 +342,35 @@ function buildManama({cx, cz, ax, bx, az, bz, W, D, flat}) {
   [-1, 1].forEach(s => { const m = box(22, 210, 22, fs, fx + s * 16, 105, fz, outside); });
   box(10, 14, 16, fs, fx, 172, fz, outside);
   flat(160, 110, new THREE.MeshStandardMaterial({color:0xcfc4ae, roughness:1}), fx, fz, -.2);
+  // Bab Al Bahrain: the white gateway across King Faisal Highway, facing the harbour
+  const sand = new THREE.MeshStandardMaterial({color:0xefe7d6, roughness:.85});
+  const trim = new THREE.MeshStandardMaterial({color:0xd8ccb2, roughness:.8});
+  const bab = new THREE.Group(); bab.position.set(cx - 6, 0, az - 52); outside.add(bab);
+  box(14, 10, 12, sand, -13, 5, 0, bab); box(14, 10, 12, sand, 13, 5, 0, bab);     // two wings
+  box(12, 3.4, 12, sand, 0, 8.3, 0, bab);                                            // span over the arch
+  const arch = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 12.2, 32, 1, false, 0, Math.PI), sand);
+  arch.rotation.set(Math.PI / 2, 0, Math.PI / 2); arch.position.set(0, 6.6, 0); bab.add(arch);
+  box(40, .6, 12.6, trim, 0, 10.3, 0, bab);
+  for (let i = -19; i <= 19; i += 1.6) box(.8, 1.1, .8, sand, i, 11.1, -6, bab);   // crenellations on the harbour face
+  for (let i = -19; i <= 19; i += 1.6) box(.8, 1.1, .8, sand, i, 11.1, 6, bab);
+  box(6, 4, 6, sand, 0, 13, 0, bab); box(6.6, .4, 6.6, trim, 0, 15.2, 0, bab);
+  for (let k = -1; k <= 1; k += 2) for (let r = 0; r < 3; r++) box(1.4, 2.2, .2, new THREE.MeshStandardMaterial({color:0x3a3026}), k * (8 + r * 3.6), 4.2, -6.05, bab, false);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.2), new THREE.MeshStandardMaterial({map:bahrainFlag(), side:THREE.DoubleSide}));
+  flag.position.set(1.8, 19.4, 0); bab.add(flag); box(.12, 6, .12, M.steel, 0, 18, 0, bab);
+  const babSign = signPlate("باب البحرين", 7, 1.6, 100); babSign.position.set(0, 2.2, -12); bab.add(babSign);
+  // The Avenues Bahrain: long low mall on the bay waterfront, white shell with timber louvres
+  const av = new THREE.Group(); av.position.set(ax - 95, 0, bz + 22); av.rotation.y = .08; outside.add(av);
+  const avWhite = new THREE.MeshStandardMaterial({color:0xf3f1ec, roughness:.5});
+  const timber = new THREE.MeshStandardMaterial({map:M.oak.map, color:0xc9a06a, roughness:.6});
+  const avGlass = new THREE.MeshPhysicalMaterial({color:0x8fb0bf, roughness:.04, metalness:.6, envMapIntensity:1.2});
+  box(170, 7, 34, avGlass, 0, 3.5, 0, av); box(176, 2.2, 40, avWhite, 0, 8.1, 0, av); box(172, 5, 30, avWhite, 0, 11.7, -1, av);
+  for (let i = -84; i <= 84; i += 1.4) box(.35, 4.4, .5, timber, i, 11.7, 14.3, av, false);  // louvres facing the water
+  for (let i = -80; i <= 80; i += 20) box(1.2, 7, 1.2, avWhite, i, 3.5, 17.5, av);
+  const avSign = signPlate("الأفنيوز · The Avenues", 16, 2.6, 92); avSign.position.set(0, 15.6, -16.2); avSign.rotation.y = Math.PI; av.add(avSign);
+  const avSign2 = signPlate("الأفنيوز · The Avenues", 16, 2.6, 92); avSign2.position.set(0, 15.6, 14.8); av.add(avSign2);
+  for (let i = -6; i <= 6; i++) palm(ax - 95 + i * 13, bz + 50, 7 + hash("av" + i) * 2.5);
   // a mid-rise skyline of Manama behind the road (south)
-  for (let i = 0; i < 14; i++) { const h = 30 + hash("s" + i) * 70, w = 18 + hash("w" + i) * 14;
+  for (let i = 0; i < 14; i++) { if (Math.abs(i * 34 - 220) < 40) continue; const h = 30 + hash("s" + i) * 70, w = 18 + hash("w" + i) * 14;
     const t = windowsTex("sk" + i, .14); t.repeat.set(Math.round(w / 7), Math.round(h / 14));
     const m = box(w, h, w * .8, new THREE.MeshStandardMaterial({map:t, roughness:.6, metalness:.1}), cx - 220 + i * 34, h / 2, az - 70 - hash("z" + i) * 60, outside); }
 }
@@ -315,8 +382,8 @@ function buildStreet() {
   const flat = (w, d, mat, x, z, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2;
     m.position.set(x, y, z); m.receiveShadow = true; outside.add(m); return m; };
   // ground: plaza, sidewalk, road with lane marks, grass
-  const asphalt = new THREE.MeshStandardMaterial({color:0x2c2e31, roughness:.95});
-  const paving = new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 18), color:0xd9d4cb, roughness:.85});
+  const asphalt = pbr("asphalt_02", 150, 3.5);
+  const paving = pbr("concrete_pavers", 18, 18, {color:0xf3ebdf});
   const grass = new THREE.MeshStandardMaterial({color:0x5d7a3a, roughness:1});
   flat(1400, (bz + 50) - (az - 600), new THREE.MeshStandardMaterial({color:0x8f8a80, roughness:1}), cx, ((bz + 50) + (az - 600)) / 2, -.03);
   flat(W + 30, D + 30, paving, cx, cz, -.01);
@@ -332,8 +399,8 @@ function buildStreet() {
     if (i !== 0) palm(x + 4.5, az - 12.6, 7 + hash("p" + i) * 2); }
   buildManama({cx, cz, ax, bx, az, bz, W, D, flat});
   // ---- the Salfa tower ----
-  const stone = new THREE.MeshStandardMaterial({map:tex("plaster_diff.jpg", 4), color:0xeae3d6, roughness:.75});
-  const curtain = new THREE.MeshPhysicalMaterial({color:0x3d5a73, roughness:.05, metalness:.75, envMapIntensity:1.6, transparent:true, opacity:.82});
+  const stone = pbr("marble_01", 3, 3, {color:0xf6f2ea, roughness:.6});
+  const curtain = new THREE.MeshPhysicalMaterial({color:0x6f8fa3, roughness:.03, metalness:.92, envMapIntensity:1.25, clearcoat:1, clearcoatRoughness:.02});
   const lobbyGlass = new THREE.MeshPhysicalMaterial({color:0xcfe3ea, roughness:.02, metalness:.1, transparent:true, opacity:.28});
   // ground floor: stone piers + clear lobby glass, recessed 1m
   const inset = 1.0;
@@ -381,8 +448,9 @@ function buildFloor(n) {
   const W = (X1 - X0) * S, D = (Y1 - Y0) * S, cx = (X0 + X1) / 2 * S, cz = (Y0 + Y1) / 2 * S;
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, .001, cz); fl.receiveShadow = true; g.add(fl);
   const cl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.ceil); cl.rotation.x = Math.PI / 2; cl.position.set(cx, FH - .25, cz); g.add(cl);
+  F.ceil = [cl]; cl.castShadow = true;
   for (let i = X0 + 1; i < X1; i += 1.6) for (let j = Y0 + 1; j < Y1; j += 1.6) // light panels
-    box(1.1, .03, 1.1, M.panel, i * S, FH - .27, j * S, g, false);
+    F.ceil.push(box(1.1, .03, 1.1, M.panel, i * S, FH - .27, j * S, g, false));
   // exterior glass walls + window view
   const segs = colliders[n] = [];
   const outer = [[X0, Y0, X1, Y0], [X1, Y0, X1, Y1], [X1, Y1, X0, Y1], [X0, Y1, X0, Y0]];
@@ -512,16 +580,19 @@ function setFloor(n, keepXZ) {
   for (const [k, F] of Object.entries(floors)) { F.group.visible = (+k === n); F.group.position.y = (+k - 1) * FH; }
   if (n === 0) {
     player.pos.set(entrance.x, 0, entrance.z - 14); player.yaw = Math.PI; whereEl.textContent = "🏢 قدّام مبنى سالفة ستوديو";
+    hemi.intensity = .9; sun.intensity = 2.8;
     scene.fog.near = 150; scene.fog.far = 900;
   } else {
     if (!keepXZ) { player.pos.set(floors[n].lift.x + .9, 0, floors[n].lift.z); player.yaw = -Math.PI / 2; }
     whereEl.textContent = "🏢 " + (FLOOR_NAMES[n] || "الدور " + n);
+    hemi.intensity = .25; sun.intensity = 1.6;
     scene.fog.near = 150; scene.fog.far = 900;
   }
   const lx = player.pos.x, lz = player.pos.z;
-  sun.target.position.set(lx, 0, lz); sun.position.set(lx - 30, 60, lz + 25);
+  const ly = n ? (n - 1) * FH : 0; sun.target.position.set(lx, ly, lz); sun.position.set(lx - 30, ly + 60, lz + 25);
 }
 async function travel(n, keepXZ) {
+  if (drone) setDrone(false);
   const f = document.getElementById("fade"); f.style.opacity = 1;
   await new Promise(r => setTimeout(r, 450)); setFloor(n, keepXZ); f.style.opacity = 0;
 }
@@ -609,16 +680,49 @@ addEventListener("keydown", e => {
   keys[e.code] = true;
   if (e.code === "KeyE") interact();
   if (e.code === "KeyM" && cur !== 0) openLift();
+  if (e.code === "KeyV") setDrone(!drone);
   if (e.code === "Escape") closePanels();
 });
 addEventListener("keyup", e => keys[e.code] = false);
-canvas.addEventListener("click", () => { if (panelOpen) return; if (matchMedia("(pointer:coarse)").matches) return;
-  if (!document.pointerLockElement) canvas.requestPointerLock(); else interact(); });
-addEventListener("mousemove", e => { if (document.pointerLockElement !== canvas) return;
-  player.yaw -= e.movementX * .0022; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - e.movementY * .0022)); });
-document.getElementById("go").onclick = () => { document.getElementById("start").style.display = "none";
-  if (!matchMedia("(pointer:coarse)").matches) canvas.requestPointerLock(); };
-addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+let dragging = false, moved = 0, mx0 = 0, my0 = 0;
+canvas.addEventListener("mousedown", e => { if (panelOpen || drone || e.button !== 0) return; dragging = true; moved = 0; mx0 = e.clientX; my0 = e.clientY; canvas.classList.add("drag"); });
+addEventListener("mouseup", () => { if (dragging && moved < 5 && !panelOpen && !drone) interact(); dragging = false; canvas.classList.remove("drag"); });
+addEventListener("mousemove", e => {
+  if (document.pointerLockElement === canvas) { player.yaw -= e.movementX * .0022; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - e.movementY * .0022)); return; }
+  if (!dragging) return; const dx = e.clientX - mx0, dy = e.clientY - my0; moved += Math.abs(dx) + Math.abs(dy); mx0 = e.clientX; my0 = e.clientY;
+  player.yaw += dx * .004; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch + dy * .004)); });
+canvas.addEventListener("dblclick", () => { if (!drone && !panelOpen) try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} });
+const zoom = d => { if (drone) { orbit.object.position.sub(orbit.target).multiplyScalar(d > 0 ? 1.15 : .87).add(orbit.target); return; }
+  camera.fov = Math.max(28, Math.min(85, camera.fov + d * 6)); camera.updateProjectionMatrix(); };
+canvas.addEventListener("wheel", e => { if (drone) return; e.preventDefault(); zoom(Math.sign(e.deltaY)); }, {passive:false});
+document.getElementById("bZin").onclick = () => zoom(-1);
+document.getElementById("bZout").onclick = () => zoom(1);
+document.getElementById("go").onclick = () => { document.getElementById("start").style.display = "none"; };
+
+/* ---------- free camera: orbit the tower from outside, or look down into a floor with its ceiling lifted ---------- */
+let drone = false; const orbit = new OrbitControls(camera, canvas); orbit.enabled = false; orbit.enableDamping = true; orbit.dampingFactor = .08;
+orbit.maxPolarAngle = Math.PI * .49; orbit.minDistance = 4; orbit.maxDistance = 420;
+function setDrone(on) {
+  drone = on; orbit.enabled = on; document.getElementById("bCam").classList.toggle("on", on);
+  document.getElementById("bCam").textContent = on ? "🚶 ارجع امشِ" : "🎥 كاميرا حرة";
+  const ctr = new THREE.Vector3((X0 + X1) / 2 * S, 0, (Y0 + Y1) / 2 * S);
+  if (cur) { const base = (cur - 1) * FH; floors[cur].ceil.forEach(m => m.visible = !on);
+    if (on) { orbit.target.set(ctr.x, base, ctr.z); camera.position.set(ctr.x + 10, base + 32, ctr.z - 26); } }
+  else if (on) { orbit.target.set(ctr.x, 14, ctr.z); camera.position.set(ctr.x + 70, 55, ctr.z - 95); }
+  if (on) { camera.fov = 55; camera.updateProjectionMatrix(); orbit.update(); }
+  else { camera.fov = 70; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ"; }
+}
+document.getElementById("bCam").onclick = () => { closePanels(); setDrone(!drone); };
+// post-processing on the GPU: ambient occlusion in corners/under desks, a soft bloom, then tone mapping
+const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {type:THREE.HalfFloatType, samples:4});
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+gtao.updateGtaoMaterial({radius:.6, distanceExponent:1.6, thickness:1.2, scale:1.1}); gtao.blendIntensity = .9; composer.addPass(gtao);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .22, .5, .92));
+composer.addPass(new OutputPass());
+window.__fx = {composer, gtao, renderer, scene, M, LM, sun, hemi};
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
 
 // touch: joystick on the left, drag anywhere else to look
 const joy = document.getElementById("joy"), knob = joy.querySelector("i"); const touchMove = {x:0, y:0};
@@ -704,9 +808,11 @@ let hintT = 0;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), .05);
   for (const t of turbines) t.rotation.x += dt * .9;
-  if (office) { step(dt); if ((hintT += dt) > .12) { hintT = 0; updateHint(); drawMini(); }
+  if (office && entrance && drone) { orbit.update(); if ((hintT += dt) > .12) { hintT = 0; drawMini(); } }
+  else if (office && entrance) { step(dt); if ((hintT += dt) > .12) { hintT = 0; updateHint(); drawMini(); }
     if (cur) for (const id of floors[cur].agents) { const P = people[id]; const d = P.root.position.distanceTo(player.pos); P.tag.visible = d < 14; } }
-  renderer.render(scene, camera);
+  if (water) water.material.uniforms.time.value += dt * .6;
+  composer.render();
 });
 window.__walk = {people, floors, setFloor, travel, openAgent, player, applyStatus, get office() { return office; }, set office(v) { office = v; }};
 init().catch(e => { loadEl.textContent = "صار خطأ: " + e.message; console.error(e); });
