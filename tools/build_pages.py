@@ -65,6 +65,7 @@ page("ideas.html", "أفكار الحلقات · شنو السالفة؟", "اق
 page("seerat.html", "سيرة آل البيت · قناة شقيقة من سالفة ستوديو", "قناة «سيرة آل البيت»: سيرة النبي ﷺ وأهل البيت (ع) والمناسبات والحِكم، بمصادر موثقة ومراجعة قبل النشر.",
      open("seerat.src.html").read().replace("/*DATA*/", open("data/seerat.json").read()), nav="about.html")
 page("support.html", "ادعمنا · شنو السالفة؟", "شلون تدعم قناة «شنو السالفة؟» البحرينية: اشترك، شارك، علّق، واقترح مواضيع.", open("support.src.html").read(), nav="about.html")
+page("studio3d.html", "سالفة ستوديو بالـ 3D · Salfa Studio", "صور مرندرة بـ Blender: مكتب سالفة ستوديو بنسخة واقعية، وأول لقطة 3D لقناة «شنو السالفة؟»: خريطة البحرين والدفان.", open("studio3d.src.html").read(), nav="office.html", image="https://salfa-studio.vercel.app/media/3d/office-real-v4.jpg")
 stamp_index()
 print("pages built")
 page("studio.html", "النشر · Salfa Studio", "صفحة صاحب قناة «شنو السالفة؟» لنشر فيديوهات القناة على يوتيوب وتيك توك بعد مراجعتها.",
