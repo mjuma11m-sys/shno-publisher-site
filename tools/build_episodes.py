@@ -5,7 +5,7 @@
 
 The API key is injected by the network proxy (header x-goog-api-key); nothing secret lives here.
 """
-import html, json, os, re, sys, urllib.parse, urllib.request
+import html, json, os, re, subprocess, sys, urllib.parse, urllib.request
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://salfa-studio.vercel.app/"
 API = "https://youtube.googleapis.com/youtube/v3/"
@@ -458,13 +458,14 @@ def build():
     open("llms.txt", "w").write("\n".join(L))
     # sitemap
     sm = open("sitemap.xml").read()
-    sm = re.sub(r"<url><loc>[^<]*(?:episodes|episode-|topic-|short-|sources\\.html|en\\.html)[^<]*</loc>.*?</url>", "", sm)
+    sm = re.sub(r"<url><loc>[^<]*(?:episodes|episode-|topic-|short-|sources\.html|en\.html)[^<]*</loc>.*?</url>", "", sm)
     add = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in
                   [("episodes.html", eps[0]["published"][:10]), ("sources.html", shorts[0]["published"][:10]), ("en.html", "2026-11-23")] + [(f"episode-{e['id']}.html", e["published"][:10]) for e in eps]
                   + [(f"short-{x['id']}.html", x["published"][:10]) for x in shorts]
                   + [(f"topic-{v[0]}.html", eps[0]["published"][:10]) for k, v in TOPIC_PAGES.items() if any(topic(x["title"]) == k for x in eps + shorts)])
     open("sitemap.xml", "w").write(sm.replace("</urlset>", add + "</urlset>"))
     print("built", len(eps), "episode pages")
+    subprocess.run([sys.executable, "tools/site_check.py"])   # dedupe sitemap, date static pages, check links
 
 
 if __name__ == "__main__":

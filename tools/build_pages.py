@@ -128,3 +128,5 @@ _sd = json.load(open("data/schedule.json")) if os.path.exists("data/schedule.jso
 sched = "window.SCHED=" + json.dumps(_sd, ensure_ascii=False) + ";"
 page("schedule.html", "الجدول · Salfa Studio", "جدول نشر قناة «شنو السالفة؟»: الحلقات والبودكاست والشورتات المجدولة واللي انشرت على يوتيوب وتيك توك.",
      open("schedule.src.html").read().replace("/*DATA*/", sched), nav="dashboard.html")
+import subprocess, sys
+subprocess.run([sys.executable, "tools/site_check.py"])   # dedupe sitemap, date static pages, check links
