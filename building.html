@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مبنى سالفة ستوديو · امشِ داخل الشركة</title>
+<style>
+:root{--gold:#f6c344;--navy:#111a33;--ink:#e8ecf5;--muted:#8d98b3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+canvas#c{display:block;width:100vw;height:100vh;touch-action:none}
+.hud{position:fixed;pointer-events:none;z-index:5}
+#top{top:12px;right:12px;left:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pill{pointer-events:auto;background:#0b1226d9;border:1px solid #263257;border-radius:999px;padding:7px 13px;font-size:13px;display:inline-flex;gap:7px;align-items:center;backdrop-filter:blur(6px)}
+.pill b{color:var(--gold)}
+.d{width:9px;height:9px;border-radius:50%;display:inline-block;background:#4cc38a;box-shadow:0 0 8px #4cc38a;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+#where{font-size:15px}
+#mini{position:fixed;left:12px;bottom:12px;width:210px;height:210px;border-radius:14px;background:#0b1226d9;border:1px solid #263257;z-index:5}
+#cross{top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff8;border-radius:50%}
+#hint{bottom:14px;right:50%;transform:translateX(50%);font-size:13px;color:#dfe6f5;background:#0b1226cc;border-radius:999px;padding:7px 14px;white-space:nowrap}
+#hint:empty{display:none}
+#start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(#0d1733ee,#03050bf5)}
+#start .box{max-width:520px;text-align:center;padding:26px}
+#start h1{margin:0 0 6px;font-size:28px}
+#start h1 span{color:var(--gold)}
+#start p{color:#b9c3da;line-height:1.8;margin:8px 0}
+#start button,.btn{background:var(--gold);color:#111a33;border:0;border-radius:999px;padding:12px 26px;font-weight:800;font-size:16px;cursor:pointer}
+#start .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:right;margin:16px auto;max-width:360px;font-size:14px;color:#cfd7ea}
+kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7px;font-family:inherit;color:#fff}
+#load{color:var(--muted);font-size:13px;margin-top:10px}
+.panel{position:fixed;z-index:15;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:86vh;overflow:auto;background:#0b1226f5;border:1px solid #2b3a66;border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 60px #000c;display:none}
+.panel h2{margin:0;font-size:20px;color:var(--gold)}
+.panel .st{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-top:4px}
+.panel .row{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.7}
+.panel .row span{color:var(--ink)}
+.panel textarea{width:100%;min-height:84px;margin-top:12px;background:#121b38;border:1px solid #2f3e6e;border-radius:12px;color:#fff;padding:10px;font:inherit;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{background:#18224a;color:#dbe3f6;border:1px solid #2f3e6e;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.ghost{background:transparent;color:#cfd7ea;border:1px solid #33416e;border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit}
+.msg{font-size:13px;margin-top:10px;line-height:1.6}
+.msg.ok{color:#4cc38a}.msg.warn{color:#ffbe28}.msg.err{color:#ef5350}
+.hist{margin-top:12px;border-top:1px solid #222d52;padding-top:8px;font-size:12.5px;color:#b9c3da}
+.hist div{margin:5px 0}
+.floors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.floors button{background:#141e40;border:1px solid #2f3e6e;color:#fff;border-radius:12px;padding:12px 6px;font:inherit;cursor:pointer;line-height:1.4}
+.floors button.cur{border-color:var(--gold);color:var(--gold)}
+.floors small{display:block;color:var(--muted);font-size:11px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s;z-index:12}
+#joy{position:fixed;left:24px;bottom:24px;width:120px;height:120px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff30;z-index:6;display:none;touch-action:none}
+#joy i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#f6c344cc}
+#act{position:fixed;right:24px;bottom:34px;z-index:6;display:none}
+@media (max-width:900px){#mini{width:130px;height:130px}}
+@media (pointer:coarse){#joy,#act{display:block}#mini{left:auto;right:12px;bottom:auto;top:64px;width:140px;height:140px}#cross{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="top">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="pill" id="where">🏢 قدّام المبنى</span>
+    <span class="pill"><i class="d"></i><b id="nWork">…</b> يشتغلون الحين</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+    <span class="pill" id="clock">البحرين</span>
+    <span class="pill" id="gpu" title="كرت الشاشة اللي قاعد يرسم">🎮 …</span>
+  </div>
+</div>
+<canvas id="mini" width="420" height="420"></canvas>
+<div class="hud" id="cross"></div>
+<div class="hud" id="hint"></div>
+<div id="joy"><i></i></div>
+<button class="btn" id="act">تفاعل</button>
+<div id="fade"></div>
+
+<div id="start"><div class="box">
+  <h1>مبنى <span>سالفة ستوديو</span></h1>
+  <p>شركتك كاملة بالـ 3D. ادخل وامشِ بين الأدوار والمكاتب، شوف منو يشتغل الحين، وأصدر أوامرك لأي موظف.</p>
+  <div class="keys">
+    <kbd>W A S D</kbd><span>المشي (أو الأسهم) · <kbd>Shift</kbd> للركض</span>
+    <kbd>الماوس</kbd><span>تلفّت</span>
+    <kbd>E</kbd><span>كلّم الموظف اللي قدامك / المصعد</span>
+    <kbd>M</kbd><span>المصعد من أي مكان</span>
+    <kbd>Esc</kbd><span>طلّع الماوس</span>
+  </div>
+  <button id="go" disabled>…يحمّل</button>
+  <div id="load"></div>
+</div></div>
+
+<div class="panel" id="agentPanel"></div>
+<div class="panel" id="liftPanel"></div>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+/* ---------- config ---------- */
+const DATA_URLS = ["data/office.json", "https://salfa-studio.vercel.app/data/office.json"];
+const ASSETS = "media/3d/walk/";
+const QFN = "https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-queue";
+const SB_URL = "https://frowdhbazytcmwhrlnmv.supabase.co", SB_KEY = "sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla";
+const ST = {working:["يشتغل الحين","#4cc38a"], idle:["جاهز","#a9b6cc"], scheduled:["مجدول","#ffbe28"], blocked:["موقف","#ef5350"]};
+const PRESENT = new Set(["working","blocked"]);
+const S = 2.6;                 // one office.json grid unit in metres
+const FH = 3.6;                // floor-to-floor height
+const X0 = -2.6, X1 = 10.2, Y0 = -0.2, Y1 = 10.2;   // floor plate in grid units (lobby/core on the low-x side)
+const EYE = 1.62, R = 0.32;
+const FLOOR_NAMES = {1:"الدور الأول · غرفة الأخبار", 2:"الدور الثاني · الأنميشن والصوت", 3:"الدور الثالث · وحدات الأفلام",
+  4:"الدور الرابع · الإدارة والمالية", 5:"الدور الخامس · المحتوى الإسلامي", 6:"الدور السادس · الفرق المتوازية"};
+
+/* ---------- renderer: ask the browser for the discrete GPU ---------- */
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+(() => { const gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "WebGL";
+  const m = name.match(/(RTX|GTX|Radeon|Arc|Intel|Apple)[^,()]*/i);
+  document.getElementById("gpu").textContent = "🎮 " + (m ? m[0].trim() : name).slice(0, 34); })();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfd3e6);
+scene.fog = new THREE.Fog(0xbfd3e6, 60, 220);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 2000);
+camera.rotation.order = "YXZ";
+
+scene.add(new THREE.HemisphereLight(0xeef4ff, 0x8a7a66, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
+sun.position.set(-30, 60, 25); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+Object.assign(sun.shadow.camera, {left:-24, right:24, top:24, bottom:-24, near:1, far:150});
+scene.add(sun, sun.target);
+
+/* ---------- materials ---------- */
+const tl = new THREE.TextureLoader();
+const tex = (f, rep, srgb = true) => { const t = tl.load(ASSETS + "tex/" + f); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rep, rep); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const M = {
+  floor: new THREE.MeshStandardMaterial({map:tex("floor_diff.jpg", 14), normalMap:tex("floor_nor.jpg", 14, false), roughness:.55}),
+  street: new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 30), roughness:.9, color:0xb8b8b8}),
+  wall: new THREE.MeshStandardMaterial({map:tex("plaster_diff.jpg", 3), color:0xf1eee8, roughness:.9}),
+  ceil: new THREE.MeshStandardMaterial({color:0xf4f4f2, roughness:.95}),
+  glass: new THREE.MeshPhysicalMaterial({color:0xdfeee9, roughness:.04, metalness:0, transparent:true, opacity:.16, depthWrite:false, side:THREE.DoubleSide}),
+  facade: new THREE.MeshPhysicalMaterial({color:0x2c4660, roughness:.08, metalness:.6, transparent:true, opacity:.55, side:THREE.DoubleSide}),
+  alu: new THREE.MeshStandardMaterial({color:0x2b2d31, metalness:.85, roughness:.35}),
+  win: new THREE.MeshPhysicalMaterial({color:0xd8e6ee, roughness:.02, metalness:.05, transparent:true, opacity:.14, depthWrite:false, side:THREE.DoubleSide}),
+  navy: new THREE.MeshStandardMaterial({color:0x111a33, roughness:.6}),
+  gold: new THREE.MeshStandardMaterial({color:0xf6c344, roughness:.45, metalness:.1}),
+  panel: new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfff3e2, emissiveIntensity:1.4}),
+  steel: new THREE.MeshStandardMaterial({color:0x9aa1a8, metalness:.9, roughness:.25}),
+  oak: new THREE.MeshStandardMaterial({map:tex("oak_diff.jpg", 1), roughness:.5}),
+};
+
+/* ---------- helpers ---------- */
+const g2w = (x, y) => new THREE.Vector3(x * S, 0, y * S);
+function box(w, h, d, mat, x, y, z, parent, shadow = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z);
+  m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+}
+function label(text, opt = {}) {
+  const {w = 1024, h = 256, bg = "#111a33", fg = "#f6c344", border = "#f6c344", font = 92, sub = "", subColor = "#a9b6cc", dot = null} = opt;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+  const r = h / 2 - 8;
+  x.fillStyle = bg; x.strokeStyle = border; x.lineWidth = 10;
+  x.beginPath(); x.roundRect(6, 6, w - 12, h - 12, r); x.fill(); x.stroke();
+  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+  const cx = dot ? w / 2 - 40 : w / 2;
+  x.fillStyle = fg; x.font = `700 ${font}px "Segoe UI",Tahoma,sans-serif`;
+  let t = text; while (x.measureText(t).width > w - (dot ? 230 : 120) && t.length > 4) t = t.slice(0, -2) + "…";
+  x.fillText(t, cx, sub ? h * .4 : h / 2);
+  if (sub) { x.fillStyle = subColor; x.font = `600 ${Math.round(font * .55)}px "Segoe UI",Tahoma,sans-serif`;
+    let s = sub; while (x.measureText(s).width > w - 230 && s.length > 4) s = s.slice(0, -2) + "…"; x.fillText(s, cx, h * .72); }
+  if (dot) { x.fillStyle = dot; x.beginPath(); x.arc(w - 90, h / 2, 34, 0, 7); x.fill(); }
+  const t2 = new THREE.CanvasTexture(c); t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8; return t2;
+}
+function hash(s) { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967295; }
+
+/* ---------- state ---------- */
+let office, kit = {}, plantProto = null;
+const floors = {};          // n -> {group, walls:[], agents:[], zones:[]}
+const people = {};          // agent id -> {...}
+let cur = 0;                // 0 = outside / street
+const player = {pos:new THREE.Vector3(), yaw:Math.PI, pitch:0};
+const colliders = { 0: [] }; // per floor: segments [ax,az,bx,bz]
+
+/* ---------- loading ---------- */
+const loadEl = document.getElementById("load");
+async function loadData() {
+  for (const u of DATA_URLS) { try { const r = await fetch(u + "?t=" + Date.now(), {cache:"no-store"}); if (r.ok) return await r.json(); } catch (e) {} }
+  throw new Error("ما قدرت أقرأ office.json");
+}
+const draco = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/");
+function loadGLB(url) { return new Promise((res, rej) => new GLTFLoader().setDRACOLoader(draco).load(url, res, undefined, rej)); }
+function twoSided(m) { m.material.side = THREE.FrontSide; const b = m.clone(); b.rotation.set(0, Math.PI, 0); b.position.set(0, 0, 0); m.add(b); return m; }
+
+async function init() {
+  loadEl.textContent = "يقرأ الموظفين…";
+  office = await loadData();
+  loadEl.textContent = "يحمّل الأثاث من Blender…";
+  const [k, pl] = await Promise.all([loadGLB(ASSETS + "office-kit.glb"), loadGLB(ASSETS + "plant/potted_plant_02_1k.gltf").catch(() => null)]);
+  k.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } if (o.name && o.name.startsWith("kit_")) kit[o.name] = o; });
+  // materials from Blender use node setups glTF cannot carry; restyle by name
+  kit.kit_desk.traverse(o => { if (!o.isMesh) return; const mats = Array.isArray(o.material) ? o.material : [o.material];
+    mats.forEach(m => { if (m.name === "desk_oak") { m.map = M.oak.map; m.color.set(0xffffff); m.roughness = .5; }
+      if (m.name === "powder_black") { m.color.set(0x1d1e21); m.roughness = .55; m.metalness = .3; }
+      if (m.name === "bezel") { m.color.set(0x111214); m.roughness = .4; } }); });
+  if (pl) { plantProto = pl.scene; plantProto.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); }
+  loadEl.textContent = "يبني المبنى…";
+  buildStreet();
+  const nFloors = Math.max(6, ...office.zones.map(z => z.floor || 1));
+  for (let n = 1; n <= nFloors; n++) buildFloor(n);
+  placeAgents();
+  applyStatus();
+  setFloor(0);
+  document.getElementById("go").disabled = false; document.getElementById("go").textContent = "ادخل الشركة";
+  loadEl.textContent = `${office.agents.length} موظف · ${nFloors} أدوار · آخر تحديث ${office.updated || ""}`;
+  setInterval(async () => { try { office = await loadData(); applyStatus(); } catch (e) {} }, 30000);
+}
+
+/* ---------- street + facade ---------- */
+const outside = new THREE.Group(); scene.add(outside);   // the street, neighbours: always there (seen from the windows too)
+const tower = new THREE.Group(); scene.add(tower);       // the building's own skin: only while you are outside
+function windowsTex(seed, lit) { // a facade of office windows for the neighbouring buildings
+  const c = document.createElement("canvas"); c.width = 256; c.height = 512; const x = c.getContext("2d");
+  x.fillStyle = "#cfd3d6"; x.fillRect(0, 0, 256, 512);
+  for (let r = 0; r < 16; r++) for (let k = 0; k < 6; k++) { const h = hash(seed + ":" + r + ":" + k);
+    x.fillStyle = h < lit ? "#ffe9b8" : h < .55 ? "#3b5064" : "#26394b"; x.fillRect(8 + k * 41, 8 + r * 32, 33, 22); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+/* ---------- Bahrain Financial Harbour, Manama: sea to the north, the city's landmark towers around ---------- */
+const trunkM = new THREE.MeshStandardMaterial({color:0x8a6a48, roughness:.95});
+const frondM = new THREE.MeshStandardMaterial({color:0x4f7a2e, roughness:.8, side:THREE.DoubleSide});
+function palm(x, z, h = 8, parent = outside) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(.18, .32, h, 8), trunkM); tr.position.y = h / 2; tr.castShadow = true; g.add(tr);
+  const fg = new THREE.PlaneGeometry(.7, 3.6, 1, 4); fg.translate(0, 1.8, 0);
+  const pos = fg.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); pos.setZ(i, -Math.pow(y / 3.6, 2) * 1.6); }
+  fg.computeVertexNormals();
+  for (let i = 0; i < 11; i++) { const f = new THREE.Mesh(fg, frondM); f.position.y = h - .1;
+    f.rotation.set(-1.0 - (i % 2) * .25, i / 11 * Math.PI * 2, 0, "YXZ"); f.castShadow = true; g.add(f); }
+  return g;
+}
+function glassTex(seed, base, band, rows = 60, cols = 1) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 512; const x = c.getContext("2d");
+  x.fillStyle = base; x.fillRect(0, 0, 128, 512);
+  for (let r = 0; r < rows; r++) { x.fillStyle = band; x.fillRect(0, r * 512 / rows, 128, 1.6);
+    const h = hash(seed + r); if (h < .12) { x.fillStyle = "#ffe7b0"; x.fillRect(h * 900 % 100, r * 512 / rows + 2, 22, 512 / rows - 4); } }
+  for (let k = 1; k < 8 * cols; k++) { x.fillStyle = band; x.fillRect(k * 128 / (8 * cols), 0, 1, 512); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function towerMat(seed, base, band, rx = 4) {
+  const t = glassTex(seed, base, band); t.repeat.set(rx, 1);
+  return new THREE.MeshPhysicalMaterial({map:t, roughness:.08, metalness:.55, envMapIntensity:1.5});
+}
+function signPlate(text, w, h, font = 90) {
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:label(text, {font}), transparent:true, side:THREE.DoubleSide}));
+}
+function buildManama({cx, cz, ax, bx, az, bz, W, D, flat}) {
+  scene.background = new THREE.Color(0xa9cbe3); scene.fog.color.set(0xd8e4ea);
+  sun.color.set(0xffe6c4); sun.intensity = 2.8;
+  // the Gulf: sea to the north, a corniche promenade with palms along it
+  const sea = new THREE.MeshPhysicalMaterial({color:0x2a8f98, roughness:.12, metalness:.25, envMapIntensity:1.3, clearcoat:.6});
+  flat(1400, 700, sea, cx, bz + 400, -.4);
+  flat(600, 22, new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 40), color:0xe6dccb, roughness:.85}), cx, bz + 39, -.005);
+  box(600, .9, .3, new THREE.MeshStandardMaterial({color:0xf2efe8, roughness:.6}), cx, -.05, bz + 50.2, outside, false);
+  for (let i = -12; i <= 12; i++) palm(cx + i * 12, bz + 36, 7 + hash("c" + i) * 3);
+  // King Faisal Highway in front of the entrance
+  const sg = new THREE.Group(); sg.position.set(cx + 18, 0, az - 15.6); outside.add(sg);
+  box(.12, 3.2, .12, M.steel, -1.6, 1.6, 0, sg); box(.12, 3.2, .12, M.steel, 1.6, 1.6, 0, sg);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), new THREE.MeshBasicMaterial({map:label("شارع الملك فيصل", {font:96, bg:"#1f5a3a", fg:"#ffffff", border:"#ffffff"}), transparent:true, side:THREE.DoubleSide}));
+  road.position.set(0, 3.3, 0); road.rotation.y = Math.PI; sg.add(road);
+  const site = signPlate("المرفأ المالي · المنامة · البحرين", 6, 1.2, 64); site.position.set(ax + 4.5, 5.2, az - 4.85); site.rotation.y = Math.PI; tower.add(site);
+  // Bahrain Financial Harbour: twin sail towers (east, by the water)
+  const bfh = towerMat("bfh", "#5f93a8", "#2d4c5c", 6);
+  [[0, 0], [34, 18]].forEach(([dx, dz], i) => {
+    const h = 165 - i * 6, g = new THREE.CylinderGeometry(9, 15, h, 40, 1); g.scale(1.6, 1, 1);
+    const m = new THREE.Mesh(g, bfh); m.position.set(bx + 70 + dx, h / 2, cz + 30 + dz); m.rotation.y = .5; m.castShadow = true; outside.add(m);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(9.2, 26, 40), bfh); cap.scale.set(1.6, 1, 1); cap.position.set(m.position.x, h + 13, m.position.z); cap.rotation.y = .5; outside.add(cap);
+  });
+  const podium = box(80, 18, 46, towerMat("bfhp", "#8fb4c2", "#46636f", 10), bx + 82, 9, cz + 26, outside); podium.rotation.y = .5;
+  // Bahrain World Trade Center: two sail towers with three wind turbines on bridges (west)
+  const wtc = towerMat("wtc", "#7fa1b6", "#3b5566", 3);
+  const wx = ax - 120, wz = cz + 10;
+  [-1, 1].forEach(s => { const g = new THREE.CylinderGeometry(6, 26, 200, 3, 1); g.scale(1, 1, .55);
+    const m = new THREE.Mesh(g, wtc); m.position.set(wx, 100, wz + s * 24); m.rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2; m.castShadow = true; outside.add(m); });
+  [60, 105, 150].forEach(y => { box(3, 2, 30, M.alu, wx, y, wz, outside, false);
+    const t = new THREE.Group(); t.position.set(wx - 2, y, wz); outside.add(t);
+    for (let k = 0; k < 3; k++) { const bl = box(.8, 13, .3, new THREE.MeshStandardMaterial({color:0xf4f4f4}), 0, 0, 0, t, false); bl.geometry.translate(0, 6.5, 0); bl.rotation.x = k * 2.094; }
+    turbines.push(t); });
+  // Four Seasons, Bahrain Bay: twin towers joined by a sky bridge, across the water
+  const fs = towerMat("fs", "#c9cfcf", "#7d8a8c", 5);
+  const fx = cx - 40, fz = bz + 230;
+  [-1, 1].forEach(s => { const m = box(22, 210, 22, fs, fx + s * 16, 105, fz, outside); });
+  box(10, 14, 16, fs, fx, 172, fz, outside);
+  flat(160, 110, new THREE.MeshStandardMaterial({color:0xcfc4ae, roughness:1}), fx, fz, -.2);
+  // a mid-rise skyline of Manama behind the road (south)
+  for (let i = 0; i < 14; i++) { const h = 30 + hash("s" + i) * 70, w = 18 + hash("w" + i) * 14;
+    const t = windowsTex("sk" + i, .14); t.repeat.set(Math.round(w / 7), Math.round(h / 14));
+    const m = box(w, h, w * .8, new THREE.MeshStandardMaterial({map:t, roughness:.6, metalness:.1}), cx - 220 + i * 34, h / 2, az - 70 - hash("z" + i) * 60, outside); }
+}
+const turbines = [];
+function buildStreet() {
+  const W = (X1 - X0) * S, D = (Y1 - Y0) * S, cx = (X0 + X1) / 2 * S, cz = (Y0 + Y1) / 2 * S;
+  const ax = X0 * S, bx = X1 * S, az = Y0 * S, bz = Y1 * S;
+  const nF = Math.max(6, ...office.zones.map(z => z.floor || 1)), TH = nF * FH;
+  const flat = (w, d, mat, x, z, y = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2;
+    m.position.set(x, y, z); m.receiveShadow = true; outside.add(m); return m; };
+  // ground: plaza, sidewalk, road with lane marks, grass
+  const asphalt = new THREE.MeshStandardMaterial({color:0x2c2e31, roughness:.95});
+  const paving = new THREE.MeshStandardMaterial({map:tex("concrete_diff.jpg", 18), color:0xd9d4cb, roughness:.85});
+  const grass = new THREE.MeshStandardMaterial({color:0x5d7a3a, roughness:1});
+  flat(1400, (bz + 50) - (az - 600), new THREE.MeshStandardMaterial({color:0x8f8a80, roughness:1}), cx, ((bz + 50) + (az - 600)) / 2, -.03);
+  flat(W + 30, D + 30, paving, cx, cz, -.01);
+  flat(600, 14, asphalt, cx, az - 22, 0);
+  for (let i = -40; i < 40; i++) flat(3, .18, new THREE.MeshBasicMaterial({color:0xe9e4d6}), cx + i * 7, az - 22, .01);
+  box(600, .18, .35, M.steel, cx, .09, az - 14.8, outside, false);                     // kerb
+  [[-1, 0], [1, 0]].forEach(([s]) => flat(10, 6, grass, cx + s * (W / 2 - 2), az - 9, .005));
+  // street lamps + trees along the sidewalk
+  const lampMat = new THREE.MeshStandardMaterial({color:0x26282c, metalness:.6, roughness:.4});
+  for (let i = -3; i <= 3; i++) { const x = cx + i * 9;
+    box(.14, 6, .14, lampMat, x, 3, az - 13.6, outside); box(1.2, .1, .3, lampMat, x + .5, 6, az - 13.6, outside);
+    box(.5, .06, .22, new THREE.MeshStandardMaterial({color:0xfff2d0, emissive:0xfff2d0, emissiveIntensity:2}), x + .9, 5.93, az - 13.6, outside, false);
+    if (i !== 0) palm(x + 4.5, az - 12.6, 7 + hash("p" + i) * 2); }
+  buildManama({cx, cz, ax, bx, az, bz, W, D, flat});
+  // ---- the Salfa tower ----
+  const stone = new THREE.MeshStandardMaterial({map:tex("plaster_diff.jpg", 4), color:0xeae3d6, roughness:.75});
+  const curtain = new THREE.MeshPhysicalMaterial({color:0x3d5a73, roughness:.05, metalness:.75, envMapIntensity:1.6, transparent:true, opacity:.82});
+  const lobbyGlass = new THREE.MeshPhysicalMaterial({color:0xcfe3ea, roughness:.02, metalness:.1, transparent:true, opacity:.28});
+  // ground floor: stone piers + clear lobby glass, recessed 1m
+  const inset = 1.0;
+  const lob = new THREE.Mesh(new THREE.BoxGeometry(W - 2 * inset, FH, D - 2 * inset), lobbyGlass); lob.position.set(cx, FH / 2, cz); tower.add(lob);
+  for (let i = 0; i <= 8; i++) { const x = ax + i * W / 8; box(.7, FH, .7, stone, Math.min(Math.max(x, ax + .35), bx - .35), FH / 2, az + .35, tower); }
+  // upper floors: tinted curtain wall, stone slab bands, aluminium mullions
+  const up = new THREE.Mesh(new THREE.BoxGeometry(W, TH - FH, D), curtain); up.position.set(cx, FH + (TH - FH) / 2, cz); tower.add(up);
+  for (let n = 1; n <= nF; n++) box(W + .5, .55, D + .5, stone, cx, n * FH, cz, tower);
+  const mull = (len, x, z, rot) => { const m = box(.1, TH - FH, .22, M.alu, x, FH + (TH - FH) / 2, z, tower, false); m.rotation.y = rot; };
+  for (let i = 0; i <= Math.round(W / 1.6); i++) { const x = ax + i * W / Math.round(W / 1.6); mull(0, x, az - .06, 0); mull(0, x, bz + .06, 0); }
+  for (let i = 0; i <= Math.round(D / 1.6); i++) { const z = az + i * D / Math.round(D / 1.6); mull(0, ax - .06, z, 0); mull(0, bx + .06, z, 0); }
+  // stone corner fins up the full height
+  [[ax, az], [bx, az], [ax, bz], [bx, bz]].forEach(([x, z]) => box(1.1, TH + 1.2, 1.1, stone, x, (TH + 1.2) / 2, z, tower));
+  // roof: parapet, plant boxes, the big sign
+  box(W + .6, 1.1, D + .6, stone, cx, TH + .55, cz, tower);
+  box(6, 2.2, 4, M.alu, cx + 6, TH + 1.6, cz + 4, tower); box(3, 1.6, 3, M.alu, cx - 8, TH + 1.3, cz + 6, tower);
+  const iconTex = tl.load(ASSETS + "salfa-icon.png"); iconTex.colorSpace = THREE.SRGBColorSpace;
+  const roofSign = new THREE.Group(); roofSign.position.set(cx, TH + 1.1, az + .2); tower.add(roofSign);
+  const rs = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5), new THREE.MeshBasicMaterial({map:label("سالفة ستوديو", {font:130, w:1024, h:256}), transparent:true}));
+  rs.position.set(-2, 1.9, 0); rs.rotation.y = Math.PI; roofSign.add(rs);
+  const ic = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({map:iconTex})); ic.position.set(7.6, 1.9, 0); ic.rotation.y = Math.PI; roofSign.add(ic);
+  // entrance: canopy, revolving-door frame, name plate, steps
+  const ex = ax + 4.5;
+  box(10, .35, 5, M.navy, ex, FH - .2, az - 2.3, tower); box(10.2, .08, 5.2, M.gold, ex, FH - .4, az - 2.3, tower, false);
+  [[-4.6], [4.6]].forEach(([d]) => box(.2, FH - .4, .2, M.alu, ex + d, (FH - .4) / 2, az - 4.6, tower));
+  box(3.6, 2.6, .12, M.alu, ex, 1.3, az + inset - .05, tower, false);
+  const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 2.4), lobbyGlass); doorGlass.position.set(ex, 1.25, az + inset - .12); tower.add(doorGlass);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.25), new THREE.MeshBasicMaterial({map:label("سالفة ستوديو · المدخل الرئيسي", {font:72}), transparent:true}));
+  plate.position.set(ex, FH - .2, az - 4.82); plate.rotation.y = Math.PI; tower.add(plate);
+  for (let i = 0; i < 3; i++) box(8, .12, .6, stone, ex, .06 + i * .0, az - 5.6 - i * .6, tower, false);
+  // planters in front
+  if (plantProto) [-1, 1].forEach(s => { box(1.6, .7, 1.6, stone, ex + s * 7, .35, az - 3, tower);
+    const p = plantProto.clone(); p.scale.setScalar(1.6); p.position.set(ex + s * 7, .7, az - 3); tower.add(p); });
+  // collisions outside: the building box except the door gap
+  const d0 = X0 * S + 2.8, d1 = X0 * S + 6.2;
+  colliders[0] = [[ax, az, d0, az], [d1, az, bx, az], [bx, az, bx, bz], [bx, bz, ax, bz], [ax, bz, ax, az]];
+  entrance = {x:(d0 + d1) / 2, z:az};
+}
+let entrance;
+
+/* ---------- floors ---------- */
+function buildFloor(n) {
+  const g = new THREE.Group(); g.visible = false; scene.add(g);
+  const F = floors[n] = {group:g, walls:[], agents:[], zones:[], lift:null};
+  const W = (X1 - X0) * S, D = (Y1 - Y0) * S, cx = (X0 + X1) / 2 * S, cz = (Y0 + Y1) / 2 * S;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set(cx, .001, cz); fl.receiveShadow = true; g.add(fl);
+  const cl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), M.ceil); cl.rotation.x = Math.PI / 2; cl.position.set(cx, FH - .25, cz); g.add(cl);
+  for (let i = X0 + 1; i < X1; i += 1.6) for (let j = Y0 + 1; j < Y1; j += 1.6) // light panels
+    box(1.1, .03, 1.1, M.panel, i * S, FH - .27, j * S, g, false);
+  // exterior glass walls + window view
+  const segs = colliders[n] = [];
+  const outer = [[X0, Y0, X1, Y0], [X1, Y0, X1, Y1], [X1, Y1, X0, Y1], [X0, Y1, X0, Y0]];
+  outer.forEach(([a, b, c, d]) => { const L = Math.hypot(c - a, d - b) * S;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(L, FH), M.win); m.position.set((a + c) / 2 * S, FH / 2, (b + d) / 2 * S);
+    m.rotation.y = Math.atan2(-(d - b), c - a); g.add(m); segs.push([a * S, b * S, c * S, d * S]);
+    const sill = box(L, .5, .25, M.wall, m.position.x, .25, m.position.z, g); sill.rotation.y = m.rotation.y;
+    const nm = Math.round(L / 1.6); for (let i = 0; i <= nm; i++) { const t = i / nm;
+      box(.08, FH, .12, M.alu, (a + (c - a) * t) * S, FH / 2, (b + (d - b) * t) * S, g, false); } });
+  // core: lift lobby on the low-x side (x in [X0, 0])
+  const lx = (X0 + 0) / 2 * S, lz = 5 * S;
+  box(.25, FH, 4.2, M.wall, X0 * S + 1.2, FH / 2, lz, g); // lift back wall
+  const doorM = new THREE.MeshStandardMaterial({color:0x9aa1a8, metalness:.9, roughness:.2});
+  box(.08, 2.4, 1.0, doorM, X0 * S + 1.36, 1.2, lz - .52, g); box(.08, 2.4, 1.0, doorM, X0 * S + 1.36, 1.2, lz + .52, g);
+  const fsign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, .8), new THREE.MeshBasicMaterial({map:label(FLOOR_NAMES[n] || ("الدور " + n), {font:70}), transparent:true}));
+  fsign.position.set(X0 * S + 1.38, 2.95, lz); fsign.rotation.y = Math.PI / 2; g.add(fsign);
+  const lift = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({map:label("🛗 المصعد · E", {font:96}), transparent:true}));
+  lift.position.set(X0 * S + 1.4, 1.5, lz + 1.7); lift.rotation.y = Math.PI / 2; lift.scale.setScalar(.6); g.add(lift);
+  F.lift = {x:X0 * S + 1.9, z:lz};
+  segs.push([X0 * S + 1.2, lz - 2.1, X0 * S + 1.2, lz + 2.1]);
+  // logo wall in the lobby
+  const logoTex = tl.load(ASSETS + "salfa-icon.png"); logoTex.colorSpace = THREE.SRGBColorSpace;
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshStandardMaterial({map:logoTex, roughness:.4}));
+  logo.position.set(X0 * S + 1.36, 1.9, lz - 3.1); logo.rotation.y = Math.PI / 2; g.add(logo);
+  if (n === 1) { // reception desk
+    box(2.6, 1.05, .7, M.oak, X0 * S + 4, .52, Y0 * S + 4, g); box(2.7, .05, .8, M.navy, X0 * S + 4, 1.07, Y0 * S + 4, g);
+    segs.push([X0 * S + 2.7, Y0 * S + 4, X0 * S + 5.3, Y0 * S + 4]);
+  }
+  // zones / rooms
+  const zones = office.zones.filter(z => (z.floor || 1) === n);
+  zones.forEach(z => {
+    let r = z.r;
+    if (!r) { // ground floor zones have no rooms: derive an open area from where their people sit
+      const ag = office.agents.filter(a => a.zone === z.id); if (!ag.length) return;
+      r = [Math.min(...ag.map(a => a.x)) - .4, Math.min(...ag.map(a => a.y)) - .5, Math.max(...ag.map(a => a.x)) + .6, Math.max(...ag.map(a => a.y)) + .5];
+      const s = new THREE.Mesh(new THREE.PlaneGeometry(2.8, .7), new THREE.MeshBasicMaterial({map:label(z.name.replace(/^\S+\s/, m => /\p{Extended_Pictographic}/u.test(m) ? "" : m), {font:76, border:z.color || "#f6c344"}), transparent:true}));
+      s.position.set((r[0] + r[2]) / 2 * S, 2.75, (r[1] + r[3]) / 2 * S); twoSided(s); g.add(s); F.zones.push({z, r, sign:s}); return;
+    }
+    const [a, b, c, d] = r, top = d <= 5;            // rooms above the corridor open downward, below open upward
+    const doorY = top ? d : b, dc = (a + c) / 2;
+    const walls = [[a, b, c, b], [c, b, c, d], [c, d, a, d], [a, d, a, b]];
+    walls.forEach(([p, q, s2, t]) => {
+      const isDoor = (q === doorY && t === doorY);
+      const pieces = isDoor ? [[p, q, dc + (s2 > p ? -.32 : .32), t], [dc + (s2 > p ? .32 : -.32), q, s2, t]] : [[p, q, s2, t]];
+      pieces.forEach(([p1, q1, p2, q2]) => {
+        const L = Math.hypot(p2 - p1, q2 - q1) * S; if (L < .05) return;
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(L, FH - .25), M.glass);
+        m.position.set((p1 + p2) / 2 * S, (FH - .25) / 2, (q1 + q2) / 2 * S); m.rotation.y = Math.atan2(-(q2 - q1), p2 - p1); g.add(m);
+        const fr = box(L, .05, .06, M.alu, (p1 + p2) / 2 * S, FH - .27, (q1 + q2) / 2 * S, g, false); fr.rotation.y = m.rotation.y;
+        const fb = box(L, .06, .06, M.alu, (p1 + p2) / 2 * S, .03, (q1 + q2) / 2 * S, g, false); fb.rotation.y = m.rotation.y;
+        segs.push([p1 * S, q1 * S, p2 * S, q2 * S]);
+      });
+    });
+    [[a, b], [c, b], [c, d], [a, d], [dc - .32, doorY], [dc + .32, doorY]].forEach(([p, q]) => box(.07, FH - .25, .07, M.alu, p * S, (FH - .25) / 2, q * S, g, false));
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .65), new THREE.MeshBasicMaterial({map:label(z.name.replace(/^[^\p{L}]+/u, ""), {font:74, border:z.color || "#f6c344"}), transparent:true}));
+    s.position.set(dc * S, FH - .62, doorY * S + (top ? .02 : -.02)); twoSided(s); g.add(s);
+    if (plantProto) { const p = plantProto.clone(); p.scale.setScalar(1.3); p.position.set((c - .25) * S, 0, (top ? b + .25 : d - .25) * S); g.add(p); }
+    F.zones.push({z, r, sign:s});
+  });
+  // plants along the corridor
+  if (plantProto) for (let x = 1; x < X1; x += 3) { const p = plantProto.clone(); p.scale.setScalar(1.2); p.position.set(x * S, 0, 5 * S); g.add(p); }
+}
+
+/* ---------- people + desks ---------- */
+const SHIRTS = [0xd9dbe0, 0x6b94c8, 0x0d1326, 0x8c8e93, 0x9e846a, 0xd1d1cc, 0x33483a, 0xb34d40];
+const PANTS = [0x08090d, 0x1f1f21, 0x0f1424, 0x52443a];
+const SKINS = [0x9e6b4c, 0x7a4f36, 0xb38566, 0x5c3b26, 0x8f6145];
+function placeAgents() {
+  const zf = Object.fromEntries(office.zones.map(z => [z.id, z.floor || 1]));
+  office.agents.forEach(a => {
+    const n = zf[a.zone] || 1, F = floors[n]; if (!F) return;
+    const root = new THREE.Group(); const p = g2w(a.x, a.y);
+    root.position.copy(p); root.rotation.y = Math.PI;   // desks face the window side
+    const desk = kit.kit_desk.clone(); root.add(desk);
+    const scr = kit.kit_screens.clone(); scr.material = kit.kit_screens.material.clone(); root.add(scr);
+    const chair = kit.kit_chair.clone(); root.add(chair);
+    const person = kit.kit_person.clone(); const h = hash(a.id);
+    person.traverse(o => { if (!o.isMesh) return; o.material = (Array.isArray(o.material) ? o.material : [o.material]).map(m => { m = m.clone();
+      if (m.name === "staff_shirt") m.color.setHex(SHIRTS[Math.floor(h * 97) % SHIRTS.length]);
+      if (m.name === "staff_trousers") m.color.setHex(PANTS[Math.floor(h * 53) % PANTS.length]);
+      if (m.name === "staff_skin") m.color.setHex(SKINS[Math.floor(h * 31) % SKINS.length]);
+      if (m.name === "staff_hair") m.color.setHex(0x120d0a);
+      return m; }); if (o.material.length === 1) o.material = o.material[0]; });
+    root.add(person);
+    const tagMat = new THREE.SpriteMaterial({transparent:true, depthWrite:false});
+    const tag = new THREE.Sprite(tagMat); tag.scale.set(1.5, .375, 1); tag.position.set(0, 2.05, 0); tag.renderOrder = 5; root.add(tag);
+    const note = new THREE.Sprite(new THREE.SpriteMaterial({map:label("📩 أمر جديد", {font:80, border:"#ffbe28", fg:"#ffbe28", w:640}), transparent:true, depthWrite:false}));
+    note.scale.set(.8, .32, 1); note.position.set(0, 2.42, 0); note.visible = false; root.add(note);
+    F.group.add(root);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2, 1.6), new THREE.MeshBasicMaterial({visible:false}));
+    hit.position.set(0, 1, -.3); hit.userData.agent = a.id; root.add(hit);
+    people[a.id] = {a, n, root, person, scr, tag, note, hit, status:null};
+    F.agents.push(a.id);
+    // desk collision box (in world space)
+    const c = Math.cos(root.rotation.y), s = Math.sin(root.rotation.y);
+    const pts = [[-.72, -.25], [.72, -.25], [.72, -1.05], [-.72, -1.05]].map(([x, z]) => [p.x + x * c + z * s, p.z - x * s + z * c]);
+    for (let i = 0; i < 4; i++) colliders[n].push([...pts[i], ...pts[(i + 1) % 4]]);
+  });
+  refreshNotes();
+}
+
+function applyStatus() {
+  const counts = {working:0, idle:0, scheduled:0, blocked:0};
+  const byId = Object.fromEntries(office.agents.map(a => [a.id, a]));
+  for (const [id, P] of Object.entries(people)) {
+    const a = byId[id] || P.a; P.a = a;
+    const st = ST[a.status] ? a.status : "idle"; counts[st]++;
+    const here = PRESENT.has(st);
+    P.person.visible = here;
+    P.scr.material.emissive = new THREE.Color(here ? 0xcfe0ff : 0x000000);
+    P.scr.material.emissiveIntensity = here ? 1.3 : 0; P.scr.material.color.setHex(here ? 0xdfe8f5 : 0x0b0c0f);
+    if (P.status !== st + "|" + (a.task || "")) {
+      P.tag.material.map?.dispose();
+      P.tag.material.map = label(a.name || id, {sub: ST[st][0] + (st !== "idle" && a.task ? " · " + a.task : ""), dot: ST[st][1], border: ST[st][1],
+        bg: st === "idle" ? "#2a3040" : "#111a33", fg: st === "idle" ? "#d7deeb" : "#f6c344", subColor: ST[st][1], font:80});
+      P.tag.material.needsUpdate = true; P.status = st + "|" + (a.task || "");
+    }
+  }
+  document.getElementById("nWork").textContent = counts.working;
+}
+
+/* ---------- floors / lift ---------- */
+const whereEl = document.getElementById("where");
+function setFloor(n, keepXZ) {
+  cur = n;
+  tower.visible = n === 0;
+  for (const [k, F] of Object.entries(floors)) { F.group.visible = (+k === n); F.group.position.y = (+k - 1) * FH; }
+  if (n === 0) {
+    player.pos.set(entrance.x, 0, entrance.z - 14); player.yaw = Math.PI; whereEl.textContent = "🏢 قدّام مبنى سالفة ستوديو";
+    scene.fog.near = 150; scene.fog.far = 900;
+  } else {
+    if (!keepXZ) { player.pos.set(floors[n].lift.x + .9, 0, floors[n].lift.z); player.yaw = -Math.PI / 2; }
+    whereEl.textContent = "🏢 " + (FLOOR_NAMES[n] || "الدور " + n);
+    scene.fog.near = 150; scene.fog.far = 900;
+  }
+  const lx = player.pos.x, lz = player.pos.z;
+  sun.target.position.set(lx, 0, lz); sun.position.set(lx - 30, 60, lz + 25);
+}
+async function travel(n, keepXZ) {
+  const f = document.getElementById("fade"); f.style.opacity = 1;
+  await new Promise(r => setTimeout(r, 450)); setFloor(n, keepXZ); f.style.opacity = 0;
+}
+const liftPanel = document.getElementById("liftPanel");
+function openLift() {
+  const nF = Object.keys(floors).length;
+  const cnt = n => office.agents.filter(a => (office.zones.find(z => z.id === a.zone)?.floor || 1) === n && a.status === "working").length;
+  liftPanel.innerHTML = `<h2>🛗 المصعد</h2><div class="row">وين تبي تروح؟</div><div class="floors">
+    ${Array.from({length:nF}, (_, i) => i + 1).reverse().map(n => `<button data-f="${n}" class="${n === cur ? "cur" : ""}">الدور ${n}<small>${(FLOOR_NAMES[n] || "").split("·")[1] || ""}</small><small>● ${cnt(n)} يشتغلون</small></button>`).join("")}
+    <button data-f="0" class="${cur === 0 ? "cur" : ""}">🚪 برّا<small>الشارع</small></button></div>
+    <div class="actions"><button class="ghost" data-close>سكّر</button></div>`;
+  openPanel(liftPanel);
+  liftPanel.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { closePanels(); travel(+b.dataset.f); });
+  liftPanel.querySelector("[data-close]").onclick = closePanels;
+}
+
+/* ---------- orders ---------- */
+const OUTBOX = "salfa-orders";
+const SEND_ORDERS = false;   // owner 2026-12-07: publish the building without server orders; salfa-queue has no agent_order action yet
+const outbox = () => { try { return JSON.parse(localStorage.getItem(OUTBOX) || "[]"); } catch (e) { return []; } };
+function refreshNotes() { const ob = outbox(); for (const [id, P] of Object.entries(people)) P.note.visible = ob.some(o => o.agent === id && o.state !== "done"); }
+let SB = null;
+async function authHeaders() {
+  const h = {"Content-Type":"application/json", apikey:SB_KEY};
+  try { const ts = localStorage.getItem("salfa_tiktok_session") || localStorage.getItem("salfa-ts"); if (ts) { h["X-Salfa-Session"] = ts; return h; } } catch (e) {}
+  try { if (!SB) { const m = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      SB = m.createClient(SB_URL, SB_KEY, {auth:{flowType:"implicit", persistSession:true}}); }
+    const s = (await SB.auth.getSession()).data.session; if (s) h.Authorization = "Bearer " + s.access_token; } catch (e) {}
+  return h;
+}
+async function sendOrder(agent, text, scope) {
+  const item = {id:crypto.randomUUID(), agent, text, scope, t:new Date().toISOString(), state:"saved"};
+  const ob = outbox(); ob.unshift(item); localStorage.setItem(OUTBOX, JSON.stringify(ob.slice(0, 200)));
+  let result = {ok:false, why:"local"};
+  if (SEND_ORDERS) try {
+    const h = await authHeaders();
+    if (!h.Authorization && !h["X-Salfa-Session"]) result = {ok:false, why:"login"};
+    else { const r = await fetch(QFN, {method:"POST", headers:h, body:JSON.stringify({action:"agent_order", agent, text, scope})});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && !j.error) { result = {ok:true}; item.state = "sent"; } else result = {ok:false, why: r.status === 401 || r.status === 403 ? "login" : "server", detail:j.error || r.status}; }
+  } catch (e) { result = {ok:false, why:"net"}; }
+  const ob2 = outbox(); const i = ob2.findIndex(o => o.id === item.id); if (i >= 0) { ob2[i].state = item.state; localStorage.setItem(OUTBOX, JSON.stringify(ob2)); }
+  refreshNotes(); return result;
+}
+
+const agentPanel = document.getElementById("agentPanel");
+function openAgent(id) {
+  const P = people[id], a = P.a, st = ST[a.status] ? a.status : "idle", zone = office.zones.find(z => z.id === a.zone);
+  const hist = outbox().filter(o => o.agent === id || (o.scope === "zone" && office.agents.find(x => x.id === o.agent)?.zone === a.zone)).slice(0, 5);
+  agentPanel.innerHTML = `<h2>${a.name || id}</h2>
+    <div class="st" style="color:${ST[st][1]}"><i class="d" style="background:${ST[st][1]};box-shadow:0 0 8px ${ST[st][1]}"></i>${ST[st][0]}</div>
+    <div class="row">القسم: <span>${zone ? zone.name : a.zone}</span></div>
+    ${a.task ? `<div class="row">شغله الحين: <span>${a.task}</span></div>` : ""}
+    ${a.last ? `<div class="row">آخر شغل: <span>${a.last}</span></div>` : ""}
+    ${a.contract ? `<div class="row">يستلم: <span>${a.contract.from || "—"}</span><br>يسلّم: <span>${a.contract.to || "—"}</span><br>المطلوب: <span>${a.contract.done || "—"}</span></div>` : ""}
+    ${a.rank ? `<div class="row">الرتبة: <span>${a.rank.name} · ${a.rank.points} نقطة</span></div>` : ""}
+    <textarea id="ord" placeholder="اكتب أمرك لـ${a.name || "الموظف"}…"></textarea>
+    <div class="chips">${["ابدأ على الحلقة الجاية", "سلّم اللي عندك الحين", "راجع شغلك وعطني ملخص", "وقّف وانتظر تعليماتي"].map(t => `<button data-t="${t}">${t}</button>`).join("")}</div>
+    <label class="row" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ordZone"> الأمر للقسم كامل (${zone ? zone.name.replace(/^[^\p{L}]+/u, "") : ""})</label>
+    <div class="actions"><button class="btn" id="ordSend">أصدر الأمر</button><button class="ghost" data-close>سكّر</button></div>
+    <div class="msg" id="ordMsg"></div>
+    ${hist.length ? `<div class="hist"><b>آخر الأوامر</b>${hist.map(o => `<div>${o.state === "sent" ? "✅" : "🕓"} ${String(o.text).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c])}<br><span style="color:#7c88a6">${new Date(o.t).toLocaleString("ar-BH-u-nu-latn", {timeZone:"Asia/Bahrain"})}${o.state === "sent" ? " · انرسل" : " · محفوظ"}</span></div>`).join("")}</div>` : ""}`;
+  openPanel(agentPanel);
+  const ta = agentPanel.querySelector("#ord");
+  agentPanel.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { ta.value = b.dataset.t; ta.focus(); });
+  agentPanel.querySelector("[data-close]").onclick = closePanels;
+  agentPanel.querySelector("#ordSend").onclick = async () => {
+    const text = ta.value.trim(), msg = agentPanel.querySelector("#ordMsg"); if (!text) { ta.focus(); return; }
+    msg.className = "msg"; msg.textContent = "يرسل…";
+    const r = await sendOrder(id, text, agentPanel.querySelector("#ordZone").checked ? "zone" : "agent");
+    if (r.ok) { msg.className = "msg ok"; msg.textContent = "✅ انرسل الأمر للموظف."; ta.value = ""; }
+    else if (r.why === "login") { msg.className = "msg warn"; msg.innerHTML = "🕓 الأمر انحفظ. عشان ينرسل لازم تسجّل دخول من <a href='studio.html' style='color:#f6c344'>🔐 دخول</a> بنفس المتصفح."; }
+    else if (r.why === "local") { msg.className = "msg warn"; msg.textContent = "🕓 الأمر انحفظ على جهازك بس. إرسال الأوامر للفريق ما تفعّل للحين."; }
+    else { msg.className = "msg warn"; msg.textContent = "🕓 الأمر انحفظ بس الاستقبال ما تفعّل للحين (" + (r.detail || r.why) + "). بينرسل من صفحة الأوامر لما يتفعّل."; }
+  };
+}
+
+/* ---------- panels / input ---------- */
+let panelOpen = false;
+function openPanel(el) { closePanels(); el.style.display = "block"; panelOpen = true; if (document.pointerLockElement) document.exitPointerLock(); }
+function closePanels() { agentPanel.style.display = liftPanel.style.display = "none"; panelOpen = false; }
+const keys = {};
+addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") { if (e.key === "Escape") closePanels(); return; }
+  keys[e.code] = true;
+  if (e.code === "KeyE") interact();
+  if (e.code === "KeyM" && cur !== 0) openLift();
+  if (e.code === "Escape") closePanels();
+});
+addEventListener("keyup", e => keys[e.code] = false);
+canvas.addEventListener("click", () => { if (panelOpen) return; if (matchMedia("(pointer:coarse)").matches) return;
+  if (!document.pointerLockElement) canvas.requestPointerLock(); else interact(); });
+addEventListener("mousemove", e => { if (document.pointerLockElement !== canvas) return;
+  player.yaw -= e.movementX * .0022; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - e.movementY * .0022)); });
+document.getElementById("go").onclick = () => { document.getElementById("start").style.display = "none";
+  if (!matchMedia("(pointer:coarse)").matches) canvas.requestPointerLock(); };
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// touch: joystick on the left, drag anywhere else to look
+const joy = document.getElementById("joy"), knob = joy.querySelector("i"); const touchMove = {x:0, y:0};
+let joyId = null, lookId = null, lx0 = 0, ly0 = 0;
+joy.addEventListener("pointerdown", e => { joyId = e.pointerId; joy.setPointerCapture(e.pointerId); });
+joy.addEventListener("pointermove", e => { if (e.pointerId !== joyId) return; const r = joy.getBoundingClientRect();
+  let dx = e.clientX - (r.left + 60), dy = e.clientY - (r.top + 60); const l = Math.hypot(dx, dy); if (l > 45) { dx *= 45 / l; dy *= 45 / l; }
+  knob.style.transform = `translate(${dx}px,${dy}px)`; touchMove.x = dx / 45; touchMove.y = dy / 45; });
+joy.addEventListener("pointerup", () => { joyId = null; knob.style.transform = ""; touchMove.x = touchMove.y = 0; });
+canvas.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; lookId = e.pointerId; lx0 = e.clientX; ly0 = e.clientY; });
+canvas.addEventListener("pointermove", e => { if (e.pointerId !== lookId) return;
+  player.yaw -= (e.clientX - lx0) * .005; player.pitch = Math.max(-1.2, Math.min(1.2, player.pitch - (e.clientY - ly0) * .005)); lx0 = e.clientX; ly0 = e.clientY; });
+canvas.addEventListener("pointerup", e => { if (e.pointerId === lookId) lookId = null; });
+document.getElementById("act").onclick = () => interact();
+
+/* ---------- interaction ---------- */
+const ray = new THREE.Raycaster(); let focus = null;
+function lookTarget() {
+  if (cur === 0) { const d = Math.hypot(player.pos.x - entrance.x, player.pos.z - entrance.z); return d < 3.2 ? {door:true} : null; }
+  const F = floors[cur]; if (Math.hypot(player.pos.x - F.lift.x, player.pos.z - F.lift.z) < 2.2) return {lift:true};
+  ray.setFromCamera({x:0, y:0}, camera); ray.far = 3.2;
+  const hits = ray.intersectObjects(F.agents.map(id => people[id].hit), false);
+  return hits.length ? {agent:hits[0].object.userData.agent} : null;
+}
+function interact() {
+  if (panelOpen) return; const t = lookTarget(); if (!t) return;
+  if (t.door) travel(1); else if (t.lift) openLift(); else if (t.agent) openAgent(t.agent);
+}
+const hintEl = document.getElementById("hint");
+function updateHint() {
+  const t = lookTarget(); focus = t;
+  const k = matchMedia("(pointer:coarse)").matches ? "اضغط «تفاعل»" : "اضغط E";
+  hintEl.textContent = !t ? "" : t.door ? `🚪 ${k} وادخل الشركة` : t.lift ? `🛗 ${k} للمصعد` : `💬 ${k} وكلّم ${people[t.agent].a.name || ""}`;
+}
+
+/* ---------- movement + collision ---------- */
+function collide(p) {
+  const segs = colliders[cur] || [];
+  for (let it = 0; it < 2; it++) for (const [ax, az, bx, bz] of segs) {
+    const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+    let t = ((p.x - ax) * dx + (p.z - az) * dz) / L2; t = Math.max(0, Math.min(1, t));
+    const cx = ax + t * dx, cz = az + t * dz, ox = p.x - cx, oz = p.z - cz, d = Math.hypot(ox, oz);
+    if (d < R && d > 1e-6) { p.x = cx + ox / d * R; p.z = cz + oz / d * R; }
+  }
+}
+const clock = new THREE.Clock(); let bob = 0;
+function step(dt) {
+  if (!panelOpen) {
+    const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - touchMove.y;
+    const s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + touchMove.x;
+    const sp = (keys.ShiftLeft || keys.ShiftRight ? 4.6 : 2.4) * dt;
+    if (f || s) { const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw);
+      player.pos.x += (-sy * f + cy * s) * sp; player.pos.z += (-cy * f - sy * s) * sp; bob += dt * 9; collide(player.pos);
+      if (cur === 0 && Math.hypot(player.pos.x - entrance.x, player.pos.z - entrance.z) < 1.2) travel(1); }
+  }
+  camera.position.set(player.pos.x, (cur ? (cur - 1) * FH : 0) + EYE + Math.sin(bob) * .025, player.pos.z);
+  camera.rotation.set(player.pitch, player.yaw, 0);
+}
+
+/* ---------- minimap ---------- */
+const mini = document.getElementById("mini"), mx = mini.getContext("2d");
+function drawMini() {
+  const w = mini.width, sc = w / ((X1 - X0) * S + 4), ox = -X0 * S + 2, oz = -Y0 * S + 2;
+  const P = (x, z) => [w - (x + ox) * sc, (z + oz) * sc];     // mirrored so the map reads right-to-left like the page
+  mx.clearRect(0, 0, w, w);
+  mx.fillStyle = "#0e1733"; mx.fillRect(...P(X1 * S, Y0 * S), (X1 - X0) * S * sc, (Y1 - Y0) * S * sc);
+  if (cur) {
+    mx.strokeStyle = "#5b6b96"; mx.lineWidth = 2;
+    for (const z of floors[cur].zones) { const [a, b, c, d] = z.r; const [x1, y1] = P(c * S, b * S); mx.strokeStyle = z.z.color || "#5b6b96";
+      mx.strokeRect(x1, y1, (c - a) * S * sc, (d - b) * S * sc); }
+    for (const id of floors[cur].agents) { const pp = people[id], [x, y] = P(pp.root.position.x, pp.root.position.z);
+      const st = ST[pp.a.status] ? pp.a.status : "idle"; mx.fillStyle = ST[st][1]; mx.beginPath(); mx.arc(x, y, st === "working" ? 6 : 4, 0, 7); mx.fill(); }
+    const [lx, ly] = P(floors[cur].lift.x, floors[cur].lift.z); mx.fillStyle = "#f6c344"; mx.font = "22px sans-serif"; mx.fillText("🛗", lx - 11, ly + 8);
+  } else { mx.fillStyle = "#f6c344"; mx.font = "bold 26px Tahoma"; mx.textAlign = "center"; mx.fillText("سالفة ستوديو", w / 2, w / 2); mx.textAlign = "start"; }
+  const [px, py] = P(player.pos.x, player.pos.z);
+  mx.save(); mx.translate(px, py); mx.rotate(player.yaw); mx.fillStyle = "#fff"; mx.beginPath(); mx.moveTo(0, -11); mx.lineTo(7, 8); mx.lineTo(-7, 8); mx.fill(); mx.restore();
+}
+setInterval(() => { document.getElementById("clock").textContent = "البحرين · " + new Date().toLocaleTimeString("ar-BH-u-nu-latn", {timeZone:"Asia/Bahrain", hour:"2-digit", minute:"2-digit"}); }, 15000);
+document.getElementById("clock").textContent = "البحرين · " + new Date().toLocaleTimeString("ar-BH-u-nu-latn", {timeZone:"Asia/Bahrain", hour:"2-digit", minute:"2-digit"});
+
+/* ---------- loop ---------- */
+let hintT = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), .05);
+  for (const t of turbines) t.rotation.x += dt * .9;
+  if (office) { step(dt); if ((hintT += dt) > .12) { hintT = 0; updateHint(); drawMini(); }
+    if (cur) for (const id of floors[cur].agents) { const P = people[id]; const d = P.root.position.distanceTo(player.pos); P.tag.visible = d < 14; } }
+  renderer.render(scene, camera);
+});
+window.__walk = {people, floors, setFloor, travel, openAgent, player, applyStatus, get office() { return office; }, set office(v) { office = v; }};
+init().catch(e => { loadEl.textContent = "صار خطأ: " + e.message; console.error(e); });
+</script>
+</body>
+</html>

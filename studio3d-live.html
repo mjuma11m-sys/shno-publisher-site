@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سالفة ستوديو بالـ 3D · مباشر</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a33;--gold:#f6c344;--ink:#e8ecf5;--muted:#8d98b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px}
+h1{margin:0;font-size:20px}
+h1 small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid #243155;border-radius:999px;padding:6px 12px;font-size:13px;display:flex;gap:6px;align-items:center;cursor:default}
+button.chip{cursor:pointer;color:var(--ink)}
+button.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.d{width:9px;height:9px;border-radius:50%;display:inline-block}
+.live .d{background:#4cc38a;box-shadow:0 0 8px #4cc38a;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+.wrap{padding:0 18px 18px}
+.stage{container-type:inline-size;position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 10px 40px #0008}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.stage img.p{opacity:0;transition:opacity 1.2s ease}
+.stage img.p.on{opacity:1}
+.tag{position:absolute;transform:translate(50%,-100%);display:flex;align-items:center;gap:6px;white-space:nowrap;
+  background:#111a33ee;border:1.5px solid var(--c);border-radius:999px;padding:2px 7px 2px 5px;font-size:clamp(7px,.72cqw,13px);
+  color:var(--gold);font-weight:700;cursor:pointer;transition:opacity .6s,transform .2s;z-index:2}
+.tag:hover{transform:translate(50%,-100%) scale(1.12);z-index:5}
+.tag .d{background:var(--c)}
+.tag.working .d{box-shadow:0 0 8px var(--c);animation:p 1.6s infinite}
+.tag.idle{color:#c9d1e0;background:#2a3040dd;font-weight:600}
+.tag small{display:none}
+.tag:hover small{display:block}
+.tag .d{width:.8em;height:.8em}
+.tag small{color:var(--c);font-weight:600;font-size:.82em;max-width:16vw;overflow:hidden;text-overflow:ellipsis}
+.stage.quiet .tag.idle{opacity:0;pointer-events:none}
+.stage.nonames .tag{opacity:0;pointer-events:none}
+.card{position:absolute;z-index:9;min-width:220px;max-width:300px;background:#0e1630f2;border:1px solid #2b3a66;border-radius:12px;padding:12px 14px;
+  font-size:13px;line-height:1.6;box-shadow:0 10px 30px #000a;display:none}
+.card b{color:var(--gold);font-size:15px}
+.card .row{color:var(--muted)}
+.card .row span{color:var(--ink)}
+.feed{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.feed div{background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;border-inline-start:3px solid var(--c)}
+.feed div span{color:var(--muted);display:block;font-size:12px}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📷 سالفة ستوديو بالـ 3D · مباشر<small>المكتب يتحدّث لحاله: اللي قاعد على مكتبه يشتغل الحين، والكرسي الفاضي جاهز</small></h1>
+  <div class="chips">
+    <span class="chip live"><i class="d"></i><span id="working">…</span></span>
+    <span class="chip" id="others">…</span>
+    <span class="chip" id="clock">البحرين</span>
+    <span class="chip" id="updated">…</span>
+    <button class="chip" id="bQuiet" aria-pressed="true">اللي يشتغلون بس</button>
+    <button class="chip" id="bNames" aria-pressed="true">الأسماء</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="stage quiet" id="stage">
+    <img src="media/3d/live/office-empty.jpg" alt="مكتب سالفة ستوديو">
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="note">الصورة رندر Cycles من Blender، والحالة من data/office.json وتتحدث كل 30 ثانية.</div>
+</div>
+<div class="card" id="card"></div>
+<script>
+const BASE = "media/3d/live/";
+const ST = {working:["يشتغل الحين","#4cc38a"], idle:["جاهز","#a9b6cc"], scheduled:["مجدول","#ffbe28"], blocked:["موقف","#ef5350"]};
+const PRESENT = new Set(["working","blocked"]);
+const stage = document.getElementById("stage"), card = document.getElementById("card");
+let layout, nodes = {}, agents = {};
+
+const pct = (v, t) => (v / t * 100).toFixed(3) + "%";
+function build() {
+  const {w, h} = layout;
+  // farther people first so nearer tags sit on top
+  [...layout.people].sort((a, b) => b.depth - a.depth).forEach(p => {
+    const img = document.createElement("img");
+    img.className = "p"; img.src = BASE + "office-present.jpg"; img.alt = "";
+    const [x0, y0, x1, y1] = p.box;
+    img.style.clipPath = `inset(${pct(y0, h)} ${pct(w - x1, w)} ${pct(h - y1, h)} ${pct(x0, w)} round 6px)`;
+    stage.appendChild(img);
+    const tag = document.createElement("div");
+    tag.className = "tag idle";
+    tag.style.left = pct(p.tag[0], w); tag.style.top = pct(p.tag[1], h);
+    tag.style.zIndex = 2 + Math.round((1 - p.depth / 60) * 50);
+    tag.onclick = e => { e.stopPropagation(); show(p, tag); };
+    nodes[p.id] = {img, tag, p};
+  });
+  Object.values(nodes).forEach(n => stage.appendChild(n.tag));
+}
+
+function show(p, tag) {
+  const a = agents[p.id] || {}, s = ST[a.status] || ST.idle;
+  card.innerHTML = `<b>${a.name || p.title}</b> <span style="color:${s[1]}">● ${s[0]}</span>
+    <div class="row">القسم: <span>${p.dept}</span></div>
+    ${a.task ? `<div class="row">المهمة: <span>${a.task}</span></div>` : ""}
+    ${a.last ? `<div class="row">آخر شغل: <span>${a.last}</span></div>` : ""}
+    ${a.contract && a.contract.done ? `<div class="row">المطلوب: <span>${a.contract.done}</span></div>` : ""}`;
+  const r = tag.getBoundingClientRect();
+  card.style.display = "block";
+  card.style.top = (scrollY + r.bottom + 8) + "px";
+  card.style.left = Math.min(Math.max(8, r.left + r.width / 2 - 130), innerWidth - 310) + "px";
+}
+document.addEventListener("click", () => card.style.display = "none");
+
+function apply(office) {
+  agents = Object.fromEntries(office.agents.map(a => [a.id, a]));
+  const counts = {working:0, idle:0, scheduled:0, blocked:0};
+  const feed = [];
+  for (const [id, n] of Object.entries(nodes)) {
+    const a = agents[id]; const st = (a && ST[a.status]) ? a.status : "idle";
+    counts[st]++;
+    n.img.classList.toggle("on", PRESENT.has(st));
+    n.tag.className = "tag " + st;
+    n.tag.style.setProperty("--c", ST[st][1]);
+    const name = (a && a.name) || n.p.title;
+    n.tag.innerHTML = `<i class="d"></i><span>${name}${st !== "idle" && a && a.task ? `<small>${a.task}</small>` : ""}</span>`;
+    if (st !== "idle") feed.push({name, st, task: a && a.task, dept: n.p.dept});
+  }
+  document.getElementById("working").textContent = `${counts.working} يشتغلون الحين`;
+  document.getElementById("others").textContent =
+    `${counts.idle} جاهز` + (counts.scheduled ? ` · ${counts.scheduled} مجدول` : "") + (counts.blocked ? ` · ${counts.blocked} موقف` : "");
+  document.getElementById("updated").textContent = "آخر تحديث: " + (office.updated || "—");
+  document.getElementById("feed").innerHTML = feed.map(f =>
+    `<div style="--c:${ST[f.st][1]}"><b>${f.name}</b> · ${ST[f.st][0]}<span>${f.dept}${f.task ? " — " + f.task : ""}</span></div>`).join("");
+}
+
+async function load() {
+  for (const url of ["data/office.json", "https://salfa-studio.vercel.app/data/office.json"]) {
+    try { const r = await fetch(url + "?t=" + Date.now(), {cache: "no-store"}); if (r.ok) return apply(await r.json()); } catch (e) {}
+  }
+}
+function tick() {
+  document.getElementById("clock").textContent = "البحرين · " +
+    new Date().toLocaleTimeString("ar-BH-u-nu-latn", {timeZone: "Asia/Bahrain", hour: "2-digit", minute: "2-digit"});
+}
+const toggle = (id, cls, invert) => document.getElementById(id).onclick = e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  stage.classList.toggle(cls, invert ? !on : on);
+};
+toggle("bQuiet", "quiet"); toggle("bNames", "nonames", true);
+
+fetch(BASE + "layout.json").then(r => r.json()).then(j => { layout = j; build(); load(); setInterval(load, 30000); });
+tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>
