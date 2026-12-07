@@ -1,76 +1,6 @@
 {
- "updated": "2026-12-06T06:22Z",
+ "updated": "2026-12-07T06:19Z",
  "items": [
-  {
-   "id": "6b0be217247644ad4c3eb86a",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "وين راح الراتب؟ 💸 سالفة اليوم برعاية «حياتي»، الراعي الرسمي للقناة. «حياتي» تطبيقنا البحريني على App Store، وب",
-   "status": "sent",
-   "at": "2026-11-29T08:28:50.367Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7713507343593475335?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/GdEVu5HCstlZJPK-bIxKjM3cuOize6tO08V81V7wNlw?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fhayati%2Fshno-x-hayati-short.mp4&offset=9000"
-  },
-  {
-   "id": "6b0bfcdb6bb6589bea671624",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "350 مليون نسخة… أكثر لعبة انباعت بالتاريخ، مو GTA 🧱 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو ال",
-   "status": "sent",
-   "at": "2026-11-29T10:24:02.266Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7713536255841160500?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/X2JdFbHr8L3fw0XrGoueD_zqKHthWkK9YNQIqxIc-v8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fshort-161.mp4&offset=2500"
-  },
-  {
-   "id": "6b0bc56664285fb3376b08c8",
-   "platform": "youtube",
-   "kind": "hayati",
-   "title": "وين راح الراتب؟ برعاية «حياتي» (إعلان)",
-   "status": "sent",
-   "at": "2026-11-29T12:30:17.347Z",
-   "link": "https://www.youtube.com/shorts/tlal_pIeshw",
-   "thumb": "https://images.buffer.com/thumbnail/GdEVu5HCstlZJPK-bIxKjM3cuOize6tO08V81V7wNlw?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fhayati%2Fshno-x-hayati-short.mp4&offset=9000"
-  },
-  {
-   "id": "6b0c5a8c83261f498d90bf6f",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "مضيق هرمز: من مملكة هرمز لإغلاق 2026… القصة كاملة",
-   "status": "sent",
-   "at": "2026-11-29T17:00:28.000Z",
-   "link": "https://www.youtube.com/watch?v=p2YH2qZa3Vg",
-   "thumb": "https://i.ytimg.com/vi/p2YH2qZa3Vg/hqdefault.jpg"
-  },
-  {
-   "id": "6afae2600b49b20d0d0a26a2",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "٣٦ لقب دوري لنادي واحد… منو يقدر يوقف المحرق؟ ⚽",
-   "status": "error",
-   "at": "2026-11-29T18:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/zGoY58q-JYHL88mpiJe6mStfnzf4dDbcNP6H6DM7ulo?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fshort-007.mp4"
-  },
-  {
-   "id": "6b0c6fb4f3fb6202565859fe",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "مبنى بالمنامة فيه 3 مراوح هوا 🌬️ 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ المصدر: Zawy",
-   "status": "sent",
-   "at": "2026-11-29T18:34:04.152Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7713663081057897749?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/xJm51rb5mchzSuStJ3nQYu1pnp3dXuOS7Xu2SEekO08?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fshort-166.mp4&offset=2500"
-  },
-  {
-   "id": "6b0c075fc0909a51060ec043",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "قصة استقلال البحرين: سؤال الأمم المتحدة اللي غيّر كل شي",
-   "status": "sent",
-   "at": "2026-11-29T21:10:10.193Z",
-   "link": "https://www.youtube.com/watch?v=qYcPb-yawCs",
-   "thumb": "https://images.buffer.com/thumbnail/Y37vjzk3cclTmaQ3irz3C4ir5vfjxPnFmvAvue6qd9o?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Fbahrain-independence.mp4"
-  },
   {
    "id": "6b0d410e5f81e331a9960812",
    "platform": "tiktok",
@@ -402,14 +332,104 @@
    "thumb": "https://images.buffer.com/thumbnail/tEDu8FeZyRd4mX_cU_vPFOBELPlu2jAOvvGTsN_shc4?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-040.mp4&offset=2500"
   },
   {
+   "id": "6b1521828f3fff7d72d4dc07",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "أول كونكورد تجاري بالعالم… للبحرين! ✈️",
+   "status": "sent",
+   "at": "2026-12-06T08:49:07.912Z",
+   "link": "https://www.youtube.com/shorts/PmdW_kLbbNs",
+   "thumb": "https://images.buffer.com/thumbnail/Q7BV27WnQIyjK6IBd3eicOgdBA8ERW_TNTppL5-JzL8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-043.mp4&offset=2500"
+  },
+  {
+   "id": "6b1521751c202fc1dc6c5663",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "أول كونكورد تجاري بالعالم… للبحرين! ✈️",
+   "status": "sent",
+   "at": "2026-12-06T08:50:36.785Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7716109895572983092",
+   "thumb": "https://images.buffer.com/thumbnail/Q7BV27WnQIyjK6IBd3eicOgdBA8ERW_TNTppL5-JzL8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-043.mp4&offset=2500"
+  },
+  {
+   "id": "6b1540a0f842895a519279d6",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "مخدرات بالشوكولاتة والكتب 📚",
+   "status": "sent",
+   "at": "2026-12-06T11:00:20.000Z",
+   "link": "https://www.youtube.com/shorts/3A1_SxuEVU0",
+   "thumb": "https://i.ytimg.com/vi/3A1_SxuEVU0/hqdefault.jpg"
+  },
+  {
+   "id": "6b15409c5074235c6ab8ee2c",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "ذا لاين: 170 كم صارت 2.4؟",
+   "status": "sent",
+   "at": "2026-12-06T11:00:24.000Z",
+   "link": "https://www.youtube.com/shorts/I3IvTOx6SXw",
+   "thumb": "https://i.ytimg.com/vi/I3IvTOx6SXw/hqdefault.jpg"
+  },
+  {
+   "id": "6b1548171c202fc1dc7fa592",
+   "platform": "youtube",
+   "kind": "hayati",
+   "title": "الصق رسالة البنك… وتنسجل",
+   "status": "sent",
+   "at": "2026-12-06T11:33:45.440Z",
+   "link": "https://www.youtube.com/shorts/yFBdd-VdNJY",
+   "thumb": "https://images.buffer.com/thumbnail/uZW-KybmLlPRWLpQK4A5K0NX1CWOWtOF8eCYp5pueiw?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-sms.mp4&offset=1000"
+  },
+  {
+   "id": "6b15954ef689360a26e7da34",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "شنو صار بنيوم؟ قصة ذا لاين من 2017 لليوم",
+   "status": "sent",
+   "at": "2026-12-06T17:00:20.000Z",
+   "link": "https://www.youtube.com/watch?v=BZbBUShh2fI",
+   "thumb": "https://i.ytimg.com/vi/BZbBUShh2fI/hqdefault.jpg"
+  },
+  {
+   "id": "6b15956df689360a26e7dab7",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "1971: السنة اللي تغيّرت فيها خريطة الخليج",
+   "status": "sent",
+   "at": "2026-12-06T17:00:34.000Z",
+   "link": "https://www.youtube.com/watch?v=Vo43cWoV47g",
+   "thumb": "https://i.ytimg.com/vi/Vo43cWoV47g/hqdefault.jpg"
+  },
+  {
    "id": "6b11337ce4c8a096b45caa77",
    "platform": "youtube",
    "kind": "episode",
    "title": "قبل 1965 البحرين ما كان عندها عملة! قصة الدينار البحريني",
-   "status": "scheduled",
-   "at": "2026-12-06T17:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-06T17:04:43.600Z",
+   "link": "https://www.youtube.com/watch?v=uFQ5986vF6U",
    "thumb": "https://images.buffer.com/thumbnail/qB3Ey24gk-BzkU9aLRY5pDkvA0NmaWE07C_bIkRjy2M?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Fbahrain-money.mp4&offset=5000"
+  },
+  {
+   "id": "6b15c9093ac61fbde4ec4572",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
+   "status": "sent",
+   "at": "2026-12-06T18:00:00.000Z",
+   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7706412190131064072?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "thumb": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6afad9ee0661b733a573be03/6afada11ece6dfde5fe259c9/6b15c9093ac61fbde4ec4572_thumbnail.webp"
+  },
+  {
+   "id": "6b15a3036d9437bbab5ef64f",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
+   "status": "sent",
+   "at": "2026-12-06T18:00:08.000Z",
+   "link": "https://www.youtube.com/shorts/CDyPN1eBF5w",
+   "thumb": "https://i.ytimg.com/vi/CDyPN1eBF5w/hqdefault.jpg"
   },
   {
    "id": "6afae2630b49b20d0d0a28ff",
