@@ -280,7 +280,7 @@
  },
  {
   "id": "short-064",
-  "caption": "+120 راكب عربي على تايتانيك! 🚢 #تايتانيك #لبنان #شنو_السالفة",
+  "caption": "أكثر من 100 راكب من لبنان وسوريا على تايتانيك! 🚢 #تايتانيك #لبنان #شنو_السالفة",
   "claim": "ركاب سوريين ولبنانيين على تايتانيك بين 125 و165 تقريباً (أغلب التقديرات حوالي 150)",
   "sources": [
    "https://today.lorientlejour.com/article/1347198/lebanese-passengers-aboard-the-titanic-in-pursuit-of-the-american-dream.html",
@@ -604,7 +604,7 @@
  },
  {
   "id": "short-127",
-  "caption": "الإنترنت بين القارات مو بالأقمار! #الإنترنت #شنو_السالفة",
+  "caption": "+99% من البيانات بين القارات تمر بكيبلات بحرية، حسب TeleGeography 🌐 #الإنترنت #شنو_السالفة",
   "claim": "حسب تيليجيوغرافي الكيبلات البحرية تشيل أكثر من 99% من البيانات بين القارات (الإنترنت الدولي، مو كل الإنترنت)، مو الأقمار الصناعية. المصدر الثاني يعيد رقم تيليجيوغرافي (ما فيه مجموعة بيانات ثانية)",
   "sources": [
    "https://resources.telegeography.com/2023-mythbusting-part-3",
@@ -721,7 +721,7 @@
  },
  {
   "id": "short-056",
-  "caption": "ليش ما فيه صور لآرمسترونغ على القمر؟ 📷 #أبولو11 #القمر #شنو_السالفة",
+  "caption": "ليش صور آرمسترونغ على القمر قليلة؟ 📷 #أبولو11 #القمر #شنو_السالفة",
   "claim": "أغلب صور أبولو 11 لألدرين لأن آرمسترونغ كان ماسك الكاميرا أغلب الوقت على السطح؛ ألدرين نزل بعده بـ ~20 دقيقة",
   "sources": [
    "https://www.npr.org/2019/07/13/735314929/the-camera-that-went-to-the-moon-and-changed-how-we-see-it",
@@ -739,7 +739,7 @@
  },
  {
   "id": "short-062",
-  "caption": "تمثال الحرية… بدا بفكرة لقناة السويس؟ 🗽 #قناة_السويس #تاريخ #شنو_السالفة",
+  "caption": "تمثال الحرية… بدأ بفكرة لقناة السويس؟ 🗽 #قناة_السويس #تاريخ #شنو_السالفة",
   "claim": "النحات الفرنسي بارتولدي اقترح تمثال كفكرة لقناة السويس: فلاحة شايلة شعلة عند مدخل القناة؛ الخديوي رفض؛ فصارت الفكرة تمثال الحرية (العنوان بصيغة سؤال)",
   "sources": [
    "https://www.britannica.com/story/who-was-the-woman-behind-the-statue-of-liberty",
@@ -964,7 +964,7 @@
  },
  {
   "id": "short-129",
-  "caption": "باب المندب: ~15 كيبل إنترنت #الخليج #شنو_السالفة",
+  "caption": "باب المندب: ~15 كيبل إنترنت حسب ICPC 🌐 #باب_المندب #البحر_الأحمر #شنو_السالفة",
   "claim": "حوالي 15 كيبل إنترنت يمرون من باب المندب بروحه؛ 6 سبتمبر 2025 قطع كيبلات بالبحر الأحمر قرب جدة بطّأ الإنترنت بدول بآسيا والشرق الأوسط",
   "sources": [
    "https://www.ksat.com/business/2025/09/09/commercial-shipping-likely-cut-red-sea-cables-that-disrupted-internet-access-experts-say/",
@@ -1077,6 +1077,141 @@
   "sources": [
    "https://www.formula1.com/en/latest/article/mclaren-secure-gbp150m-loan-from-the-national-bank-of-bahrain.1OfJHpLFIULm2rH2oKF2qt",
    "https://www.autocar.co.uk/car-news/industry-news/mclaren-sells-woking-headquarters-%C2%A3170-million"
+  ]
+ },
+ {
+  "id": "short-061",
+  "caption": "15 سفينة علقت 8 سنين بقناة السويس! 🚢 #الأسطول_الأصفر #قناة_السويس #شنو_السالفة",
+  "claim": "1967 تسكّرت قناة السويس و15 سفينة علقت جوّاها: 14 بالبحيرة المرة الكبرى ووحدة ببحيرة التمساح؛ سمّوها «الأسطول الأصفر»؛ ما طلعت إلا 1975 (8 سنين)",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Yellow_Fleet",
+   "https://www.imarest.org/resource/the-suez-great-bitter-lake-saga.html"
+  ]
+ },
+ {
+  "id": "short-055",
+  "caption": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕 #أبولو11 #ناسا #شنو_السالفة",
+  "claim": "آرمسترونغ شاف تحته صخور وحفرة، فطار فوقها يدوّر مكان؛ نزل والوقود الباقي حوالي 25 ثانية (المصادر بين 20 و30، وينقال كتقدير)",
+  "sources": [
+   "https://www.planetary.org/space-missions/apollo-11",
+   "https://www.scientificamerican.com/article/neil-armstrong-apollo-11/"
+  ]
+ },
+ {
+  "id": "short-056",
+  "caption": "ليش صور آرمسترونغ على القمر قليلة؟ 📷 #أبولو11 #القمر #شنو_السالفة",
+  "claim": "أغلب صور أبولو 11 المشهورة اللي فيها رائد فضاء هي لألدرين، لأن آرمسترونغ كان ماسك الكاميرا أغلب الوقت؛ ألدرين نزل بعده بحوالي 20 دقيقة",
+  "sources": [
+   "https://www.npr.org/2019/07/13/735314929/the-camera-that-went-to-the-moon-and-changed-how-we-see-it",
+   "https://www.nbcnews.com/science/cosmic-log/why-neil-armstrong-was-camera-shy-flna968306"
+  ]
+ },
+ {
+  "id": "short-057",
+  "caption": "ليزر على القمر لين اليوم! 🔦 #القمر #علوم #شنو_السالفة",
+  "claim": "رواد أبولو 11 خلّوا على القمر عاكس ليزر؛ مراصد على الأرض تطلق عليه ليزر ومن وقت رجعة الضو يحسبون المسافة للقمر بدقة سنتيمترات؛ للحين ينستخدم (رقم الثانيتين ونص انشال لأنه بمصدر واحد)",
+  "sources": [
+   "https://www.nist.gov/history/moon-and-back-25-seconds",
+   "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
+  ]
+ },
+ {
+  "id": "short-064",
+  "caption": "أكثر من 100 راكب من لبنان وسوريا على تايتانيك! 🚢 #تايتانيك #لبنان #شنو_السالفة",
+  "claim": "أكثر من 100 راكب من لبنان وسوريا على تايتانيك؛ التقديرات بين 125 و165، وأغلبها حوالي 150 (رقم «+120» القديم انشال)",
+  "sources": [
+   "https://today.lorientlejour.com/article/1347198/lebanese-passengers-aboard-the-titanic-in-pursuit-of-the-american-dream.html",
+   "https://www.alarabiya.net/articles/2012%2F04%2F10%2F206800"
+  ]
+ },
+ {
+  "id": "short-065",
+  "caption": "ليش قوارب تايتانيك ما كفت؟ #تايتانيك #تاريخ #شنو_السالفة",
+  "claim": "القانون وقتها يحسب القوارب حسب حجم السفينة مو عدد الركاب؛ 20 قارب تكفي تقريباً نص اللي على السفينة؛ «قانونية… بس ناقصة» (الأرقام الدقيقة 1,178/2,224 انشالت لأنها بمصدر واحد)",
+  "sources": [
+   "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepBOT.php",
+   "https://blogs.loc.gov/law/2012/04/failure-to-update-the-law-a-titanic-mistake/"
+  ]
+ },
+ {
+  "id": "short-066",
+  "caption": "قرية لبنانية… ونجت منها امرأة وحدة #تايتانيك #كفرمشكي #شنو_السالفة",
+  "claim": "من قرية كفرمشكي بلبنان ركب 13 أو 14 راكب على تايتانيك (حسب المصادر)؛ نجت منهم امرأة وحدة: ماريانا عساف",
+  "sources": [
+   "https://encyclopedia-titanica.org/titanic-survivor/mariana-assaf.html",
+   "https://stateofmind13.com/2012/04/12/stories-of-lebanese-on-the-titanic-part-3-the-people-of-kfarmishki/"
+  ]
+ },
+ {
+  "id": "short-062",
+  "caption": "تمثال الحرية… بدأ بفكرة لقناة السويس؟ 🗽 #قناة_السويس #تاريخ #شنو_السالفة",
+  "claim": "بارتولدي اقترح تمثال ضخم عند مدخل قناة السويس: فلاحة مصرية شايلة شعلة؛ الخديوي ما وافق؛ بعد سنين صمّم تمثال الحرية بنيويورك؛ بارتولدي نفسه قلّل من الربط بين الفكرتين بعدين (العنوان سؤال)",
+  "sources": [
+   "https://www.britannica.com/story/who-was-the-woman-behind-the-statue-of-liberty",
+   "https://www.smithsonianmag.com/smart-news/statue-liberty-was-originally-muslim-woman-180957377/"
+  ]
+ },
+ {
+  "id": "short-129",
+  "caption": "باب المندب: ~15 كيبل إنترنت حسب ICPC 🌐 #باب_المندب #البحر_الأحمر #شنو_السالفة",
+  "claim": "حسب اللجنة الدولية لحماية الكيبلات (ICPC) حوالي 15 كيبل إنترنت تمر من باب المندب؛ 6 سبتمبر 2025 انقطعت كيبلات بالبحر الأحمر قرب جدة والإنترنت صار أبطأ بدول بآسيا والشرق الأوسط",
+  "sources": [
+   "https://www.ksat.com/business/2025/09/09/commercial-shipping-likely-cut-red-sea-cables-that-disrupted-internet-access-experts-say/",
+   "https://fortune.com/2025/09/08/red-sea-cable-cuts-disrupt-internet-in-asia-middle-east-houthis-deny-involvement-as-microsoft-warns-of-disruption/"
+  ]
+ },
+ {
+  "id": "short-127",
+  "caption": "+99% من البيانات بين القارات تمر بكيبلات بحرية، حسب TeleGeography 🌐 #الإنترنت #شنو_السالفة",
+  "claim": "حسب TeleGeography أكثر من 99% من البيانات بين القارات تمر بكيبلات بحرية مو بالأقمار الصناعية (الرقم منسوب لـTeleGeography بالشاشة والصوت)",
+  "sources": [
+   "https://resources.telegeography.com/2023-mythbusting-part-3",
+   "https://news.un.org/en/story/2026/02/1166867"
+  ]
+ },
+ {
+  "id": "short-186",
+  "caption": "البحرين كانت تدفع بروبية ما تنصرف بالهند! 💵 قصة الروبية الخليجية 1959 · القصة كاملة بالحلقة #البحرين #تاريخ_البحرين #شنو_السالفة",
+  "claim": "1959 الهند طبعت روبية خاصة للخليج (منها البحرين) ما تنصرف داخل الهند، عشان توقف تهريب الذهب؛ اسمها الروبية الخليجية",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gulf_rupee",
+   "https://scroll.in/magazine/1005110"
+  ]
+ },
+ {
+  "id": "short-131",
+  "caption": "النخلة الأنثى بس تطلع تمر #تمر #شنو_السالفة",
+  "claim": "النخل فيه ذكر وأنثى، والأنثى بس اللي تطلع تمر؛ بالخليج الفلاح يطلع النخلة ويلقّحها بإيده",
+  "sources": [
+   "https://www.fao.org/4/Y4360E/y4360e0c.htm",
+   "https://repo.mel.cgiar.org/items/312ebfa2-8919-4a70-8103-8250f5f1b737/full"
+  ]
+ },
+ {
+  "id": "short-133",
+  "caption": "من 7 عجائب… باقي وحدة #تاريخ #شنو_السالفة",
+  "claim": "من عجائب الدنيا السبع القديمة باقي وحدة بس: الهرم الأكبر بالجيزة، وهو أقدمهم؛ عمره حوالي 4,500 سنة",
+  "sources": [
+   "https://www.history.com/topics/ancient-history/seven-wonders-of-the-ancient-world",
+   "https://www.discovermagazine.com/planet-earth/the-oldest-ancient-wonder-still-exists-today-4-500-years-later"
+  ]
+ },
+ {
+  "id": "short-134",
+  "caption": "معبد أرتميس انحرق عشان الشهرة! #تاريخ #شنو_السالفة",
+  "claim": "356 قبل الميلاد هيروستراتوس حرق معبد أرتميس بأفسس عشان يصير مشهور واسمه ينذكر؛ واسمه للحين ينذكر (جملة «منعوا ذكر اسمه» انشالت لأنها مو بالصف)",
+  "sources": [
+   "https://www.britannica.com/topic/Temple-of-Artemis-temple-Ephesus-Turkey",
+   "https://www.britannica.com/biography/Herostratus"
+  ]
+ },
+ {
+  "id": "short-122",
+  "caption": "أول بير نفط بالجهة العربية من الخليج #البحرين #شنو_السالفة",
+  "claim": "1932 البير رقم 1 تحت جبل الدخان بالبحرين طلّعت نفط؛ أول بير نفط بالجهة العربية من الخليج؛ ونجاحها شجّع البحث عن النفط بالسعودية",
+  "sources": [
+   "https://bapco.net/en/page/history/",
+   "https://geoexpro.com/the-emergence-of-the-arabian-oil-industry/"
   ]
  },
  {
