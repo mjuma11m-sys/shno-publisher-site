@@ -5,7 +5,15 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, "tools")
 from shell import page, stamp_index
 
-office = "window.OFFICE=" + json.dumps(json.load(open("data/office.json")), ensure_ascii=False) + ";"
+# «updated» follows the team's real state: when any status/task changed since the last build, stamp the time (Bahrain)
+import hashlib, datetime as _dt
+_O = json.load(open("data/office.json"))
+_h = hashlib.sha1(json.dumps([[a.get("id"), a.get("status"), a.get("task")] for a in _O.get("agents", []) + _O.get("standby", [])],
+                             ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+if _O.get("status_hash") != _h:
+    _O["status_hash"] = _h; _O["updated"] = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=3))).strftime("%Y-%m-%d %H:%M")
+    open("data/office.json", "w").write(json.dumps(_O, ensure_ascii=False, indent=1))
+office = "window.OFFICE=" + json.dumps(_O, ensure_ascii=False) + ";"
 dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensure_ascii=False) + ";"
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."
 FLOORS = {1: ("office.html", "office-2d.html", "مكتب سالفة ستوديو"),

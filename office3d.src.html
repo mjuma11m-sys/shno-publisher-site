@@ -330,6 +330,7 @@ function standing(rec){const G=new THREE.Group();const cloth=M(rec.shirt,{roughn
  const cup=cyl(0.035,0.03,0.09,M(0xffffff),0.21,0.98,0.12,G,10);cup.visible=false;
  G.userData={legs,arms,cup,hd};G.traverse(o=>{if(o.isMesh)o.userData.rec=rec});scene.add(G);G.visible=false;return G}
 agents.forEach(r=>{r.st=standing(r);clickables.push(r.st)});
+if(RM)agents.forEach(r=>{if(r.a.status==="idle")r.p.visible=false});   // reduced motion: no walking, so a ready person simply is not at the desk
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function deskWorld(r,dz){return new THREE.Vector3(r.g.position.x+0.9,0,r.g.position.z+dz)}
 // behaviour: each person picks a realistic action from time to time, depending on status
@@ -337,10 +338,10 @@ function plan(r,t){const s=r.a.status,R=Math.random();
  if(s==="working"){r.act=R<0.55?{k:"type",d:6+Math.random()*8}:R<0.75?{k:"mouse",d:3+Math.random()*4}:R<0.87?{k:"look",d:2.5+Math.random()*2,dir:Math.random()<.5?-1:1}:R<0.95?{k:"stretch",d:3}:{k:"coffee",d:0}}
  else if(s==="blocked"){r.act=R<0.6?{k:"headhands",d:4+Math.random()*3}:{k:"look",d:3,dir:1}}
  else if(s==="scheduled"){r.act=R<0.6?{k:"read",d:6+Math.random()*5}:R<0.85?{k:"swivel",d:4}:{k:"coffee",d:0}}
- else{r.act=R<0.45?{k:"swivel",d:5}:R<0.75?{k:"lean",d:6}:{k:"coffee",d:0}}
+ else{r.act=R<0.8?{k:"coffee",d:0,stay:25+Math.random()*35}:R<0.9?{k:"swivel",d:5}:{k:"lean",d:6}}   // ready = away from the desk most of the time (empty chair, like the v8 render)
  if(r.act.k==="coffee"&&Math.random()<0.3)r.act.dest="print";if(r.act.k==="coffee"&&r.a.head&&Math.random()<0.35)r.act.dest="meet";
  r.act.t0=t;if(r.act.k==="coffee"){const a=deskWorld(r,0.95),b=r.act.dest==="print"?new THREE.Vector3(PRN.x-0.6,0,PRN.z+(Math.random()-.5)*0.4):r.act.dest==="meet"?new THREE.Vector3(MR.x-1.5+Math.floor(Math.random()*4),0,MR.z+(Math.random()<.5?1.15:-1.15)):new THREE.Vector3(CAFE.x+(Math.random()-.5)*1.4,0,CAFE.z+0.9);
-  const len=a.distanceTo(b);r.act.path=[a,b];r.act.walk=len/1.15;r.act.d=r.act.walk*2+5+Math.random()*4}}
+  const len=a.distanceTo(b);r.act.path=[a,b];r.act.walk=len/1.15;r.act.d=r.act.walk*2+(r.act.stay||5+Math.random()*4)}}
 function seated(r,on){r.p.visible=on;r.st.visible=!on}
 function animPerson(r,t){if(RM)return;if(!r.act||t-r.act.t0>r.act.d){if(r.act&&r.act.k==="coffee"){seated(r,true);r.st.userData.cup.visible=false}plan(r,t)}
  const A=r.act,lt=t-A.t0,k=Math.min(1,lt/0.6),out=Math.min(1,Math.max(0,(A.d-lt)/0.6)),blend=Math.min(k,out);
