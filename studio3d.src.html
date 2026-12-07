@@ -10,6 +10,11 @@
 .s3 .tag{display:inline-block;background:#ffbe28;color:#0c1422;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-inline-end:6px}
 .s3 a{color:#ffbe28}
 @media (max-width:700px){.s3 .row{grid-template-columns:1fr}}
+.s3 .live{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-top:1px solid #243049;font-size:.92rem;color:#cbd5e1}
+.s3 .live b{font-variant-numeric:tabular-nums}
+.s3 .live i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.s3 .live .go{margin-inline-start:auto;background:#ffbe28;color:#0c1422;border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none}
+.s3 .live .note{flex-basis:100%;font-size:.8rem;color:#94a3b8}
 </style>
 <main class="s3" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
  <header>
@@ -19,11 +24,20 @@
  <figure>
   <img src="media/3d/office-real-v8.jpg" width="1920" height="1080" alt="مكتب سالفة ستوديو مرندر بـ Blender: الموظف اللي يشتغل قاعد على كرسيه وشاشته شغالة، والكرسي الفاضي يعني الموظف جاهز" loading="lazy">
   <figcaption><span class="tag">المكتب · v8</span>نفس توزيع <a href="office.html">المكتب الافتراضي</a>، ويبين حالة الفريق من <code>data/office.json</code> (7 ديسمبر 2026، 11:45): الموظف القاعد يشتغل وشاشته شغالة ولوحة اسمه خضرا ومكتوب تحتها مهمته، والكرسي الفاضي يعني جاهز، واللوحة الصفرا يعني مجدول. وقت الرندر: 25 يشتغلون، 56 جاهزين، 1 مجدول. خامات وإضاءة من <b>Poly Haven</b> (CC0)، ورندر على كرت RTX 2060.</figcaption>
+ <div class="live" id="live" aria-live="polite">
+   <span>الحين:</span>
+   <span><i style="background:#4cc38a"></i><b data-k="working">–</b> يشتغلون</span>
+   <span><i style="background:#a9b6cc"></i><b data-k="idle">–</b> جاهزين</span>
+   <span><i style="background:#ffbe28"></i><b data-k="scheduled">–</b> مجدولين</span>
+   <span data-blocked hidden><i style="background:#ef5350"></i><b data-k="blocked">–</b> موقفين</span>
+   <a class="go" href="office3d.html">ادخل المكتب الحي 3D ←</a>
+   <span class="note" id="liveNote">الصورة فوق لقطة ثابتة من وقت الرندر. الأرقام هني تنقرا من ملف حالة الفريق كل ما تفتح الصفحة.</span>
+  </div>
  </figure>
  <div class="row">
   <figure>
    <img src="media/3d/bahrain-map-16x9.jpg" width="1920" height="1080" alt="خريطة البحرين ثلاثية الأبعاد على بحر كحلي، مع أعمدة ضوء صفرا عند مناطق الدفان" loading="lazy">
-   <figcaption><span class="tag">تجربة · 9/10</span>خريطة البحرين 3D: الجزيرة تطلع من البحر، وأعمدة صفرا على أماكن الدفان المعروفة (خليج البحرين، أمواج، ديار المحرق، درة البحرين). الساحل من <b>© OpenStreetMap contributors</b> (ODbL).</figcaption>
+   <figcaption><span class="tag">تجربة · 9/10</span>خريطة البحرين 3D: الجزيرة تطلع من البحر، وأعمدة صفرا على أماكن الدفان المعروفة (خليج البحرين، أمواج، الحد، درة البحرين). الساحل من <b>© OpenStreetMap contributors</b> (ODbL).</figcaption>
   </figure>
   <figure>
    <img src="media/3d/bahrain-map-9x16.jpg" width="1080" height="1920" alt="نفس خريطة البحرين بمقاس الشورت الطولي، فيها جزر حوار كاملة" loading="lazy">
@@ -31,4 +45,12 @@
   </figure>
  </div>
  <p class="lead">الأرقام اللي بتطلع مع الخريطة (مساحة البحرين قبل وبعد الدفان) ما تنعرض لين يكون لكل رقم مصدرين. <a href="sources.html">شلون نتأكد من المصادر</a>.</p>
+<script>
+(async()=>{try{const r=await fetch("data/office.json",{cache:"no-store"});if(!r.ok)return;const D=await r.json();const c={};
+for(const a of D.agents||[])c[a.status]=(c[a.status]||0)+1;
+document.querySelectorAll("#live [data-k]").forEach(b=>b.textContent=c[b.dataset.k]||0);
+if(c.blocked)document.querySelector("#live [data-blocked]").hidden=false;
+if(D.updated)document.getElementById("liveNote").insertAdjacentText("beforeend"," آخر تحديث: "+D.updated+" (بتوقيت البحرين).");
+}catch(e){}})();
+</script>
 </main>
