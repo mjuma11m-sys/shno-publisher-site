@@ -90,6 +90,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p){p.remove
 @media (max-width:980px){.side{grid-template-columns:1fr}}
 @media (max-width:600px){.stage3d{height:64vh}.hud{padding:10px 12px;gap:6px}.hud h2{font-size:1.05rem}.hud h2 small,.hint3,.toast{display:none}.chips{gap:4px}.chip2{padding:4px 8px;font-size:.72rem}.chip2.opt{display:none}.tag3{font-size:.7rem;padding:3px 7px}}
 @media (prefers-reduced-motion:reduce){.chip2 i,.tag3.working .d,.toast div{animation:none}}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(10,14,22,.38) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
 </style>
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو ثلاثي الأبعاد">
