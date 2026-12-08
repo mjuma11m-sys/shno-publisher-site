@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-08T06:41Z",
+ "updated": "2026-12-08T17:48Z",
  "items": [
-  {
-   "id": "6b0e8c8bf3f7339c64932787",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "مجلس الأمن كله… ولا صوت ضد! القرار 278 سنة 1970 🇧🇭 الحلقة كاملة بالقناة 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكامل",
-   "status": "sent",
-   "at": "2026-12-01T09:01:39.123Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7714257709201231156?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/J9CmA7o_Ob1kqZOaaeIhA05rSQ_2plnZaqP_G81LicI?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-179.mp4&offset=2500"
-  },
   {
    "id": "6b0f091e9c02625c8850d287",
    "platform": "tiktok",
@@ -432,6 +422,36 @@
    "thumb": "https://images.buffer.com/thumbnail/Tmp1KICqVnk_ftjIX4vGIgdQMkkcxoAP30muT0SW7xU?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-live-r4.mp4&offset=2500"
   },
   {
+   "id": "6b17c4eb0d89778d6200ba16",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "بلد المليون نخلة… كم فيها اليوم؟ 🌴",
+   "status": "sent",
+   "at": "2026-12-08T08:52:34.842Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7716852987544571142",
+   "thumb": "https://images.buffer.com/thumbnail/22I9IGS5smdZz1gNoOKkTtea_0RZ1w5Xn_wrCidfsDI?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-130.mp4&offset=2500"
+  },
+  {
+   "id": "6b17e3b5b55c808e1c673a1c",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "ذا لاين توقفت لين بعد 2030؟",
+   "status": "sent",
+   "at": "2026-12-08T11:00:22.000Z",
+   "link": "https://www.youtube.com/shorts/pYxwUtHRB10",
+   "thumb": "https://i.ytimg.com/vi/pYxwUtHRB10/hqdefault.jpg"
+  },
+  {
+   "id": "6b18429fd65b41a0ca9ca560",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "باب المندب يعني شنو؟",
+   "status": "sending",
+   "at": "2026-12-08T17:47:11.575Z",
+   "link": null,
+   "thumb": "https://images.buffer.com/thumbnail/FRn-zRlww17tXSFlRLynXYofYchxuiXtD_tRq7QcJYA?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-073-v2.mp4&offset=1500"
+  },
+  {
    "id": "6afae2630b49b20d0d0a28ff",
    "platform": "youtube",
    "kind": "short",
@@ -532,16 +552,6 @@
    "thumb": "https://images.buffer.com/thumbnail/0HGVd6B3qugfk0LHv5qcUYsQqBKadROdbQpBWV9quZE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-026.mp4&offset=1500"
   },
   {
-   "id": "6b174416a26ceab95d89c409",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "علم البحرين كان فيه 8 رؤوس… ليش صارت 5؟ 🇧🇭",
-   "status": "scheduled",
-   "at": "2026-12-14T15:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/l91DyI-9x3uISkm1_zBsOk9Yz0fR_cS5b24znNYFDqA?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fnd26-flag.mp4"
-  },
-  {
    "id": "6afadd65d2a6b9d4fcac5082",
    "platform": "tiktok",
    "kind": "short",
@@ -550,16 +560,6 @@
    "at": "2026-12-14T18:00:00.000Z",
    "link": null,
    "thumb": "https://images.buffer.com/thumbnail/0uLUSnkDz1jcWZLcA-mzKqXz3fr15S44Y0V-41zRvdE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-027.mp4&offset=1500"
-  },
-  {
-   "id": "6b1744ede332f2763fb59ef8",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "البحرين 1971 مقابل 2020: كم صرنا؟ 🇧🇭",
-   "status": "scheduled",
-   "at": "2026-12-15T15:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/tpPoZ7debe5qtNxJIHRy0bWODGdIzjWrO0f2k4PoSe0?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fnd26-population.mp4"
   },
   {
    "id": "6afadd650b49b20d0d083467",
@@ -580,16 +580,6 @@
    "at": "2026-12-16T15:00:00.000Z",
    "link": null,
    "thumb": "https://images.buffer.com/thumbnail/iT98h_GSkmW0ImmYFOxlLfv2GxBveMSc0pTFHuupVAw?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fnd26-anthem.mp4&offset=1500"
-  },
-  {
-   "id": "6b174504e332f2763fb5ab7b",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "النشيد الوطني: كلماته عمرها 24 سنة بس؟ 🇧🇭",
-   "status": "scheduled",
-   "at": "2026-12-16T15:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/cVHG2bhEfAR_dLBIjVXmPzQn9rL3_6wqY59gYbrlBsk?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fnd26-anthem.mp4"
   },
   {
    "id": "6afadd660c2af02527d4ca25",
