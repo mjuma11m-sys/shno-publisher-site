@@ -1,26 +1,6 @@
 {
- "updated": "2026-12-08T17:48Z",
+ "updated": "2026-12-09T06:24Z",
  "items": [
-  {
-   "id": "6b0f091e9c02625c8850d287",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "سؤال واحد سنة 1970 غيّر البحرين 🇧🇭 الحلقة كاملة بالقناة 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شن",
-   "status": "sent",
-   "at": "2026-12-01T17:53:09.752Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7714394716393032981?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/PUvTLcDbg6s6KYUklaAU8H_Yv1UjbcgR3WQWbeDDV3k?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-180.mp4&offset=1500"
-  },
-  {
-   "id": "6afae26287a8bd00b049ff24",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "من وين النادي البحريني يجيب فلوسه؟ 💰",
-   "status": "sent",
-   "at": "2026-12-01T18:07:48.470Z",
-   "link": "https://www.youtube.com/watch?v=g-Aqwvp2Ts8",
-   "thumb": "https://images.buffer.com/thumbnail/bJK1NHT4hERaHLeyd79KjddJ-mvAPVbqyMHS5jYthW8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-009.mp4"
-  },
   {
    "id": "6b0fe8ba9081ee1211d4769f",
    "platform": "youtube",
@@ -446,10 +426,50 @@
    "platform": "tiktok",
    "kind": "short",
    "title": "باب المندب يعني شنو؟",
-   "status": "sending",
-   "at": "2026-12-08T17:47:11.575Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-08T17:48:54.636Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7716991201680952584",
    "thumb": "https://images.buffer.com/thumbnail/FRn-zRlww17tXSFlRLynXYofYchxuiXtD_tRq7QcJYA?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-073-v2.mp4&offset=1500"
+  },
+  {
+   "id": "6b1845e9aaeb18198fac219c",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "البحرين وقطر دخلوا الأمم المتحدة بنفس اليوم! 🇧🇭🇶🇦",
+   "status": "sent",
+   "at": "2026-12-08T18:00:02.000Z",
+   "link": "https://www.youtube.com/shorts/PK6rjjPlvMQ",
+   "thumb": "https://i.ytimg.com/vi/PK6rjjPlvMQ/hqdefault.jpg"
+  },
+  {
+   "id": "6b1849c41304fea60ba4a579",
+   "platform": "youtube",
+   "kind": "hayati",
+   "title": "متى يوصل الراتب؟ يوم الراتب والزكاة بـ «حياتي»",
+   "status": "sent",
+   "at": "2026-12-08T18:17:41.988Z",
+   "link": "https://www.youtube.com/shorts/MyH0c4zR8UA",
+   "thumb": "https://images.buffer.com/thumbnail/tyXTbDXh07JR1rU_cBRFUZhQLF9m7r3DdSjcbRFZW7I?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-live-r6.mp4&offset=1000"
+  },
+  {
+   "id": "6b18707a116257d512be539a",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "علم البحرين كان فيه 8 رؤوس بيضا… وسنة 2002 صارت 5 🇧🇭",
+   "status": "sent",
+   "at": "2026-12-08T21:00:46.000Z",
+   "link": "https://www.youtube.com/shorts/1QnBsPNdoL4",
+   "thumb": "https://i.ytimg.com/vi/1QnBsPNdoL4/hqdefault.jpg"
+  },
+  {
+   "id": "6b18c60cb7f00dce9d0c7c5a",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "بابكو ما كانت بحرينية! 68 سنة من شركة أمريكية لشركة بحرينية 100% 🛢️",
+   "status": "sent",
+   "at": "2026-12-09T03:06:52.000Z",
+   "link": "https://www.youtube.com/shorts/Yz1BgVw4ZAY",
+   "thumb": "https://i.ytimg.com/vi/Yz1BgVw4ZAY/hqdefault.jpg"
   },
   {
    "id": "6afae2630b49b20d0d0a28ff",
