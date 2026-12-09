@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-09T06:24Z",
+ "updated": "2026-12-09T11:33Z",
  "items": [
-  {
-   "id": "6b0fe8ba9081ee1211d4769f",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "قوتشي بتدفع ~150 مليون$ عشان اسم فريق فورمولا 1 🏎️ أول بيت أزياء فاخرة يسويها",
-   "status": "sent",
-   "at": "2026-12-02T09:45:31.560Z",
-   "link": "https://www.youtube.com/watch?v=sKzh_8bcwLQ",
-   "thumb": "https://images.buffer.com/thumbnail/1t_84GH5UTgw_RvU0kcZqVCCKaaCTCvDj7Zg6L-DZQc?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-181.mp4&offset=1500"
-  },
-  {
-   "id": "6b0fe8ac29a622a20f4bc27c",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "قوتشي بتدفع ~150 مليون$ عشان اسم فريق فورمولا 1 🏎️ أول بيت أزياء فاخرة يسويها 🤖 صوت بالذكاء الاصطناعي 📺 القصص ",
-   "status": "sent",
-   "at": "2026-12-02T09:47:00.115Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7714640100814277896?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/1t_84GH5UTgw_RvU0kcZqVCCKaaCTCvDj7Zg6L-DZQc?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-181.mp4&offset=1500"
-  },
-  {
-   "id": "6b0ffade5e7a923f6e2df956",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "5 أرقام غريبة عن البحرين… أي رقم فاجأك؟",
-   "status": "sent",
-   "at": "2026-12-02T11:00:11.000Z",
-   "link": "https://www.youtube.com/watch?v=mNKGVvDmIdg",
-   "thumb": "https://i.ytimg.com/vi/mNKGVvDmIdg/hqdefault.jpg"
-  },
   {
    "id": "6b104f13b94dacf069cdeec9",
    "platform": "youtube",
@@ -470,6 +440,16 @@
    "at": "2026-12-09T03:06:52.000Z",
    "link": "https://www.youtube.com/shorts/Yz1BgVw4ZAY",
    "thumb": "https://i.ytimg.com/vi/Yz1BgVw4ZAY/hqdefault.jpg"
+  },
+  {
+   "id": "6b1935349e5c45ea3d819a02",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "1 جيجاواط للذكاء الاصطناعي بأبوظبي ⚡",
+   "status": "sent",
+   "at": "2026-12-09T11:00:22.000Z",
+   "link": "https://www.youtube.com/shorts/n0ICHiA1ARc",
+   "thumb": "https://i.ytimg.com/vi/n0ICHiA1ARc/hqdefault.jpg"
   },
   {
    "id": "6afae2630b49b20d0d0a28ff",

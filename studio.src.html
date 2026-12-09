@@ -112,6 +112,7 @@
    <div id="aqsch" hidden><h3 style="margin:10px 0 4px;font-size:1rem">📅 المجدولة</h3><ol id="aqschl" class="aqlist"></ol></div>
    <h3 style="margin:10px 0 4px;font-size:1rem">الجاي بالترتيب</h3>
    <ol id="aql" class="aqlist"></ol><p class="msg" id="aqm" role="status"></p>
+   <div id="aqlong" hidden><h3 style="margin:10px 0 4px;font-size:1rem">🎬 الحلقات الطويلة (يوتيوب)</h3><p class="hint">تنرفع مخفية قبل موعدها بـ3 أيام وتطلع للناس بموعدها. «📅» ينقلها ليوم ثاني الساعة 8 بالليل، و«تخطّى» يوقفها. بعد ما تنرفع، أي تغيير يصير من YouTube Studio.</p><ol id="aqlongl" class="aqlist"></ol></div>
    <details id="aqs" hidden><summary class="hint">المتخطّاة</summary><ol id="aqsl" class="aqlist" style="margin-top:8px"></ol></details></div>
   <div class="sbox" id="ti" data-tp="tp-post" hidden><h2>📡 رادار الفريق</h2>
    <p class="hint" id="tirules"></p>
@@ -371,6 +372,10 @@ function dupTag(id){return DUP[id]?` <span class="wb" title="${esc(DUP[id])}">�
 function aqRow(x,i,mode){const tag=x.flag==="next"?' <span class="tc" style="background:var(--ac);color:#1a1300">الجاي</span>':"";
  const b=x.flag==="skip"?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">رجّعه</button>`:(x.flag==="next"||x.flag==="date")?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">إلغاء</button>`:`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="next">⏫ قدّمه</button><button class="btn3" type="button" data-d="${esc(x.id)}">📅</button><button class="btn3" type="button" data-q="${esc(x.id)}" data-f="skip">تخطّى</button>`;
  return `<li class="th">${whenBox(x,i,mode)}${thumbBox(x)}<div class="what"><span class="cap"><b>${esc(x.caption.split("#")[0].trim().slice(0,90))}</b>${tag}${scoreTag(x.id)}${dupTag(x.id)}<br><small class="hint">${esc(x.id)}</small></span><span class="acts">${b}</span><div class="row" data-dp="${esc(x.id)}" hidden style="gap:6px"><input type="date" min="${bhDay(1)}" max="${bhDay(90)}" value="${bhDay(1)}" aria-label="يوم النشر"><button class="btn2" type="button" data-ds="${esc(x.id)}">ثبّت اليوم</button></div></div></li>`}
+function lgRow(x){const when=x.due?x.due+"T17:00:00Z":x.publishAt,d=new Date(when),dl=d.toLocaleDateString("ar-BH",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Bahrain"});
+ const st=x.uploaded?'<span class="tc">انرفعت ✅</span>':x.flag==="skip"?'<span class="tc">موقوفة ⏸</span>':x.flag==="date"?'<span class="tc" style="background:var(--ac);color:#1a1300">يوم محجوز</span>':"";
+ const b=x.uploaded?"":x.flag?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">إلغاء</button>`:`<button class="btn3" type="button" data-d="${esc(x.id)}">📅</button><button class="btn3" type="button" data-q="${esc(x.id)}" data-f="skip">تخطّى</button>`;
+ return `<li class="th"><div class="when"><b>${esc(dl)}</b><small>8:00 م</small></div>${x.cover?`<img class="thumb" src="${esc(x.cover)}" alt="" loading="lazy" style="width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px">`:""}<div class="what"><span class="cap"><b>${esc(x.title||x.id)}</b> ${st}<br><small class="hint">${esc(x.id)}</small></span><span class="acts">${b}</span><div class="row" data-dp="${esc(x.id)}" hidden style="gap:6px"><input type="date" min="${bhDay(1)}" max="${bhDay(90)}" value="${bhDay(1)}" aria-label="يوم النشر"><button class="btn2" type="button" data-ds="${esc(x.id)}">ثبّت اليوم</button></div></div></li>`}
 const HYP={instagram:"إنستغرام",tiktok:"تيك توك",youtube:"يوتيوب"};
 function hyRow(x,mode){const tag=x.flag==="next"?' <span class="tc" style="background:var(--ac);color:#1a1300">الجاي</span>':"";
  const on=Object.entries(x.posted||{}).filter(([,v])=>v).map(([k])=>HYP[k]||k);
@@ -404,11 +409,11 @@ async function loadAQ(body){const m=$("aqm");try{const r=await call(body||{actio
  const tot=r.total!=null?r.total:r.next.length,pd=r.perDay||2,days=Math.ceil(tot/pd),end=slotAt(Math.max(0,tot-1)).d.toLocaleDateString("ar-BH",{day:"numeric",month:"long",timeZone:"UTC"});
  $("aqstats").innerHTML=`<span>📦 بالطابور: <b>${tot}</b></span><span>⚡ ${pd} باليوم + شورت الطيار الآلي</span><span>🏁 يخلص تقريباً: <b>${tot?end:"—"}</b> (${days} يوم)</span>`;
  $("aql").innerHTML=r.next.length?r.next.map((x,i)=>aqRow(x,i)).join(""):'<li class="hint" style="display:block">ما فيه شي بالطابور. الطيار الآلي يكمّل ينزّل شورت جديد كل يوم.</li>';
- $("aqs").hidden=!r.skipped.length;$("aqsl").innerHTML=r.skipped.map((x,i)=>aqRow(x,i,"skip")).join("");thumbFallback($("aq"));
+ $("aqs").hidden=!r.skipped.length;$("aqsl").innerHTML=r.skipped.map((x,i)=>aqRow(x,i,"skip")).join("");const lg=r.long||[];$("aqlong").hidden=!lg.length;$("aqlongl").innerHTML=lg.map(lgRow).join("");thumbFallback($("aq"));
  document.querySelectorAll("#aq [data-q]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await loadAQ({action:"flag",id:b.dataset.q,flag:b.dataset.f||null});if(m.className!=="msg err"){m.className="msg ok";m.textContent=b.dataset.f==="next"?"بينزل بالنشر الجاي":b.dataset.f==="skip"?"انشال من النشر التلقائي":"رجع لمكانه"}}));
  document.querySelectorAll("#aq [data-d]").forEach(b=>b.addEventListener("click",()=>{const p=document.querySelector(`#aq [data-dp="${b.dataset.d}"]`);p.hidden=!p.hidden;if(!p.hidden)p.querySelector("input").focus()}));
  document.querySelectorAll("#aq [data-ds]").forEach(b=>b.addEventListener("click",async()=>{const d=document.querySelector(`#aq [data-dp="${b.dataset.ds}"] input`).value;b.disabled=true;
-  m.className="msg";m.textContent="";await loadAQ({action:"flag",id:b.dataset.ds,flag:"date",due:d});if(m.className!=="msg err"){m.className="msg ok";m.textContent=`انجدول: ينزل ${fmtDue(d)} الساعة 8:43 بالليل`}}))}
+  m.className="msg";m.textContent="";await loadAQ({action:"flag",id:b.dataset.ds,flag:"date",due:d});if(m.className!=="msg err"){m.className="msg ok";m.textContent=`انجدول: ينزل ${fmtDue(d)} الساعة ${b.dataset.ds.startsWith("ep-")?"8":"8:43"} بالليل`}}))}
  catch(e){$("aq").hidden=false;m.className="msg err";m.textContent=e.message}}
 $("aqauto").addEventListener("change",async ev=>{const on=ev.target.checked;ev.target.disabled=true;await loadAQ({action:"auto",on});ev.target.disabled=false;const m=$("aqm");if(m.className!=="msg err"){m.className="msg ok";m.textContent=on?"النشر التلقائي رجع يشتغل":"وقّفنا النشر التلقائي لين ترجّعه"}});
 const GK={motion:"🎬 موشن",voice:"🎙️ صوت",hf_image:"🖼️ صورة Higgsfield",hf_video:"🎥 فيديو Higgsfield"},GS={new:"ينتظر",running:"قاعد ينسوى",done:"جاهز ✓",failed:"ما زبط",cancelled:"ملغي"};let GM={};
