@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-09T11:33Z",
+ "updated": "2026-12-09T18:56Z",
  "items": [
-  {
-   "id": "6b104f13b94dacf069cdeec9",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "ليش ماي الخليج مالح؟",
-   "status": "sent",
-   "at": "2026-12-02T17:00:14.000Z",
-   "link": "https://www.youtube.com/watch?v=RkvkovAG69o",
-   "thumb": "https://i.ytimg.com/vi/RkvkovAG69o/hqdefault.jpg"
-  },
-  {
-   "id": "6b1262a1e9f1559668a3251b",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "5 أرقام غريبة عن البحرين… أي رقم فاجأك؟",
-   "status": "sent",
-   "at": "2026-12-02T18:00:00.000Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7708075223379102994?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6afad9ee0661b733a573be03/6afada11ece6dfde5fe259c9/6b1262a1e9f1559668a3251b_thumbnail.webp"
-  },
-  {
-   "id": "6b105d55c52c7459a5ba484a",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "ماي الخليج أملح من المحيطات",
-   "status": "sent",
-   "at": "2026-12-02T18:00:25.000Z",
-   "link": "https://www.youtube.com/watch?v=lMJZqv8YDJY",
-   "thumb": "https://i.ytimg.com/vi/lMJZqv8YDJY/hqdefault.jpg"
-  },
   {
    "id": "6b10835f163497a811dbb131",
    "platform": "tiktok",
@@ -452,24 +422,34 @@
    "thumb": "https://i.ytimg.com/vi/n0ICHiA1ARc/hqdefault.jpg"
   },
   {
-   "id": "6afae2630b49b20d0d0a28ff",
+   "id": "6b1989b23bdd35c01f414471",
    "platform": "youtube",
    "kind": "short",
-   "title": "عالم عربي ادعى الجنون عشان ينقذ حياته",
-   "status": "scheduled",
-   "at": "2026-12-09T18:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/fn-Z7XH_Y6HluKUfuT8tFrmqg86PShQ-cat2zUKj8i8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-142.mp4"
+   "title": "ليش الخليج يصرف مليارات على الذكاء الاصطناعي؟",
+   "status": "sent",
+   "at": "2026-12-09T17:00:24.000Z",
+   "link": "https://www.youtube.com/watch?v=6T_almMgkfk",
+   "thumb": "https://i.ytimg.com/vi/6T_almMgkfk/hqdefault.jpg"
   },
   {
    "id": "6afadd5b91ba8aa74bc8c9ae",
    "platform": "tiktok",
    "kind": "short",
    "title": "أكثر من 11 ألف قبر عمرها 4000 سنة… بالبحرين!",
-   "status": "scheduled",
-   "at": "2026-12-09T18:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-09T18:12:25.485Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7717368267639196948",
    "thumb": "https://images.buffer.com/thumbnail/SLkaQDwcgx_M65vBbBY9Cp_bTUT5ffGNKu7pQdTLeQE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-022.mp4&offset=1500"
+  },
+  {
+   "id": "6b19a3e75a3ac088e65bf2e2",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "الكنداسة يعني شنو؟",
+   "status": "sent",
+   "at": "2026-12-09T18:56:13.891Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7717379677769174324",
+   "thumb": "https://images.buffer.com/thumbnail/uyFNj7lgdsfsj4eHJ_2GRNoHD2Xm3tC1-UFnoPDjmks?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-077-v2.mp4&offset=1500"
   },
   {
    "id": "6b111291d3dcc50e9522939e",
@@ -482,16 +462,6 @@
    "thumb": "https://images.buffer.com/thumbnail/oz1-U5gKIMTDuBF2CehztOyrdl0WBvYbrJsM3Zy3rTo?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fpodcast%2Fep01-awael.mp4&offset=40000"
   },
   {
-   "id": "6afae26487a8bd00b04a009b",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "كلمة كاميرا من الغرفة المظلمة",
-   "status": "scheduled",
-   "at": "2026-12-10T18:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/VynEEMRb0Vlf7D97UyArs3oi3bFwFm18RD6uJcuGucs?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-143.mp4"
-  },
-  {
    "id": "6afadd6237f9e5273bdde815",
    "platform": "tiktok",
    "kind": "short",
@@ -502,16 +472,6 @@
    "thumb": "https://images.buffer.com/thumbnail/kogVHkfzao4KkrwdgCjuRVZ2aJLq5OF_zDg3FfQT4LQ?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-023.mp4&offset=1500"
   },
   {
-   "id": "6afae2640c2af02527d6d0e6",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "اليونسكو 2015: سنة الضوء",
-   "status": "scheduled",
-   "at": "2026-12-11T18:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/GJzpzuPNybFZrKWaBvRv7F59HEuAw3A5Kerdn6Qw88E?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-144.mp4"
-  },
-  {
    "id": "6afadd630b49b20d0d08338d",
    "platform": "tiktok",
    "kind": "short",
@@ -520,16 +480,6 @@
    "at": "2026-12-11T18:00:00.000Z",
    "link": null,
    "thumb": "https://images.buffer.com/thumbnail/r5MGM_lyvMTi_3PNjY5xrNPXR6Ph_CfSKWG1EH0ogz4?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-024.mp4&offset=1500"
-  },
-  {
-   "id": "6b10fc8bf2ff418fa8b0cd07",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "منو يملك فرق الفورمولا 1؟ من مكلارين البحرينية لريد بول",
-   "status": "scheduled",
-   "at": "2026-12-12T17:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/fo4VoAwf-AuG2yq1lqp-jC1xrVdqtoUigTYtvl-XjxI?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Ff1-owners.mp4&offset=3000"
   },
   {
    "id": "6afadd630b49b20d0d083406",
@@ -600,16 +550,6 @@
    "at": "2026-12-17T18:00:00.000Z",
    "link": null,
    "thumb": "https://images.buffer.com/thumbnail/vn97MtCmJN_5lWrpl2BR2O9B79bA2Wt5W8A_9Y3RxaY?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-030.mp4&offset=1500"
-  },
-  {
-   "id": "6b10fcb4f0f85dd52c5a5d53",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "منو يدفع لريال مدريد ومانشستر؟ الأندية والشركات",
-   "status": "scheduled",
-   "at": "2026-12-19T17:00:00.000Z",
-   "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/fUXNVeuRm81bPz24VBUpq0zIwLlxfjJTew2cb8OeIZw?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Fclubs-brands.mp4%3Fv%3D2&offset=3000"
   }
  ]
 }

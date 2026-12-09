@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T09:24+03:00",
+ "updated": "2026-12-09T21:55+03:00",
  "channel": {
   "subscribers": 40,
-  "views": 54541,
-  "videos": 70,
-  "views_delta": 890,
+  "views": 56740,
+  "videos": 76,
+  "views_delta": 2199,
   "subs_delta": 0
  },
  "videos": [
@@ -12,49 +12,49 @@
    "id": "dudDdusvHw8",
    "title": "GTA 6 بـ 80 دولار والعلبة بدون قرص! 💿",
    "type": "short",
-   "views": 8638,
+   "views": 8645,
    "likes": 25,
    "comments": 1,
    "published": "2026-11-21",
-   "delta": 12,
+   "delta": 7,
    "topic": "GTA والألعاب",
-   "per_day": 508.1
+   "per_day": 480.3
   },
   {
    "id": "YQwl1MiJYKY",
    "title": "GTA 5 ضد GTA 6: أول يوم 📊",
    "type": "short",
-   "views": 4000,
+   "views": 3995,
    "likes": 27,
    "comments": 5,
    "published": "2026-11-23",
-   "delta": 5,
+   "delta": -5,
    "topic": "GTA والألعاب",
-   "per_day": 266.7
+   "per_day": 249.7
   },
   {
    "id": "cQ6yKBx4KLY",
    "title": "GTA 6 تأخرت مرتين قبل ما تنزل 🎮",
    "type": "short",
-   "views": 3916,
+   "views": 3913,
    "likes": 31,
    "comments": 3,
    "published": "2026-11-20",
-   "delta": 3,
+   "delta": -3,
    "topic": "GTA والألعاب",
-   "per_day": 217.6
+   "per_day": 205.9
   },
   {
    "id": "IUSenn3CDlY",
    "title": "GTA 6 باعت 32.5 مليون نسخة قبل لا تنزل!",
    "type": "short",
-   "views": 3797,
+   "views": 3794,
    "likes": 15,
    "comments": 1,
    "published": "2026-11-23",
-   "delta": 3,
+   "delta": -3,
    "topic": "GTA والألعاب",
-   "per_day": 253.1
+   "per_day": 237.1
   },
   {
    "id": "MhOtMbXRrrU",
@@ -64,33 +64,33 @@
    "likes": 13,
    "comments": 3,
    "published": "2026-11-08",
-   "delta": 2,
+   "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 59.7
+   "per_day": 57.8
   },
   {
    "id": "Dgtomveeovc",
    "title": "يوم إيران سكّرت مضيق هرمز 🛢️",
    "type": "short",
-   "views": 1692,
+   "views": 1690,
    "likes": 19,
    "comments": 1,
    "published": "2026-11-08",
-   "delta": 2,
+   "delta": -2,
    "topic": "إيران والخليج",
-   "per_day": 56.4
+   "per_day": 54.5
   },
   {
    "id": "qNikzjKCNtc",
    "title": "GTA 5 وصلت 230 مليون نسخة بعد 13 سنة 🎮",
    "type": "short",
-   "views": 1509,
+   "views": 1507,
    "likes": 8,
    "comments": 1,
    "published": "2026-11-24",
-   "delta": 3,
+   "delta": -2,
    "topic": "GTA والألعاب",
-   "per_day": 107.8
+   "per_day": 100.5
   },
   {
    "id": "47jNdTR02hE",
@@ -100,9 +100,9 @@
    "likes": 15,
    "comments": 1,
    "published": "2026-11-15",
-   "delta": 3,
+   "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 57.4
+   "per_day": 55.0
   },
   {
    "id": "vQK_HP-DPiE",
@@ -112,21 +112,21 @@
    "likes": 13,
    "comments": 1,
    "published": "2026-11-19",
-   "delta": 3,
+   "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 69.2
+   "per_day": 65.7
   },
   {
    "id": "D-MDEp6pXvk",
    "title": "GTA 6 جابت 3.79 مليار بيوم واحد! 💰",
    "type": "short",
-   "views": 1290,
+   "views": 1287,
    "likes": 5,
    "comments": 1,
    "published": "2026-11-22",
-   "delta": 3,
+   "delta": -3,
    "topic": "GTA والألعاب",
-   "per_day": 80.6
+   "per_day": 75.7
   },
   {
    "id": "rb87oV2KeYA",
@@ -138,19 +138,19 @@
    "published": "2026-11-22",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 79.6
+   "per_day": 74.9
   },
   {
    "id": "YVnNwmJ-6Xw",
    "title": "ليش البحرين اسمها البحرين؟ 🌊",
    "type": "short",
-   "views": 1271,
+   "views": 1272,
    "likes": 8,
    "comments": 0,
    "published": "2026-11-25",
    "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 97.8
+   "per_day": 90.9
   },
   {
    "id": "eQbh6vkSU6Q",
@@ -162,31 +162,31 @@
    "published": "2026-11-17",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 58.2
+   "per_day": 55.5
   },
   {
    "id": "wqoMptARZMQ",
    "title": "الغوص على اللؤلؤ: حجر، ونَفَس واحد، ودين ما يخلص",
    "type": "short",
-   "views": 1182,
+   "views": 1183,
    "likes": 8,
    "comments": 0,
    "published": "2026-11-17",
-   "delta": 0,
+   "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 56.3
+   "per_day": 53.8
   },
   {
    "id": "pqP3ehQmA_E",
    "title": "أول سعودية بالفضاء: ريانة برناوي 🚀",
    "type": "short",
-   "views": 1157,
+   "views": 1170,
    "likes": 7,
    "comments": 0,
    "published": "2026-11-26",
-   "delta": 14,
+   "delta": 13,
    "topic": "أخرى",
-   "per_day": 96.4
+   "per_day": 90.0
   },
   {
    "id": "yNhHe_33oXo",
@@ -198,7 +198,7 @@
    "published": "2026-11-16",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 50.4
+   "per_day": 48.2
   },
   {
    "id": "6b3TJIP7qu0",
@@ -210,7 +210,7 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 54.1
+   "per_day": 51.5
   },
   {
    "id": "tleiGKGcrfA",
@@ -222,19 +222,19 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 53.9
+   "per_day": 51.3
   },
   {
    "id": "mNKGVvDmIdg",
    "title": "5 أرقام غريبة عن البحرين… أي رقم فاجأك؟",
    "type": "short",
-   "views": 1065,
+   "views": 1066,
    "likes": 11,
    "comments": 0,
    "published": "2026-12-02",
    "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 177.5
+   "per_day": 152.3
   },
   {
    "id": "izszK8aE2Yg",
@@ -246,19 +246,19 @@
    "published": "2026-11-25",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 77.3
+   "per_day": 71.8
   },
   {
    "id": "iyygLW37pwU",
    "title": "ليش العيد الوطني 16 ديسمبر؟ البحرين استقلت بأغسطس 1971 🇧🇭",
    "type": "short",
-   "views": 991,
+   "views": 996,
    "likes": 4,
    "comments": 0,
    "published": "2026-11-28",
-   "delta": 10,
+   "delta": 5,
    "topic": "تاريخ البحرين",
-   "per_day": 99.1
+   "per_day": 90.5
   },
   {
    "id": "J0WzDnpqrW0",
@@ -270,7 +270,7 @@
    "published": "2026-11-08",
    "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 32.9
+   "per_day": 31.8
   },
   {
    "id": "g-Aqwvp2Ts8",
@@ -282,7 +282,7 @@
    "published": "2026-12-01",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 138.7
+   "per_day": 121.4
   },
   {
    "id": "PmdW_kLbbNs",
@@ -292,9 +292,9 @@
    "likes": 6,
    "comments": 0,
    "published": "2026-12-06",
-   "delta": 64,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 475.0
+   "per_day": 316.7
   },
   {
    "id": "xpZ5Xyko8oo",
@@ -306,19 +306,19 @@
    "published": "2026-11-23",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 63.1
+   "per_day": 59.2
   },
   {
    "id": "3A1_SxuEVU0",
    "title": "مخدرات بالشوكولاتة والكتب 📚",
    "type": "short",
-   "views": 878,
+   "views": 880,
    "likes": 16,
    "comments": 0,
    "published": "2026-12-06",
-   "delta": 12,
+   "delta": 2,
    "topic": "أخرى",
-   "per_day": 439.0
+   "per_day": 293.3
   },
   {
    "id": "1vJGAgUdraM",
@@ -330,43 +330,55 @@
    "published": "2026-12-05",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 287.3
+   "per_day": 215.5
   },
   {
    "id": "eeyjKZw-i7k",
    "title": "أول فورمولا 1 بالشرق الأوسط كانت بالبحرين 🏎️",
    "type": "short",
-   "views": 808,
+   "views": 809,
    "likes": 3,
    "comments": 0,
    "published": "2026-11-28",
-   "delta": 0,
+   "delta": 1,
    "topic": "تاريخ البحرين",
-   "per_day": 80.8
-  },
-  {
-   "id": "YDYIqXrEFMI",
-   "title": "موسم واحد يغيّر مصير نادي كامل! ناديك بالممتاز ولا بالأولى؟",
-   "type": "short",
-   "views": 734,
-   "likes": 4,
-   "comments": 0,
-   "published": "2026-11-30",
-   "delta": 0,
-   "topic": "أخرى",
-   "per_day": 91.8
+   "per_day": 73.5
   },
   {
    "id": "7wWdL6k3SJY",
    "title": "1970: الأمم المتحدة سألت أهل البحرين: شنو تبون؟",
    "type": "short",
-   "views": 675,
-   "likes": 5,
+   "views": 787,
+   "likes": 6,
    "comments": 0,
    "published": "2026-12-07",
+   "delta": 112,
+   "topic": "تاريخ البحرين",
+   "per_day": 393.5
+  },
+  {
+   "id": "YDYIqXrEFMI",
+   "title": "موسم واحد يغيّر مصير نادي كامل! ناديك بالممتاز ولا بالأولى؟",
+   "type": "short",
+   "views": 735,
+   "likes": 4,
+   "comments": 0,
+   "published": "2026-11-30",
+   "delta": 1,
+   "topic": "أخرى",
+   "per_day": 81.7
+  },
+  {
+   "id": "PK6rjjPlvMQ",
+   "title": "البحرين وقطر دخلوا الأمم المتحدة بنفس اليوم! 🇧🇭🇶🇦",
+   "type": "short",
+   "views": 720,
+   "likes": 2,
+   "comments": 0,
+   "published": "2026-12-08",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 675.0
+   "per_day": 720.0
   },
   {
    "id": "sKzh_8bcwLQ",
@@ -378,7 +390,7 @@
    "published": "2026-12-02",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 111.7
+   "per_day": 95.7
   },
   {
    "id": "Nth7EGqZTBo",
@@ -390,31 +402,31 @@
    "published": "2026-11-22",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 36.6
+   "per_day": 34.4
   },
   {
    "id": "w7HsRhv29sE",
    "title": "تهريب بطائرة شراعية؟! ✈️",
    "type": "short",
-   "views": 542,
+   "views": 545,
    "likes": 14,
    "comments": 0,
    "published": "2026-12-05",
-   "delta": 0,
+   "delta": 3,
    "topic": "أخرى",
-   "per_day": 180.7
+   "per_day": 136.2
   },
   {
    "id": "I3IvTOx6SXw",
    "title": "ذا لاين: 170 كم صارت 2.4؟",
    "type": "short",
-   "views": 484,
+   "views": 489,
    "likes": 10,
    "comments": 0,
    "published": "2026-12-06",
-   "delta": 25,
+   "delta": 5,
    "topic": "أخرى",
-   "per_day": 242.0
+   "per_day": 163.0
   },
   {
    "id": "Az24UGALWdc",
@@ -426,7 +438,7 @@
    "published": "2026-11-21",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 23.1
+   "per_day": 21.8
   },
   {
    "id": "IUaW08O3GG0",
@@ -438,67 +450,79 @@
    "published": "2026-11-18",
    "delta": 0,
    "topic": "GTA والألعاب",
-   "per_day": 15.4
+   "per_day": 14.7
   },
   {
-   "id": "lMJZqv8YDJY",
-   "title": "ماي الخليج أملح من المحيطات",
+   "id": "pYxwUtHRB10",
+   "title": "ذا لاين توقفت لين بعد 2030؟",
    "type": "short",
-   "views": 266,
-   "likes": 0,
+   "views": 282,
+   "likes": 3,
    "comments": 0,
-   "published": "2026-12-02",
-   "delta": 1,
+   "published": "2026-12-08",
+   "delta": 190,
    "topic": "أخرى",
-   "per_day": 44.3
-  },
-  {
-   "id": "FP3ZqgsRXP8",
-   "title": "شبكة تنشغل من داخل السجن؟",
-   "type": "short",
-   "views": 233,
-   "likes": 4,
-   "comments": 0,
-   "published": "2026-12-07",
-   "delta": 50,
-   "topic": "أخرى",
-   "per_day": 233.0
+   "per_day": 282.0
   },
   {
    "id": "uFQ5986vF6U",
    "title": "قبل 1965 البحرين ما كان عندها عملة! قصة الدينار البحريني",
    "type": "long",
-   "views": 216,
-   "likes": 2,
+   "views": 271,
+   "likes": 3,
    "comments": 0,
    "published": "2026-12-06",
-   "delta": 77,
+   "delta": 55,
    "topic": "اقتصاد",
-   "per_day": 108.0
+   "per_day": 90.3
+  },
+  {
+   "id": "lMJZqv8YDJY",
+   "title": "ماي الخليج أملح من المحيطات",
+   "type": "short",
+   "views": 268,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-02",
+   "delta": 2,
+   "topic": "أخرى",
+   "per_day": 38.3
+  },
+  {
+   "id": "FP3ZqgsRXP8",
+   "title": "شبكة تنشغل من داخل السجن؟",
+   "type": "short",
+   "views": 235,
+   "likes": 3,
+   "comments": 0,
+   "published": "2026-12-07",
+   "delta": 2,
+   "topic": "أخرى",
+   "per_day": 117.5
   },
   {
    "id": "1tO4bFZrrdU",
    "title": "الألعاب الشتوية راحت من نيوم لألماتي ❄️",
    "type": "short",
-   "views": 209,
+   "views": 226,
    "likes": 7,
    "comments": 0,
    "published": "2026-12-07",
-   "delta": 157,
+   "delta": 17,
    "topic": "أخرى",
-   "per_day": 209.0
+   "per_day": 113.0
   },
   {
    "id": "SaJ0t-3SZw0",
    "title": "التبخر ~2 متر بالسنة!",
    "type": "short",
-   "views": 193,
+   "views": 195,
    "likes": 0,
    "comments": 0,
    "published": "2026-12-03",
-   "delta": 0,
+   "delta": 2,
    "topic": "أخرى",
-   "per_day": 38.6
+   "per_day": 32.5
   },
   {
    "id": "sCMtf94yZiY",
@@ -510,7 +534,19 @@
    "published": "2026-11-26",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 15.5
+   "per_day": 14.3
+  },
+  {
+   "id": "Yz1BgVw4ZAY",
+   "title": "بابكو ما كانت بحرينية! 68 سنة من شركة أمريكية لشركة بحرينية 100% 🛢️",
+   "type": "short",
+   "views": 177,
+   "likes": 1,
+   "comments": 0,
+   "published": "2026-12-09",
+   "delta": 0,
+   "topic": "أخرى",
+   "per_day": 177.0
   },
   {
    "id": "F_lXv1wMpPE",
@@ -522,7 +558,7 @@
    "published": "2026-11-08",
    "delta": 0,
    "topic": "إيران والخليج",
-   "per_day": 5.7
+   "per_day": 5.5
   },
   {
    "id": "Uw1aRuP3Tjg",
@@ -534,7 +570,19 @@
    "published": "2026-12-03",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 32.2
+   "per_day": 26.8
+  },
+  {
+   "id": "ruFmH60jGrw",
+   "title": "ليش الدينار البحريني غالي؟ (مو لأن البحرين أغنى من أمريكا)",
+   "type": "long",
+   "views": 144,
+   "likes": 2,
+   "comments": 0,
+   "published": "2026-11-22",
+   "delta": 47,
+   "topic": "اقتصاد",
+   "per_day": 8.5
   },
   {
    "id": "EmYkYIhy8yk",
@@ -546,7 +594,7 @@
    "published": "2026-11-15",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 6.3
+   "per_day": 6.0
   },
   {
    "id": "qJABEH2PVJI",
@@ -556,9 +604,9 @@
    "likes": 4,
    "comments": 0,
    "published": "2026-12-04",
-   "delta": 2,
+   "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 31.5
+   "per_day": 25.2
   },
   {
    "id": "LZGdUTK5EVw",
@@ -570,19 +618,31 @@
    "published": "2026-12-04",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 29.5
+   "per_day": 23.6
   },
   {
    "id": "aQrTHARZVI8",
    "title": "سرقة الموناليزا: الوثائقي الكامل",
    "type": "long",
-   "views": 112,
+   "views": 113,
    "likes": 1,
    "comments": 1,
    "published": "2026-11-20",
-   "delta": 0,
+   "delta": 1,
    "topic": "الموناليزا",
-   "per_day": 6.2
+   "per_day": 5.9
+  },
+  {
+   "id": "MyH0c4zR8UA",
+   "title": "متى يوصل الراتب؟ يوم الراتب والزكاة بـ «حياتي»",
+   "type": "short",
+   "views": 109,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-08",
+   "delta": 0,
+   "topic": "أخرى",
+   "per_day": 109.0
   },
   {
    "id": "tlal_pIeshw",
@@ -594,31 +654,7 @@
    "published": "2026-11-29",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 11.9
-  },
-  {
-   "id": "ruFmH60jGrw",
-   "title": "ليش الدينار البحريني غالي؟ (مو لأن البحرين أغنى من أمريكا)",
-   "type": "long",
-   "views": 97,
-   "likes": 2,
-   "comments": 0,
-   "published": "2026-11-22",
-   "delta": 10,
-   "topic": "اقتصاد",
-   "per_day": 6.1
-  },
-  {
-   "id": "pYxwUtHRB10",
-   "title": "ذا لاين توقفت لين بعد 2030؟",
-   "type": "short",
-   "views": 92,
-   "likes": 3,
-   "comments": 0,
-   "published": "2026-12-08",
-   "delta": 0,
-   "topic": "أخرى",
-   "per_day": 92.0
+   "per_day": 10.7
   },
   {
    "id": "_IBpipYzEZk",
@@ -630,7 +666,7 @@
    "published": "2026-11-27",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 8.2
+   "per_day": 7.5
   },
   {
    "id": "eiuhSU__pNY",
@@ -642,7 +678,7 @@
    "published": "2026-12-04",
    "delta": 0,
    "topic": "اقتصاد",
-   "per_day": 21.0
+   "per_day": 16.8
   },
   {
    "id": "cBy4uzqup7I",
@@ -654,19 +690,31 @@
    "published": "2026-11-20",
    "delta": 0,
    "topic": "الموناليزا",
-   "per_day": 4.6
+   "per_day": 4.4
   },
   {
    "id": "bZsq5EqoUj8",
    "title": "ليش قوتشي ولويس فيتون دخلوا الفورمولا 1؟ البراندات والحلبة",
    "type": "long",
-   "views": 73,
-   "likes": 0,
+   "views": 74,
+   "likes": 1,
    "comments": 0,
    "published": "2026-12-05",
-   "delta": 21,
+   "delta": 1,
    "topic": "أخرى",
-   "per_day": 24.3
+   "per_day": 18.5
+  },
+  {
+   "id": "CDyPN1eBF5w",
+   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
+   "type": "short",
+   "views": 72,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-06",
+   "delta": 17,
+   "topic": "تاريخ البحرين",
+   "per_day": 24.0
   },
   {
    "id": "xrWjkm7SN94",
@@ -678,7 +726,7 @@
    "published": "2026-11-30",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 7.8
+   "per_day": 6.9
   },
   {
    "id": "bbfCLrRcJZk",
@@ -690,31 +738,31 @@
    "published": "2026-12-03",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 12.2
+   "per_day": 10.2
   },
   {
-   "id": "CDyPN1eBF5w",
-   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
+   "id": "n0ICHiA1ARc",
+   "title": "1 جيجاواط للذكاء الاصطناعي بأبوظبي ⚡",
    "type": "short",
-   "views": 55,
-   "likes": 0,
+   "views": 47,
+   "likes": 3,
    "comments": 0,
-   "published": "2026-12-06",
-   "delta": 31,
-   "topic": "تاريخ البحرين",
-   "per_day": 27.5
+   "published": "2026-12-09",
+   "delta": 0,
+   "topic": "أخرى",
+   "per_day": 47.0
   },
   {
    "id": "p2YH2qZa3Vg",
    "title": "مضيق هرمز: من مملكة هرمز لإغلاق 2026… القصة كاملة",
    "type": "long",
-   "views": 43,
+   "views": 45,
    "likes": 0,
    "comments": 0,
    "published": "2026-11-29",
    "delta": 2,
    "topic": "إيران والخليج",
-   "per_day": 4.8
+   "per_day": 4.5
   },
   {
    "id": "8zsSaAulBnY",
@@ -726,7 +774,7 @@
    "published": "2026-11-25",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 3.1
+   "per_day": 2.9
   },
   {
    "id": "5M9vUdqWoZA",
@@ -738,7 +786,7 @@
    "published": "2026-11-22",
    "delta": 0,
    "topic": "اقتصاد",
-   "per_day": 1.9
+   "per_day": 1.8
   },
   {
    "id": "3LjMR8Tlwow",
@@ -748,9 +796,9 @@
    "likes": 2,
    "comments": 0,
    "published": "2026-12-04",
-   "delta": 2,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 5.0
+   "per_day": 4.0
   },
   {
    "id": "aXgV3zbghdc",
@@ -762,7 +810,7 @@
    "published": "2026-11-23",
    "delta": 0,
    "topic": "اقتصاد",
-   "per_day": 1.0
+   "per_day": 0.9
   },
   {
    "id": "RkvkovAG69o",
@@ -774,7 +822,7 @@
    "published": "2026-12-02",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 2.3
+   "per_day": 2.0
   },
   {
    "id": "BZbBUShh2fI",
@@ -784,9 +832,9 @@
    "likes": 0,
    "comments": 0,
    "published": "2026-12-06",
-   "delta": 5,
+   "delta": 0,
    "topic": "أخرى",
-   "per_day": 5.0
+   "per_day": 3.3
   },
   {
    "id": "a6ZjP8sr1hQ",
@@ -798,19 +846,31 @@
    "published": "2026-11-30",
    "delta": 0,
    "topic": "تاريخ البحرين",
-   "per_day": 0.8
+   "per_day": 0.7
   },
   {
-   "id": "9BpGMqlYR-c",
-   "title": "وش نطبخ اليوم؟ المطبخ بـ «حياتي»",
+   "id": "1QnBsPNdoL4",
+   "title": "علم البحرين كان فيه 8 رؤوس بيضا… وسنة 2002 صارت 5 🇧🇭",
    "type": "short",
    "views": 3,
    "likes": 0,
    "comments": 0,
-   "published": "2026-12-04",
-   "delta": 3,
+   "published": "2026-12-08",
+   "delta": 0,
+   "topic": "تاريخ البحرين",
+   "per_day": 3.0
+  },
+  {
+   "id": "Vo43cWoV47g",
+   "title": "1971: السنة اللي تغيّرت فيها خريطة الخليج",
+   "type": "long",
+   "views": 2,
+   "likes": 1,
+   "comments": 0,
+   "published": "2026-12-06",
+   "delta": 1,
    "topic": "أخرى",
-   "per_day": 0.8
+   "per_day": 0.7
   },
   {
    "id": "qNt_POlBITs",
@@ -820,18 +880,6 @@
    "likes": 0,
    "comments": 0,
    "published": "2026-12-07",
-   "delta": 0,
-   "topic": "أخرى",
-   "per_day": 1.0
-  },
-  {
-   "id": "Vo43cWoV47g",
-   "title": "1971: السنة اللي تغيّرت فيها خريطة الخليج",
-   "type": "long",
-   "views": 1,
-   "likes": 1,
-   "comments": 0,
-   "published": "2026-12-06",
    "delta": 0,
    "topic": "أخرى",
    "per_day": 0.5
@@ -846,13 +894,37 @@
    "published": "2026-12-06",
    "delta": 0,
    "topic": "أخرى",
-   "per_day": 0.5
+   "per_day": 0.3
+  },
+  {
+   "id": "6T_almMgkfk",
+   "title": "ليش الخليج يصرف مليارات على الذكاء الاصطناعي؟",
+   "type": "long",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-09",
+   "delta": 0,
+   "topic": "أخرى",
+   "per_day": 0.0
+  },
+  {
+   "id": "9BpGMqlYR-c",
+   "title": "وش نطبخ اليوم؟ المطبخ بـ «حياتي»",
+   "type": "short",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-04",
+   "delta": -3,
+   "topic": "أخرى",
+   "per_day": 0.0
   }
  ],
  "topics": [
   {
    "name": "GTA والألعاب",
-   "views": 28350,
+   "views": 28341,
    "n": 11,
    "series": [
     11426,
@@ -868,13 +940,14 @@
     28295,
     28301,
     28318,
-    28350
+    28350,
+    28341
    ]
   },
   {
    "name": "تاريخ البحرين",
-   "views": 10920,
-   "n": 15,
+   "views": 11781,
+   "n": 17,
    "series": [
     4728,
     4735,
@@ -889,13 +962,14 @@
     10114,
     10147,
     10197,
-    10920
+    10920,
+    11781
    ]
   },
   {
    "name": "أخرى",
-   "views": 10052,
-   "n": 30,
+   "views": 10621,
+   "n": 34,
    "series": [
     920,
     947,
@@ -908,7 +982,8 @@
     6824,
     7003,
     9605,
-    10052
+    10052,
+    10621
    ]
   },
   {
@@ -929,12 +1004,13 @@
     4666,
     4669,
     4678,
+    4684,
     4684
    ]
   },
   {
    "name": "الموناليزا",
-   "views": 1172,
+   "views": 1173,
    "n": 4,
    "series": [
     587,
@@ -950,12 +1026,13 @@
     1172,
     1172,
     1172,
-    1172
+    1172,
+    1173
    ]
   },
   {
    "name": "اقتصاد",
-   "views": 442,
+   "views": 544,
    "n": 5,
    "series": [
     1,
@@ -970,7 +1047,8 @@
     205,
     209,
     355,
-    442
+    442,
+    544
    ]
   }
  ],
@@ -1304,22 +1382,27 @@
    "d": "2026-12-08",
    "views": 54541,
    "subs": 40
+  },
+  {
+   "d": "2026-12-09",
+   "views": 56740,
+   "subs": 40
   }
  ],
  "week_topic": {
   "name": "أخرى",
-  "gain": 6202,
-  "since": "2026-12-01",
+  "gain": 5755,
+  "since": "2026-12-02",
   "days": 7
  },
  "by_type": {
   "short": {
-   "n": 57,
-   "avg_per_day": 110.2
+   "n": 62,
+   "avg_per_day": 101.0
   },
   "long": {
-   "n": 13,
-   "avg_per_day": 14.8
+   "n": 14,
+   "avg_per_day": 11.9
   }
  },
  "comments": {
@@ -1333,15 +1416,15 @@
    {
     "key": "subs_per_1k",
     "label": "مشترك لكل 1000 مشاهدة",
-    "now": 0.73,
+    "now": 0.7,
     "t30": 3,
     "t90": 5,
     "better": "up",
     "week": {
-     "subs_per_1k": 0.45,
-     "views": 8902,
-     "subs": 4,
-     "since": "2026-12-01"
+     "subs_per_1k": 0.3,
+     "views": 10106,
+     "subs": 3,
+     "since": "2026-12-02"
     }
    },
    {
@@ -1355,7 +1438,7 @@
    {
     "key": "top_share",
     "label": "حصة أكبر موضوع %",
-    "now": 51.0,
+    "now": 49.6,
     "t30": 50,
     "t90": 40,
     "better": "down",
@@ -1373,20 +1456,42 @@
   ]
  },
  "tiktok": {
-  "posts": 72,
-  "views": 78375,
-  "likes": 1504,
-  "updated": "2026-12-08T11:48",
+  "posts": 74,
+  "views": 80279,
+  "likes": 1535,
+  "updated": "2026-12-09T10:49",
   "avg_ret": 32,
   "rows": [
    {
     "item": null,
+    "text": "أكثر من 11 ألف قبر عمرها 4000 سنة… بالبحرين! 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ برعاية «حياتي» على App Store · إعل",
+    "sent": "2026-12-09T18:12:25.485Z",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "avg_watch": 0,
+    "dur": 22.2,
+    "ret": 0
+   },
+   {
+    "item": null,
+    "text": "باب المندب يعني شنو؟ 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ برعاية «حياتي» على App Store · إعلان · تطبيق صاحب القناة",
+    "sent": "2026-12-08T17:48:54.636Z",
+    "views": 118,
+    "likes": 3,
+    "comments": 0,
+    "avg_watch": 5.82,
+    "dur": 20.4,
+    "ret": 29
+   },
+   {
+    "item": null,
     "text": "بلد المليون نخلة… كم فيها اليوم؟ 🌴 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ برعاية «حياتي» على App Store · إعلان · تطبيق",
     "sent": "2026-12-08T08:52:34.842Z",
-    "views": 250,
-    "likes": 7,
-    "comments": 2,
-    "avg_watch": 7.23,
+    "views": 1023,
+    "likes": 12,
+    "comments": 3,
+    "avg_watch": 7.28,
     "dur": 15.1,
     "ret": 48
    },
@@ -1394,10 +1499,10 @@
     "item": "short-058",
     "text": "القرض البحريني وأزمة ماكلارين بكورونا 🧡",
     "sent": "2026-12-07T18:10:35.527Z",
-    "views": 127,
+    "views": 130,
     "likes": 3,
     "comments": 0,
-    "avg_watch": 3.42,
+    "avg_watch": 3.37,
     "dur": 26.1,
     "ret": 13
    },
@@ -1405,10 +1510,10 @@
     "item": "short-011",
     "text": "1970: الأمم المتحدة سألت أهل البحرين: شنو تبون؟",
     "sent": "2026-12-07T18:00:00.000Z",
-    "views": 557,
-    "likes": 6,
+    "views": 606,
+    "likes": 8,
     "comments": 1,
-    "avg_watch": 6.43,
+    "avg_watch": 6.49,
     "dur": 18.3,
     "ret": 35
    },
@@ -1416,21 +1521,21 @@
     "item": "short-010",
     "text": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
     "sent": "2026-12-06T18:00:00.000Z",
-    "views": 2158,
-    "likes": 24,
+    "views": 2719,
+    "likes": 36,
     "comments": 2,
-    "avg_watch": 10.87,
+    "avg_watch": 10.43,
     "dur": 25.6,
-    "ret": 42
+    "ret": 41
    },
    {
     "item": "short-043",
     "text": "أول كونكورد تجاري بالعالم… للبحرين! ✈️",
     "sent": "2026-12-06T08:50:36.785Z",
-    "views": 366,
-    "likes": 17,
+    "views": 371,
+    "likes": 19,
     "comments": 0,
-    "avg_watch": 6.41,
+    "avg_watch": 6.54,
     "dur": 16.2,
     "ret": 40
    },
@@ -1438,21 +1543,21 @@
     "item": "short-040",
     "text": "أول مدرسة نظامية حديثة بالبحرين… 1919 بالمحرق",
     "sent": "2026-12-05T18:15:12.063Z",
-    "views": 248,
+    "views": 265,
     "likes": 5,
     "comments": 0,
-    "avg_watch": 6.26,
+    "avg_watch": 6.5,
     "dur": 16.3,
-    "ret": 38
+    "ret": 40
    },
    {
     "item": "short-037",
     "text": "49 سنة انتظار… والرميحي يسجّل! 🏆",
     "sent": "2026-12-05T09:02:38.671Z",
-    "views": 438,
+    "views": 443,
     "likes": 13,
     "comments": 0,
-    "avg_watch": 6.68,
+    "avg_watch": 6.65,
     "dur": 15.4,
     "ret": 43
    },
@@ -1460,10 +1565,10 @@
     "item": "short-055",
     "text": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕",
     "sent": "2026-12-04T17:50:22.422Z",
-    "views": 156,
+    "views": 159,
     "likes": 4,
     "comments": 0,
-    "avg_watch": 6,
+    "avg_watch": 6.07,
     "dur": 15.5,
     "ret": 39
    },
@@ -1471,10 +1576,10 @@
     "item": null,
     "text": "3 مراوح عملاقة معلّقة بين برجين بالمنامة! 🌬️ أول ناطحة سحاب تولّد كهربتها من الهوا",
     "sent": "2026-12-04T10:17:50.806Z",
-    "views": 298,
+    "views": 303,
     "likes": 9,
     "comments": 0,
-    "avg_watch": 8.25,
+    "avg_watch": 8.2,
     "dur": 38.8,
     "ret": 21
    },
@@ -1482,10 +1587,10 @@
     "item": "short-184",
     "text": "92 مليون وظيفة بتختفي لين 2030!",
     "sent": "2026-12-03T17:55:37.627Z",
-    "views": 154,
+    "views": 155,
     "likes": 5,
     "comments": 0,
-    "avg_watch": 4.39,
+    "avg_watch": 4.44,
     "dur": 45.0,
     "ret": 10
    },
@@ -1493,10 +1598,10 @@
     "item": "short-183",
     "text": "45 ألف دولار… لـ3 ساعات طيران خاص بس! ✈️ الأرقام تقريبية وبدون ضرايب",
     "sent": "2026-12-03T10:01:01.432Z",
-    "views": 127,
+    "views": 128,
     "likes": 3,
     "comments": 0,
-    "avg_watch": 2.47,
+    "avg_watch": 2.46,
     "dur": 41.2,
     "ret": 6
    },
@@ -1504,10 +1609,10 @@
     "item": "short-182",
     "text": "بابكو ما كانت بحرينية! 68 سنة من شركة أمريكية لشركة بحرينية 100% 🛢️",
     "sent": "2026-12-02T20:47:02.806Z",
-    "views": 2243,
+    "views": 2280,
     "likes": 32,
     "comments": 0,
-    "avg_watch": 9.71,
+    "avg_watch": 9.69,
     "dur": 39.5,
     "ret": 25
    },
@@ -1515,10 +1620,10 @@
     "item": "short-153",
     "text": "5 أرقام غريبة عن البحرين… أي رقم فاجأك؟",
     "sent": "2026-12-02T18:00:00.000Z",
-    "views": 197,
+    "views": 200,
     "likes": 4,
     "comments": 0,
-    "avg_watch": 8.88,
+    "avg_watch": 8.96,
     "dur": 27.3,
     "ret": 33
    },
@@ -1526,10 +1631,10 @@
     "item": "short-181",
     "text": "قوتشي بتدفع ~150 مليون$ عشان اسم فريق فورمولا 1 🏎️ أول بيت أزياء فاخرة يسويها",
     "sent": "2026-12-02T09:47:00.115Z",
-    "views": 135,
+    "views": 136,
     "likes": 6,
     "comments": 0,
-    "avg_watch": 4.03,
+    "avg_watch": 4.01,
     "dur": 34.4,
     "ret": 12
    },
@@ -1537,10 +1642,10 @@
     "item": "short-180",
     "text": "سؤال واحد سنة 1970 غيّر البحرين 🇧🇭 الحلقة كاملة بالقناة",
     "sent": "2026-12-01T17:53:09.752Z",
-    "views": 161,
+    "views": 162,
     "likes": 7,
     "comments": 1,
-    "avg_watch": 8.69,
+    "avg_watch": 8.85,
     "dur": 41.2,
     "ret": 21
    },
@@ -1548,7 +1653,7 @@
     "item": "short-179",
     "text": "مجلس الأمن كله… ولا صوت ضد! القرار 278 سنة 1970 🇧🇭 الحلقة كاملة بالقناة",
     "sent": "2026-12-01T09:01:39.123Z",
-    "views": 169,
+    "views": 170,
     "likes": 4,
     "comments": 0,
     "avg_watch": 8.32,
@@ -1559,8 +1664,8 @@
     "item": "short-178",
     "text": "ليش العيد الوطني 16 ديسمبر… والاستقلال بأغسطس؟ 🇧🇭 الحلقة كاملة بالقناة",
     "sent": "2026-11-30T22:15:18.447Z",
-    "views": 2004,
-    "likes": 37,
+    "views": 2071,
+    "likes": 38,
     "comments": 1,
     "avg_watch": 11.09,
     "dur": 39.2,
@@ -1570,32 +1675,32 @@
     "item": "short-034",
     "text": "الألمنيوم كان أغلى من الذهب؟!",
     "sent": "2026-11-30T09:27:16.780Z",
-    "views": 148,
+    "views": 149,
     "likes": 4,
     "comments": 0,
-    "avg_watch": 5.9,
+    "avg_watch": 4.41,
     "dur": 15.1,
-    "ret": 39
+    "ret": 29
    },
    {
     "item": "short-166",
     "text": "مبنى بالمنامة فيه 3 مراوح هوا 🌬️",
     "sent": "2026-11-29T18:34:04.152Z",
-    "views": 181,
+    "views": 182,
     "likes": 4,
     "comments": 1,
-    "avg_watch": 5.21,
+    "avg_watch": 4.33,
     "dur": 13.3,
-    "ret": 39
+    "ret": 33
    },
    {
     "item": "short-161",
     "text": "350 مليون نسخة… أكثر لعبة انباعت بالتاريخ، مو GTA 🧱",
     "sent": "2026-11-29T10:24:02.266Z",
-    "views": 165,
+    "views": 166,
     "likes": 3,
     "comments": 0,
-    "avg_watch": 1.76,
+    "avg_watch": 1.74,
     "dur": 11.1,
     "ret": 16
    },
@@ -1603,10 +1708,10 @@
     "item": null,
     "text": "وين راح الراتب؟ 💸 سالفة اليوم برعاية «حياتي»، الراعي الرسمي للقناة. «حياتي» تطبيقنا البحريني على App Store، وبالتحديث ال",
     "sent": "2026-11-29T08:28:50.367Z",
-    "views": 152,
+    "views": 153,
     "likes": 2,
     "comments": 0,
-    "avg_watch": 2.56,
+    "avg_watch": 2.51,
     "dur": 30.2,
     "ret": 8
    },
@@ -1614,7 +1719,7 @@
     "item": "short-164",
     "text": "أول فورمولا 1 بالشرق الأوسط كانت بالبحرين 🏎️",
     "sent": "2026-11-28T18:08:10.861Z",
-    "views": 624,
+    "views": 632,
     "likes": 22,
     "comments": 0,
     "avg_watch": 4.27,
@@ -1625,7 +1730,7 @@
     "item": null,
     "text": "شبكة تنشغل من داخل السجن؟",
     "sent": "2026-11-28T18:00:00.000Z",
-    "views": 454,
+    "views": 458,
     "likes": 4,
     "comments": 0,
     "avg_watch": 3.35,
@@ -1636,18 +1741,18 @@
     "item": "short-173",
     "text": "ليش العيد الوطني 16 ديسمبر؟ البحرين استقلت بأغسطس 1971 🇧🇭",
     "sent": "2026-11-28T11:56:25.928Z",
-    "views": 622,
+    "views": 627,
     "likes": 11,
     "comments": 0,
-    "avg_watch": 6.11,
+    "avg_watch": 6.02,
     "dur": 17.2,
-    "ret": 36
+    "ret": 35
    },
    {
     "item": null,
     "text": "مخدرات بالشوكولاتة والكتب 📚",
     "sent": "2026-11-27T18:00:00.000Z",
-    "views": 483,
+    "views": 484,
     "likes": 7,
     "comments": 0,
     "avg_watch": 3.09,
@@ -1658,12 +1763,12 @@
     "item": "short-085",
     "text": "قناة بنما تشتغل بالمطر!",
     "sent": "2026-11-27T15:32:42.270Z",
-    "views": 148,
+    "views": 149,
     "likes": 5,
     "comments": 0,
-    "avg_watch": 3.07,
+    "avg_watch": 3.03,
     "dur": 10.3,
-    "ret": 30
+    "ret": 29
    },
    {
     "item": "short-169",
@@ -1702,7 +1807,7 @@
     "item": null,
     "text": "3 شنط عدت برشوة 30 ألف دينار وانلقت بإسطبل هجن 🐪",
     "sent": "2026-11-25T18:00:00.000Z",
-    "views": 421,
+    "views": 423,
     "likes": 5,
     "comments": 0,
     "avg_watch": 4.49,
@@ -1713,7 +1818,7 @@
     "item": "short-168",
     "text": "سلطان النيادي: 186 يوم بالفضاء، وأول عربي يمشي بالفضاء 🚀 المصادر: NPR · المكتب الإعلامي لحكومة دبي",
     "sent": "2026-11-25T17:57:05.129Z",
-    "views": 159,
+    "views": 160,
     "likes": 4,
     "comments": 0,
     "avg_watch": 3.56,
@@ -1746,8 +1851,8 @@
     "item": "short-162",
     "text": "البحرين كبرت أكثر من 70 كم² من البحر 🇧🇭",
     "sent": "2026-11-24T17:36:59.801Z",
-    "views": 1478,
-    "likes": 17,
+    "views": 1501,
+    "likes": 18,
     "comments": 0,
     "avg_watch": 6.26,
     "dur": 12.9,
@@ -1922,7 +2027,7 @@
     "item": "short-018",
     "text": "شباب البحرين أبطال العرب والخليج بالسلة!",
     "sent": "2026-11-21T18:00:00.000Z",
-    "views": 153,
+    "views": 154,
     "likes": 8,
     "comments": 0,
     "avg_watch": 5.66,
@@ -1988,7 +2093,7 @@
     "item": "short-015",
     "text": "النجمة بطل آسيا مرتين بكرة اليد!",
     "sent": "2026-11-19T19:00:00.000Z",
-    "views": 806,
+    "views": 808,
     "likes": 14,
     "comments": 0,
     "avg_watch": 5.95,
@@ -2010,7 +2115,7 @@
     "item": "short-014",
     "text": "أول فوز أولمبي لمنتخب بحريني بلعبة جماعية 🤾",
     "sent": "2026-11-19T18:00:00.000Z",
-    "views": 327,
+    "views": 328,
     "likes": 9,
     "comments": 0,
     "avg_watch": 5.83,
@@ -2021,7 +2126,7 @@
     "item": "short-013",
     "text": "البحرين بطل آسيا لكرة اليد لأول مرة! 🏆🇧🇭",
     "sent": "2026-11-18T19:00:00.000Z",
-    "views": 180,
+    "views": 182,
     "likes": 5,
     "comments": 0,
     "avg_watch": 4.38,
@@ -2032,7 +2137,7 @@
     "item": "short-140",
     "text": "السعودية وشركة GTA 🎮",
     "sent": "2026-11-18T18:00:00.000Z",
-    "views": 187,
+    "views": 189,
     "likes": 4,
     "comments": 0,
     "avg_watch": 3.11,
@@ -2043,7 +2148,7 @@
     "item": "short-009",
     "text": "من وين النادي البحريني يجيب فلوسه؟ 💰",
     "sent": "2026-11-18T18:00:00.000Z",
-    "views": 193,
+    "views": 194,
     "likes": 6,
     "comments": 0,
     "avg_watch": 6.5,
@@ -2054,10 +2159,10 @@
     "item": "short-151",
     "text": "شنو معنى اسم المنامة؟ 🤔",
     "sent": "2026-11-18T18:00:00.000Z",
-    "views": 782,
+    "views": 789,
     "likes": 8,
     "comments": 1,
-    "avg_watch": 7.32,
+    "avg_watch": 7.35,
     "dur": 19.4,
     "ret": 38
    },
@@ -2065,7 +2170,7 @@
     "item": "short-008",
     "text": "موسم واحد يغيّر مصير نادي كامل! ناديك بالممتاز ولا بالأولى؟",
     "sent": "2026-11-17T19:00:00.000Z",
-    "views": 295,
+    "views": 296,
     "likes": 5,
     "comments": 0,
     "avg_watch": 5.96,
@@ -2076,7 +2181,7 @@
     "item": "short-139",
     "text": "GTA V جابت مليار دولار بثلاث أيام!",
     "sent": "2026-11-17T18:00:00.000Z",
-    "views": 348,
+    "views": 352,
     "likes": 6,
     "comments": 0,
     "avg_watch": 3.91,
@@ -2087,29 +2192,29 @@
     "item": "short-003",
     "text": "الغوص على اللؤلؤ: حجر، ونَفَس واحد، ودين ما يخلص",
     "sent": "2026-11-17T18:00:00.000Z",
-    "views": 274,
-    "likes": 8,
+    "views": 279,
+    "likes": 9,
     "comments": 0,
-    "avg_watch": 9.48,
+    "avg_watch": 9.29,
     "dur": 24.2,
-    "ret": 39
+    "ret": 38
    },
    {
     "item": "short-007",
     "text": "٣٦ لقب دوري لنادي واحد… منو يقدر يوقف المحرق؟ ⚽",
     "sent": "2026-11-17T18:00:00.000Z",
-    "views": 305,
+    "views": 306,
     "likes": 11,
     "comments": 0,
-    "avg_watch": 7.71,
+    "avg_watch": 7.62,
     "dur": 24.3,
-    "ret": 32
+    "ret": 31
    },
    {
     "item": "short-002",
     "text": "فرانك هولمز «أبو النفط»… كنت بتصبر 7 سنين؟",
     "sent": "2026-11-16T18:00:00.000Z",
-    "views": 1343,
+    "views": 1346,
     "likes": 23,
     "comments": 0,
     "avg_watch": 20.51,
@@ -2131,8 +2236,8 @@
     "item": "short-001",
     "text": "أول نفط بالخليج طلع من البحرين 🛢️",
     "sent": "2026-11-15T18:00:00.000Z",
-    "views": 51528,
-    "likes": 988,
+    "views": 51702,
+    "likes": 992,
     "comments": 39,
     "avg_watch": 11.56,
     "dur": 26.6,
@@ -2145,7 +2250,7 @@
     "views": 858,
     "likes": 6,
     "comments": 0,
-    "avg_watch": 8.53,
+    "avg_watch": 8.51,
     "dur": 20.9,
     "ret": 41
    },

@@ -1,116 +1,116 @@
 {
- "median_watch": 32,
- "n": 72,
+ "median_watch": 31,
+ "n": 74,
  "rules": [
-  "الطول: **13–18 ث** يمسك أكثر (وسيط 38% مقابل 32% للكل، 25 شورت).",
-  "الموضوع: **تاريخ البحرين وأصلها** أعلى مشاهدة كاملة (وسيط 37%، 16 شورت).",
-  "الهوك: **سؤال** الأقوى (وسيط 39%، 19 شورت).",
+  "الطول: **13–18 ث** يمسك أكثر (وسيط 35% مقابل 31% للكل، 25 شورت).",
+  "الموضوع: **تاريخ البحرين وأصلها** أعلى مشاهدة كاملة (وسيط 35%، 17 شورت).",
+  "الهوك: **سؤال** الأقوى (وسيط 38%، 20 شورت).",
   "يوتيوب: **GTA وصناعة الألعاب** أعلى مشاهدات (وسيط 1314، 11 شورت) — الترتيب بيوتيوب غير تيك توك، فلا تحكم على موضوع من منصة وحدة.",
   "انتبه (تيك توك): **GTA وصناعة الألعاب** الأضعف (23%) — هوك أقوى أو أقصر، مو وقف الموضوع."
  ],
  "scores": {
   "short-189-v2": {
-   "pred": 45,
+   "pred": 44,
    "weak": false,
    "tip": ""
   },
   "short-077": {
-   "pred": 32,
+   "pred": 33,
    "weak": false,
    "tip": ""
   },
   "short-079": {
-   "pred": 27,
+   "pred": 26,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-148": {
-   "pred": 28,
-   "weak": true,
-   "tip": "هوك أقوى بأول ثانيتين"
+   "pred": 30,
+   "weak": false,
+   "tip": ""
   },
   "short-033": {
-   "pred": 23,
+   "pred": 24,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-125": {
-   "pred": 32,
+   "pred": 33,
    "weak": false,
    "tip": ""
   },
   "short-115": {
-   "pred": 16,
+   "pred": 18,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-047": {
-   "pred": 30,
+   "pred": 31,
    "weak": false,
    "tip": ""
   },
   "short-074": {
-   "pred": 30,
+   "pred": 31,
    "weak": false,
    "tip": ""
   },
   "short-188": {
-   "pred": 23,
+   "pred": 24,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
   "short-189": {
-   "pred": 45,
+   "pred": 44,
    "weak": false,
    "tip": ""
   },
   "short-192": {
-   "pred": 41,
+   "pred": 39,
    "weak": false,
    "tip": ""
   },
   "short-193": {
-   "pred": 29,
+   "pred": 28,
    "weak": false,
    "tip": ""
   },
   "short-191": {
-   "pred": 45,
+   "pred": 44,
    "weak": false,
    "tip": ""
   },
   "nd26-population": {
-   "pred": 34,
+   "pred": 32,
    "weak": false,
    "tip": ""
   },
   "nd26-anthem": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-190": {
-   "pred": 34,
+   "pred": 32,
    "weak": false,
    "tip": ""
   },
   "short-194": {
-   "pred": 28,
-   "weak": true,
-   "tip": "هوك أقوى بأول ثانيتين"
+   "pred": 30,
+   "weak": false,
+   "tip": ""
   },
   "short-122": {
-   "pred": 34,
+   "pred": 36,
    "weak": false,
    "tip": ""
   },
   "short-065": {
-   "pred": 42,
+   "pred": 41,
    "weak": false,
    "tip": ""
   },
   "short-061": {
-   "pred": 16,
+   "pred": 18,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   },
@@ -120,22 +120,22 @@
    "tip": ""
   },
   "short-056": {
-   "pred": 32,
+   "pred": 33,
    "weak": false,
    "tip": ""
   },
   "short-129": {
-   "pred": 32,
+   "pred": 33,
    "weak": false,
    "tip": ""
   },
   "short-186": {
-   "pred": 45,
+   "pred": 44,
    "weak": false,
    "tip": ""
   },
   "short-133": {
-   "pred": 27,
+   "pred": 26,
    "weak": true,
    "tip": "هوك أقوى بأول ثانيتين"
   }
