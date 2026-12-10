@@ -198,15 +198,6 @@
   ]
  },
  {
-  "id": "short-055",
-  "caption": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕 #أبولو11 #ناسا #شنو_السالفة",
-  "claim": "آرمسترونغ تفادى صخور وحفرة ونزل وباقي وقود حوالي 25 ثانية (المصادر بين 20 و30)",
-  "sources": [
-   "https://www.planetary.org/space-missions/apollo-11",
-   "https://www.scientificamerican.com/article/neil-armstrong-apollo-11/"
-  ]
- },
- {
   "id": "short-037",
   "caption": "49 سنة انتظار… والرميحي يسجّل! 🏆 #كأس_الخليج #البحرين #شنو_السالفة",
   "claim": "البحرين فازت بأول كأس خليج 2019 (1-0 على السعودية، هدف محمد الرميحي) بعد 49 سنة",
@@ -873,15 +864,6 @@
   ]
  },
  {
-  "id": "short-057",
-  "caption": "ليزر على القمر لين اليوم! 🔦 #القمر #علوم #شنو_السالفة",
-  "claim": "أبولو 11 تركوا على القمر عاكس ليزر؛ مراصد على الأرض تطلق عليه ليزر وتقيس المسافة للقمر بدقة سنتيمترات؛ عاكسات الليزر لين اليوم شغالة؛ لقطة: صورة أبولو 11 + «جهاز زلازل»",
-  "sources": [
-   "https://www.nist.gov/history/moon-and-back-25-seconds",
-   "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
-  ]
- },
- {
   "id": "short-066",
   "caption": "قرية لبنانية ركب منها 13 أو 14 على تايتانيك… ونجت وحدة بس 🚢 #تايتانيك #كفرمشكي #شنو_السالفة",
   "claim": "قرية لبنانية اسمها كفرمشكي ركب منها 13 أو 14 راكب (حسب المصادر) على تايتانيك؛ نجت منهم امرأة وحدة بس: ماريانا عساف خليل",
@@ -1089,30 +1071,12 @@
   ]
  },
  {
-  "id": "short-055",
-  "caption": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕 #أبولو11 #ناسا #شنو_السالفة",
-  "claim": "آرمسترونغ شاف تحته صخور وحفرة، فطار فوقها يدوّر مكان؛ نزل والوقود الباقي حوالي 25 ثانية (المصادر بين 20 و30، وينقال كتقدير)",
-  "sources": [
-   "https://www.planetary.org/space-missions/apollo-11",
-   "https://www.scientificamerican.com/article/neil-armstrong-apollo-11/"
-  ]
- },
- {
   "id": "short-056",
   "caption": "ليش صور آرمسترونغ على القمر قليلة؟ 📷 #أبولو11 #القمر #شنو_السالفة",
   "claim": "أغلب صور أبولو 11 المشهورة اللي فيها رائد فضاء هي لألدرين، لأن آرمسترونغ كان ماسك الكاميرا أغلب الوقت؛ ألدرين نزل بعده بحوالي 20 دقيقة",
   "sources": [
    "https://www.npr.org/2019/07/13/735314929/the-camera-that-went-to-the-moon-and-changed-how-we-see-it",
    "https://www.nbcnews.com/science/cosmic-log/why-neil-armstrong-was-camera-shy-flna968306"
-  ]
- },
- {
-  "id": "short-057",
-  "caption": "ليزر على القمر لين اليوم! 🔦 #القمر #علوم #شنو_السالفة",
-  "claim": "رواد أبولو 11 خلّوا على القمر عاكس ليزر؛ مراصد على الأرض تطلق عليه ليزر ومن وقت رجعة الضو يحسبون المسافة للقمر بدقة سنتيمترات؛ للحين ينستخدم (رقم الثانيتين ونص انشال لأنه بمصدر واحد)",
-  "sources": [
-   "https://www.nist.gov/history/moon-and-back-25-seconds",
-   "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/"
   ]
  },
  {
@@ -1251,30 +1215,12 @@
   ]
  },
  {
-  "id": "short-055",
-  "caption": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕 #أبولو11 #ناسا #شنو_السالفة",
-  "claim": "النزول صار وباقي حوالي 25 ثانية وقود حسب تقدير وقتها (المصادر بين ~20 و25)؛ آرمسترونغ طار فوق صخور وحفرة (West crater) يدوّر مكان؛ جملة «بين 20 و30» انشالت",
-  "sources": [
-   "https://www.planetary.org/space-missions/apollo-11",
-   "https://www.scientificamerican.com/article/neil-armstrong-apollo-11/"
-  ]
- },
- {
   "id": "short-056",
   "caption": "ليش صور آرمسترونغ على القمر قليلة؟ 📷 #أبولو11 #القمر #شنو_السالفة",
   "claim": "أغلب صور أبولو 11 المشهورة لألدرين لأن آرمسترونغ كان معاه الكاميرا؛ ألدرين نزل بعده بحوالي 20 دقيقة (ناسا: 19)؛ AS11-40-5903 فيها آرمسترونغ منعكس بخوذة ألدرين",
   "sources": [
    "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html",
    "https://www.npr.org/2019/07/13/735314929/the-camera-that-went-to-the-moon-and-changed-how-we-see-it"
-  ]
- },
- {
-  "id": "short-057",
-  "caption": "ليزر على القمر لين اليوم! 🔦 #القمر #علوم #شنو_السالفة",
-  "claim": "رواد أبولو 11 خلّوا عاكس ليزر للحين ينستخدم؛ المسافة للقمر ~384,000 كم؛ الدقة سنتيمترات (واليوم ملّيمترات)",
-  "sources": [
-   "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
-   "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html"
   ]
  },
  {
