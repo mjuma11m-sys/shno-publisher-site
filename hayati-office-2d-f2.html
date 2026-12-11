@@ -1,0 +1,248 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتب حياتي · الدور الثاني (مسطّح) · حياتي</title><meta name="keywords" content="سالفة ستوديو, Salfa Studio, شنو السالفة, shnoalsalfa_bh"><meta name="description" content="مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية."><link rel="canonical" href="https://salfa-studio.vercel.app/hayati-office-2d-f2.html">
+<meta property="og:title" content="مكتب حياتي · الدور الثاني (مسطّح) · حياتي"><meta property="og:description" content="مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية."><meta property="og:image" content="https://salfa-studio.vercel.app/assets/og.png"><meta property="og:type" content="website"><meta name="theme-color" content="#0b1222">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1222"><meta name="apple-mobile-web-app-title" content="سالفة ستوديو">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Tajawal:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/motion.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"سالفة ستوديو · Salfa Studio","alternateName":["Salfa Studio","سالفة ستوديو"],"url":"https://salfa-studio.vercel.app/","inLanguage":["ar","en"]},{"@type":"SoftwareApplication","name":"Salfa Studio","alternateName":"سالفة ستوديو","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"In-house publishing tool of the Arabic channel «شنو السالفة؟» that posts the channel's own short videos to its own YouTube account on a schedule and to its own TikTok account after the creator confirms each post.","url":"https://salfa-studio.vercel.app/","image":"https://salfa-studio.vercel.app/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"شنو السالفة؟","url":"https://www.youtube.com/@shnoalsalfa_bh","sameAs":["https://www.youtube.com/@shnoalsalfa_bh","https://www.tiktok.com/@shnoalsalfa_bh"]}}]}</script>
+<meta property="og:url" content="https://salfa-studio.vercel.app/hayati-office-2d-f2.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="https://salfa-studio.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://salfa-studio.vercel.app/en.html">
+<link rel="alternate" hreflang="x-default" href="https://salfa-studio.vercel.app/">
+<link rel="alternate" type="application/rss+xml" title="حلقات شنو السالفة؟" href="https://salfa-studio.vercel.app/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="شورتس شنو السالفة؟" href="https://salfa-studio.vercel.app/feed-shorts.xml">
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="40" height="40"><span>سالفة ستوديو<small>Salfa Studio</small></span></a><nav class="links" aria-label="القائمة"><a href="episodes.html">الحلقات</a><a href="search.html">بحث</a><a href="ideas.html">أفكار</a><a href="dashboard.html">لوحة التحكم</a><a href="office.html">المكتب</a><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="en.html" lang="en" hreflang="en">English</a></nav><a class="login-btn" href="studio.html">🔐 دخول</a></div></header>
+<main><style>
+:root{--bg:#0A1A1E;--bg2:#10262B;--card:#163238;--line:#1F3D43;--fg:#EFE8DA;--mut:#9EAEAF;--ac:#E9B872;--ac2:#F2CD94;--ok:#4FC79E;color-scheme:dark}
+body{background:var(--bg);color:var(--fg)}
+header.top,footer.bot{display:none}
+.kpi small{display:block;color:var(--mut);font-size:.72rem;line-height:1.3}
+</style><style>
+#elev{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex}
+#elev .d{flex:1;background:linear-gradient(90deg,#9aa3ad,#d5dbe1 40%,#aab2bb);transition:transform .7s cubic-bezier(.6,0,.3,1);box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
+#elev .l{transform:translateX(-101%)}#elev .r{transform:translateX(101%)}
+#elev.shut .l,#elev.shut .r{transform:none}
+#elev .ind{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0A1A1E;color:#E9B872;font:900 46px Tajawal,sans-serif;padding:8px 26px;border-radius:12px;opacity:0;transition:opacity .3s;direction:rtl}
+#elev.shut .ind{opacity:1}
+.chip2 button,.chip2 a,.liftbtn{pointer-events:auto}
+.liftbtn{background:#E9B872;color:#0A1A1E;border:0;border-radius:999px;font:700 14px inherit;padding:6px 12px;cursor:pointer}
+#liftpanel{position:fixed;z-index:9998;top:84px;left:max(16px,env(safe-area-inset-left,0px));background:#1d2633;border:2px solid #9aa3ad;border-radius:14px;padding:12px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#liftpanel b{color:#cbd5e1;font-size:12px;text-align:center}
+#liftpanel button{width:200px;text-align:right;background:#0A1A1E;color:#fff;border:1px solid #475569;border-radius:10px;padding:8px 12px;font:600 13px inherit;cursor:pointer}
+#liftpanel button.cur{border-color:#E9B872;color:#E9B872}
+#liftpanel button span{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#334155;margin-left:8px;font-weight:900}
+@media (prefers-reduced-motion:reduce){#elev .d,#elev .ind{transition:none}}
+</style><script>(function(){var F=2,U={"1": "hayati-office-2d.html", "2": "hayati-office-2d-f2.html"},N={"1": "مكتب حياتي · الدور الأول", "2": "مكتب حياتي · الدور الثاني"};
+function lift(){var o=document.getElementById('elev');if(!o){o=document.createElement('div');o.id='elev';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';document.body.appendChild(o)}return o}
+function go(t){if(t==F)return;var o=lift();o.querySelector('.ind').textContent=(t>F?'▲ ':'▼ ')+t;void o.offsetWidth;o.classList.add('shut');try{sessionStorage.setItem('liftArrive','1')}catch(e){}setTimeout(function(){location.href=U[t]},750)}
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('floorname');if(n)n.textContent=N[F];
+var arr=false;try{arr=sessionStorage.getItem('liftArrive')==='1';sessionStorage.removeItem('liftArrive')}catch(e){}
+if(arr){var o=document.createElement('div');o.id='elev';o.className='shut';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';o.querySelector('.ind').textContent='● '+F;document.body.appendChild(o);setTimeout(function(){o.classList.remove('shut')},400);setTimeout(function(){o.remove()},1300)}
+var l=document.getElementById('floorlink');if(!l)return;var b=document.createElement('button');b.type='button';b.className='liftbtn';b.textContent='🛗 المصعد · الدور '+F;b.setAttribute('aria-expanded','false');l.replaceWith(b);
+var p=null;b.addEventListener('click',function(){if(p){p.remove();p=null;b.setAttribute('aria-expanded','false');return}
+p=document.createElement('div');p.id='liftpanel';p.setAttribute('role','menu');p.innerHTML='<b>🛗 اختر الدور</b>';
+Object.keys(U).sort(function(a,c){return c-a}).forEach(function(k){var x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');if(k==F)x.className='cur';x.innerHTML='<span>'+k+'</span>'+N[k];x.onclick=function(){go(+k)};p.appendChild(x)});
+document.body.appendChild(p);b.setAttribute('aria-expanded','true')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p){p.remove();p=null}})})})()</script><p style="margin:10px 16px;font-size:14px"><a href="building.html" style="color:var(--ac)">← رجوع للمبنى</a> · <b style="color:var(--fg)">حياتي</b> · فريق التطبيق</p><style>
+.roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.office{display:grid;grid-template-columns:1fr;gap:18px;padding-block:24px 8px}
+.stage{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#0f1930 0%,#0A1A1E 60%);min-width:0}
+.stage-top{position:absolute;inset-inline:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;z-index:2;pointer-events:none}
+.stage-top h2{margin:0;font:900 1.25rem/1.2 "Tajawal",sans-serif;color:var(--fg)}
+.stage-top h2 small{display:block;font:500 .8rem "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip2{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(21,32,56,.85);border:1px solid var(--line);font-size:.85rem;color:var(--fg);backdrop-filter:blur(6px)}
+.chip2 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.live i{background:#4cc38a;box-shadow:0 0 0 0 rgba(76,195,138,.7);animation:ring 2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(76,195,138,.6)}70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.stage svg{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;inset-inline-start:18px;bottom:14px;color:var(--mut);font-size:.85rem}
+.side{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+.panel h3{margin:0 0 10px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font:900 1.35rem/1.2 "Tajawal",sans-serif;color:var(--ac)}
+.kpi span{color:var(--mut);font-size:.82rem}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.feed li{display:grid;grid-template-columns:10px 92px 1fr;gap:10px;align-items:start;font-size:.92rem}
+.feed time{color:var(--mut);font-size:.78rem;direction:ltr;text-align:right;padding-top:2px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:7px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+.pill i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.agent-head{display:flex;gap:12px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 1.2rem "Tajawal",sans-serif;color:#0A1A1E;flex:none}
+.agent-head p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.task{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:.95rem}
+.desk{cursor:pointer;transition:transform .2s ease}
+.desk:hover{transform:translateY(-4px)}
+#iso.notags .desk:not(.sel):not(:hover):not(:focus-visible) .tag{opacity:0}
+.desk.sel .tag rect.bg{stroke:#E9B872;stroke-width:3}
+.desk:focus{outline:none}.desk:focus-visible .tag rect.bg{stroke:#E9B872;stroke-width:3}
+@keyframes type{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.working .arms{animation:type .5s ease-in-out infinite}
+.working .screen{animation:blink 2.4s ease-in-out infinite}
+.st-working .sdot{animation:blink 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.working .arms,.working .screen,.st-working .sdot,.live i{animation:none}.desk,.desk:hover{transition:none;transform:none}}
+@media (max-width:980px){.side{grid-template-columns:1fr}}
+@media (max-width:760px){.stage{overflow-x:auto}.stage svg{min-width:860px}.stage .hint{position:static;padding:0 16px 12px}.stage-top{position:static;flex-direction:column;align-items:flex-start}}
+</style>
+<div class="wrap">
+<section class="office" aria-label="مكتب حياتي">
+ <div class="stage">
+  <div class="stage-top"><h2><span id="floorname">مكتب حياتي</span><small>فريق وكلاء الذكاء الاصطناعي حق تطبيق «حياتي»</small></h2>
+   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><a id="floorlink" href="hayati-office-2d.html" style="color:#E9B872;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2"><button id="names2" type="button" aria-pressed="false" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
+  <svg id="iso" viewBox="20 40 1360 900" role="group" aria-label="مخطط المكتب وفريق الوكلاء"></svg>
+  <div id="roster" class="roster"></div>
+  <div class="hint">اضغط على أي موظف تشوف شغله</div>
+ </div>
+ <aside class="side">
+  <div class="panel" id="agent"></div>
+  <div class="panel"><h3>التطبيق <span class="pill" id="upd"></span></h3><div class="kpis" id="kpis"></div></div>
+  <div class="panel"><h3>الجاي</h3><ul class="feed" id="feed"></ul></div>
+ </aside>
+</section>
+</div>
+<script>
+window.FLOOR=2;window.OFFICE={"updated": "2026-12-11 11:41", "zones": [{"id": "mgmt", "name": "🧭 الإدارة", "color": "#13636B", "floor": 1, "r": [0.3, 0.6, 4.9, 4.6]}, {"id": "product", "name": "📦 المنتج", "color": "#1A8A8F", "floor": 1, "r": [5.1, 0.6, 9.7, 4.6]}, {"id": "support", "name": "💬 الدعم والمجتمع", "color": "#E9B872", "floor": 1, "r": [0.3, 5.4, 4.9, 9.4]}, {"id": "design", "name": "🎨 التصميم", "color": "#FF6B4A", "floor": 1, "r": [5.1, 5.4, 9.7, 9.4]}, {"id": "eng", "name": "💻 الهندسة", "color": "#6EC5C0", "floor": 2, "r": [0.3, 0.6, 2.5, 4.6]}, {"id": "mobile", "name": "📲 الجوال", "color": "#4FC79E", "floor": 2, "r": [2.7, 0.6, 4.9, 4.6]}, {"id": "data", "name": "🗄️ البيانات", "color": "#8FD6D1", "floor": 2, "r": [5.1, 0.6, 7.3, 4.6]}, {"id": "release", "name": "🏪 الإصدارات", "color": "#E9B872", "floor": 2, "r": [7.5, 0.6, 9.7, 4.6]}, {"id": "quality", "name": "🔍 الجودة والأمن", "color": "#FF7A6B", "floor": 2, "r": [0.3, 5.4, 4.9, 9.4]}, {"id": "growth", "name": "📣 النمو", "color": "#FF6B4A", "floor": 2, "r": [5.1, 5.4, 7.3, 9.4]}, {"id": "finance", "name": "💰 المالية", "color": "#C9C2B4", "floor": 2, "r": [7.5, 5.4, 9.7, 9.4]}], "agents": [{"id": "hayati-ceo", "name": "الرئيس التنفيذي", "en": "CEO", "zone": "mgmt", "floor": 1, "x": 0.15, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "تذاكر تخلص من أول مرة بدون ما يرجعها المالك", "from": "طلب المالك", "to": "تذكرة HY + تقرير المجلس (انجز · القرارات · التكلفة · المخاطر الباقية · ⛔ يحتاج قرارك) ← المالك", "done": "التذكرة done وبوابة الجودة كلها ✅ وتقرير المجلس مكتوب"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-pm", "name": "مدير المنتج", "en": "Product Manager", "zone": "product", "floor": 1, "x": 4.95, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "نسبة الميزات اللي حققت الـ KPI حقها", "from": "الـ CEO + `hayati-ops/support/*.md`", "to": "`hayati-ops/pm/HY-00X.md` (stories + MoSCoW + KPI) ← المصمم والمطوّر", "done": "كل story فيها «خلص يعني» يتجرب"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-support", "name": "الدعم", "en": "Support", "zone": "support", "floor": 1, "x": 0.15, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "متوسط وقت الرد، وتقييم «حياتي» بالمتجر", "from": "المراجعات والرسائل (المالك يلصقها)", "to": "مسودات ردود + bugs ← المالك ومدير المنتج", "done": "كل مراجعة لها تصنيف ومسودة"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-designer", "name": "المصمم", "en": "Designer", "zone": "design", "floor": 1, "x": 4.95, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "عدد الشاشات اللي تعدّي من أول مراجعة", "from": "stories مدير المنتج", "to": "`hayati-ops/designer/HY-00X.md` + لقطات ← مطوّر الواجهة", "done": "الشاشة فيها RTL + داكن + حالة فاضية + حالة خطأ"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-frontend", "name": "مطوّر الواجهة", "en": "Frontend", "zone": "eng", "floor": 2, "x": 0.15, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "صفر bugs ترجع بعد الإصدار", "from": "تصميم المصمم + stories", "to": "diff + `hayati-ops/frontend/HY-00X.md` ← QA", "done": "الكود مدموج والاختبارات خضرا"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-mobile", "name": "مطوّر الجوال", "en": "Mobile", "zone": "mobile", "floor": 2, "x": 2.55, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "نسبة الـ builds اللي تعدّي مراجعة Apple من أول مرة", "from": "كود الواجهة + طلب الـ CEO", "to": "build جاهز + خطوات الجهاز ← QA ومدير الإصدارات", "done": "`npx cap sync` ينجح والخطوات مكتوبة"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-backend", "name": "قاعدة البيانات", "en": "Backend / Data", "zone": "data", "floor": 2, "x": 4.95, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "صفر جداول بدون RLS", "from": "stories + طلب الـ CEO", "to": "migration + تحديث `docs/DATA.md` ← الأمن", "done": "`get_advisors` بدون تحذير أمني جديد"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-qa", "name": "الجودة", "en": "QA", "zone": "quality", "floor": 2, "x": 0.15, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "صفر bugs توصل المستخدم بعد ما قلنا شغال", "from": "كود الواجهة والجوال والبيانات", "to": "جدول البوابة + `last-test.json` ← المقيّم الصريح", "done": "كل البنود ✅ والاختبارات خضرا"}, "last": "2026-12-11 · last-test.json", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-security", "name": "الأمن والخصوصية", "en": "Security & Privacy", "zone": "quality", "floor": 2, "x": 2.15, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": false, "contract": {"kpi": "صفر تسريب وصفر جدول بدون RLS", "from": "diff الأقسام", "to": "`hayati-ops/security/HY-00X.md` (✅/❌ لكل بند) ← الـ CEO", "done": "ولا بند ❌ مفتوح"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-honest", "name": "المقيّم الصريح", "en": "Honest Rater", "zone": "quality", "floor": 2, "x": 0.15, "y": 7.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": false, "contract": {"kpi": "نسبة اللي وصل المالك وانقبل من أول مرة (الهدف 90%+)", "from": "QA بعد ما البوابة تخضر", "to": "التقييم ← الـ CEO، واللي 9+ بس يوصل المالك", "done": "درجة مكتوبة مع الأسباب"}, "last": "2026-12-11 · DW-173.md", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-release", "name": "مدير الإصدارات", "en": "Release Manager", "zone": "release", "floor": 2, "x": 7.35, "y": 0.7, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "نسبة الإصدارات اللي تعدّي مراجعة Apple من أول مرة", "from": "QA + الجوال", "to": "مسودة release notes + قائمة التسليم ← المالك", "done": "النص يعدّي بوابة الصراحة، والرقم نفسه بالـ 4 أماكن"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-aso", "name": "النمو والمتجر", "en": "Growth / ASO", "zone": "growth", "floor": 2, "x": 4.95, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "التحميلات أسبوعياً ونسبة التحويل بصفحة المتجر", "from": "release notes + أرقام المالك", "to": "`hayati-ops/aso/<YYYY-Www>.md` ← الـ CEO", "done": "كل رقم بمصدره"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}, {"id": "hayati-finance", "name": "المالية", "en": "Finance", "zone": "finance", "floor": 2, "x": 7.35, "y": 5.5, "status": "idle", "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه", "head": true, "contract": {"kpi": "التكلفة الشهرية مقابل الدخل", "from": "الـ CEO + فواتير المالك", "to": "`hayati-ops/finance/<YYYY-MM>.md` ← الـ CEO والمالك", "done": "كل رقم بمصدره أو مكتوب «تقدير»"}, "last": "ما سلّم شي للحين", "rank": {"name": "🆕 جديد", "points": 0, "perk": "كل تذكرة HY تخلص = نقطة", "next": 3}}], "feed": [{"t": "2026-12-11 11:34", "k": "ticket", "text": "DW-173 · مكتب حياتي: 13 موظف + مبنى بموقع سالفة ستوديو"}, {"t": "2026-12-08 09:26", "k": "ticket", "text": "DW-172 · «حياتي بلس»: خانة كود خصم أو اشتراك"}, {"t": "2026-12-08 06:17", "k": "qa", "text": "🏪 إصدار جديد بالكود: 0.35 (build 38)"}, {"t": "2026-12-08 00:00", "k": "qa", "text": "الاختبارات: unit 47/47 · e2e 272/272"}, {"t": "2026-12-05 14:59", "k": "ticket", "text": "DW-171 · حياتي: سؤال اليوم، ملخص المادة، والبحث يلقى المحاضرات"}, {"t": "2026-12-05 13:40", "k": "ticket", "text": "DW-170 · حياتي: مذاكرة أذكى — اكتب الجواب، نقاط ضعفك، فراغك بين المحاضرات"}, {"t": "2026-12-05 13:15", "k": "ticket", "text": "DW-169 · حياتي: أدوات مذاكرة إضافية — اختيار من متعدد، اسمع أسئلتك، لعبة طابقها"}, {"t": "2026-12-05 12:55", "k": "ticket", "text": "DW-168 · حياتي: كل ما يساعد على الدراسة — خطة مذاكرة للاختبارات، استيراد بطاقات، مشاركة أسئلة المحاضرة"}, {"t": "2026-12-05 09:49", "k": "qa", "text": "🏪 إصدار جديد بالكود: 0.34 (build 37)"}, {"t": "2026-12-04 11:47", "k": "ticket", "text": "DW-167 · اشتراك «حياتي بلس»: مزايا الذكاء الاصطناعي بس، أول أسبوع مجاني"}, {"t": "2026-11-28 21:36", "k": "ticket", "text": "DW-165 · خانة «حياتي» بسالفة ستوديو: نشر تلقائي لمحتوى التطبيق (إنستغرام، تيك توك، يوتيوب شورتس)"}, {"t": "2026-11-28 18:22", "k": "qa", "text": "🏪 إصدار جديد بالكود: 0.34 (build 37)"}, {"t": "2026-11-28 12:47", "k": "ticket", "text": "DW-163 · حياتي: قائمة التطويرات الـ 15 (DW-163) بدفعات"}, {"t": "2026-11-28 11:06", "k": "ticket", "text": "DW-162 · حياتي: ادعُ مختبر + عدّاد 14 يوم للمختبرين (أندرويد)"}, {"t": "2026-11-25 21:29", "k": "ticket", "text": "DW-160 · ثبات حياتي تحت التجميد: كل الأدوات تنفتح بدون خطأ + قياس سرعة البدء"}, {"t": "2026-11-22 13:39", "k": "ticket", "text": "DW-158 · حياتي: بحث الأدوات، أدواتي، ما الجديد 0.34، قائمة تجربة الجوال"}, {"t": "2026-11-22 13:09", "k": "ticket", "text": "DW-157 · حياتي: أغراضي عند الناس، قارن العروض، التطعيمات والتبرع، رسالة لنفسك، نقاط العيال"}, {"t": "2026-11-22 12:45", "k": "ticket", "text": "DW-156 · حياتي: صيانة البيت، استهلاك البنزين، خطة الأسبوع، بيع أغراضك"}, {"t": "2026-11-22 11:37", "k": "ticket", "text": "DW-155 · حياتي: مزاجك وصرفك، وين وقفت السيارة، أفكار هدايا، وقت الهدوء"}, {"t": "2026-11-22 10:57", "k": "ticket", "text": "DW-153 · نسخة أسبوعية لجداول حياتي داخل Supabase (آخر 4 أسابيع) مع تنبيه لو فشلت"}], "stats": {"rating": {"v": "—", "label": "تقييم المتجر", "src": "يحتاج ربط"}, "downloads": {"v": "—", "label": "تحميل", "src": "يحتاج ربط"}, "open_bugs": {"v": "—", "label": "bug مفتوح", "src": "يحتاج ربط"}, "release": {"v": "0.35 (38)", "label": "آخر إصدار", "src": "android/app/build.gradle"}, "open_tickets": {"v": 0, "label": "تذكرة HY مفتوحة", "src": "docs/company/tickets/HY-*"}, "tests": {"v": "47/47 · 272/272", "label": "الاختبارات", "src": "hayati-ops/qa/last-test.json"}}, "standby": []};
+(function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
+(function(){
+const ST={working:["يشتغل الحين","#4cc38a"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#E9B872"],blocked:["موقف","#ef5350"]};
+const KC={team:"#6EC5C0",ticket:"#E9B872",qa:"#4FC79E",publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981"};
+const HAIR=["#2b1d16","#3d2a1e","#1a1a1a","#5a3b28","#20160f"],SKIN=["#f1c9a5","#e0ac84","#c68b5e","#f3d2b3","#d69d74"];
+const TW=128,TH=64,OX=700,OY=300,N=10,WH=170;
+const iso=(x,y,z=0)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2-z];
+const P=a=>a.map(p=>p.map(v=>Math.round(v*10)/10).join(",")).join(" ");
+const svg=document.getElementById("iso"),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const mix=(h,f)=>{const n=parseInt(h.slice(1),16);const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));return`rgb(${c(n>>16)},${c(n>>8&255)},${c(n&255)})`};
+// iso box: x,y footprint w,d at height z0..z0+h
+function box(g,x,y,w,d,z0,h,top,left,right){
+ el("polygon",{points:P([iso(x,y+d,z0),iso(x+w,y+d,z0),iso(x+w,y+d,z0+h),iso(x,y+d,z0+h)]),fill:left},g);
+ el("polygon",{points:P([iso(x+w,y,z0),iso(x+w,y+d,z0),iso(x+w,y+d,z0+h),iso(x+w,y,z0+h)]),fill:right},g);
+ el("polygon",{points:P([iso(x,y,z0+h),iso(x+w,y,z0+h),iso(x+w,y+d,z0+h),iso(x,y+d,z0+h)]),fill:top},g);
+}
+function defs(){const d=el("defs",{});
+ d.innerHTML=`<pattern id="wood" width="64" height="32" patternUnits="userSpaceOnUse" patternTransform="skewX(-63.4) scale(1,1)"><rect width="64" height="32" fill="#d9c09a"/><rect y="0" width="64" height="15" fill="#dcc4a0"/><rect y="15" width="64" height="1" fill="#a98a62"/><rect x="30" width="1.2" height="15" fill="#a98a62"/><rect x="10" y="16" width="1.2" height="16" fill="#a98a62"/><rect y="6" width="64" height=".6" fill="#c9ad85" opacity=".6"/><rect y="24" width="64" height=".6" fill="#c9ad85" opacity=".6"/></pattern>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc0ea"/><stop offset="1" stop-color="#e6f1fa"/></linearGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".25"/></filter>`;}
+function room(D){
+ // walls
+ el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,0,WH),iso(0,0,WH)]),fill:"url(#win)"});
+ [[0.3,70],[0.9,110],[1.5,85],[2.2,130],[2.9,95],[3.6,150],[4.4,105],[5.1,125],[5.9,90],[6.6,140],[7.4,100],[8.2,120],[9.0,80]].forEach(([tx,th],k)=>el("polygon",{points:P([iso(tx,0,0),iso(tx+0.45,0,0),iso(tx+0.45,0,th),iso(tx,0,th)]),fill:["#7d8fa3","#90a2b5","#6f8296"][k%3],opacity:.85}));
+ for(let i=0;i<=N;i+=1.4){el("line",{x1:iso(i,0)[0],y1:iso(i,0)[1],x2:iso(i,0,WH)[0],y2:iso(i,0,WH)[1],stroke:"#2a2f36","stroke-width":3})}
+ el("polygon",{points:P([iso(0,0),iso(0,N),iso(0,N,WH),iso(0,0,WH)]),fill:"#d8d2c8"});
+ el("polygon",{points:P([iso(0,0,WH),iso(N,0,WH),iso(N,0,WH+10),iso(0,0,WH+10)]),fill:"#cfc8bd"});
+ el("polygon",{points:P([iso(0,0,WH),iso(0,N,WH),iso(0,N,WH+10),iso(0,0,WH+10)]),fill:"#c4bcb0"});
+ // windows on back-right wall
+ 
+ // left wall: logo sign + bookshelf + clock
+ for(let z=0.6;z<4.8;z+=0.12)el("polygon",{points:P([iso(0,z,8),iso(0,z+0.08,8),iso(0,z+0.08,WH-8),iso(0,z,WH-8)]),fill:"#5a3e2b"});
+ const s=[iso(0,1.2,95),iso(0,4.2,95),iso(0,4.2,140),iso(0,1.2,140)];el("polygon",{points:P(s),fill:"rgba(11,18,34,.0)"});
+ {const lp=iso(0,4.6,150);el("image",{href:"assets/icon-192.png",x:-22,y:-22,width:44,height:44,transform:`translate(${lp[0]} ${lp[1]}) skewY(-26.57)`})}
+ const sc=iso(0,2.7,117);el("text",{x:0,y:7,fill:"#E9B872","font-family":"Tajawal","font-weight":"900","font-size":"22","text-anchor":"middle",transform:`translate(${sc[0]} ${sc[1]}) skewY(-26.57)`}).textContent="حياتي";
+ const bs=[[0,5.4],[0,7.6]];box(svg,0,5.4,0.35,2.2,0,120,"#c4a07a","#b8946a","#a5835c");
+ for(let r=0;r<4;r++){for(let k=0;k<7;k++){const cols=["#7c2d12","#1e3a5f","#d6c7a1","#2f4f3f","#3b3b3b","#8a6d3b"];const y0=5.55+k*0.29;el("polygon",{points:P([iso(0.36,y0,10+r*28),iso(0.36,y0+0.22,10+r*28),iso(0.36,y0+0.22,32+r*28),iso(0.36,y0,32+r*28)]),fill:cols[(r+k)%6]});}}
+ const ck=iso(0,8.9,125);el("circle",{cx:ck[0],cy:ck[1],r:16,fill:"#fff",stroke:"#555","stroke-width":3});el("line",{x1:ck[0],y1:ck[1],x2:ck[0],y2:ck[1]-10,stroke:"#333","stroke-width":2});el("line",{x1:ck[0],y1:ck[1],x2:ck[0]+7,y2:ck[1]+3,stroke:"#333","stroke-width":2});
+ // floor
+ el("polygon",{points:P([iso(0,0),iso(N,0),iso(N,N),iso(0,N)]),fill:"#d9c09a"});
+ for(let i=0;i<=N*2;i++){const t=i/2;el("line",{x1:iso(t,0)[0],y1:iso(t,0)[1],x2:iso(t,N)[0],y2:iso(t,N)[1],stroke:"#b39370","stroke-width":0.8,opacity:.5});}
+ // zone rugs with border
+ const Z={research:[0.3,0.6,3.3,4.6],production:[3.5,0.6,6.5,4.6],publish:[6.7,0.6,9.7,4.6],visual:[0.3,5.4,3.3,9.4],growth:[3.5,5.4,6.5,9.4],community:[6.7,5.4,9.7,9.4]};D.zones.forEach(z=>{if(z.r)Z[z.id]=z.r});
+ D.zones.forEach(z=>{const r=Z[z.id];if(!r)return;el("polygon",{points:P([iso(r[0],r[1]),iso(r[2],r[1]),iso(r[2],r[3]),iso(r[0],r[3])]),fill:mix(z.color,.7),opacity:.5,stroke:z.color,"stroke-width":2.5,"stroke-linejoin":"round"});
+  const c=iso(r[2]-0.15,(r[1]+r[3])/2);});
+ // meeting table (center front) + plants
+ el("ellipse",{cx:iso(5,5)[0],cy:iso(5,5)[1]+6,rx:40,ry:20,fill:"#000",opacity:.18,filter:"url(#soft)"});
+}
+function person(g,cx,cy,a,i,zc){
+ const skin=SKIN[i%SKIN.length],hair=HAIR[i%HAIR.length],thobe=i%5===0||i%5===3,col=thobe?"#f4f3ef":["#f5f5f2","#8fa9c7","#2c3e5a","#d8d2c4","#5d6b78"][i%5];
+ // chair
+ el("ellipse",{cx:cx,cy:cy+16,rx:20,ry:9,fill:"#000",opacity:.18},g);
+ 
+ el("rect",{x:cx-16,y:cy+2,width:32,height:9,rx:4,fill:"#353a47"},g);
+ // body
+ const b=el("g",{class:"body"},g);
+ el("path",{d:`M${cx-13} ${cy+4} Q${cx-14} ${cy-22} ${cx} ${cy-24} Q${cx+14} ${cy-22} ${cx+13} ${cy+4} Z`,fill:col},b);
+ el("circle",{cx:cx,cy:cy-36,r:12,fill:skin},b);
+ if(thobe){el("path",{d:`M${cx-14} ${cy-34} Q${cx-15} ${cy-52} ${cx} ${cy-52} Q${cx+15} ${cy-52} ${cx+14} ${cy-34} L${cx+12} ${cy-18} L${cx-12} ${cy-18} Z`,fill:"#ffffff",stroke:"#e3e3e3","stroke-width":1},b);el("ellipse",{cx:cx,cy:cy-46,rx:11,ry:3.2,fill:"none",stroke:"#111","stroke-width":2.6},b)}
+ else el("path",{d:`M${cx-12.5} ${cy-34} Q${cx-13} ${cy-50} ${cx} ${cy-50} Q${cx+13} ${cy-50} ${cx+12.5} ${cy-34} Q${cx} ${cy-29} ${cx-12.5} ${cy-34} Z`,fill:hair},b);
+ el("circle",{cx:cx+7,cy:cy-6,r:2.6,fill:zc},b);
+ el("rect",{x:cx-4,y:cy-26,width:8,height:4,rx:2,fill:skin},b);
+ const ar=el("g",{class:"arms"},g);
+ el("path",{d:`M${cx-12} ${cy-14} Q${cx-18} ${cy-26} ${cx-10} ${cy-34}`,stroke:col,"stroke-width":6,fill:"none","stroke-linecap":"round"},ar);
+ el("path",{d:`M${cx+12} ${cy-14} Q${cx+18} ${cy-26} ${cx+10} ${cy-34}`,stroke:col,"stroke-width":6,fill:"none","stroke-linecap":"round"},ar);
+ el("rect",{x:cx-15,y:cy-20,width:30,height:24,rx:8,fill:"#2b2f3a",opacity:.92},g);
+}
+function desk(a,i,D,zc){
+ const g=el("g",{class:"desk st-"+a.status+(a.status==="working"?" working":""),tabindex:0,role:"button","aria-label":a.name+": "+a.task});
+ const x=a.x+0.25,y=a.y+0.45,w=1.5,d=0.75,H=30;
+ // shadow
+ const sh=iso(x+w/2,y+d/2);el("ellipse",{cx:sh[0],cy:sh[1]+6,rx:62,ry:22,fill:"#000",opacity:.16,filter:"url(#soft)"},g);
+ // desk legs + top
+ [[x+0.05,y+d-0.08],[x+w-0.12,y+d-0.08]].forEach(p=>box(g,p[0],p[1],0.07,0.07,0,H,"#eceef1","#d9dce0","#c7cbd0"));
+ box(g,x,y,w,d,H,6,"#d6b88e","#bf9f74","#a98a62");
+ // monitor
+ const mx=x+w/2-0.3,my=y+0.08;box(g,mx+0.27,my+0.05,0.06,0.06,H+6,14,"#555","#444","#333");
+ const m=[iso(mx,my,H+20),iso(mx+0.6,my,H+20),iso(mx+0.6,my,H+52),iso(mx,my,H+52)];el("polygon",{points:P(m),fill:"#111827"},g);
+ const m2=[iso(mx+0.04,my,H+23),iso(mx+0.56,my,H+23),iso(mx+0.56,my,H+49),iso(mx+0.04,my,H+49)];
+ el("polygon",{class:"screen",points:P(m2),fill:"#0e1420"},g);
+ el("polygon",{points:P([iso(mx+0.04,my,H+45),iso(mx+0.56,my,H+45),iso(mx+0.56,my,H+49),iso(mx+0.04,my,H+49)]),fill:a.status==="blocked"?"#b91c1c":a.status==="idle"?"#3a4656":a.status==="scheduled"?"#b7791f":"#2f6fdb"},g);
+ for(let k=0;k<4;k++)el("polygon",{points:P([iso(mx+0.12,my,H+28+k*4.5),iso(mx+0.12+0.12+((k*7)%5)*0.06,my,H+28+k*4.5),iso(mx+0.12+0.12+((k*7)%5)*0.06,my,H+30+k*4.5),iso(mx+0.12,my,H+30+k*4.5)]),fill:"rgba(200,215,235,.5)"},g);
+ // keyboard + mug
+ el("polygon",{points:P([iso(x+0.5,y+0.42,H+6),iso(x+1.0,y+0.42,H+6),iso(x+1.0,y+0.56,H+6),iso(x+0.5,y+0.56,H+6)]),fill:"#cfd4dc"},g);
+ const mg=iso(x+1.3,y+0.45,H+6);el("rect",{x:mg[0]-5,y:mg[1]-12,width:10,height:12,rx:2,fill:(i%2?"#ffffff":"#2c3e5a")},g);
+ // person in front of the desk, back to the viewer
+ const pc=iso(x+w/2-0.1,y+d+0.32);person(g,pc[0],pc[1],a,i,zc);
+ // name tag
+ const T=iso(x+w/2,y+0.2,(i%2)?96:124);const tg=el("g",{class:"tag",filter:"url(#lift)"},g);
+ const nm=(a.head?"★ ":"")+a.name,cw=Math.max(84,nm.length*9.6+34),ch=28,cx=T[0]-cw/2,cy=T[1]-ch;
+ el("rect",{class:"bg",x:cx,y:cy,width:cw,height:ch,rx:12,fill:"#ffffff",stroke:"#e4e7ec","stroke-width":1},tg);
+ el("rect",{x:cx,y:cy,width:5,height:ch,rx:3,fill:zc},tg);
+ el("circle",{class:"sdot",cx:cx+15,cy:cy+14,r:4.5,fill:ST[a.status][1]},tg);
+ el("text",{x:cx+cw/2+6,y:cy+19,fill:"#0A1A1E","font-family":"Tajawal","font-weight":"900","font-size":"13","text-anchor":"middle"},tg).textContent=nm;
+ el("polygon",{points:P([[T[0]-7,T[1]],[T[0]+7,T[1]],[T[0],T[1]+8]]),fill:"#fff"},tg);
+ const pick=()=>{document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");show(a,D,zc)};
+ g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+ return g;
+}
+function plant(x,y){const q=iso(x,y);el("ellipse",{cx:q[0],cy:q[1]+4,rx:18,ry:8,fill:"#000",opacity:.18});el("path",{d:`M${q[0]-12} ${q[1]} L${q[0]+12} ${q[1]} L${q[0]+9} ${q[1]-22} L${q[0]-9} ${q[1]-22} Z`,fill:"#b5835a"});
+ [[0,-44,16],[-12,-34,12],[12,-34,12],[0,-58,10]].forEach(c=>el("circle",{cx:q[0]+c[0],cy:q[1]+c[1],r:c[2],fill:"#2f9e5b"}));}
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(a,D,zc){const z=D.zones.find(z=>z.id===a.zone)||{};
+ document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" style="background:${zc}">${a.name.replace("ال","").slice(0,1)}</div><div><h3 style="margin:0">${a.name}</h3><p>${a.en} · ${z.name||""}${a.head?" · ★ رئيس المكتب":""}</p></div></div>
+ <div class="task"><span class="pill" style="margin-bottom:6px"><i style="background:${ST[a.status][1]};border-radius:50%"></i>${ST[a.status][0]}</span><div style="margin-top:6px">${a.task}</div></div${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(a.last)}</p>`:""}`;}
+function intro(D){document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)">${D.agents.length} وكيل ذكاء اصطناعي يشتغلون على تطبيق «حياتي»، والمالك يعتمد قبل أي نشر بالمتجر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
+ <div class="legend">${D.zones.map(z=>`<span class="pill"><i style="background:${z.color}"></i>${z.name}</span>`).join("")}</div>
+ <div class="legend">${Object.entries(ST).map(([k,v])=>`<span class="pill"><i style="background:${v[1]};border-radius:50%"></i>${v[0]} · ${D.agents.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
+function render(D){
+ svg.innerHTML="";defs();room(D);
+ const zc={};D.zones.forEach(z=>zc[z.id]=z.color);
+ const items=D.agents.map((a,i)=>({k:a.x+a.y,f:()=>desk(a,i,D,zc[a.zone]||"#888")}));
+ [[9.5,0.4],[0.5,9.5],[9.5,9.5],[4.95,4.95]].forEach(p=>items.push({k:p[0]+p[1],f:()=>plant(p[0],p[1])}));
+ items.sort((a,b)=>a.k-b.k).forEach(it=>it.f());
+ intro(D);
+ const R=document.getElementById("roster");R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}" aria-pressed="false">${a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
+ R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const a=D.agents.find(x=>x.id===b.dataset.id);if(!a)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));const g=[...document.querySelectorAll(".desk")].find(n=>(n.getAttribute("aria-label")||"").startsWith(a.name+":"));if(g)g.classList.add("sel");show(a,D,zc[a.zone]||"#888");document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}));
+ document.getElementById("working").textContent=D.agents.filter(a=>a.status==="working").length+" يشتغلون الحين";
+ const s=D.stats;document.getElementById("kpis").innerHTML=Object.values(s).map(k=>`<div class="kpi" title="المصدر: ${k.src}"><b>${k.v}</b><span>${k.label}</span>${k.src==="يحتاج ربط"?"<small>يحتاج ربط</small>":""}</div>`).join("");
+ document.getElementById("upd").textContent="تحديث "+D.updated.slice(5,10).split("-").reverse().join("/");
+ document.getElementById("feed").innerHTML=D.feed.map(f=>`<li><span class="dot" style="background:${KC[f.k]||"#a9b6cc"}"></span><time>${f.t.slice(5,10).split("-").reverse().join("/")} · ${f.t.slice(11)}</time><span>${f.text}</span></li>`).join("");
+}
+(function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;sv.classList.add("notags");b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true")})})();
+function tick(){try{document.getElementById("clock").textContent="البحرين · "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){}}
+render(window.OFFICE);tick();setInterval(tick,30000);
+fetch("data/hayati-office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);render(window.OFFICE)}}).catch(()=>{});
+})();
+</script>
+</main>
+<footer class="bot"><div class="wrap"><span>© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</span><span><a href="contact.html">تواصل</a> · <a href="advertise.html">أعلن معنا</a> · <a href="seerat.html">سيرة آل البيت</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="data-deletion.html">Data Deletion</a> · <a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener">@shnoalsalfa_bh</a></span></div></footer>
+<script src="assets/motion.js" defer></script>
+<script>(function(){if(location.hostname!=="mjuma11m-sys.github.io")return;var p=location.pathname.replace(/^\/shno-publisher-site\//,"");var b=document.createElement("div");b.id="moved";b.setAttribute("role","note");b.style.cssText="background:var(--ac);color:#1a1300;text-align:center;padding:8px max(16px,env(safe-area-inset-left,0px));font-weight:700;font-size:.92rem";b.innerHTML='الموقع انتقل إلى <a style="color:inherit;text-decoration:underline" href="https://salfa-studio.vercel.app/'+p.replace(/[^\w.\-\/]/g,"")+'">salfa-studio.vercel.app</a>';document.body.insertBefore(b,document.body.firstChild)})();</script>
+<script>if(location.hostname==="salfa-studio.vercel.app"&&"serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});(function(){if(!/^(salfa-studio\.vercel\.app|mjuma11m-sys\.github\.io)$/.test(location.hostname))return;var p=("/"+location.pathname.replace(/^\/(shno-publisher-site\/)?/,"")).toLowerCase().replace(/[^a-z0-9\/_.-]/g,"").slice(0,80);try{fetch("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_hit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:"sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla",Authorization:"Bearer sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla"},body:JSON.stringify({p_path:p})}).catch(function(){})}catch(e){}})();</script>
+</body></html>

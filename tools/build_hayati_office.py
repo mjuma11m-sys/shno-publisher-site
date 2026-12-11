@@ -1,0 +1,92 @@
+"""«مكتب حياتي» (DW-173): يبني صفحات المكتب من نفس قوالب مكتب سالفة (office3d.src.html / office.src.html)
+بهوية «حياتي» وبيانات data/hayati-office.json (يكتبها hayati-ops/update_office.py بمستودع claude).
+Usage: python3 tools/build_hayati_office.py"""
+import json, os, re, sys
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, "tools")
+from shell import page
+
+D = json.load(open("data/hayati-office.json"))
+office = "window.OFFICE=" + json.dumps(D, ensure_ascii=False) + ";"
+FLOORS = {1: ("hayati-office.html", "hayati-office-2d.html", "مكتب حياتي · الدور الأول"),
+          2: ("hayati-office-f2.html", "hayati-office-2d-f2.html", "مكتب حياتي · الدور الثاني")}
+DESC = {1: "مكتب «حياتي» الافتراضي، الدور الأول: الإدارة والمنتج والدعم والتصميم. فريق وكلاء ذكاء اصطناعي يشتغل على تطبيق «حياتي».",
+        2: "مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية."}
+
+# the elevator nav: reuse build_pages.nav() as is (exec just its def, no page rebuild)
+src = open("tools/build_pages.py").read()
+ns = {"json": json, "FLOORS": FLOORS}
+exec(re.search(r"(?ms)^def nav\(f, flat\):.*?(?=^page\()", src).group(0), ns)
+
+COLORS = [("#ffbe28", "#E9B872"), ("#FFB81C", "#E9B872"), ("#0b1222", "#0A1A1E"), ("#0c1422", "#0A1A1E"), ("#1d2540", "#10262B")]
+THEME = """<style>
+:root{--bg:#0A1A1E;--bg2:#10262B;--card:#163238;--line:#1F3D43;--fg:#EFE8DA;--mut:#9EAEAF;--ac:#E9B872;--ac2:#F2CD94;--ok:#4FC79E;color-scheme:dark}
+body{background:var(--bg);color:var(--fg)}
+header.top,footer.bot{display:none}
+.kpi small{display:block;color:var(--mut);font-size:.72rem;line-height:1.3}
+</style>"""
+# Hayati mark (brand/BRAND.md): sea tile, open pearl arc (your day), «ح», coral dot (you, now)
+HLOGO = r"""function logoTex(sz){return tex(sz,sz,(x,w)=>{const r=w*0.22;x.fillStyle="#0E3B43";x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,w,r);x.arcTo(w,w,0,w,r);x.arcTo(0,w,0,0,r);x.arcTo(0,0,w,0,r);x.fill();
+ const cx=w*0.5,cy=w*0.44,R=w*0.27;x.strokeStyle="#E8DCC4";x.lineWidth=w*0.045;x.lineCap="round";x.beginPath();x.arc(cx,cy,R,Math.PI*0.85,Math.PI*0.15+Math.PI*2);x.stroke();
+ x.fillStyle="#FF6B4A";x.beginPath();x.arc(cx+R*Math.cos(Math.PI*0.15),cy+R*Math.sin(Math.PI*0.15),w*0.045,0,Math.PI*2);x.fill();
+ x.fillStyle="#E8DCC4";x.font=`700 ${Math.round(w*0.3)}px 'IBM Plex Sans Arabic',Tajawal,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("ح",cx,cy+w*0.02);
+ x.font=`700 ${Math.round(w*0.13)}px 'IBM Plex Sans Arabic',Tajawal,sans-serif`;x.fillText("حياتي",cx,w*0.87)})}"""
+KPI = r'Object.values(s).map(k=>`<div class="kpi" title="المصدر: ${k.src}"><b>${k.v}</b><span>${k.label}</span>${k.src==="يحتاج ربط"?"<small>يحتاج ربط</small>":""}</div>`).join("")'
+
+def must(t, old, new, n=None):
+    if old not in t: raise SystemExit(f"template changed, not found: {old[:60]}")
+    return t.replace(old, new) if n is None else t.replace(old, new, n)
+
+def adapt(t, f, flat):
+    other = 2 if f == 1 else 1
+    t = must(t, "data/office.json", "data/hayati-office.json")
+    t = re.sub(r'\[\[s\.subscribers.*?\.join\(""\)', lambda m: KPI, t, count=1)
+    if "s.subscribers" in t: raise SystemExit("kpi line not replaced")
+    t = must(t, "<h3>القناة <span", "<h3>التطبيق <span")
+    t = must(t, "const KC={", 'const KC={team:"#6EC5C0",ticket:"#E9B872",qa:"#4FC79E",')
+    t = must(t, "مكتب سالفة ستوديو", "مكتب حياتي")
+    t = must(t, "فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»", "فريق وكلاء الذكاء الاصطناعي حق تطبيق «حياتي»")
+    t = must(t, "يشتغلون على القناة، وصاحب القناة يعتمد قبل النشر.", "يشتغلون على تطبيق «حياتي»، والمالك يعتمد قبل أي نشر بالمتجر.")
+    if flat:
+        t = must(t, '.textContent="سالفة ستوديو"', '.textContent="حياتي"')
+        t = must(t, 'href="studio-2d.html"', f'href="{FLOORS[other][1]}"')
+    else:
+        t = must(t, 'x.fillText("سالفة ستوديو",512,110)', 'x.fillText("حياتي",512,110)')
+        t = must(t, 'x.fillText("Salfa Studio",512,205)', 'x.fillText("HAYATI",512,205)')
+        t, n = re.subn(r"function logoTex\(sz\)\{.*?\}\)\}\nconst LOGO", lambda m: HLOGO + "\nconst LOGO", t, count=1, flags=re.S)
+        if not n: raise SystemExit("logo function changed")
+        t = must(t, 'x.fillText("سالفة ستوديو",256,64)', 'x.fillText("حياتي",256,64)')
+        t = must(t, 'x.fillText("شنو السالفة؟",512,130)', 'x.fillText("حياتي",512,130)')
+        # entrance statue: Salfa's yellow «؟» bubble -> a sea disc with a pearl «ح» (no tail)
+        t = must(t, "[sh,tail].forEach(s2=>", "[sh].forEach(s2=>")
+        t = must(t, "const ym=M(0xffc21c,", "const ym=M(0x0e3b43,")
+        t = must(t, 'x.fillStyle="#1d2540";x.font="900 210px Tajawal,\'IBM Plex Sans Arabic\',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("؟",128,140)',
+                 'x.fillStyle="#E8DCC4";x.font="700 200px \'IBM Plex Sans Arabic\',Tajawal,sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("ح",128,140)')
+        t = t.replace("0xffc21c", "0xe9b872")
+        t = must(t, "سالفة ستوديو · المنامة، البحرين", "مكتب حياتي · المنامة، البحرين")
+        t = must(t, "frowdhbazytcmwhrlnmv.supabase.co", "gqpagtblgqxzwjgsrech.supabase.co")
+        t = must(t, "قاعدة البيانات، دوال النشر (الطابور، إنستغرام حياتي)، والجدولة كل 10 دقايق", "قاعدة بيانات «حياتي» (المزامنة اختيارية، والبيانات محلية أول)")
+        t = must(t, "موقع سالفة ستوديو والاستوديو", "صفحة المكتب هذي")
+        t = must(t, "ملفات الفريق والفيديوهات الجاهزة للنشر", "ملفات الفريق")
+        t = re.sub(r'\n <li><b>Buffer</b>.*?</li>', "", t, count=1)
+        t = must(t, 'href="office-2d.html"', f'href="{FLOORS[f][1]}"')
+        t = must(t, 'href="studio-floor.html"', f'href="{FLOORS[other][0]}"')
+        t = re.sub(r'<span class="chip2 opt"><a href="studio3d-live.html"[^<]*</a></span>', "", t)
+    for a, b in COLORS: t = t.replace(a, b).replace(a.upper(), b)
+    t = t.replace("company logo (Salfa Studio)", "company logo (Hayati)")
+    m = re.search(r".{0,40}(سالفة|Salfa).{0,40}", t)
+    if m: raise SystemExit("channel name left in hayati page: " + m.group(0))
+    return t
+
+T3, T2 = open("office3d.src.html").read(), open("office.src.html").read()
+for f in (1, 2):
+    lift = ns["nav"](f, False)
+    for a, b in COLORS: lift = lift.replace(a, b)
+    lift2 = ns["nav"](f, True)
+    for a, b in COLORS: lift2 = lift2.replace(a, b)
+    data = f"window.FLOOR={f};" + office
+    rm = f'<script>try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)location.replace("{FLOORS[f][1]}")}}catch(e){{}}</script>'
+    back = '<p style="margin:10px 16px;font-size:14px"><a href="building.html" style="color:var(--ac)">← رجوع للمبنى</a> · <b style="color:var(--fg)">حياتي</b> · فريق التطبيق</p>'
+    page(FLOORS[f][0], FLOORS[f][2] + " · حياتي", DESC[f], rm + THEME + lift + back + adapt(T3, f, False).replace("/*DATA*/", data), nav="building.html")
+    page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · حياتي", DESC[f], THEME + lift2 + back + adapt(T2, f, True).replace("/*DATA*/", data), nav="building.html")
+print("built", [v[0] for v in FLOORS.values()] + [v[1] for v in FLOORS.values()])
