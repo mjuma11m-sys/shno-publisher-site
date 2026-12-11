@@ -10,10 +10,12 @@ D = json.load(open("data/hayati-office.json"))
 office = "window.OFFICE=" + json.dumps(D, ensure_ascii=False) + ";"
 FLOORS = {1: ("hayati-office.html", "hayati-office-2d.html", "مكتب حياتي · الدور الأول"),
           2: ("hayati-office-f2.html", "hayati-office-2d-f2.html", "مكتب حياتي · الدور الثاني"),
-          3: ("hayati-office-f3.html", "hayati-office-2d-f3.html", "مكتب حياتي · الدور الثالث")}
-DESC = {1: "مكتب «حياتي» الافتراضي، الدور الأول: الإدارة والمنتج والدعم والتصميم. فريق وكلاء ذكاء اصطناعي يشتغل على تطبيق «حياتي».",
-        2: "مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية.",
-        3: "مكتب «حياتي» الافتراضي، الدور الثالث: القانونية والمحتوى والعمليات والشراكات واللغات والأداء."}
+          3: ("hayati-office-f3.html", "hayati-office-2d-f3.html", "مكتب حياتي · الدور الثالث"),
+          4: ("hayati-office-f4.html", "hayati-office-2d-f4.html", "مكتب حياتي · الدور الرابع")}
+DESC = {1: "مكتب «حياتي» الافتراضي، الدور الأول: الإدارة والمنتج والدعم والتصميم والنمو والمالية. فريق وكلاء ذكاء اصطناعي يشتغل على تطبيق «حياتي».",
+        2: "مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والعمليات.",
+        3: "مكتب «حياتي» الافتراضي، الدور الثالث: القانونية والمحتوى والشراكات واللغات والأداء و«حياتي+».",
+        4: "مكتب «حياتي» الافتراضي، الدور الرابع: التسويق، بقوانين صارمة لكل كلمة تطلع للناس."}
 
 # the elevator nav: reuse build_pages.nav() as is (exec just its def, no page rebuild)
 src = open("tools/build_pages.py").read()
@@ -41,16 +43,19 @@ def must(t, old, new, n=None):
     if old not in t: raise SystemExit(f"template changed, not found: {old[:60]}")
     return t.replace(old, new) if n is None else t.replace(old, new, n)
 
+def opt(t, old, new):
+    return t.replace(old, new)  # upstream may already do this
+
 def adapt(t, f, flat):
     other = f % len(FLOORS) + 1
     t = must(t, "data/office.json", "data/hayati-office.json")
-    t = re.sub(r'\[\[s\.subscribers.*?\.join\(""\)', lambda m: KPI, t, count=1)
+    t = re.sub(r'\[\[(?:f\()?s\.subscribers.*?\.join\(""\)', lambda m: KPI, t, count=1)
     if "s.subscribers" in t: raise SystemExit("kpi line not replaced")
     t = must(t, "<h3>القناة <span", "<h3>التطبيق <span")
     t = must(t, "const KC={", 'const KC={team:"#6EC5C0",ticket:"#E9B872",qa:"#4FC79E",')
     t = must(t, "مكتب سالفة ستوديو", "مكتب حياتي")
     t = must(t, "فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»", "فريق وكلاء الذكاء الاصطناعي حق تطبيق «حياتي»")
-    t = must(t, "يشتغلون على القناة، وصاحب القناة يعتمد قبل النشر.", "يشتغلون على تطبيق «حياتي»، والمالك يعتمد قبل أي نشر بالمتجر.")
+    t = must(t, "، وصاحب القناة يعتمد قبل النشر.", "، يشتغلون على تطبيق «حياتي»، والمالك يعتمد قبل أي نشر بالمتجر.")
     if flat:
         t = must(t, '.textContent="سالفة ستوديو"', '.textContent="حياتي"')
         t = must(t, 'href="studio-2d.html"', f'href="{FLOORS[other][1]}"')
@@ -83,7 +88,7 @@ def adapt(t, f, flat):
         t = must(t, 'href="studio-floor.html"', f'href="{FLOORS[other][0]}"')
         t = re.sub(r'<span class="chip2 opt"><a href="studio3d-live.html"[^<]*</a></span>', "", t)
         # 6 teams per floor = up to 22 name tags: heads and anyone working/blocked keep their name, the rest show a dot until hovered or picked
-        t = must(t, 'tg.className="tag3 "+a.status;', 'tg.className="tag3 "+a.status+(a.head?" head":"");')
+        t = must(t, 'tg.className="tag3 "+a.status+(a.system?" sys":"");', 'tg.className="tag3 "+a.status+(a.system?" sys":"")+(a.head?" head":"");')
         t = must(t, '.tag3 .d{', '.tag3:not(.head):not(.working):not(.blocked):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}\n.tag3 .d{')
     # waiting-for-owner tickets: one line each (title bold, why muted), not one run-on paragraph
     t = must(t, '`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`',
@@ -92,13 +97,15 @@ def adapt(t, f, flat):
     t = must(t, '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">',
              '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}${a.rating!=null?`<div><dt style="color:var(--mut)">⭐ تقييم ملف الموظف</dt><dd style="margin:0"><bdi dir="ltr">${a.rating}/10</bdi> ${a.rating>=9?"✅":"🔁 يتطوّر"}</dd></div>`:""}')
     # FLOORF keeps only this floor's agents: remember the whole team first so the intro does not say "21" for a 61-person team
-    t = must(t, "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));", "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.total=d.agents.length;")
-    t = must(t, "${D.agents.length} وكيل ذكاء اصطناعي يشتغلون على تطبيق «حياتي»", "${D.total||D.agents.length} موظف (وكلاء ذكاء اصطناعي) يشتغلون على تطبيق «حياتي»، منهم ${D.agents.length} بهالدور")
-    t = must(t, "<h3>الجاي</h3>", "<h3>آخر الأحداث</h3>")  # Salfa's "upcoming" list is our event log
+    t = must(t, "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));", "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.staff_total=d.staff_total||d.agents.length;")
+    t = opt(t, "<h3>الجاي</h3>", "<h3>آخر الأحداث</h3>")  # Salfa's "upcoming" list is our event log
     # owner rule: 12-hour times (clock + feed)
-    t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
+    t = opt(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
              'new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bahrain",hour:"numeric",minute:"2-digit",hour12:true})')
-    t = must(t, '${f.t.slice(11)}</time>', '${(h=>((+h[0]%12)||12)+":"+h[1]+(+h[0]<12?" AM":" PM"))(f.t.slice(11).split(":"))}</time>')
+    # owner rule: 12-hour times everywhere a timestamp's clock part is printed (feed, toast, «updated»)
+    t, n = re.subn(r'(\((?:D\.updated|s\.at)\|\|""\)|\b(?:f|it)\.t)\.slice\(11\)', r'H12(\1)', t)
+    if n: t = must(t, "/*DATA*/", "/*DATA*/\nfunction H12(s){const m=/^(\\d\\d):(\\d\\d)/.exec(String(s||\"\").substring(11));if(!m)return \"\";const h=+m[1];return ((h%12)||12)+\":\"+m[2]+(h<12?\" AM\":\" PM\")}", 1)
+    if ".slice(11)" in t: raise SystemExit("a 24-hour time is left")
     for a, b in COLORS: t = t.replace(a, b).replace(a.upper(), b)
     t = t.replace("company logo (Salfa Studio)", "company logo (Hayati)")
     m = re.search(r".{0,40}(سالفة|Salfa).{0,40}", t)
