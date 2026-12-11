@@ -125,7 +125,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
-(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent="الدور "+F+" · مسطّح"});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
+(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent=({1:"١ · المكتب",2:"٢ · الأنميشن والصوت",3:"٣ · الأفلام",4:"٤ · الإدارة",5:"٥ · الإسلامي",6:"٦ · الفرق"})[F]||("الدور "+F)});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
  var mine=all.filter(function(x){return x.ids?x.ids.some(function(i){return ids[i]}):F===1});var lim=new Date(new Date((d.updated||"").replace(" ","T")+"+03:00").getTime()-48*3600e3).toISOString().slice(0,10);
  var fresh=mine.filter(function(x){return x.t.slice(0,10)>=lim});d.feed=fresh.length?mine:all.slice(0,6);d.feedGlobal=!fresh.length;return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){

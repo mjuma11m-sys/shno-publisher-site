@@ -55,7 +55,7 @@ document.body.appendChild(p);b.setAttribute('aria-expanded','true')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p){p.remove();p=null}})})})()</script>"""
     return js.replace("%F%", str(f)).replace("%U%", json.dumps(urls)).replace("%N%", json.dumps(names, ensure_ascii=False))
 page("office.html", "مكتب سالفة ستوديو · Salfa Studio", OD, nav(1, False) + open("office3d.src.html").read().replace("/*DATA*/", office), nav="office.html")
-page("office-2d.html", "مكتب سالفة ستوديو (مسطّح) · Salfa Studio", OD, nav(1, True) + open("office.src.html").read().replace("/*DATA*/", office), nav="office.html")
+page("office-2d.html", "مكتب سالفة ستوديو (خريطة) · Salfa Studio", OD, nav(1, True) + open("office.src.html").read().replace("/*DATA*/", office), nav="office.html")
 FD = {2: "الدور الثاني بسالفة ستوديو: استوديو الرسومات وتحريك الشخصيات والصوتيات حق قناة «شنو السالفة؟».",
       3: "الدور الثالث بسالفة ستوديو: استوديو الأفلام والمسلسلات المتحركة (أفلام 3D، أنمي، كرتون) — أعمال أصلية.",
       4: "الدور الرابع بسالفة ستوديو: السجل التجاري والقانوني، المالية والمحاسبة، علاقات العملاء، والتقنية.",
@@ -63,7 +63,7 @@ FD = {2: "الدور الثاني بسالفة ستوديو: استوديو ال
       6: "الدور السادس بسالفة ستوديو: الفرق المتوازية — البحث الدقيق، التدقيق، المونتاج، التغليف، الشورتات وإعادة البناء، والمتابعة والقوالب."}
 for f in (2, 3, 4, 5, 6):
     page(FLOORS[f][0], FLOORS[f][2] + " · Salfa Studio", FD[f], nav(f, False) + open("office3d.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
-    page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · Salfa Studio", FD[f], nav(f, True) + open("office.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
+    page(FLOORS[f][1], FLOORS[f][2] + " (خريطة) · Salfa Studio", FD[f], nav(f, True) + open("office.src.html").read().replace("/*DATA*/", f"window.FLOOR={f};" + office), nav="office.html")
 page("dashboard.html", "لوحة التحكم · Salfa Studio", "أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات.",
      open("dashboard.src.html").read().replace("/*DATA*/", dash), nav="dashboard.html")
 page("about.html", "من نحن · شنو السالفة؟", "«شنو السالفة؟» قناة بحرينية تشرح القصص الكبيرة باللهجة البحرينية بمصدرين لكل رقم. شلون نشتغل، قواعدنا، وشلون نصحّح الغلط.",

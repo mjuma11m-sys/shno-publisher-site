@@ -38,6 +38,13 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
 #blinks a{color:var(--ink);background:#0b1226;border:1px solid #263257;border-radius:999px;padding:6px 11px;text-decoration:none}
 #blinks a:hover,#blinks a:focus-visible{border-color:var(--gold);color:var(--gold)}
 #start.fail #blinks b{color:#b9c3da}
+#blinks .flist{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}
+#blinks .flist li{display:flex;gap:6px}
+#blinks .flist a.fl{flex:1;display:flex;align-items:center;gap:10px;text-align:right;border-radius:12px;padding:9px 12px}
+#blinks .flist a.fl .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d2a4d;color:var(--gold);font-weight:900}
+#blinks .flist a.mp{flex:none;width:44px;display:grid;place-items:center;border-radius:12px;padding:0}
+#blinks a.home{margin-top:4px}
+
 #start{background:#05080f;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #start .keys-touch{display:none}
 @media (pointer:coarse){#start .keys-desk{display:none}#start .keys-touch{display:grid}}
@@ -160,10 +167,7 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
   <button id="go" disabled>…يحمّل</button>
   <p id="bwarn" role="alert" hidden></p><a id="bopen" class="bopen" href="office.html" hidden>افتح المكتب</a>
   <div id="load"></div>
-  <nav id="blinks" aria-label="المكتب بدون 3D"><b id="blinkt">ما تبي تنطر؟ افتح المكتب مباشرة:</b>
-    <a href="office.html">🏢 المكتب (الدور 1)</a><a href="studio-floor.html">الدور 2</a><a href="films-floor.html">الدور 3</a><a href="admin-floor.html">الدور 4</a><a href="islamic-floor.html">الدور 5</a><a href="teams-floor.html">الدور 6</a>
-    <a href="office-2d.html">مسطّح 1</a><a href="studio-2d.html">مسطّح 2</a><a href="films-2d.html">مسطّح 3</a><a href="admin-2d.html">مسطّح 4</a><a href="islamic-2d.html">مسطّح 5</a><a href="teams-2d.html">مسطّح 6</a>
-    <a href="index.html">الرئيسية</a></nav>
+  <nav id="blinks" aria-label="المكتب بدون 3D"><b id="blinkt">ما تبي تنطر؟ افتح أي دور مباشرة (🗺️ = الخريطة):</b><ul class="flist"><li><a class="fl" href="office.html"><span class="n">١</span>المكتب</a><a class="mp" href="office-2d.html" aria-label="خريطة الدور 1" title="خريطة">🗺️</a></li><li><a class="fl" href="studio-floor.html"><span class="n">٢</span>الأنميشن والصوت</a><a class="mp" href="studio-2d.html" aria-label="خريطة الدور 2" title="خريطة">🗺️</a></li><li><a class="fl" href="films-floor.html"><span class="n">٣</span>الأفلام والمسلسلات</a><a class="mp" href="films-2d.html" aria-label="خريطة الدور 3" title="خريطة">🗺️</a></li><li><a class="fl" href="admin-floor.html"><span class="n">٤</span>الإدارة والمالية</a><a class="mp" href="admin-2d.html" aria-label="خريطة الدور 4" title="خريطة">🗺️</a></li><li><a class="fl" href="islamic-floor.html"><span class="n">٥</span>المحتوى الإسلامي</a><a class="mp" href="islamic-2d.html" aria-label="خريطة الدور 5" title="خريطة">🗺️</a></li><li><a class="fl" href="teams-floor.html"><span class="n">٦</span>الفرق المتوازية</a><a class="mp" href="teams-2d.html" aria-label="خريطة الدور 6" title="خريطة">🗺️</a></li></ul><a class="home" href="index.html">الرئيسية</a></nav>
   <script>/* if the 3D engine (CDN) fails, or does not load in 5 s, say so and point to the links instead of "…يحمّل" forever */
   (function(){function fail(msg){var g=document.getElementById("go");if(!g||!g.disabled)return;document.getElementById("start").classList.add("fail");var w=document.getElementById("bwarn");w.hidden=false;w.textContent="⚠️ "+(msg||"المبنى الـ3D ما حمّل (الاتصال أو المتصفح).");document.getElementById("bopen").hidden=false;
    document.getElementById("blinkt").textContent="أو اختار دور:";var l=document.getElementById("load");if(l&&/يحمّل|يقرأ|يبني/.test(l.textContent))l.textContent=""}

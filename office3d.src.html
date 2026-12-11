@@ -1,6 +1,8 @@
 <style>
 .stage3d.notags .tag3:not(.sel){opacity:0!important;pointer-events:none}
-@media (max-width:600px){.tag3:not(.working):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}}
+@media (max-width:600px){.tag3.min:not(.sel):not(:hover):not(:focus-visible){transform:translate(-50%,-100%) scale(.7)}}
+.clu{direction:ltr;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#ffbe28;color:#0c1422;border:2px solid #0c1422;font:900 .72rem "Tajawal",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.stage3d.notags .clu{display:none!important}
 .roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .office{display:grid;grid-template-columns:1fr;gap:18px;padding-block:24px 8px}
@@ -88,7 +90,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 .hud h2 .fs{display:none}
 @media (max-width:600px){.hud h2{white-space:nowrap}.hud h2 #floorname{display:none}.hud h2 .fs{display:inline}}
 
-.hud .legend1{width:max-content;max-width:100%;background:rgba(11,18,34,.78);border-radius:999px;padding:4px 10px}
+.hud .legend1{flex-basis:auto;width:auto;align-self:center;background:rgba(11,18,34,.72);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px)}
 .legend1{flex-basis:100%;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.76rem;color:#e5e7eb;pointer-events:none}.legend1 span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.legend1 i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .chip2.quiet i{background:#8a94a6!important;animation:none!important;box-shadow:none!important}
 
@@ -110,7 +112,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
  <section class="waiting" id="waiting" aria-label="ينتظرك"></section>
  <div class="stage3d" id="stage">
   <div class="hud"><h2><span class="fs" id="fshort"></span><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2"><a id="floorlink" href="studio-floor.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span><span class="chip2 opt"><a href="studio3d-live.html" style="color:#fff;text-decoration:none">📷 واقعي</a></span><span class="chip2"><a href="building.html" style="color:#fff;text-decoration:none">🏢 امشِ في المبنى</a></span><div class="legend1" id="legend1"></div></div></div>
+   <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2"><a id="floorlink" href="studio-floor.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">🗺️ الخريطة</a></span><span class="chip2 opt"><a href="studio3d-live.html" style="color:#fff;text-decoration:none">📷 واقعي</a></span><span class="chip2"><a href="building.html" style="color:#fff;text-decoration:none">🏢 امشِ في المبنى</a></span><div class="legend1" id="legend1"></div></div></div>
   <div class="tags" id="tags"></div>
   <div class="toast" id="toast" aria-live="polite"></div>
   <div class="hint3">اسحب للف · كبّر بالعجلة أو بإصبعين · اضغط على أي موظف</div>
@@ -127,7 +129,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
-(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent="الدور "+F});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
+(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent=({1:"١ · المكتب",2:"٢ · الأنميشن والصوت",3:"٣ · الأفلام",4:"٤ · الإدارة",5:"٥ · الإسلامي",6:"٦ · الفرق"})[F]||("الدور "+F)});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
  var mine=all.filter(function(x){return x.ids?x.ids.some(function(i){return ids[i]}):F===1});var lim=new Date(new Date((d.updated||"").replace(" ","T")+"+03:00").getTime()-48*3600e3).toISOString().slice(0,10);
  var fresh=mine.filter(function(x){return x.t.slice(0,10)>=lim});d.feed=fresh.length?mine:all.slice(0,6);d.feedGlobal=!fresh.length;return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
@@ -183,8 +185,8 @@ function show(a,D){const z=D.zones.find(z=>z.id===a.zone)||{};
 function clock(){const n=BNOW();const c=document.getElementById("clock");if(c&&n)c.textContent="البحرين · "+T12(n.slice(11));if(typeof ticker==="function")ticker()}
 function bahrainHour(){try{return +new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",hour12:false}).format(new Date())}catch(e){return 12}}
 panels(D0);clock();setInterval(clock,30000);
-if(!window.THREE){stage.insertAdjacentHTML("beforeend",`<div class="fallback">ما قدرنا نحمّل العرض الثلاثي الأبعاد. <a href="office-2d.html">افتح العرض المسطّح</a>.</div>`);return;}
-let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){stage.insertAdjacentHTML("beforeend",`<div class="fallback">جهازك ما يدعم WebGL. <a href="office-2d.html">افتح العرض المسطّح</a>.</div>`);return;}
+if(!window.THREE){stage.insertAdjacentHTML("beforeend",`<div class="fallback">ما قدرنا نحمّل العرض الثلاثي الأبعاد. <a href="office-2d.html">افتح الخريطة</a>.</div>`);return;}
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){stage.insertAdjacentHTML("beforeend",`<div class="fallback">جهازك ما يدعم WebGL. <a href="office-2d.html">افتح الخريطة</a>.</div>`);return;}
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.prepend(renderer.domElement);
 const scene=new THREE.Scene();
@@ -367,7 +369,7 @@ const MR={x:14.1,z:-6.6};
  box(0.05,2.9,0.05,fr,-3.2,1.45,2.9,g,false);box(0.05,2.9,0.05,fr,3.2,1.45,2.9,g,false);box(0.05,2.2,0.05,fr,1.9,1.1,2.9,g,false);
  const ms=tex(512,96,(x)=>{x.fillStyle="rgba(15,20,30,.9)";x.fillRect(0,0,512,96);x.fillStyle="#fff";x.font="700 44px 'IBM Plex Sans Arabic',sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("غرفة الاجتماعات",256,50)});
  const msm=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.32),new THREE.MeshBasicMaterial({map:ms,transparent:true}));msm.position.set(0,2.55,2.93);g.add(msm)}
-if(FLR!==3&&FLR!==6){
+if(FLR!==3&&FLR!==4&&FLR!==6){
 // lounge: L-sofa, coffee table, rug, floor lamp
 {const g=new THREE.Group();g.position.set(14.4,0,0.3);scene.add(g);
  const rug=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.02,3.2),M(0xcfc6b6,{roughness:1}));rug.position.set(0,0.025,0);rug.receiveShadow=true;g.add(rug);
@@ -441,17 +443,30 @@ function floorRooms(){const acc=new THREE.MeshBasicMaterial({color:TH.acc,toneMa
  else if(FLR===4){ // glass offices (finance + legal) next to the meeting room
   [[12.6,6.4,"مكتب المالية"],[15.8,6.4,"مكتب المحامي"]].forEach(([px,pz,nm])=>{const g=new THREE.Group();g.position.set(px,0,pz);scene.add(g);glassBox(g,2.9,2.8,2.7);
    box(1.6,0.05,0.8,walnut,0,0.75,-0.6,g);[-0.7,0.7].forEach(lx=>box(0.05,0.72,0.7,dark,lx,0.37,-0.6,g));box(0.6,0.36,0.03,dark,0,1.05,-0.85,g);officeChair(0,-0.05,Math.PI,g);officeChair(-0.5,0.7,0,g);officeChair(0.5,0.7,0,g);
-   box(0.5,1.6,0.4,M(0xd6d3cd),1.1,0.8,-1.1,g);plant(px-1.1,pz+1.0,0.7);roomSign(nm,0,2.45,1.42,0,g);box(2.9,0.05,0.05,acc,0,2.72,1.4,g,false)})}
+   box(0.5,1.6,0.4,M(0xd6d3cd),1.1,0.8,-1.1,g);plant(px-1.1,pz+1.0,0.7);roomSign(nm,0,2.45,1.42,0,g);box(2.9,0.05,0.05,acc,0,2.72,1.4,g,false)});
+  // the unique bit: a glass vault with a steel door, ledger shelves and a live ledger wall
+  const v=new THREE.Group();v.position.set(14.3,0,0.2);scene.add(v);glassBox(v,5.2,3.6,2.9);box(5.2,0.02,3.6,M(0x1e293b,{roughness:.6,metalness:.3}),0,0.012,0,v);
+  const steel=M(0x9aa3ad,{metalness:.9,roughness:.25});box(2.2,2.4,0.3,M(0x4b5563,{metalness:.7,roughness:.35}),-1.2,1.2,-1.65,v);const dr=cyl(0.85,0.85,0.18,steel,-1.2,1.25,-1.45,v,40);dr.rotation.x=Math.PI/2;
+  const hub=cyl(0.16,0.16,0.12,M(0xffbe28,{metalness:.8,roughness:.2}),-1.2,1.25,-1.32,v,20);hub.rotation.x=Math.PI/2;for(let k=0;k<3;k++){const sp=box(1.1,0.05,0.05,steel,-1.2,1.25,-1.3,v);sp.rotation.z=k*Math.PI/3}
+  for(let r=0;r<4;r++){box(1.9,0.03,0.4,M(0x8b6a4a),1.4,0.3+r*0.55,-1.5,v);for(let c=0;c<11;c++)box(0.13,0.42,0.3,M([0x14532d,0x1e3a5f,0x7c2d12][(r+c)%3],{roughness:.8}),0.6+c*0.16,0.52+r*0.55,-1.5,v)}
+  const lw=tex(640,360,(x,w,h)=>{x.fillStyle="#06121f";x.fillRect(0,0,w,h);x.fillStyle="#0ea5e9";x.font="700 30px 'IBM Plex Sans Arabic',sans-serif";x.textAlign="right";x.direction="rtl";x.fillText("دفتر الأستاذ · الشهر",w-24,44);
+   x.font="500 22px monospace";x.textAlign="left";x.direction="ltr";for(let i=0;i<9;i++){x.fillStyle=i%2?"#94a3b8":"#e2e8f0";x.fillText(`${String(1200+i*37).padStart(5,"0")}   ${(i*731%9000+1000).toLocaleString("en-US").padStart(7," ")}   ${i%3?"+":"-"}${(i*97%800+50)}`,30,90+i*28)}x.fillStyle="#22c55e";x.fillRect(30,h-30,w*0.55,8)});
+  box(0.06,1.3,2.3,dark,2.55,1.55,0,v);const lwm=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.24),new THREE.MeshBasicMaterial({map:lw,toneMapped:false}));lwm.rotation.y=-Math.PI/2;lwm.position.set(2.51,1.55,0);v.add(lwm);
+  roomSign("الخزنة ودفتر الأستاذ",0,2.6,1.82,0,v);box(5.2,0.06,0.05,acc,0,2.92,1.8,v,false)}
  else if(FLR===5){ // majlis + library corner
   const g=new THREE.Group();g.position.set(14.2,0,6.4);scene.add(g);const rug=new THREE.Mesh(new THREE.BoxGeometry(5.2,0.02,3.4),M(0x7c2d12,{roughness:1}));rug.position.set(0,0.02,0);g.add(rug);
   box(4.8,0.05,0.12,acc,0,0.035,1.6,g,false);[[0,-1.4,4.6,0.6],[-2.3,0,0.6,2.6],[2.3,0,0.6,2.6]].forEach(([px,pz,w,d])=>{box(w,0.22,d,fabric(0x1f6f6b),px,0.13,pz,g);box(w===0.6?0.16:w,0.42,w===0.6?d:0.16,fabric(0xd9a441),px+(w===0.6?(px<0?-0.25:0.25):0),0.4,pz+(w===0.6?0:-0.25),g)});
   box(1.0,0.3,0.6,walnut,0,0.17,0.2,g);cyl(0.05,0.07,0.2,M(0xc9a227,{metalness:.6}),0,0.42,0.2,g,10);
   box(5.0,2.6,0.35,walnut,0,1.3,-2.0,g);for(let r=0;r<4;r++)for(let c=0;c<18;c++)box(0.16,0.42,0.22,M([0x14532d,0x7c2d12,0x1e3a5f,0x8a6d3b][(r+c)%4],{roughness:.8}),-2.2+c*0.26,0.35+r*0.6,-1.85,g);roomSign("المجلس والمكتبة",0,2.85,-1.8,0,g)}
  else if(FLR===6){ // pod tables for the parallel teams
-  [[12.4,0.3],[15.9,0.3],[12.4,6.6],[15.9,6.6]].forEach(([px,pz],k)=>{const g=new THREE.Group();g.position.set(px,0,pz);scene.add(g);cyl(0.95,0.95,0.05,deskTop,0,0.75,0,g,32);cyl(0.08,0.25,0.72,dark,0,0.36,0,g,12);
+  {const g=new THREE.Group();g.position.set(14.2,0,0.2);scene.add(g);box(5.6,0.02,4.0,M(0x111827,{roughness:.8}),0,0.012,0,g);box(5.6,3.0,0.15,M(0x1f2937),0,1.5,-2.0,g);box(0.15,3.0,4.0,M(0x1f2937),-2.8,1.5,0,g);box(0.15,3.0,4.0,M(0x1f2937),2.8,1.5,0,g);
+  const K=["timeline","bars","timeline","bars","film","bars"];for(let r=0;r<2;r++)for(let c=0;c<3;c++){box(1.66,0.98,0.05,dark,-1.75+c*1.75,1.15+r*1.05,-1.9,g);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.58,0.9),new THREE.MeshBasicMaterial({map:screenTex(K[r*3+c]),toneMapped:false}));m.position.set(-1.75+c*1.75,1.15+r*1.05,-1.86);g.add(m)}
+  box(3.4,0.05,1.1,walnut,0,0.75,0.5,g);[-1.5,1.5].forEach(lx=>box(0.08,0.72,0.9,dark,lx,0.37,0.5,g));for(let c=0;c<4;c++){officeChair(-1.2+c*0.8,1.3,Math.PI,g);box(0.34,0.01,0.24,M(0xe6e6e6),-1.2+c*0.8,0.785,0.75,g)}
+  const wl=new THREE.PointLight(0x7dd3fc,night?0.6:0.35,6,2);wl.position.set(0,2.2,-0.8);g.add(wl);roomSign("غرفة العمليات · شاشات الفرق",0,2.75,2.05,0,g);box(5.6,0.08,0.06,acc,0,3.0,2.0,g,false)}
+  [[12.4,6.6],[15.9,6.6]].forEach(([px,pz],k)=>{const g=new THREE.Group();g.position.set(px,0,pz);scene.add(g);cyl(0.95,0.95,0.05,deskTop,0,0.75,0,g,32);cyl(0.08,0.25,0.72,dark,0,0.36,0,g,12);
    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.025,6,40),acc);ring.rotation.x=Math.PI/2;ring.position.y=0.78;g.add(ring);
    for(let c=0;c<4;c++){const a=c/4*Math.PI*2+0.4;officeChair(Math.sin(a)*1.3,Math.cos(a)*1.3,a+Math.PI,g);box(0.34,0.01,0.24,M(0xe6e6e6),Math.sin(a)*0.6,0.785,Math.cos(a)*0.6,g)}
-   box(0.6,0.36,0.03,dark,0,1.05,0,g);roomSign("طاولة "+["البحث","التدقيق","المونتاج","التغليف"][k],0,1.55,0,0,g).scale.setScalar(0.6)})}}
+   box(0.6,0.36,0.03,dark,0,1.05,0,g);roomSign("طاولة "+["البحث","المونتاج"][k],0,1.55,0,0,g).scale.setScalar(0.6)})}}
 
 // printer station
 const PRN=new THREE.Vector3(11.4,0,3.2);
@@ -561,12 +576,34 @@ window.addEventListener("resize",resize);resize();
 const v=new THREE.Vector3();const clk=new THREE.Clock();
 // name tags: when more than 8 sit within 60 px of one tag they collapse to a dot (name on hover/focus/selection);
 // otherwise overlapping tags are nudged up so names never sit on top of each other
-let tagN=0,HUDH=70;const PHONE=matchMedia("(max-width:600px)").matches;{const h=stage.querySelector(".hud"),m=()=>{HUDH=h&&getComputedStyle(h).position==="absolute"?Math.max(70,h.offsetHeight+4):26};m();if(h&&window.ResizeObserver)new ResizeObserver(m).observe(h)}function placeTags(){tagN++;const L=agents.filter(r=>r.vz<1);
- if(tagN%6===1){L.forEach(r=>{let n=0;for(const o of L)if(o!==r&&Math.abs(o.sx-r.sx)<60&&Math.abs(o.sy-r.sy)<60)n++;r.dense=n>8&&!(PHONE&&r.a.status==="working")});}
- const placed=[];L.slice().sort((a,b)=>b.sy-a.sy).forEach(r=>{const tg=r.tg;if(!tg.classList.contains("min")&&(!r.w||tagN%30===1))r.w=tg.offsetWidth||90;tg.classList.toggle("min",!!r.dense);const w=r.dense&&!tg.classList.contains("sel")?20:r.w;const W=stage.clientWidth,x=Math.min(Math.max(r.sx,w/2+6),W-w/2-6);let y=r.sy;
-  for(let k=0;k<4;k++){const hit=placed.find(p=>Math.abs(p.x-x)<(p.w+w)/2+4&&Math.abs(p.y-y)<24);if(!hit)break;y=hit.y-26}
-  if(y-26<HUDH&&!tg.classList.contains("sel")){tg.style.opacity=0;tg.style.pointerEvents="none";return}tg.style.pointerEvents="";placed.push({x,y,w});tg.style.left=x+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.zIndex=Math.round((1-r.vz)*1000)});
- agents.forEach(r=>{if(!(r.vz<1))r.tg.style.opacity=0})}
+let tagN=0,HUDH=70;const PHONE=matchMedia("(max-width:600px)").matches;{const h=stage.querySelector(".hud"),m=()=>{HUDH=h&&getComputedStyle(h).position==="absolute"?Math.max(70,h.offsetHeight+4):26};m();if(h&&window.ResizeObserver)new ResizeObserver(m).observe(h)}function placeTags(){tagN++;const W=stage.clientWidth,L=agents.filter(r=>r.vz<1);
+ // who gets a name: the floor heads and everyone working now; if nobody works, the last 3 who delivered
+ if(!LBL||tagN%60===1){LBL=new Set(agents.filter(r=>r.a.head||r.a.status==="working"));if(!agents.some(r=>r.a.status==="working"))agents.filter(r=>!r.a.system&&r.a.last).sort((a,b)=>a.a.last<b.a.last?1:-1).slice(0,3).forEach(r=>LBL.add(r))}
+ const pri=r=>r.tg.classList.contains("sel")?0:r.a.status==="working"?1:r.a.head?2:LBL.has(r)?3:9;
+ const placed=[],dots=[];
+ L.slice().sort((a,b)=>pri(a)-pri(b)||a.vz-b.vz).forEach(r=>{const tg=r.tg,p=pri(r);let lab=p<9;
+  if(lab&&(!r.w||tagN%30===1)){const was=tg.classList.contains("min");tg.classList.remove("min");r.w=tg.offsetWidth||90;if(was)tg.classList.add("min")}
+  const x0=r.sx,y=r.sy;
+  if(lab){const w=r.w,x=Math.min(Math.max(x0,w/2+6),W-w/2-6),bx={l:x-w/2-3,r:x+w/2+3,t:y-26,b:y+2};
+   // screen-space collision: the first label wins, a later one that overlaps it (or the toolbar band) stays a dot (name on hover / tap)
+   if(p>0&&(bx.t<HUDH||placed.some(q=>bx.l<q.r&&q.l<bx.r&&bx.t<q.b&&q.t<bx.b)))lab=false;
+   else{placed.push(bx);tg.classList.remove("min");tg.style.left=x+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=2000-p*100;return}}
+  tg.classList.add("min");if(y-14<HUDH&&p>0){tg.style.opacity=0;tg.style.pointerEvents="none";return}
+  dots.push({r,x:Math.min(Math.max(x0,10),W-10),y})});
+ // dots: on phones, pins within 40 px merge into one «+N» pin (tap = zoom there)
+ let ci=0;const CL=[];
+ if(PHONE){dots.sort((a,b)=>a.y-b.y).forEach(d=>{const c=CL.find(c=>Math.hypot(c.x-d.x,c.y-d.y)<40);if(c){c.m.push(d);c.x=(c.x*(c.m.length-1)+d.x)/c.m.length;c.y=(c.y*(c.m.length-1)+d.y)/c.m.length}else CL.push({x:d.x,y:d.y,m:[d]})})}
+ else dots.forEach(d=>CL.push({x:d.x,y:d.y,m:[d]}));
+ // a pin or «+N» that would sit under a name label is hidden (the label already marks that spot)
+ const under=(x,y,hw)=>placed.some(q=>x-hw<q.r&&q.l<x+hw&&y-24<q.b&&q.t<y);
+ CL.forEach(c=>{if(under(c.x,c.y,c.m.length>1?16:9)){c.m.forEach(d=>{d.r.tg.style.opacity=0;d.r.tg.style.pointerEvents="none"});return}
+  if(c.m.length===1){const d=c.m[0],tg=d.r.tg;tg.style.left=d.x+"px";tg.style.top=d.y+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=500;return}
+  c.m.forEach(d=>{d.r.tg.style.opacity=0;d.r.tg.style.pointerEvents="none"});
+  let el=CLU[ci];if(!el){el=document.createElement("button");el.type="button";el.className="clu";el.addEventListener("click",()=>{const m=el._m||[];if(!m.length)return;const v2=new THREE.Vector3();m.forEach(r=>v2.add(r.g.position));v2.divideScalar(m.length);target.set(v2.x+0.9,0.5,v2.z+0.4);rad=Math.max(12,rad*0.55);auto=false});tagsEl.appendChild(el);CLU.push(el)}
+  ci++;el._m=c.m.map(d=>d.r);el.textContent="+"+c.m.length;el.setAttribute("aria-label",c.m.length+" موظفين هنا، اضغط وقرّب");el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.display="";});
+ for(;ci<CLU.length;ci++)CLU[ci].style.display="none";
+ agents.forEach(r=>{if(!(r.vz<1)){r.tg.style.opacity=0;r.tg.style.pointerEvents="none"}})}
+let LBL=null;const CLU=[];
 function frame(){const t=clk.getElapsedTime();
  if(auto)theta+=0.0012;
  if(tour){const st=RM?0.004:0.0035;tourT+=st;const r=agents[Math.floor(tourT)%agents.length];const goal=new THREE.Vector3(r.g.position.x,0.8,r.g.position.z);
