@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 11:41",
+ "updated": "2026-12-11 11:45",
  "zones": [
   {
    "id": "mgmt",
@@ -451,6 +451,131 @@
     "from": "الـ CEO + فواتير المالك",
     "to": "`hayati-ops/finance/<YYYY-MM>.md` ← الـ CEO والمالك",
     "done": "كل رقم بمصدره أو مكتوب «تقدير»"
+   },
+   "last": "ما سلّم شي للحين",
+   "rank": {
+    "name": "🆕 جديد",
+    "points": 0,
+    "perk": "كل تذكرة HY تخلص = نقطة",
+    "next": 3
+   }
+  },
+  {
+   "id": "hayati-strict",
+   "name": "المراقب الصارم",
+   "en": "Strict Gatekeeper",
+   "zone": "mgmt",
+   "floor": 1,
+   "x": 2.15,
+   "y": 0.7,
+   "status": "idle",
+   "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه",
+   "head": false,
+   "contract": {
+    "kpi": "صفر مخالفات للدستور توصل المالك أو المستخدم",
+    "from": "QA بعد ما البوابة تخضر",
+    "to": "حكم مكتوب (مقبول / مرفوض مع السطر) ← المقيّم الصريح أو القسم المسؤول",
+    "done": "كل الفحوصات ✅ بدليل"
+   },
+   "last": "ما سلّم شي للحين",
+   "rank": {
+    "name": "🆕 جديد",
+    "points": 0,
+    "perk": "كل تذكرة HY تخلص = نقطة",
+    "next": 3
+   }
+  },
+  {
+   "id": "hayati-docs",
+   "name": "الموثّق",
+   "en": "Docs Keeper",
+   "zone": "mgmt",
+   "floor": 1,
+   "x": 0.15,
+   "y": 2.7,
+   "status": "idle",
+   "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه",
+   "head": false,
+   "contract": {
+    "kpi": "صفر تناقض بين docs/ والواقع",
+    "from": "الـ CEO + مدير الإصدارات",
+    "to": "تعديلات `docs/` + سطر بالتذكرة ← الـ CEO",
+    "done": "grep ما يلقى حالة قديمة"
+   },
+   "last": "ما سلّم شي للحين",
+   "rank": {
+    "name": "🆕 جديد",
+    "points": 0,
+    "perk": "كل تذكرة HY تخلص = نقطة",
+    "next": 3
+   }
+  },
+  {
+   "id": "hayati-analyst",
+   "name": "محلل البيانات",
+   "en": "Analyst",
+   "zone": "product",
+   "floor": 1,
+   "x": 6.95,
+   "y": 0.7,
+   "status": "idle",
+   "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه",
+   "head": false,
+   "contract": {
+    "kpi": "دقة الأرقام وعدد القرارات اللي طلعت منها",
+    "from": "المالك (أرقام المتجر)",
+    "to": "`hayati-ops/analyst/<YYYY-Www>.md` ← الـ CEO ومدير المنتج",
+    "done": "كل رقم بمصدره وتاريخه"
+   },
+   "last": "ما سلّم شي للحين",
+   "rank": {
+    "name": "🆕 جديد",
+    "points": 0,
+    "perk": "كل تذكرة HY تخلص = نقطة",
+    "next": 3
+   }
+  },
+  {
+   "id": "hayati-community",
+   "name": "المختبرين والمجتمع",
+   "en": "Beta Community",
+   "zone": "support",
+   "floor": 1,
+   "x": 2.15,
+   "y": 5.5,
+   "status": "idle",
+   "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه",
+   "head": false,
+   "contract": {
+    "kpi": "عدد الملاحظات اللي تحولت لتذكرة أو رد",
+    "from": "المختبرين (عن طريق المالك)",
+    "to": "`hayati-ops/community/<YYYY-Www>.md` ← الدعم ومدير المنتج",
+    "done": "كل ملاحظة لها مكان"
+   },
+   "last": "ما سلّم شي للحين",
+   "rank": {
+    "name": "🆕 جديد",
+    "points": 0,
+    "perk": "كل تذكرة HY تخلص = نقطة",
+    "next": 3
+   }
+  },
+  {
+   "id": "hayati-a11y",
+   "name": "إمكانية الوصول والعربي",
+   "en": "Accessibility & Arabic",
+   "zone": "design",
+   "floor": 1,
+   "x": 6.95,
+   "y": 5.5,
+   "status": "idle",
+   "task": "جاهز · ما فيه تذكرة HY مفتوحة عليه",
+   "head": false,
+   "contract": {
+    "kpi": "صفر شاشات تنكسر مع قارئ الشاشة أو تكبير الخط",
+    "from": "المصمم ومطوّر الواجهة",
+    "to": "`hayati-ops/a11y/HY-00X.md` (✅/❌) ← QA",
+    "done": "كل البنود ✅ بلقطة"
    },
    "last": "ما سلّم شي للحين",
    "rank": {
