@@ -18,11 +18,11 @@ office = "window.OFFICE=" + json.dumps(_O, ensure_ascii=False) + ";"
 dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensure_ascii=False) + ";"
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."
 FLOORS = {1: ("office.html", "office-2d.html", "مكتب سالفة ستوديو"),
-          2: ("studio-floor.html", "studio-2d.html", "الدور الثاني · استوديو الأنميشن والصوت"),
-          3: ("films-floor.html", "films-2d.html", "الدور الثالث · استوديو الأفلام والمسلسلات"),
-          4: ("admin-floor.html", "admin-2d.html", "الدور الرابع · الإدارة والمالية"),
-          5: ("islamic-floor.html", "islamic-2d.html", "الدور الخامس · المحتوى الإسلامي"),
-          6: ("teams-floor.html", "teams-2d.html", "الدور السادس · الفرق المتوازية")}
+          2: ("studio-floor.html", "studio-2d.html", "الدور 2 · استوديو الأنميشن والصوت"),
+          3: ("films-floor.html", "films-2d.html", "الدور 3 · استوديو الأفلام والمسلسلات"),
+          4: ("admin-floor.html", "admin-2d.html", "الدور 4 · الإدارة والمالية"),
+          5: ("islamic-floor.html", "islamic-2d.html", "الدور 5 · المحتوى الإسلامي"),
+          6: ("teams-floor.html", "teams-2d.html", "الدور 6 · الفرق المتوازية")}
 def nav(f, flat):
     urls = {k: (v[1] if flat else v[0]) for k, v in FLOORS.items()}
     names = {k: v[2] for k, v in FLOORS.items()}

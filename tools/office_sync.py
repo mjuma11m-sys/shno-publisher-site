@@ -232,8 +232,14 @@ def derive(commits):
     return best
 
 
+STATUS_AR = {"published": "نُشر", "draft": "مسودة", "drafts": "مسودات", "ready": "جاهز", "queued": "بالطابور",
+             "queue": "الطابور", "scheduled": "مجدول", "done": "خلص", "rejected": "مرفوض", "archive": "الأرشيف",
+             "archived": "مؤرشف", "review": "مراجعة", "pending": "معلّق", "failed": "فشل", "live": "منشور"}
+
+
 def task_text(e):
     title = e["proj"][1]
+    title = STATUS_AR.get((title or "").strip().lower(), title)
     path = e["path"] or ""
     t = e["verb"] + (f" · جولة {e['rnd']}" if e["rnd"] and e["verb"] != "صور مرخّصة ومصادرها" else "")
     mb = re.search(r"batch\s*(\d+)", path + " " + e["subj"], re.I)

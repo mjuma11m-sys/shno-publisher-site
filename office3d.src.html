@@ -2,7 +2,8 @@
 .stage3d.notags .tag3:not(.sel){opacity:0!important;pointer-events:none}
 @media (max-width:600px){.tag3.min:not(.sel):not(:hover):not(:focus-visible){transform:translate(-50%,-100%) scale(.7)}}
 .clu{direction:ltr;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#ffbe28;color:#0c1422;border:2px solid #0c1422;font:900 .72rem "Tajawal",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.stage3d.notags .clu{display:none!important}
+.stage3d.notags .clu,.stage3d.notags .lead{display:none!important}
+.lead{position:absolute;height:2px;margin-top:-1px;background:rgba(255,255,255,.75);transform-origin:0 50%;pointer-events:none;z-index:1;box-shadow:0 0 3px rgba(0,0,0,.6)}
 .roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 .office{display:grid;grid-template-columns:1fr;gap:18px;padding-block:24px 8px}
@@ -83,6 +84,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 .waiting.badge{background:none;border:0;padding:0}
 .wbadge{display:inline-flex;align-items:center;gap:6px;background:#ffbe28;color:#0c1422;font-weight:800;font-size:.86rem;border-radius:999px;padding:5px 14px;text-decoration:none}
 .wbadge b{font-weight:900}
+.waiting.badge summary.wbadge{display:inline-flex;flex-wrap:nowrap;cursor:pointer}.waiting.badge details[open]{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 16px 12px}
 @media (max-width:600px){.waiting{padding:8px 12px}.waiting summary{flex-wrap:nowrap;align-items:center;gap:8px}.waiting h2{font-size:1rem;white-space:nowrap}.waiting summary .old{flex:1 1 0;font-size:.76rem}.waiting summary .tog{flex:none}}
 
 .hud{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(rgba(11,18,34,.82),rgba(11,18,34,.55) 70%,rgba(11,18,34,0))}
@@ -129,7 +131,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
-(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent=({1:"١ · المكتب",2:"٢ · الأنميشن والصوت",3:"٣ · الأفلام",4:"٤ · الإدارة",5:"٥ · الإسلامي",6:"٦ · الفرق"})[F]||("الدور "+F)});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
+(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent=({1:"1 · المكتب",2:"2 · الأنميشن والصوت",3:"3 · الأفلام",4:"4 · الإدارة",5:"5 · الإسلامي",6:"6 · الفرق"})[F]||("الدور "+F)});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
  var mine=all.filter(function(x){return x.ids?x.ids.some(function(i){return ids[i]}):F===1});var lim=new Date(new Date((d.updated||"").replace(" ","T")+"+03:00").getTime()-48*3600e3).toISOString().slice(0,10);
  var fresh=mine.filter(function(x){return x.t.slice(0,10)>=lim});d.feed=fresh.length?mine:all.slice(0,6);d.feedGlobal=!fresh.length;return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
@@ -154,7 +156,7 @@ function waiting(D){const el=document.getElementById("waiting");if(!el)return;co
  if(!full){el.classList.add("badge");el.innerHTML=`<a class="wbadge" href="office.html#waiting">⏳ ينتظرك <b>${own.length}</b>${old?` · أقدم من ${DM(old.since)}`:""} ←</a>`;return}
  const row=p=>`<li><b>${EW(p.item)}</b><time datetime="${EW(p.since)}">${p.since?"من "+DM(p.since):""}</time><span class="why">${EW(p.reason)}</span><span class="fix">👉 ${EW(p.fix)}</span></li>`;
  const was=el.querySelector("details");const open=was?was.open:(location.hash==="#waiting"&&innerWidth>600);
- el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><span class="old">${old?`أقدم: ${EW(old.item)} · من ${DM(old.since)}`:""}</span><span class="tog"></span></summary>
+ el.classList.add("badge");el.innerHTML=`<details${open?" open":""}><summary class="wbadge" title="اضغط تشوف القائمة">⏳ ينتظرك <b>${own.length}</b>${old?` · أقدم من ${DM(old.since)}`:""} ←</summary>
  <p class="src">من لوحة العمليات · تحديث <bdi>${EW(T12((D.updated||"").slice(11,16)))}</bdi></p>
  <ol class="wl clip" id="wl-own">${own.map(row).join("")}</ol>${own.length>6||(innerWidth<761&&own.length>4)?`<button type="button" class="wmore" data-l="wl-own">اعرض الكل (${own.length})</button>`:""}
  <p class="src"><a href="dashboard.html#held">شغل محجوز عند الفريق (ما يحتاجك) ← لوحة التحكم</a></p></details>`;
@@ -571,23 +573,34 @@ document.getElementById("tour").addEventListener("click",()=>{tour=true;auto=fal
 var ticker=function(){const it=feedList(window.OFFICE)[0];if(!it)return;const key=it.t+it.text,ago=AGO(it.t);const txt=(window.OFFICE.feedGlobal?"🏢 آخر حدث بالمبنى · ":"🆕 ")+DM(it.t)+" "+T12(it.t.slice(11))+(ago?" ("+ago+")":"")+" · "+it.text;
  const f=toastEl.firstChild;if(f&&f.dataset.k===key){if(f.textContent!==txt)f.textContent=txt;return}const d=document.createElement("div");d.dataset.k=key;d.textContent=txt;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()};
 ticker();
-function resize(){const w=stage.clientWidth,h=renderer.domElement.clientHeight||stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!selected){rad=cam.aspect<1?Math.min(72,37/Math.max(.55,cam.aspect)):29;if(cam.aspect<1)phi=0.62;if(cam.aspect<1&&agents.length){const c=new THREE.Vector3();agents.forEach(r=>c.add(r.g.position));c.divideScalar(agents.length);target.set(c.x+0.9,0.5,c.z+0.4)}}}
+var PHR=window.PHR||1.15;function resize(){const w=stage.clientWidth,h=renderer.domElement.clientHeight||stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!selected){rad=cam.aspect<1?Math.min(72,37/Math.max(.55,cam.aspect)):29;if(cam.aspect<1)phi=0.62;if(cam.aspect<1&&agents.length){ // phone: frame every desk plus the floor's own room (cinema, vault, war room...)
+  const pts=agents.map(r=>r.g.position.clone()),FP=({2:[14.2,6.4],3:[14.3,0.2],4:[14.3,0.2],5:[14.2,6.4],6:[14.2,0.2]})[FLR];
+  if(FP)[[-3,-2.3],[3,-2.3],[-3,2.3],[3,2.3]].forEach(([dx,dz])=>pts.push(new THREE.Vector3(FP[0]+dx,0,FP[1]+dz)));
+  const bb=new THREE.Box3().setFromPoints(pts),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+  target.set(c.x+(FP?0:0.9),0.5,c.z+(FP?0:0.4));rad=Math.min(90,Math.max(37,Math.hypot(sz.x,sz.z)*PHR)/Math.max(.55,cam.aspect))}
+ else if(agents.length){ // desk: centre on the desks actually on this floor so nobody sits outside the frame
+  const bb=new THREE.Box3().setFromPoints(agents.map(r=>r.g.position)),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+  target.set(c.x,0.5,c.z);rad=Math.max(29,Math.min(44,Math.hypot(sz.x,sz.z)*0.95))}}}
 window.addEventListener("resize",resize);resize();
 const v=new THREE.Vector3();const clk=new THREE.Clock();
 // name tags: when more than 8 sit within 60 px of one tag they collapse to a dot (name on hover/focus/selection);
 // otherwise overlapping tags are nudged up so names never sit on top of each other
 let tagN=0,HUDH=70;const PHONE=matchMedia("(max-width:600px)").matches;{const h=stage.querySelector(".hud"),m=()=>{HUDH=h&&getComputedStyle(h).position==="absolute"?Math.max(70,h.offsetHeight+4):26};m();if(h&&window.ResizeObserver)new ResizeObserver(m).observe(h)}function placeTags(){tagN++;const W=stage.clientWidth,L=agents.filter(r=>r.vz<1);
- // who gets a name: the floor heads and everyone working now; if nobody works, the last 3 who delivered
- if(!LBL||tagN%60===1){LBL=new Set(agents.filter(r=>r.a.head||r.a.status==="working"));if(!agents.some(r=>r.a.status==="working"))agents.filter(r=>!r.a.system&&r.a.last).sort((a,b)=>a.a.last<b.a.last?1:-1).slice(0,3).forEach(r=>LBL.add(r))}
+ // who gets a name: the floor heads and everyone working now, topped up to 5 with whoever delivered last
+ if(!LBL||tagN%60===1){LBL=new Set(agents.filter(r=>r.a.head||r.a.status==="working"));agents.filter(r=>!r.a.system&&!LBL.has(r)).sort((a,b)=>(a.a.last||"")<(b.a.last||"")?1:-1).slice(0,Math.max(0,5-LBL.size)).forEach(r=>LBL.add(r))}
  const pri=r=>r.tg.classList.contains("sel")?0:r.a.status==="working"?1:r.a.head?2:LBL.has(r)?3:9;
- const placed=[],dots=[];
- L.slice().sort((a,b)=>pri(a)-pri(b)||a.vz-b.vz).forEach(r=>{const tg=r.tg,p=pri(r);let lab=p<9;
-  if(lab&&(!r.w||tagN%30===1)){const was=tg.classList.contains("min");tg.classList.remove("min");r.w=tg.offsetWidth||90;if(was)tg.classList.add("min")}
+ const placed=[],dots=[],leads=[];
+ L.slice().sort((a,b)=>pri(a)-pri(b)||(pri(a)===9?((b.a.last||"")>(a.a.last||"")?1:-1):a.vz-b.vz)).forEach(r=>{const tg=r.tg,p=pri(r);let lab=p<9||(placed.length<5&&!r.a.system); // fewer than 5 names on screen: top up with whoever is visible
+  if(lab&&(!r.w||tagN%30===1||p===0)){const was=tg.classList.contains("min");tg.classList.remove("min");r.w=tg.offsetWidth||90;if(was)tg.classList.add("min")}
   const x0=r.sx,y=r.sy;
-  if(lab){const w=r.w,x=Math.min(Math.max(x0,w/2+6),W-w/2-6),bx={l:x-w/2-3,r:x+w/2+3,t:y-26,b:y+2};
-   // screen-space collision: the first label wins, a later one that overlaps it (or the toolbar band) stays a dot (name on hover / tap)
-   if(p>0&&(bx.t<HUDH||placed.some(q=>bx.l<q.r&&q.l<bx.r&&bx.t<q.b&&q.t<bx.b)))lab=false;
-   else{placed.push(bx);tg.classList.remove("min");tg.style.left=x+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=2000-p*100;return}}
+  if(lab){const w=r.w,H=renderer.domElement.clientHeight;
+   // screen-space collision: the first label wins; a later one is nudged (up/down/sideways, with a leader line) and only becomes a pin if no spot is free
+   if(p>0&&(y<-10||y>H+20))lab=false;
+   else{let ok=null;for(const [dx,dy] of NUDGE(w)){const x=Math.min(Math.max(x0+dx,w/2+12),W-w/2-12),yy=Math.min(Math.max(y+dy,HUDH+30),H-12),bx={l:x-w/2-3,r:x+w/2+3,t:yy-26,b:yy+2};
+     if(p===0||!placed.some(q=>bx.l<q.r&&q.l<bx.r&&bx.t<q.b&&q.t<bx.b)){ok={x,yy,bx};break}}
+    if(ok){placed.push(ok.bx);tg.classList.remove("min");tg.style.left=ok.x+"px";tg.style.top=ok.yy+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=2000-p*100;
+     const ey=ok.yy>y+4?ok.yy-26:ok.yy,len=Math.hypot(ok.x-x0,ey-y);if(len>8&&x0>0&&x0<W&&y<H)leads.push([x0,y,ok.x,ey,len]);return}
+    lab=false}}
   tg.classList.add("min");if(y-14<HUDH&&p>0){tg.style.opacity=0;tg.style.pointerEvents="none";return}
   dots.push({r,x:Math.min(Math.max(x0,10),W-10),y})});
  // dots: on phones, pins within 40 px merge into one «+N» pin (tap = zoom there)
@@ -602,10 +615,14 @@ let tagN=0,HUDH=70;const PHONE=matchMedia("(max-width:600px)").matches;{const h=
   let el=CLU[ci];if(!el){el=document.createElement("button");el.type="button";el.className="clu";el.addEventListener("click",()=>{const m=el._m||[];if(!m.length)return;const v2=new THREE.Vector3();m.forEach(r=>v2.add(r.g.position));v2.divideScalar(m.length);target.set(v2.x+0.9,0.5,v2.z+0.4);rad=Math.max(12,rad*0.55);auto=false});tagsEl.appendChild(el);CLU.push(el)}
   ci++;el._m=c.m.map(d=>d.r);el.textContent="+"+c.m.length;el.setAttribute("aria-label",c.m.length+" موظفين هنا، اضغط وقرّب");el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.display="";});
  for(;ci<CLU.length;ci++)CLU[ci].style.display="none";
+ leads.forEach((L,i)=>{let el=LEAD[i];if(!el){el=document.createElement("i");el.className="lead";el.setAttribute("aria-hidden","true");tagsEl.appendChild(el);LEAD.push(el)}
+  el.style.cssText=`display:block;left:${L[0]}px;top:${L[1]}px;width:${L[4]}px;transform:rotate(${Math.atan2(L[3]-L[1],L[2]-L[0])}rad)`});
+ for(let i=leads.length;i<LEAD.length;i++)LEAD[i].style.display="none";
  agents.forEach(r=>{if(!(r.vz<1)){r.tg.style.opacity=0;r.tg.style.pointerEvents="none"}})}
-let LBL=null;const CLU=[];
+try{document.fonts.addEventListener("loadingdone",()=>agents.forEach(r=>r.w=0));document.fonts.ready.then(()=>agents.forEach(r=>r.w=0))}catch(e){}
+let LBL=null;const CLU=[],LEAD=[];const NUDGE=w=>[[0,0],[0,-30],[w/2+14,-12],[-w/2-14,-12],[0,30],[w/2+14,18],[-w/2-14,18],[0,-56]].concat(PHONE?[]:[[0,56],[w/2+14,-44],[-w/2-14,-44],[0,-84]]);
 function frame(){const t=clk.getElapsedTime();
- if(auto)theta+=0.0012;
+ if(auto){if(cam.aspect<1)theta=Math.PI/4+0.16*Math.sin(t*0.12);else theta+=0.0012}
  if(tour){const st=RM?0.004:0.0035;tourT+=st;const r=agents[Math.floor(tourT)%agents.length];const goal=new THREE.Vector3(r.g.position.x,0.8,r.g.position.z);
   if(RM){target.copy(goal);rad=20}else{target.lerp(goal,0.04);rad+=(20-rad)*0.03;theta+=0.003}
   if(Math.floor(tourT)!==Math.floor(tourT-st))select(r),tour=true}
