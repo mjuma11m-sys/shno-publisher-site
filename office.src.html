@@ -68,16 +68,33 @@
 nav.links a[aria-current]{scroll-margin-inline:40px}
 @media (max-width:760px){.navcue{display:block;font-size:.72rem;color:var(--mut);text-align:center;margin:-2px 0 4px}}
 .navcue{display:none}
+
+.waiting summary .old{color:var(--mut);font-size:.85rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 200px}
+.waiting .src{margin:8px 0 0;color:var(--mut);font-size:.8rem}.waiting .src a{color:var(--ac,#ffbe28)}
+.waiting.badge{background:none;border:0;padding:0}
+.wbadge{display:inline-flex;align-items:center;gap:6px;background:#ffbe28;color:#0c1422;font-weight:800;font-size:.86rem;border-radius:999px;padding:5px 14px;text-decoration:none}
+.wbadge b{font-weight:900}
+@media (max-width:600px){.waiting{padding:8px 12px}.waiting summary{flex-wrap:nowrap;align-items:center;gap:8px}.waiting h2{font-size:1rem;white-space:nowrap}.waiting summary .old{flex:1 1 0;font-size:.76rem}.waiting summary .tog{flex:none}}
+
+#iso .pdot{display:none}
+.pop2{display:none}
+@media (max-width:760px){#iso .sign{display:none}#iso .desk .tag{display:none}#iso .desk .pdot{display:inline}#iso .desk.sel .pdot{stroke:#ffbe28;stroke-width:12}
+.chip2.names{display:none}
+.pop2{display:block;position:absolute;z-index:4;inset-inline:12px;max-width:none;background:rgba(11,18,34,.95);border:1px solid #ffbe28;border-radius:14px;padding:10px 12px;color:#fff;font-size:.9rem;line-height:1.5}
+.pop2[hidden]{display:none}.pop2 b{font-size:1rem}.pop2 .st{color:#cbd5e1;font-size:.8rem}.pop2 button{all:unset;cursor:pointer;float:left;padding:0 4px;font-size:1.1rem}}
+.stage-top h2 .fs{display:none}
+@media (max-width:600px){.stage-top h2{white-space:nowrap}.stage-top h2 small,.stage-top h2 #floorname{display:none}.stage-top h2 .fs{display:inline}}
 </style>
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو">
  <section class="waiting" id="waiting" aria-label="ينتظرك"></section>
  <div class="stage">
-  <div class="stage-top"><h2><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
-   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><a id="floorlink" href="studio-2d.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2"><button id="names2" type="button" aria-pressed="true" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
+  <div class="stage-top"><h2><span class="fs" id="fshort"></span><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
+   <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><a id="floorlink" href="studio-2d.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 names"><button id="names2" type="button" aria-pressed="true" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span></div></div>
   <svg id="iso" viewBox="20 40 1360 900" preserveAspectRatio="xMidYMid meet" role="group" aria-label="مخطط المكتب وفريق الوكلاء"></svg>
   <div id="roster" class="roster"></div>
-  <div class="hint">اضغط على أي موظف تشوف شغله</div>
+  <div class="hint">اضغط على أي موظف (أو أي نقطة بالجوال) تشوف اسمه وشغله</div>
+  <div class="pop2" id="pop2" hidden role="status" aria-live="polite"></div>
  </div>
  <aside class="side">
   <div class="panel" id="agent"></div>
@@ -89,19 +106,28 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
+(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent="الدور "+F+" · مسطّح"});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
+ var mine=all.filter(function(x){return x.ids?x.ids.some(function(i){return ids[i]}):F===1});var lim=new Date(new Date((d.updated||"").replace(" ","T")+"+03:00").getTime()-48*3600e3).toISOString().slice(0,10);
+ var fresh=mine.filter(function(x){return x.t.slice(0,10)>=lim});d.feed=fresh.length?mine:all.slice(0,6);d.feedGlobal=!fresh.length;return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
 const ST={working:["يشتغل الحين","#4cc38a"],recent:["سلّم آخر 48 ساعة","#7dd3fc"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"],standby:["بالانتظار","#a9b6cc"]};
 const STF=s=>ST[s]||ST.idle;
 const EW=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DM=t=>t?t.slice(8,10)+"/"+t.slice(5,7):"";
-function waiting(D){const el=document.getElementById("waiting");if(!el)return;const P=D.pending||[];const own=P.filter(p=>p.kind!=="held"),held=P.filter(p=>p.kind==="held");
- if(!P.length){el.hidden=true;return}el.hidden=false;
+const FULLW=false;
+function waiting(D){const el=document.getElementById("waiting");if(!el)return;const own=(D.pending||[]).filter(p=>p.kind!=="held");
+ if(!own.length){el.hidden=true;return}el.hidden=false;
+ const old=own.filter(p=>p.since).sort((a,b)=>a.since<b.since?-1:1)[0];
+ const full=FULLW&&!window.FLOOR;
+ if(!full){el.classList.add("badge");el.innerHTML=`<a class="wbadge" href="office.html#waiting">⏳ ينتظرك <b>${own.length}</b>${old?` · أقدم من ${DM(old.since)}`:""} ←</a>`;return}
  const row=p=>`<li><b>${EW(p.item)}</b><time datetime="${EW(p.since)}">${p.since?"من "+DM(p.since):""}</time><span class="why">${EW(p.reason)}</span><span class="fix">👉 ${EW(p.fix)}</span></li>`;
- const was=el.querySelector("details");const open=was?was.open:true;
- el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><small>من لوحة العمليات وowner-pending · تحديث ${DM(D.updated)} ${EW((D.updated||"").slice(11))}</small><span class="tog"></span></summary>
+ const was=el.querySelector("details");const open=was?was.open:(location.hash==="#waiting"&&innerWidth>600);
+ el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><span class="old">${old?`أقدم: ${EW(old.item)} · من ${DM(old.since)}`:""}</span><span class="tog"></span></summary>
+ <p class="src">من لوحة العمليات · تحديث <bdi>${EW((D.updated||"").slice(11,16))}</bdi></p>
  <ol class="wl clip" id="wl-own">${own.map(row).join("")}</ol>${own.length>6||(innerWidth<761&&own.length>4)?`<button type="button" class="wmore" data-l="wl-own">اعرض الكل (${own.length})</button>`:""}
- ${held.length?`<h3>محجوز عند الفريق (تحت 9 أو ناقصه شي) · ما يحتاجك</h3><ol class="wl held clip" id="wl-held">${held.map(row).join("")}</ol>${held.length>6||(innerWidth<761&&held.length>4)?`<button type="button" class="wmore" data-l="wl-held">اعرض الكل (${held.length})</button>`:""}`:""}</details>`;
+ <p class="src"><a href="dashboard.html#held">شغل محجوز عند الفريق (ما يحتاجك) ← لوحة التحكم</a></p></details>`;
  el.querySelectorAll(".wmore").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.l).classList.remove("clip");b.remove()}))}
+function workingText(D){const st=D.agents.filter(a=>!a.system),n=st.filter(a=>a.status==="working").length;if(n)return n+" يشتغلون الحين";const l=st.map(a=>a.last||"").sort().pop();return "ما فيه شغل مفتوح"+(l?" · آخر تسليم: "+DM(l):"")}
 function kpis(D){const s=D.stats||{},f=n=>n==null?"–":Number(n).toLocaleString("en-US");const k=document.getElementById("kpis");if(!k)return;
  k.innerHTML=[[f(s.subscribers),"مشترك يوتيوب"],[f(s.views),"مشاهدة يوتيوب"],[f(s.videos),"فيديو منشور"],[s.tiktok_views!=null?f(s.tiktok_views):(s.tiktok_views_7d!=null?f(s.tiktok_views_7d):"–"),s.tiktok_views!=null?"مشاهدة تيك توك (Buffer)":"تيك توك · 7 أيام"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")+(s.source?`<p style="grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:.78rem">نفس أرقام <a href="dashboard.html">لوحة التحكم</a> · ${EW((s.at||"").slice(5,10).split("-").reverse().join("/"))} ${EW((s.at||"").slice(11))}</p>`:"");
  const u=document.getElementById("upd");if(u)u.textContent="تحديث "+DM(D.updated)}
@@ -144,7 +170,7 @@ function room(D){
  for(let z=0.6;z<4.8;z+=0.12)el("polygon",{points:P([iso(0,z,8),iso(0,z+0.08,8),iso(0,z+0.08,WH-8),iso(0,z,WH-8)]),fill:"#5a3e2b"});
  const s=[iso(0,1.2,95),iso(0,4.2,95),iso(0,4.2,140),iso(0,1.2,140)];el("polygon",{points:P(s),fill:"rgba(11,18,34,.0)"});
  {const lp=iso(0,4.6,150);el("image",{href:"assets/icon-192.png",x:-22,y:-22,width:44,height:44,transform:`translate(${lp[0]} ${lp[1]}) skewY(-26.57)`})}
- const sc=iso(0,2.7,117);el("text",{x:0,y:7,fill:"#ffbe28","font-family":"Tajawal","font-weight":"900","font-size":"22","text-anchor":"middle",transform:`translate(${sc[0]} ${sc[1]}) skewY(-26.57)`}).textContent="سالفة ستوديو";
+ const sc=iso(0,2.7,117);el("text",{class:"sign",x:0,y:7,fill:"#ffbe28","font-family":"Tajawal","font-weight":"900","font-size":"22","text-anchor":"middle",transform:`translate(${sc[0]} ${sc[1]}) skewY(-26.57)`}).textContent="سالفة ستوديو";
  const bs=[[0,5.4],[0,7.6]];box(svg,0,5.4,0.35,2.2,0,120,"#c4a07a","#b8946a","#a5835c");
  for(let r=0;r<4;r++){for(let k=0;k<7;k++){const cols=["#7c2d12","#1e3a5f","#d6c7a1","#2f4f3f","#3b3b3b","#8a6d3b"];const y0=5.55+k*0.29;el("polygon",{points:P([iso(0.36,y0,10+r*28),iso(0.36,y0+0.22,10+r*28),iso(0.36,y0+0.22,32+r*28),iso(0.36,y0,32+r*28)]),fill:cols[(r+k)%6]});}}
  const ck=iso(0,8.9,125);el("circle",{cx:ck[0],cy:ck[1],r:16,fill:"#fff",stroke:"#555","stroke-width":3});el("line",{x1:ck[0],y1:ck[1],x2:ck[0],y2:ck[1]-10,stroke:"#333","stroke-width":2});el("line",{x1:ck[0],y1:ck[1],x2:ck[0]+7,y2:ck[1]+3,stroke:"#333","stroke-width":2});
@@ -205,10 +231,15 @@ function desk(a,i,D,zc){
  el("circle",{class:"sdot",cx:cx+15,cy:cy+14,r:4.5,fill:STF(a.status)[1]},tg);
  el("text",{x:cx+cw/2+6,y:cy+19,fill:"#0b1222","font-family":"Tajawal","font-weight":"900","font-size":"13","text-anchor":"middle"},tg).textContent=nm;
  el("polygon",{points:P([[T[0]-7,T[1]],[T[0]+7,T[1]],[T[0],T[1]+8]]),fill:"#fff"},tg);
- const pick=()=>{document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");show(a,D,zc)};
+ el("circle",{class:"pdot",cx:T[0],cy:T[1]-10,r:26,fill:STF(a.status)[1],stroke:zc,"stroke-width":8},g);
+ const pick=()=>{document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));g.classList.add("sel");show(a,D,zc);pop2(a,g)};
  g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
  return g;
 }
+function pop2(a,g){const p=document.getElementById("pop2");if(!p||!matchMedia("(max-width:760px)").matches)return;const st=p.parentNode.getBoundingClientRect(),r=g.getBoundingClientRect();
+ p.innerHTML=`<button type="button" aria-label="سكّر">×</button><b>${E((a.system?"⚙️ ":a.head?"★ ":"")+a.name)}</b> <span class="st">· ${E(STF(a.status)[0])}</span><div>${E(a.task)}</div>`;p.hidden=false;
+ const top=r.bottom-st.top+6;p.style.top=Math.min(top,st.height-p.offsetHeight-6)+"px";if(top>st.height-p.offsetHeight-6)p.style.top=Math.max(6,r.top-st.top-p.offsetHeight-6)+"px";
+ p.querySelector("button").onclick=()=>{p.hidden=true;g.classList.remove("sel")}}
 function plant(x,y){const q=iso(x,y);el("ellipse",{cx:q[0],cy:q[1]+4,rx:18,ry:8,fill:"#000",opacity:.18});el("path",{d:`M${q[0]-12} ${q[1]} L${q[0]+12} ${q[1]} L${q[0]+9} ${q[1]-22} L${q[0]-9} ${q[1]-22} Z`,fill:"#b5835a"});
  [[0,-44,16],[-12,-34,12],[12,-34,12],[0,-58,10]].forEach(c=>el("circle",{cx:q[0]+c[0],cy:q[1]+c[1],r:c[2],fill:"#2f9e5b"}));}
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -227,7 +258,7 @@ function render(D){
  intro(D);
  const R=document.getElementById("roster");R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}" aria-pressed="false">${a.system?"⚙️ ":a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const a=D.agents.find(x=>x.id===b.dataset.id);if(!a)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));const g=[...document.querySelectorAll(".desk")].find(n=>(n.getAttribute("aria-label")||"").startsWith(a.name+":"));if(g)g.classList.add("sel");show(a,D,zc[a.zone]||"#888");document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}));
- document.getElementById("working").textContent=D.agents.filter(a=>!a.system&&a.status==="working").length+" يشتغلون الحين";
+ document.getElementById("working").textContent=workingText(D);
  kpis(D);feed(D);waiting(D);
 }
 (function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true")})})();

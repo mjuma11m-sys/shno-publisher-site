@@ -75,12 +75,24 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 @media (max-width:760px){.navcue{display:block;font-size:.72rem;color:var(--mut);text-align:center;margin:-2px 0 4px}}
 .navcue{display:none}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(10,14,22,.38) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
+
+.waiting summary .old{color:var(--mut);font-size:.85rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 200px}
+.waiting .src{margin:8px 0 0;color:var(--mut);font-size:.8rem}.waiting .src a{color:var(--ac,#ffbe28)}
+.waiting.badge{background:none;border:0;padding:0}
+.wbadge{display:inline-flex;align-items:center;gap:6px;background:#ffbe28;color:#0c1422;font-weight:800;font-size:.86rem;border-radius:999px;padding:5px 14px;text-decoration:none}
+.wbadge b{font-weight:900}
+@media (max-width:600px){.waiting{padding:8px 12px}.waiting summary{flex-wrap:nowrap;align-items:center;gap:8px}.waiting h2{font-size:1rem;white-space:nowrap}.waiting summary .old{flex:1 1 0;font-size:.76rem}.waiting summary .tog{flex:none}}
+
+.hud{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(rgba(11,18,34,.82),rgba(11,18,34,.55) 70%,rgba(11,18,34,0))}
+.hud .chips{row-gap:6px;column-gap:8px}
+.hud h2 .fs{display:none}
+@media (max-width:600px){.hud h2{white-space:nowrap}.hud h2 #floorname{display:none}.hud h2 .fs{display:inline}}
 </style>
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو ثلاثي الأبعاد">
  <section class="waiting" id="waiting" aria-label="ينتظرك"></section>
  <div class="stage3d" id="stage">
-  <div class="hud"><h2><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
+  <div class="hud"><h2><span class="fs" id="fshort"></span><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
    <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2"><a id="floorlink" href="studio-floor.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span><span class="chip2 opt"><a href="studio3d-live.html" style="color:#fff;text-decoration:none">📷 واقعي</a></span><span class="chip2"><a href="building.html" style="color:#fff;text-decoration:none">🏢 امشِ في المبنى</a></span></div></div>
   <div class="tags" id="tags"></div>
   <div class="toast" id="toast" aria-live="polite"></div>
@@ -98,20 +110,29 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
+(function(){var F=window.FLOOR||1,f0=window.FLOORF;document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("fshort");if(e)e.textContent="الدور "+F});window.FLOORF=function(d){var all=(d.feed||[]).slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0});d=f0(d);var ids={};d.agents.forEach(function(a){ids[a.id]=1});
+ var mine=all.filter(function(x){return x.ids?x.ids.some(function(i){return ids[i]}):F===1});var lim=new Date(new Date((d.updated||"").replace(" ","T")+"+03:00").getTime()-48*3600e3).toISOString().slice(0,10);
+ var fresh=mine.filter(function(x){return x.t.slice(0,10)>=lim});d.feed=fresh.length?mine:all.slice(0,6);d.feedGlobal=!fresh.length;return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
 const D0=window.OFFICE;
 const ST={working:["يشتغل الحين","#4cc38a"],recent:["سلّم آخر 48 ساعة","#7dd3fc"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"],standby:["بالانتظار","#a9b6cc"]};
 const STF=s=>ST[s]||ST.idle;
 const EW=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DM=t=>t?t.slice(8,10)+"/"+t.slice(5,7):"";
-function waiting(D){const el=document.getElementById("waiting");if(!el)return;const P=D.pending||[];const own=P.filter(p=>p.kind!=="held"),held=P.filter(p=>p.kind==="held");
- if(!P.length){el.hidden=true;return}el.hidden=false;
+const FULLW=true;
+function waiting(D){const el=document.getElementById("waiting");if(!el)return;const own=(D.pending||[]).filter(p=>p.kind!=="held");
+ if(!own.length){el.hidden=true;return}el.hidden=false;
+ const old=own.filter(p=>p.since).sort((a,b)=>a.since<b.since?-1:1)[0];
+ const full=FULLW&&!window.FLOOR;
+ if(!full){el.classList.add("badge");el.innerHTML=`<a class="wbadge" href="office.html#waiting">⏳ ينتظرك <b>${own.length}</b>${old?` · أقدم من ${DM(old.since)}`:""} ←</a>`;return}
  const row=p=>`<li><b>${EW(p.item)}</b><time datetime="${EW(p.since)}">${p.since?"من "+DM(p.since):""}</time><span class="why">${EW(p.reason)}</span><span class="fix">👉 ${EW(p.fix)}</span></li>`;
- const was=el.querySelector("details");const open=was?was.open:true;
- el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><small>من لوحة العمليات وowner-pending · تحديث ${DM(D.updated)} ${EW((D.updated||"").slice(11))}</small><span class="tog"></span></summary>
+ const was=el.querySelector("details");const open=was?was.open:(location.hash==="#waiting"&&innerWidth>600);
+ el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><span class="old">${old?`أقدم: ${EW(old.item)} · من ${DM(old.since)}`:""}</span><span class="tog"></span></summary>
+ <p class="src">من لوحة العمليات · تحديث <bdi>${EW((D.updated||"").slice(11,16))}</bdi></p>
  <ol class="wl clip" id="wl-own">${own.map(row).join("")}</ol>${own.length>6||(innerWidth<761&&own.length>4)?`<button type="button" class="wmore" data-l="wl-own">اعرض الكل (${own.length})</button>`:""}
- ${held.length?`<h3>محجوز عند الفريق (تحت 9 أو ناقصه شي) · ما يحتاجك</h3><ol class="wl held clip" id="wl-held">${held.map(row).join("")}</ol>${held.length>6||(innerWidth<761&&held.length>4)?`<button type="button" class="wmore" data-l="wl-held">اعرض الكل (${held.length})</button>`:""}`:""}</details>`;
+ <p class="src"><a href="dashboard.html#held">شغل محجوز عند الفريق (ما يحتاجك) ← لوحة التحكم</a></p></details>`;
  el.querySelectorAll(".wmore").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.l).classList.remove("clip");b.remove()}))}
+function workingText(D){const st=D.agents.filter(a=>!a.system),n=st.filter(a=>a.status==="working").length;if(n)return n+" يشتغلون الحين";const l=st.map(a=>a.last||"").sort().pop();return "ما فيه شغل مفتوح"+(l?" · آخر تسليم: "+DM(l):"")}
 function kpis(D){const s=D.stats||{},f=n=>n==null?"–":Number(n).toLocaleString("en-US");const k=document.getElementById("kpis");if(!k)return;
  k.innerHTML=[[f(s.subscribers),"مشترك يوتيوب"],[f(s.views),"مشاهدة يوتيوب"],[f(s.videos),"فيديو منشور"],[s.tiktok_views!=null?f(s.tiktok_views):(s.tiktok_views_7d!=null?f(s.tiktok_views_7d):"–"),s.tiktok_views!=null?"مشاهدة تيك توك (Buffer)":"تيك توك · 7 أيام"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")+(s.source?`<p style="grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:.78rem">نفس أرقام <a href="dashboard.html">لوحة التحكم</a> · ${EW((s.at||"").slice(5,10).split("-").reverse().join("/"))} ${EW((s.at||"").slice(11))}</p>`:"");
  const u=document.getElementById("upd");if(u)u.textContent="تحديث "+DM(D.updated)}
@@ -125,7 +146,7 @@ const KC={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981"};
 const stage=document.getElementById("stage"),tagsEl=document.getElementById("tags"),toastEl=document.getElementById("toast");
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function panels(D){
- document.getElementById("working").textContent=D.agents.filter(a=>!a.system&&a.status==="working").length+" يشتغلون الحين";
+ document.getElementById("working").textContent=workingText(D);
  kpis(D);feed(D);waiting(D);intro(D);if(typeof ticker==="function")ticker();
 }
 function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.length;document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)"><b style="color:var(--fg)">${st.length} بهالدور من ${D.staff_total||st.length}</b> وكيل ذكاء اصطناعي${sy?` (+ ${sy} أنظمة آلية)`:""}، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
@@ -454,18 +475,18 @@ function select(rec){delete document.getElementById("agent").dataset.server;sele
 {const nb=document.getElementById("names");nb.setAttribute("aria-pressed","true");nb.addEventListener("click",()=>{const on=stage.classList.toggle("notags");nb.setAttribute("aria-pressed",on?"false":"true")})}
 document.getElementById("tour").addEventListener("click",()=>{tour=true;auto=false;tourT=0});
 // toasts from real feed (no invented events)
-var ticker=function(){const it=feedList(window.OFFICE)[0];if(!it)return;const txt="🆕 "+DM(it.t)+" "+it.t.slice(11)+" · "+it.text;if(toastEl.firstChild&&toastEl.firstChild.textContent===txt)return;const d=document.createElement("div");d.textContent=txt;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()};
+var ticker=function(){const it=feedList(window.OFFICE)[0];if(!it)return;const txt=(window.OFFICE.feedGlobal?"🏢 آخر حدث بالمبنى · ":"🆕 ")+DM(it.t)+" "+it.t.slice(11)+" · "+it.text;if(toastEl.firstChild&&toastEl.firstChild.textContent===txt)return;const d=document.createElement("div");d.textContent=txt;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()};
 ticker();
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!selected)rad=cam.aspect<1?Math.min(56,29/Math.max(.55,cam.aspect)):29}
 window.addEventListener("resize",resize);resize();
 const v=new THREE.Vector3();const clk=new THREE.Clock();
 // name tags: when more than 8 sit within 60 px of one tag they collapse to a dot (name on hover/focus/selection);
 // otherwise overlapping tags are nudged up so names never sit on top of each other
-let tagN=0;function placeTags(){tagN++;const L=agents.filter(r=>r.vz<1);
+let tagN=0,HUDH=70;{const h=stage.querySelector(".hud"),m=()=>{HUDH=Math.max(70,(h?h.offsetHeight:0)+4)};m();if(h&&window.ResizeObserver)new ResizeObserver(m).observe(h)}function placeTags(){tagN++;const L=agents.filter(r=>r.vz<1);
  if(tagN%6===1){L.forEach(r=>{let n=0;for(const o of L)if(o!==r&&Math.abs(o.sx-r.sx)<60&&Math.abs(o.sy-r.sy)<60)n++;r.dense=n>8});}
- const placed=[];L.slice().sort((a,b)=>b.sy-a.sy).forEach(r=>{const tg=r.tg;if(!tg.classList.contains("min")&&(!r.w||tagN%30===1))r.w=tg.offsetWidth||90;tg.classList.toggle("min",!!r.dense);const w=r.dense&&!tg.classList.contains("sel")?20:r.w;let y=r.sy;
-  for(let k=0;k<4;k++){const hit=placed.find(p=>Math.abs(p.x-r.sx)<(p.w+w)/2+4&&Math.abs(p.y-y)<24);if(!hit)break;y=hit.y-26}
-  placed.push({x:r.sx,y,w});tg.style.left=r.sx+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.zIndex=Math.round((1-r.vz)*1000)});
+ const placed=[];L.slice().sort((a,b)=>b.sy-a.sy).forEach(r=>{const tg=r.tg;if(!tg.classList.contains("min")&&(!r.w||tagN%30===1))r.w=tg.offsetWidth||90;tg.classList.toggle("min",!!r.dense);const w=r.dense&&!tg.classList.contains("sel")?20:r.w;const W=stage.clientWidth,x=Math.min(Math.max(r.sx,w/2+6),W-w/2-6);let y=r.sy;
+  for(let k=0;k<4;k++){const hit=placed.find(p=>Math.abs(p.x-x)<(p.w+w)/2+4&&Math.abs(p.y-y)<24);if(!hit)break;y=hit.y-26}
+  if(y-26<HUDH&&!tg.classList.contains("sel")){tg.style.opacity=0;tg.style.pointerEvents="none";return}tg.style.pointerEvents="";placed.push({x,y,w});tg.style.left=x+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.zIndex=Math.round((1-r.vz)*1000)});
  agents.forEach(r=>{if(!(r.vz<1))r.tg.style.opacity=0})}
 function frame(){const t=clk.getElapsedTime();
  if(auto)theta+=0.0012;

@@ -9,7 +9,7 @@ Derives every agent's status / task / last from what actually happened in the te
   * shno-academy/promotions.json -> ranks (never invented here);
   * data/dashboard.json .channel -> the office channel numbers (one source for the office and the dashboard).
 Status: working = activity in the last 3 h · recent = 3–48 h · idle («جاهز») = nothing in 48 h (shows the last real task + date).
-Writes data/office.json (stamps `updated` on every run) and the `approvals` block of data/dashboard.json.
+Writes data/office.json (stamps `updated` on every run) and the `approvals` + `held` blocks of data/dashboard.json.
 Run by tools/build_pages.py. Without the team repo it only restamps the numbers and keeps the rest.
 Usage: python3 tools/office_sync.py"""
 import datetime as dt
@@ -408,12 +408,28 @@ def pending():
         board = (SRC / "shno-ops" / "board.md").read_text()
     except OSError:
         board = ""
+    # owner-pending.json is the authority. A board «واقف» row only counts when it matches an
+    # owner-pending item, or it was written after owner-pending.json last changed. Anything that
+    # was once in owner-pending and has since been removed (paid, done) never comes back.
+    op_last = git("log", "-1", "--format=%cs", "--", "shno-ops/owner-pending.json").strip()
+    op_hist = git("log", "-p", "--format=", "--", "shno-ops/owner-pending.json")
+    op_gone = "\n".join(l[1:] for l in op_hist.splitlines() if l.startswith("-") and not l.startswith("---"))
     for c in tables(board, "واقف"):
         if len(c) < 3:
             continue
-        m = re.search(r"من (\d{1,2})/(\d{1,2})", c[1])
-        since = f"{NOW.year}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else first_seen(c[0], "shno-ops/board.md")
-        add(clean(c[0]) + " " + clean(c[1]), since, c[1], c[2], src="board.md")
+        text = clean(c[0]) + " " + clean(c[1])
+        k = next((kk for rx, kk, *_ in KEYS if re.search(rx, text)), None)
+        if k not in seen:
+            rx = next((rx for rx, kk, *_ in KEYS if kk == k), None)
+            if rx and re.search(rx, op_gone):
+                continue  # removed from owner-pending (paid / resolved)
+            m = re.search(r"من (\d{1,2})/(\d{1,2})", c[1])
+            since = f"{NOW.year}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else first_seen(c[0], "shno-ops/board.md")
+            if not since or not op_last or since[:10] <= op_last:
+                continue
+        else:
+            since = None
+        add(text, since, c[1], c[2], src="board.md")
     # held below 9 / stuck team work: board table rows whose blocker is a quality score, plus the remaster hold queue
     held = []
     for c in tables(board, "اللوحة"):
@@ -568,6 +584,7 @@ def main():
     of.write_text(json.dumps(O, ensure_ascii=False, indent=1))
     if D:
         D["approvals"] = approvals(board, D.get("approvals", []), rows)
+        D["held"] = [{k: r[k] for k in ("item", "reason", "fix", "since")} for r in rows if r["kind"] == "held"]
         (SITE / "data" / "dashboard.json").write_text(json.dumps(D, ensure_ascii=False, indent=1))
     n = {s: sum(1 for a in staff if a["status"] == s) for s in ("working", "recent", "idle", "standby")}
     print(f"office_sync: {len(staff)} staff ({len(files)} files) · {n} · pending {sum(r['kind']=='owner' for r in rows)} owner + {sum(r['kind']=='held' for r in rows)} held")

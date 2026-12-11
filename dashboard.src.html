@@ -32,6 +32,7 @@
 .appr{display:flex;flex-direction:column;gap:10px}
 .appr div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
 .appr i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.appr.held i{background:#3a4656;color:#fff}
 .appr b{font-size:.95rem}.appr small{display:block;color:var(--mut);font-size:.82rem}
 .ls{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
 .ls li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
@@ -71,6 +72,7 @@
   <div style="display:grid;gap:18px;align-content:start">
    <div class="card2"><h2>المواضيع</h2><p class="sub">مجموع المشاهدات حسب الموضوع</p><div class="bars" id="tp"></div></div>
    <div class="card2"><h2>الموافقات</h2><p class="sub">من لوحة العمليات (خطة الخروج من Buffer + «واقف يحتاج المالك») · كل بناء</p><div class="appr" id="ap"></div></div>
+   <div class="card2" id="held"><h2>محجوز عند الفريق</h2><p class="sub">تحت 9 أو ناقصه شي · الفريق يصلّحه وما يحتاجك</p><div class="appr held" id="hl"></div></div>
   </div>
  </div>
  <div class="card2" id="ttc" hidden><h2>تيك توك · أداء كل شورت</h2><p class="sub" id="ttsub">من Buffer (يتحدث مرة باليوم)</p>
@@ -112,6 +114,7 @@ function draw(D){
   document.getElementById("hc").innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" width="100%" role="img" aria-label="المشاهدات من ${H[0].d} إلى ${H[H.length-1].d}" style="max-width:100%;height:auto;font:12px "IBM Plex Sans Arabic",sans-serif"><polygon points="${X(0)},${Ht-P} ${pts} ${X(H.length-1)},${Ht-P}" style="fill:var(--ac);fill-opacity:.15"/><polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/>${H.map((h,i)=>`<circle cx="${X(i)}" cy="${Y(h.views)}" r="4.5" fill="var(--ac)"><title>${h.d}: ${fmt(h.views)}</title></circle>`).join("")}${[0,H.length-1].map(i=>`<text x="${X(i)}" y="${Ht-10}" text-anchor="${i?"end":"start"}" fill="var(--mut)">${H[i].d.slice(8)}/${H[i].d.slice(5,7)}</text><text x="${X(i)}" y="${Y(H[i].views)-12}" text-anchor="${i?"end":"start"}" fill="var(--fg)" font-weight="700">${fmt(H[i].views)}</text>`).join("")}</svg>`;
   document.getElementById("hsub").textContent=`مجموع مشاهدات القناة · ${H.length} سحبات · كل يوم تنضاف نقطة`;}
  const mx=Math.max(...D.topics.map(t=>t.views));document.getElementById("tp").innerHTML=D.topics.map(t=>`<div class="bar"><span class="lbl">${t.name} <span class="tag">${t.n}</span></span><span class="bnum">${spark(t.series||[],ZC[t.name]||"#94a3b8")}${fmt(t.views)}</span><div class="track"><div class="fill" style="width:${(t.views/mx*100).toFixed(1)}%;background:${ZC[t.name]||"#94a3b8"}"></div></div></div>`).join("");
+ {const H=D.held||[],h=document.getElementById("hl"),E2=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));if(h){if(!H.length)document.getElementById("held").hidden=true;else h.innerHTML=H.map(x=>`<div><i>⏸</i><span><b>${E2(x.item)}</b><small>${E2(x.reason)}</small><small>👉 ${E2(x.fix)}</small></span></div>`).join("")}}
  document.getElementById("ap").innerHTML=D.approvals.map(a=>`<div><i style="background:${AS[a.state][1]};color:#fff">${AS[a.state][0]}</i><span><b>${a.name}</b><small>${a.note}</small></span></div>`).join("");
  document.getElementById("ls").innerHTML=D.lessons.length?D.lessons.slice().reverse().map(l=>`<li><b>${{shorts:"صانع الشورتات",showrunner:"المنتج المنفذ",publisher:"الناشر",writer:"الكاتب",researcher:"الباحث",factchecker:"المدقق",standards:"مراجع المعايير",designer:"المصمم",editor:"المونتير",sound:"مهندس الصوت",analyst:"المحلل",illustrator:"الرسام"}[l.agent]||l.agent}</b>${l.text}</li>`).join(""):"<li>ما في دروس للحين.</li>";
  document.getElementById("qp").innerHTML=(D.queue||[]).map(q=>`<div><h3>${q.label}<span>${q.done} من ${q.total} منشور</span></h3>${q.total-q.done<14?`<p class="qwarn" role="note">⚠️ باقي ${q.total-q.done} شورت بس، يعني أقل من أسبوعين. نحتاج شورتات جديدة.</p>`:`<p class="qok">باقي ${q.total-q.done} شورت · تكفي تقريباً ${q.total-q.done} يوم</p>`}<div class="track" style="height:10px;border-radius:999px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:${(q.done/q.total*100).toFixed(1)}%;background:var(--ac);border-radius:999px"></div></div><ol>${q.next.map(n=>`<li>${n.text}</li>`).join("")||"<li>الطابور خلص</li>"}</ol></div>`).join("");

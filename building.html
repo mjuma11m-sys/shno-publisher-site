@@ -150,10 +150,10 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
     <a href="office.html">🏢 المكتب (الدور 1)</a><a href="studio-floor.html">الدور 2</a><a href="films-floor.html">الدور 3</a><a href="admin-floor.html">الدور 4</a><a href="islamic-floor.html">الدور 5</a><a href="teams-floor.html">الدور 6</a>
     <a href="office-2d.html">مسطّح 1</a><a href="studio-2d.html">مسطّح 2</a><a href="films-2d.html">مسطّح 3</a><a href="admin-2d.html">مسطّح 4</a><a href="islamic-2d.html">مسطّح 5</a><a href="teams-2d.html">مسطّح 6</a>
     <a href="index.html">الرئيسية</a></nav>
-  <script>/* if the 3D engine (CDN) does not load in 12 s, say so and point to the links instead of "…يحمّل" forever */
+  <script>/* if the 3D engine (CDN) fails, or does not load in 5 s, say so and point to the links instead of "…يحمّل" forever */
   (function(){function fail(msg){var g=document.getElementById("go");if(!g||!g.disabled)return;g.textContent="ما قدرنا نحمّل المبنى";document.getElementById("start").classList.add("fail");
    document.getElementById("blinkt").textContent=msg||"المبنى الـ3D ما حمّل (الاتصال أو المتصفح). افتح المكتب من هنا:";var l=document.getElementById("load");if(l&&/يحمّل|يقرأ|يبني/.test(l.textContent))l.textContent=""}
-   window.__bfail=fail;setTimeout(fail,12000)})();</script>
+   window.__bfail=fail;setTimeout(function(){fail("المبنى الـ3D للحين ما حمّل (يمكن الاتصال بطيء). يكمل يحمّل بالخلفية، أو افتح المكتب من هنا:")},5000);window.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="SCRIPT")fail()},true)})();</script>
 </div></div>
 
 <div class="side" id="dash"></div>
@@ -162,7 +162,7 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
 <div class="panel" id="agentPanel"></div>
 <div class="panel" id="liftPanel"></div>
 
-<script type="module">
+<script type="module" onerror="window.__bfail&&window.__bfail()">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
@@ -328,7 +328,7 @@ async function init() {
   applyStatus();
   { const h = bahrainHour(); setNight(h >= 18 || h < 6); setRain(h >= 18 || h < 6); }
   setFloor(0);
-  document.getElementById("go").disabled = false; document.getElementById("go").textContent = "ادخل الشركة";
+  document.getElementById("go").disabled = false; document.getElementById("go").textContent = "ادخل الشركة"; document.getElementById("start").classList.remove("fail");
   loadEl.textContent = `${office.agents.length} موظف · ${nFloors} أدوار · آخر تحديث ${office.updated || ""}`;
   setInterval(async () => { try { office = await loadData(); applyStatus(); } catch (e) {} }, 30000);
 }
