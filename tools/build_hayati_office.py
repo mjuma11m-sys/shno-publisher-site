@@ -87,10 +87,13 @@ def adapt(t, f, flat):
         t = must(t, '.tag3 .d{', '.tag3:not(.head):not(.working):not(.blocked):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}\n.tag3 .d{')
     # waiting-for-owner tickets: one line each (title bold, why muted), not one run-on paragraph
     t = must(t, '`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`',
-             '`<p style="margin:10px 0 4px;font-weight:700">⏸ تنتظر اختيارك</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
+             '`<p style="margin:10px 0 2px;font-weight:700">⏸ تنتظر اختيارك</p><p style="margin:0 0 6px;color:var(--mut);font-size:.85rem">اكتب رقم التذكرة بالشات (مثل «ابدأ HY-001») ويبدأ الفريق.</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
     # every panel says which team the person sits in: a head lists the team, a specialist names the head
     t = must(t, '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">',
              '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}${a.rating!=null?`<div><dt style="color:var(--mut)">⭐ تقييم ملف الموظف</dt><dd style="margin:0"><bdi dir="ltr">${a.rating}/10</bdi> ${a.rating>=9?"✅":"🔁 يتطوّر"}</dd></div>`:""}')
+    # FLOORF keeps only this floor's agents: remember the whole team first so the intro does not say "21" for a 61-person team
+    t = must(t, "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));", "window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.total=d.agents.length;")
+    t = must(t, "${D.agents.length} وكيل ذكاء اصطناعي يشتغلون على تطبيق «حياتي»", "${D.total||D.agents.length} موظف (وكلاء ذكاء اصطناعي) يشتغلون على تطبيق «حياتي»، منهم ${D.agents.length} بهالدور")
     t = must(t, "<h3>الجاي</h3>", "<h3>آخر الأحداث</h3>")  # Salfa's "upcoming" list is our event log
     # owner rule: 12-hour times (clock + feed)
     t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
