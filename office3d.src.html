@@ -48,10 +48,37 @@
 @media (max-width:980px){.side{grid-template-columns:1fr}}
 @media (max-width:600px){.stage3d{height:64vh}.hud{padding:10px 12px;gap:6px}.hud h2{font-size:1.05rem}.hud h2 small,.hint3,.toast{display:none}.chips{gap:4px}.chip2{padding:4px 8px;font-size:.72rem}.chip2.opt{display:none}.tag3{font-size:.7rem;padding:3px 7px}}
 @media (prefers-reduced-motion:reduce){.chip2 i,.tag3.working .d,.toast div{animation:none}}
+.tag3.min:not(.sel):not(:hover):not(:focus-visible){padding:5px;gap:0}.tag3.min:not(.sel):not(:hover):not(:focus-visible) .nm{display:none}
+.tag3.sys{border-style:dashed}
+.waiting{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid #ffbe28;border-radius:18px;padding:12px 16px;min-width:0}
+.waiting details{border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
+.waiting summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.waiting summary::-webkit-details-marker{display:none}
+.waiting summary:focus-visible{outline:2px solid #ffbe28;outline-offset:4px;border-radius:8px}
+.waiting h2{margin:0;font:900 1.15rem/1.3 "Tajawal",sans-serif;display:flex;align-items:center;gap:8px}
+.waiting h2 .n{background:#ffbe28;color:#0c1422;border-radius:999px;padding:0 9px;font-size:.95rem}
+.waiting summary small{color:var(--mut);font-size:.8rem}
+.waiting summary .tog{margin-inline-start:auto;color:var(--mut);font-size:.8rem}
+.waiting details:not([open]) .tog::after{content:"اعرض"}.waiting details[open] .tog::after{content:"اخفِ"}
+.waiting h3{margin:12px 0 6px;font-size:.88rem;color:var(--mut);font-weight:700}
+.wl{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.wl li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.86rem;line-height:1.55;min-width:0}
+.wl li b{font-size:.92rem;overflow-wrap:anywhere}
+.wl li time{color:var(--mut);font-size:.75rem;white-space:nowrap;align-self:start}
+.wl li .why{grid-column:1/-1;color:var(--mut);overflow-wrap:anywhere}
+.wl li .fix{grid-column:1/-1;overflow-wrap:anywhere}
+.wl.held li{opacity:.85}
+.wl.clip li:nth-child(n+5){display:none}
+.wmore{margin-top:8px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+@media (min-width:761px){.wl.clip li:nth-child(n+5){display:grid}.wl.clip li:nth-child(n+7){display:none}}
+nav.links a[aria-current]{scroll-margin-inline:40px}
+@media (max-width:760px){.navcue{display:block;font-size:.72rem;color:var(--mut);text-align:center;margin:-2px 0 4px}}
+.navcue{display:none}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(10,14,22,.38) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
 </style>
 <div class="wrap">
 <section class="office" aria-label="مكتب سالفة ستوديو ثلاثي الأبعاد">
+ <section class="waiting" id="waiting" aria-label="ينتظرك"></section>
  <div class="stage3d" id="stage">
   <div class="hud"><h2><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
    <div class="chips"><span class="chip2"><i></i><span id="working"></span></span><span class="chip2 opt" id="clock"></span><span class="chip2"><button id="tour" type="button">▶ جولة</button></span><span class="chip2"><button id="names" type="button" aria-pressed="false">الأسماء</button></span><span class="chip2"><a id="floorlink" href="studio-floor.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 opt"><a href="office-2d.html" style="color:#fff;text-decoration:none">عرض مسطّح</a></span><span class="chip2 opt"><a href="studio3d-live.html" style="color:#fff;text-decoration:none">📷 واقعي</a></span><span class="chip2"><a href="building.html" style="color:#fff;text-decoration:none">🏢 امشِ في المبنى</a></span></div></div>
@@ -63,35 +90,51 @@
  <aside class="side">
   <div class="panel" id="agent"></div>
   <div class="panel"><h3>القناة <span class="pill" id="upd"></span></h3><div class="kpis" id="kpis"></div></div>
-  <div class="panel"><h3>الجاي</h3><ul class="feed" id="feed"></ul></div>
+  <div class="panel"><h3>آخر الأحداث</h3><ul class="feed" id="feed"></ul></div>
  </aside>
 </section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 /*DATA*/
 (function(){var F=window.FLOOR||1;window.FLOORF=function(d){d=JSON.parse(JSON.stringify(d));d.zones=d.zones.filter(function(z){return (z.floor||1)===F});d.agents=d.agents.filter(function(a){return (a.floor||1)===F});if(F!==1)d.standby=[];return d};window.OFFICE=window.FLOORF(window.OFFICE)})();
 (function(){
 const D0=window.OFFICE;
-const ST={working:["يشتغل الحين","#4cc38a"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"]};
+const ST={working:["يشتغل الحين","#4cc38a"],recent:["سلّم آخر 48 ساعة","#7dd3fc"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"],standby:["بالانتظار","#a9b6cc"]};
+const STF=s=>ST[s]||ST.idle;
+const EW=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DM=t=>t?t.slice(8,10)+"/"+t.slice(5,7):"";
+function waiting(D){const el=document.getElementById("waiting");if(!el)return;const P=D.pending||[];const own=P.filter(p=>p.kind!=="held"),held=P.filter(p=>p.kind==="held");
+ if(!P.length){el.hidden=true;return}el.hidden=false;
+ const row=p=>`<li><b>${EW(p.item)}</b><time datetime="${EW(p.since)}">${p.since?"من "+DM(p.since):""}</time><span class="why">${EW(p.reason)}</span><span class="fix">👉 ${EW(p.fix)}</span></li>`;
+ const was=el.querySelector("details");const open=was?was.open:true;
+ el.innerHTML=`<details${open?" open":""}><summary><h2>⏳ ينتظرك <span class="n">${own.length}</span></h2><small>من لوحة العمليات وowner-pending · تحديث ${DM(D.updated)} ${EW((D.updated||"").slice(11))}</small><span class="tog"></span></summary>
+ <ol class="wl clip" id="wl-own">${own.map(row).join("")}</ol>${own.length>6||(innerWidth<761&&own.length>4)?`<button type="button" class="wmore" data-l="wl-own">اعرض الكل (${own.length})</button>`:""}
+ ${held.length?`<h3>محجوز عند الفريق (تحت 9 أو ناقصه شي) · ما يحتاجك</h3><ol class="wl held clip" id="wl-held">${held.map(row).join("")}</ol>${held.length>6||(innerWidth<761&&held.length>4)?`<button type="button" class="wmore" data-l="wl-held">اعرض الكل (${held.length})</button>`:""}`:""}</details>`;
+ el.querySelectorAll(".wmore").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.l).classList.remove("clip");b.remove()}))}
+function kpis(D){const s=D.stats||{},f=n=>n==null?"–":Number(n).toLocaleString("en-US");const k=document.getElementById("kpis");if(!k)return;
+ k.innerHTML=[[f(s.subscribers),"مشترك يوتيوب"],[f(s.views),"مشاهدة يوتيوب"],[f(s.videos),"فيديو منشور"],[s.tiktok_views!=null?f(s.tiktok_views):(s.tiktok_views_7d!=null?f(s.tiktok_views_7d):"–"),s.tiktok_views!=null?"مشاهدة تيك توك (Buffer)":"تيك توك · 7 أيام"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")+(s.source?`<p style="grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:.78rem">نفس أرقام <a href="dashboard.html">لوحة التحكم</a> · ${EW((s.at||"").slice(5,10).split("-").reverse().join("/"))} ${EW((s.at||"").slice(11))}</p>`:"");
+ const u=document.getElementById("upd");if(u)u.textContent="تحديث "+DM(D.updated)}
+function feedList(D){return (D.feed||[]).slice().sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:0)}
+function feed(D){const el=document.getElementById("feed");if(!el)return;const KC2={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981",team:"#4cc38a"};
+ el.innerHTML=feedList(D).slice(0,12).map(f=>`<li><span class="dot" style="background:${KC2[f.k]||"#a9b6cc"}"></span><time>${DM(f.t)} · ${EW(f.t.slice(11))}</time><span>${EW(f.text)}</span></li>`).join("")}
+(function(){const n=document.querySelector("nav.links"),a=n&&n.querySelector('a[aria-current]');if(!n||!a)return;const go=()=>{if(n.scrollWidth<=n.clientWidth)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+ if(n.scrollWidth>n.clientWidth&&!document.querySelector(".navcue")){const c=document.createElement("div");c.className="navcue";c.setAttribute("aria-hidden","true");c.textContent="‹ اسحب القائمة: الرئيسية والمكتب ›";n.after(c)}})();
 const KC={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981"};
 const stage=document.getElementById("stage"),tagsEl=document.getElementById("tags"),toastEl=document.getElementById("toast");
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function panels(D){
- document.getElementById("working").textContent=D.agents.filter(a=>a.status==="working").length+" يشتغلون الحين";
- const s=D.stats;document.getElementById("kpis").innerHTML=[[s.subscribers,"مشترك يوتيوب"],[s.views.toLocaleString("en"),"مشاهدة يوتيوب"],[s.videos,"فيديو منشور"],[(s.tiktok_views_7d/1000).toFixed(1)+"K","تيك توك · 7 أيام"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
- document.getElementById("upd").textContent="تحديث "+D.updated.slice(5,10).split("-").reverse().join("/");
- document.getElementById("feed").innerHTML=D.feed.map(f=>`<li><span class="dot" style="background:${KC[f.k]||"#a9b6cc"}"></span><time>${f.t.slice(5,10).split("-").reverse().join("/")} · ${f.t.slice(11)}</time><span>${f.text}</span></li>`).join("");
- intro(D);
+ document.getElementById("working").textContent=D.agents.filter(a=>!a.system&&a.status==="working").length+" يشتغلون الحين";
+ kpis(D);feed(D);waiting(D);intro(D);if(typeof ticker==="function")ticker();
 }
-function intro(D){document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)">${D.agents.length} وكيل ذكاء اصطناعي يشتغلون على القناة، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
+function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.length;document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)"><b style="color:var(--fg)">${st.length} بهالدور من ${D.staff_total||st.length}</b> وكيل ذكاء اصطناعي${sy?` (+ ${sy} أنظمة آلية)`:""}، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
  <div class="legend">${D.zones.map(z=>`<span class="pill"><i style="background:${z.color}"></i>${z.name}</span>`).join("")}</div>
- <div class="legend">${Object.entries(ST).map(([k,v])=>`<span class="pill"><i style="background:${v[1]};border-radius:50%"></i>${v[0]} · ${D.agents.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
+ <div class="legend">${Object.entries(ST).filter(([k])=>st.some(a=>a.status===k)).map(([k,v])=>`<span class="pill"><i style="background:${v[1]};border-radius:50%"></i>${v[0]} · ${st.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function show(a,D){const z=D.zones.find(z=>z.id===a.zone)||{};
- document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" style="background:${z.color}">${a.name.replace(/^ال/,"").slice(0,1)}</div><div><h3 style="margin:0">${a.name}</h3><p>${a.en} · ${z.name||""}</p></div></div>
- <div class="task"><span class="pill"><i style="background:${ST[a.status][1]};border-radius:50%"></i>${ST[a.status][0]}</span><div style="margin-top:8px">${a.task}</div></div${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(a.last)}</p>`:""}`;}
+ document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" style="background:${z.color}">${a.name.replace(/^ال/,"").slice(0,1)}</div><div><h3 style="margin:0">${E(a.name)}</h3><p>${E(a.en)} · ${E(z.name||"")}${a.system?" · ⚙️ "+E(a.kind||"نظام آلي")+"، مو موظف":""}</p></div></div>
+ <div class="task"><span class="pill"><i style="background:${STF(a.status)[1]};border-radius:50%"></i>${STF(a.status)[0]}</span><div style="margin-top:8px">${E(a.task)}</div></div>${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(a.last)}${a.ev?`<br><span dir="ltr" style="unicode-bidi:isolate;font-size:.78rem;overflow-wrap:anywhere">📎 ${E(a.ev)}</span>`:""}</p>`:""}`;}
 function clock(){try{document.getElementById("clock").textContent="البحرين · "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"}).format(new Date())}catch(e){}}
 function bahrainHour(){try{return +new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",hour12:false}).format(new Date())}catch(e){return 12}}
 panels(D0);clock();setInterval(clock,30000);
@@ -104,6 +147,14 @@ const cam=new THREE.PerspectiveCamera(36,1,0.1,200);
 // day / night by Bahrain time
 const h=bahrainHour(),night=(h>=19||h<6),dusk=(h>=17&&h<19);
 scene.background=new THREE.Color(night?0x0a1020:0x16202e);scene.fog=new THREE.Fog(scene.background,45,90);
+// RoomEnvironment (three r128 examples/js, inlined so three.js loads from cdnjs only)
+THREE.RoomEnvironment=THREE.RoomEnvironment||function(){const sc=new THREE.Scene(),g=new THREE.BoxGeometry();g.deleteAttribute("uv");
+ const rm=new THREE.MeshStandardMaterial({side:THREE.BackSide}),bm=new THREE.MeshStandardMaterial();const L=new THREE.PointLight(0xffffff,5,28,2);L.position.set(0.418,16.199,0.3);sc.add(L);
+ const room=new THREE.Mesh(g,rm);room.position.set(-0.757,13.219,0.717);room.scale.set(31.713,28.305,28.591);sc.add(room);
+ [[-10.906,2.009,1.846,-0.195,2.328,7.905,4.651],[-5.607,-0.754,-0.758,0.994,1.97,1.534,3.955],[6.167,0.857,7.803,0.561,3.927,6.285,3.687],[-2.017,0.018,6.124,0.333,2.002,4.566,2.064],[2.291,-0.756,-2.621,-0.286,1.546,1.552,1.496],[-2.193,-0.369,-5.547,0.516,3.875,3.487,2.986]].forEach(b=>{const m=new THREE.Mesh(g,bm);m.position.set(b[0],b[1],b[2]);m.rotation.set(0,b[3],0);m.scale.set(b[4],b[5],b[6]);sc.add(m)});
+ const al=i=>{const m=new THREE.MeshBasicMaterial();m.color.setScalar(i);return m};
+ [[50,-16.116,14.37,8.208,0.1,2.428,2.739],[50,-16.109,18.021,-8.207,0.1,2.425,2.751],[17,14.904,12.198,-1.832,0.15,4.265,6.331],[43,-0.462,8.89,14.52,4.38,5.441,0.088],[20,3.235,11.486,-12.541,2.5,2,0.1],[100,0,20,0,1,0.1,1]].forEach(l=>{const m=new THREE.Mesh(g,al(l[0]));m.position.set(l[1],l[2],l[3]);m.scale.set(l[4],l[5],l[6]);sc.add(m)});
+ return sc};
 if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture}
 const hemi=new THREE.HemisphereLight(0xf4f1ea,0x4a4038,night?0.35:0.6);scene.add(hemi);
 const sun=new THREE.DirectionalLight(night?0x8fa6e8:dusk?0xffc68a:0xfff4e0,night?0.25:dusk?0.9:1.25);sun.position.set(6,18,-16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.radius=4;
@@ -157,9 +208,11 @@ D0.zones.forEach(z=>{const r=ZR[z.id];if(!r)return;const w=(r[2]-r[0])*1.8,d=(r[
  const zs=tex(512,96,(x)=>{x.fillStyle="rgba(15,20,30,.85)";x.fillRect(0,0,512,96);x.fillStyle=z.color;x.fillRect(0,0,10,96);x.fillStyle="#fff";x.font="700 44px 'IBM Plex Sans Arabic', sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText(z.name,256,50)});
  const zsm=new THREE.Mesh(new THREE.PlaneGeometry(1.8,0.34),new THREE.MeshBasicMaterial({map:zs,transparent:true}));zsm.position.set(cx,1.3,pz+0.03);scene.add(zsm)});
 // screens: UI-like canvas per status
-const SCR={};["working","idle","scheduled","blocked"].forEach(s=>{const c={working:"#2f6fdb",idle:"#26303d",scheduled:"#b7791f",blocked:"#b91c1c"}[s];
+const SCR={};["working","recent","idle","scheduled","blocked"].forEach(s=>{const c={working:"#2f6fdb",recent:"#2b6f86",idle:"#26303d",scheduled:"#b7791f",blocked:"#b91c1c"}[s];
  SCR[s]=tex(256,150,(x,w,h)=>{x.fillStyle="#eef2f7";x.fillRect(0,0,w,h);x.fillStyle=c;x.fillRect(0,0,w,14);x.fillStyle="rgba(20,30,50,.08)";x.fillRect(8,22,60,h-30);
   for(let i=0;i<9;i++){x.fillStyle=i%3?"rgba(60,75,100,.45)":c;x.fillRect(78,24+i*13,40+((i*53)%110),5)}if(s==="working"){x.fillStyle="#ffbe28";x.fillRect(78,h-16,120,6)}})});
+// idle = screen dimmed (lock screen), not an empty desk
+SCR.dim=tex(256,150,(x,w,h)=>{x.fillStyle="#0d1420";x.fillRect(0,0,w,h);x.fillStyle="rgba(255,190,40,.55)";x.beginPath();x.arc(w/2,h/2-8,13,0,7);x.fill();x.fillStyle="rgba(200,215,235,.28)";x.fillRect(w/2-34,h/2+14,68,4)});
 SCR.doc=tex(256,150,(x,w,h)=>{x.fillStyle="#fbfbfa";x.fillRect(0,0,w,h);x.fillStyle="#0c1422";x.fillRect(0,0,w,12);for(let i=0;i<11;i++){x.fillStyle=i===0?"#ffb81c":"rgba(40,50,70,.4)";x.fillRect(w-20-(70+((i*61)%130)),22+i*11,70+((i*61)%130),4)}});
 // people: seated, realistic proportions; some in thobe + ghutra (local office), others in shirts
 const SK=[0xe8b996,0xd49a73,0xb97a52,0xf0c9a8,0xc98e66],HR=[0x1d1410,0x2e2018,0x111111,0x3d2a1e,0x18110c],SH=[0xf5f5f2,0x8fa9c7,0x2c3e5a,0xd8d2c4,0x5d6b78,0xffffff];
@@ -172,7 +225,7 @@ D0.agents.forEach((a,i)=>{
  box(2.0,0.05,0.95,deskTop,0,0.76,0,g);[-0.92,0.92].forEach(px=>{box(0.05,0.74,0.05,dark,px,0.37,-0.38,g);box(0.05,0.74,0.05,dark,px,0.37,0.38,g);box(0.05,0.05,0.8,dark,px,0.03,0,g)});box(1.8,0.05,0.05,dark,0,0.68,-0.4,g);
  // monitor on stand, keyboard, mouse, mug
  [-0.42,0.42].forEach((mx,mi)=>{const mon=new THREE.Group();mon.position.set(mx,0,-0.3);mon.rotation.y=-mx*0.35;g.add(mon);box(0.2,0.015,0.15,dark,0,0.79,0.02,mon);box(0.04,0.3,0.03,dark,0,0.93,0,mon);box(0.74,0.44,0.025,dark,0,1.2,0,mon);
-  const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.4),new THREE.MeshBasicMaterial({map:mi?SCR.doc:(SCR[a.status]||SCR.idle),toneMapped:false}));scr.position.set(0,1.2,0.014);mon.add(scr)});
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.7,0.4),new THREE.MeshBasicMaterial({map:(a.status==="idle"||a.status==="standby")?SCR.dim:mi?SCR.doc:(SCR[a.status]||SCR.idle),toneMapped:false,color:(a.status==="idle"||a.status==="standby")?0x8a8f99:0xffffff}));scr.position.set(0,1.2,0.014);mon.add(scr)});
  box(0.44,0.015,0.14,M(0xe6e6e6),0,0.79,0.1,g);box(0.06,0.02,0.1,M(0xe6e6e6),0.32,0.79,0.12,g);
  cyl(0.04,0.035,0.1,M(i%2?0xffffff:0x2c3e5a),-0.7,0.83,0.05,g,12);if(i%4===0){cyl(0.06,0.05,0.1,M(0x9a958d),0.75,0.83,-0.25,g,10);const lf=new THREE.Mesh(new THREE.SphereGeometry(0.09,8,6),M(0x2e6b3f));lf.position.set(0.75,0.95,-0.25);g.add(lf)}
  // ergonomic chair: 5-star base, gas lift, seat, mesh back
@@ -193,10 +246,10 @@ D0.agents.forEach((a,i)=>{
  const arm=(sd)=>{const ag2=new THREE.Group();ag2.position.set(sd*0.2,0.56,0);p.add(ag2);const up=cyl(0.045,0.04,0.3,cloth,0,-0.13,-0.03,ag2,10);up.rotation.x=0.25;const fo=cyl(0.038,0.034,0.3,cloth,0,-0.27,-0.2,ag2,10);fo.rotation.x=Math.PI/2.2;const hd=new THREE.Mesh(new THREE.SphereGeometry(0.038,10,8),skin);hd.scale.set(0.9,0.6,1.3);hd.position.set(0,-0.3,-0.38);ag2.add(hd);return ag2};
  const armL=arm(-1),armR=arm(1);
  // status LED on the monitor (replaces the floating ball)
- const bc=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),new THREE.MeshBasicMaterial({color:ST[a.status][1],toneMapped:false}));bc.position.set(0.36,0.98,-0.28);g.add(bc);
+ const bc=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),new THREE.MeshBasicMaterial({color:STF(a.status)[1],toneMapped:false}));bc.position.set(0.36,0.98,-0.28);g.add(bc);
  if(a.status==="blocked"){const l=new THREE.PointLight(0xef5350,.5,2.5);l.position.set(0,1.3,0);g.add(l)}
  if(night){const l=new THREE.PointLight(0xa8c6ff,.18,2);l.position.set(0,1.25,0.1);g.add(l)} // monitor glow
- const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status;tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" style="background:${ST[a.status][1]}"></span>${a.head?"★ ":""}${a.name}`;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
+ const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status+(a.system?" sys":"");tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" style="background:${STF(a.status)[1]}"></span><span class="nm">${a.system?"⚙️ ":a.head?"★ ":""}${E(a.name)}</span>`;tg.title=a.name;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
  const rec={a,g,p,armL,armR,head,bc,tg,torso,chair,thobe,shirt,skinC:SK[i%5],hairC:HR[i%5],phase:Math.random()*6,next:4+Math.random()*25,act:null};agents.push(rec);
  g.traverse(o=>{if(o.isMesh)o.userData.rec=rec});clickables.push(g);
  tg.addEventListener("click",()=>select(rec));
@@ -230,7 +283,7 @@ const SRV={g:new THREE.Group(),leds:[]};scene.add(SRV.g);SRV.g.position.set(-HAL
  const srec={server:true};g.traverse(o=>{if(o.isMesh)o.userData.rec=srec});clickables.push(g);SRV.rec=srec}
 const SYS={supabase:null,github:null,vercel:true};
 function ping(url){return fetch(url,{mode:"no-cors",cache:"no-store"}).then(()=>true).catch(()=>false)}
-function checkSystems(){Promise.all([ping("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/"),ping("https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/robots.txt")]).then(([sb,gh])=>{SYS.supabase=sb;SYS.github=gh;SRV.down=!(sb&&gh);if(document.getElementById("agent").dataset.server)showServer()})}
+function checkSystems(){Promise.all([ping("https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-live"),ping("https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/robots.txt")]).then(([sb,gh])=>{SYS.supabase=sb;SYS.github=gh;SRV.down=!(sb&&gh);if(document.getElementById("agent").dataset.server)showServer()})}
 checkSystems();setInterval(checkSystems,120000);
 function showServer(){const el=document.getElementById("agent");el.dataset.server="1";const L=(v)=>v===null?`<span class="hint">· نفحص…</span>`:v?`<b style="color:#22c55e">● شغّال</b>`:`<b style="color:#ef4444">● ما يرد</b>`;el.innerHTML=`<h3>🖥️ غرفة السيرفر</h3><p style="margin:0 0 8px;color:var(--mut)">الأنظمة اللي يشتغل عليها الفريق، وحالتها الحين (فحص من متصفحك كل دقيقتين):</p>
  <ul style="margin:0;padding-inline-start:18px;line-height:1.9">
@@ -330,20 +383,28 @@ function standing(rec){const G=new THREE.Group();const cloth=M(rec.shirt,{roughn
  const cup=cyl(0.035,0.03,0.09,M(0xffffff),0.21,0.98,0.12,G,10);cup.visible=false;
  G.userData={legs,arms,cup,hd};G.traverse(o=>{if(o.isMesh)o.userData.rec=rec});scene.add(G);G.visible=false;return G}
 agents.forEach(r=>{r.st=standing(r);clickables.push(r.st)});
-if(RM)agents.forEach(r=>{if(r.a.status==="idle")r.p.visible=false});   // reduced motion: no walking, so a ready person simply is not at the desk
+// reduced motion: everyone stays seated, nobody walks
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function deskWorld(r,dz){return new THREE.Vector3(r.g.position.x+0.9,0,r.g.position.z+dz)}
-// behaviour: each person picks a realistic action from time to time, depending on status
-function plan(r,t){const s=r.a.status,R=Math.random();
- if(s==="working"){r.act=R<0.55?{k:"type",d:6+Math.random()*8}:R<0.75?{k:"mouse",d:3+Math.random()*4}:R<0.87?{k:"look",d:2.5+Math.random()*2,dir:Math.random()<.5?-1:1}:R<0.95?{k:"stretch",d:3}:{k:"coffee",d:0}}
+// behaviour (DW-156): idle = seated at the desk with the screen dimmed; breaks are rare (< 15 % of the floor away at once)
+// and go to fixed slots (coffee 4, printer 1, meeting room 8 seats for heads only), so nobody piles up at one spot
+const SLOT={cafe:[-0.75,-0.2,0.35,0.9].map(dx=>({p:new THREE.Vector3(CAFE.x+dx,0,CAFE.z+0.9),r:null})),
+ print:[{p:new THREE.Vector3(PRN.x-0.6,0,PRN.z),r:null}],
+ meet:[-1.5,-0.5,0.5,1.5].flatMap(dx=>[1.15,-1.15].map(dz=>({p:new THREE.Vector3(MR.x+dx,0,MR.z+dz),r:null})))};
+const MAXAWAY=Math.max(1,Math.floor(D0.agents.length*0.12));
+function away(){return agents.filter(r=>r.act&&r.act.k==="coffee").length}
+function grab(kind,r){const f=SLOT[kind].filter(s=>!s.r);if(!f.length)return null;const s=f[Math.floor(Math.random()*f.length)];s.r=r;return s}
+function plan(r,t){const s=r.a.status,R=Math.random();let brk=0;
+ if(s==="working"){r.act=R<0.55?{k:"type",d:6+Math.random()*8}:R<0.75?{k:"mouse",d:3+Math.random()*4}:R<0.87?{k:"look",d:2.5+Math.random()*2,dir:Math.random()<.5?-1:1}:{k:"stretch",d:3};brk=0.05}
  else if(s==="blocked"){r.act=R<0.6?{k:"headhands",d:4+Math.random()*3}:{k:"look",d:3,dir:1}}
- else if(s==="scheduled"){r.act=R<0.6?{k:"read",d:6+Math.random()*5}:R<0.85?{k:"swivel",d:4}:{k:"coffee",d:0}}
- else{r.act=R<0.8?{k:"coffee",d:0,stay:25+Math.random()*35}:R<0.9?{k:"swivel",d:5}:{k:"lean",d:6}}   // ready = away from the desk most of the time (empty chair, like the v8 render)
- if(r.act.k==="coffee"&&Math.random()<0.3)r.act.dest="print";if(r.act.k==="coffee"&&r.a.head&&Math.random()<0.35)r.act.dest="meet";
- r.act.t0=t;if(r.act.k==="coffee"){const a=deskWorld(r,0.95),b=r.act.dest==="print"?new THREE.Vector3(PRN.x-0.6,0,PRN.z+(Math.random()-.5)*0.4):r.act.dest==="meet"?new THREE.Vector3(MR.x-1.5+Math.floor(Math.random()*4),0,MR.z+(Math.random()<.5?1.15:-1.15)):new THREE.Vector3(CAFE.x+(Math.random()-.5)*1.4,0,CAFE.z+0.9);
-  const len=a.distanceTo(b);r.act.path=[a,b];r.act.walk=len/1.15;r.act.d=r.act.walk*2+(r.act.stay||5+Math.random()*4)}}
+ else if(s==="scheduled"||s==="recent"){r.act=R<0.55?{k:"read",d:6+Math.random()*5}:R<0.8?{k:"swivel",d:4}:{k:"lean",d:6};brk=0.06}
+ else{r.act=R<0.5?{k:"lean",d:8+Math.random()*8}:R<0.8?{k:"read",d:6+Math.random()*6}:{k:"swivel",d:5};brk=0.05}   // ready = seated, screen dim
+ if(r.a.system||Math.random()>=brk||away()>=MAXAWAY){r.act.t0=t;return}
+ const kind=r.a.head&&Math.random()<0.4?"meet":Math.random()<0.25?"print":"cafe";const slot=grab(kind,r);if(!slot){r.act.t0=t;return}
+ r.act={k:"coffee",dest:kind==="cafe"?null:kind,slot,t0:t};const a=deskWorld(r,0.95),b=slot.p;
+ const len=a.distanceTo(b);r.act.path=[a,b];r.act.walk=len/1.15;r.act.d=r.act.walk*2+(kind==="meet"?14+Math.random()*10:5+Math.random()*5)}
 function seated(r,on){r.p.visible=on;r.st.visible=!on}
-function animPerson(r,t){if(RM)return;if(!r.act||t-r.act.t0>r.act.d){if(r.act&&r.act.k==="coffee"){seated(r,true);r.st.userData.cup.visible=false}plan(r,t)}
+function animPerson(r,t){if(RM)return;if(!r.act||t-r.act.t0>r.act.d){if(r.act&&r.act.k==="coffee"){seated(r,true);r.st.userData.cup.visible=false;if(r.act.slot)r.act.slot.r=null}plan(r,t)}
  const A=r.act,lt=t-A.t0,k=Math.min(1,lt/0.6),out=Math.min(1,Math.max(0,(A.d-lt)/0.6)),blend=Math.min(k,out);
  // breathing + base pose
  r.torso.scale.y=1+Math.sin(t*1.6+r.phase)*0.012;r.p.rotation.set(0,0,0);r.armL.rotation.set(0,0,0);r.armR.rotation.set(0,0,0);r.head.rotation.set(0,0,0);r.chair.rotation.y=0;
@@ -387,17 +448,25 @@ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function pick(e){const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(clickables,true)[0];if(hit&&hit.object.userData.rec){if(hit.object.userData.rec.server){showServer();target.set(SRV.g.position.x+1,0.9,SRV.g.position.z);rad=Math.min(rad,16);auto=false;selected=null;agents.forEach(r=>r.tg.classList.remove("sel"))}else select(hit.object.userData.rec)}}
 let selected=null;
 function roster(){const D=window.OFFICE,R=document.getElementById("roster");if(!R||!agents.length)return;
- R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}">${a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
+ R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}">${a.system?"⚙️ ":a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const rec=agents.find(r=>r.a.id===b.dataset.id);if(!rec)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));select(rec);document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}))}
 function select(rec){delete document.getElementById("agent").dataset.server;selected=rec;agents.forEach(r=>r.tg.classList.toggle("sel",r===rec));show(rec.a,window.OFFICE);target.set(rec.g.position.x,0.8,rec.g.position.z);rad=Math.min(rad,22);auto=false}
 {const nb=document.getElementById("names");nb.setAttribute("aria-pressed","true");nb.addEventListener("click",()=>{const on=stage.classList.toggle("notags");nb.setAttribute("aria-pressed",on?"false":"true")})}
 document.getElementById("tour").addEventListener("click",()=>{tour=true;auto=false;tourT=0});
 // toasts from real feed (no invented events)
-let ti=0;function toast(){const f=window.OFFICE.feed;if(!f.length)return;const it=f[ti%f.length];ti++;const d=document.createElement("div");d.textContent="📅 "+it.t.slice(5,10).split("-").reverse().join("/")+" · "+it.text;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()}
-if(!RM){toast();setInterval(toast,6000)}
+var ticker=function(){const it=feedList(window.OFFICE)[0];if(!it)return;const txt="🆕 "+DM(it.t)+" "+it.t.slice(11)+" · "+it.text;if(toastEl.firstChild&&toastEl.firstChild.textContent===txt)return;const d=document.createElement("div");d.textContent=txt;toastEl.prepend(d);while(toastEl.children.length>1)toastEl.lastChild.remove()};
+ticker();
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!selected)rad=cam.aspect<1?Math.min(56,29/Math.max(.55,cam.aspect)):29}
 window.addEventListener("resize",resize);resize();
 const v=new THREE.Vector3();const clk=new THREE.Clock();
+// name tags: when more than 8 sit within 60 px of one tag they collapse to a dot (name on hover/focus/selection);
+// otherwise overlapping tags are nudged up so names never sit on top of each other
+let tagN=0;function placeTags(){tagN++;const L=agents.filter(r=>r.vz<1);
+ if(tagN%6===1){L.forEach(r=>{let n=0;for(const o of L)if(o!==r&&Math.abs(o.sx-r.sx)<60&&Math.abs(o.sy-r.sy)<60)n++;r.dense=n>8});}
+ const placed=[];L.slice().sort((a,b)=>b.sy-a.sy).forEach(r=>{const tg=r.tg;if(!tg.classList.contains("min")&&(!r.w||tagN%30===1))r.w=tg.offsetWidth||90;tg.classList.toggle("min",!!r.dense);const w=r.dense&&!tg.classList.contains("sel")?20:r.w;let y=r.sy;
+  for(let k=0;k<4;k++){const hit=placed.find(p=>Math.abs(p.x-r.sx)<(p.w+w)/2+4&&Math.abs(p.y-y)<24);if(!hit)break;y=hit.y-26}
+  placed.push({x:r.sx,y,w});tg.style.left=r.sx+"px";tg.style.top=y+"px";tg.style.opacity=1;tg.style.zIndex=Math.round((1-r.vz)*1000)});
+ agents.forEach(r=>{if(!(r.vz<1))r.tg.style.opacity=0})}
 function frame(){const t=clk.getElapsedTime();
  if(auto)theta+=0.0012;
  if(tour){const st=RM?0.004:0.0035;tourT+=st;const r=agents[Math.floor(tourT)%agents.length];const goal=new THREE.Vector3(r.g.position.x,0.8,r.g.position.z);
@@ -406,8 +475,8 @@ function frame(){const t=clk.getElapsedTime();
  placeCam();
  SRV.leds.forEach(l=>{if(SRV.down!==SRV._d){l.m.material=SRV.down?(SRV.red||(SRV.red=new THREE.MeshBasicMaterial({color:0xff3b3b,toneMapped:false}))):(l.m.userData.m0||l.m.material)}if(!l.m.userData.m0&&!SRV.down)l.m.userData.m0=l.m.material;if(!RM)l.m.visible=SRV.down?true:Math.sin(t*l.sp+l.ph)>-0.6});if(SRV.pl){SRV.pl.color.set(SRV.down?0xff2020:0x3aa0ff);SRV.pl.intensity=SRV.down?1.2+0.6*Math.sin(t*4):0.45}SRV._d=SRV.down;
  agents.forEach(r=>{animPerson(r,t);if(!RM)r.bc.scale.setScalar(1+0.35*Math.max(0,Math.sin(t*3+r.phase)));
-  (r.st&&r.st.visible?v.set(r.st.position.x,2.0,r.st.position.z):v.set(r.g.position.x,1.75,r.g.position.z+0.6)).project(cam);const x=(v.x+1)/2*stage.clientWidth,y=(1-v.y)/2*stage.clientHeight;
-  r.tg.style.left=x+"px";r.tg.style.top=y+"px";r.tg.style.opacity=v.z<1?1:0;r.tg.style.zIndex=Math.round((1-v.z)*1000)});
+  (r.st&&r.st.visible?v.set(r.st.position.x,2.0,r.st.position.z):v.set(r.g.position.x,1.75,r.g.position.z+0.6)).project(cam);r.sx=(v.x+1)/2*stage.clientWidth;r.sy=(1-v.y)/2*stage.clientHeight;r.vz=v.z});
+ placeTags();
  if(chromeRec&&chromeRec.a.status==="working"&&!RM){const u=(t*0.04)%1;const p=curve.getPointAt(u),q=curve.getPointAt((u+0.01)%1);walker.position.copy(p);walker.lookAt(q.x,0,q.z);walker.position.y=Math.abs(Math.sin(t*8))*0.03;walker.visible=true}else walker.visible=false;
  renderer.render(scene,cam);if(!document.hidden)requestAnimationFrame(frame);else paused=true}
 let paused=false;document.addEventListener("visibilitychange",()=>{if(!document.hidden&&paused){paused=false;requestAnimationFrame(frame)}});

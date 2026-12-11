@@ -1262,34 +1262,34 @@
  ],
  "approvals": [
   {
-   "name": "YouTube Data API (رفع)",
+   "name": "YouTube رفع تلقائي (Data API)",
+   "state": "done",
+   "note": "auth OK 2026-12-03"
+  },
+  {
+   "name": "TikTok Content Posting API",
+   "state": "todo",
+   "note": "In review من 29/11 · ننتظر تيك توك"
+  },
+  {
+   "name": "Buffer (النشر الحالي)",
    "state": "keys",
-   "note": "المفاتيح محفوظة · الفحص 1/12 بعد تجدد حصة GitHub"
+   "note": "يحتاج إعادة ربط بصلاحية رفع الملفات (فترات تيك توك واقفة)"
   },
   {
-   "name": "YouTube API Audit",
-   "state": "todo",
-   "note": "يُرسل بعد الفيديو التوضيحي الثاني"
+   "name": "Instagram «حياتي»",
+   "state": "keys",
+   "note": "ادخل facebook.com من جوالك بحساب الصفحة وكمّل التحقق"
   },
   {
-   "name": "TikTok Content Posting (Sandbox)",
-   "state": "ready",
-   "note": "الحساب مضاف كمستخدم تجريبي"
-  },
-  {
-   "name": "TikTok App Review",
-   "state": "todo",
-   "note": "شاشة النشر حسب شروط تيك توك جاهزة · ينطر الفيديو التوضيحي"
+   "name": "Instagram القناة",
+   "state": "off",
+   "note": "الحساب معطّل من ميتا · ملغى"
   },
   {
    "name": "Google Search Console",
    "state": "done",
    "note": "التحقق والخريطة والفهرسة انطلبت"
-  },
-  {
-   "name": "Instagram",
-   "state": "off",
-   "note": "الحساب معطّل من ميتا · ملغى"
   }
  ],
  "queue": [

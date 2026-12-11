@@ -47,10 +47,10 @@
   // count-up for the stat strip
   var nums = document.querySelectorAll(".hk b, .kgrid .k b, .kpi b");
   var cio = new IntersectionObserver(function(es){ es.forEach(function(en){ if (!en.isIntersecting) return; cio.unobserve(en.target);
-    var el = en.target, txt = el.textContent, n = parseInt(txt.replace(/[^\d]/g, ""), 10); if (!n || n < 10) return;
+    var el = en.target; if (el.dataset.cuRun) return; el.dataset.cuRun = 1; var txt = el.textContent, n = parseInt(txt.replace(/[^\d]/g, ""), 10); if (!n || n < 10) return;
     var t0 = performance.now(), dur = 1100; (function step(t){ var p = Math.min(1, (t - t0) / dur), v = Math.round(n * (1 - Math.pow(1 - p, 3)));
       el.textContent = v.toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); else el.textContent = txt; })(t0); }); }, {threshold: .6});
-  Array.prototype.forEach.call(nums, function(b){ cio.observe(b); });
+  Array.prototype.forEach.call(nums, function(b){ b.dataset.cu = 1; cio.observe(b); });  // mark, so the 700 ms pass below does not observe it twice (a second run mid-count froze the number short, e.g. 37 instead of 41)
   // pages that render their numbers after load (dashboard, office): pick them up once
   setTimeout(function(){ Array.prototype.forEach.call(document.querySelectorAll(".kgrid .k b, .kpi b"), function(b){ if (!b.dataset.cu){ b.dataset.cu = 1; cio.observe(b); } }); }, 700);
 })();

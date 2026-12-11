@@ -5,14 +5,15 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, "tools")
 from shell import page, stamp_index
 
-# «updated» follows the team's real state: when any status/task changed since the last build, stamp the time (Bahrain)
-import hashlib, datetime as _dt
+# office data comes from real activity (tools/office_sync.py: git log of the team repo, ops board, owner-pending, promotions,
+# dashboard.json channel numbers); it stamps `updated` on every build
+import datetime as _dt
+try:
+    import office_sync
+    office_sync.main()
+except Exception as _e:  # never block the site build on the team repo
+    print("office_sync skipped:", _e)
 _O = json.load(open("data/office.json"))
-_h = hashlib.sha1(json.dumps([[a.get("id"), a.get("status"), a.get("task")] for a in _O.get("agents", []) + _O.get("standby", [])],
-                             ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
-if _O.get("status_hash") != _h:
-    _O["status_hash"] = _h; _O["updated"] = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=3))).strftime("%Y-%m-%d %H:%M")
-    open("data/office.json", "w").write(json.dumps(_O, ensure_ascii=False, indent=1))
 office = "window.OFFICE=" + json.dumps(_O, ensure_ascii=False) + ";"
 dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensure_ascii=False) + ";"
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."

@@ -32,6 +32,12 @@ canvas#c.drag{cursor:grabbing}
 #start .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:right;margin:16px auto;max-width:360px;font-size:14px;color:#cfd7ea}
 kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7px;font-family:inherit;color:#fff}
 #load{color:var(--muted);font-size:13px;margin-top:10px}
+#start{overflow-y:auto;align-items:safe center}
+#blinks{margin:14px auto 0;max-width:420px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:13px}
+#blinks b{flex-basis:100%;color:#b9c3da;font-weight:600}
+#blinks a{color:var(--ink);background:#0b1226;border:1px solid #263257;border-radius:999px;padding:6px 11px;text-decoration:none}
+#blinks a:hover,#blinks a:focus-visible{border-color:var(--gold);color:var(--gold)}
+#start.fail #blinks b{color:var(--gold)}
 .panel{position:fixed;z-index:15;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:86vh;overflow:auto;background:#0b1226f5;border:1px solid #2b3a66;border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 60px #000c;display:none}
 .panel h2{margin:0;font-size:20px;color:var(--gold)}
 .panel .st{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-top:4px}
@@ -140,6 +146,14 @@ kbd{background:#1b2547;border:1px solid #33416e;border-radius:6px;padding:1px 7p
   </div>
   <button id="go" disabled>…يحمّل</button>
   <div id="load"></div>
+  <nav id="blinks" aria-label="المكتب بدون 3D"><b id="blinkt">ما تبي تنطر؟ افتح المكتب مباشرة:</b>
+    <a href="office.html">🏢 المكتب (الدور 1)</a><a href="studio-floor.html">الدور 2</a><a href="films-floor.html">الدور 3</a><a href="admin-floor.html">الدور 4</a><a href="islamic-floor.html">الدور 5</a><a href="teams-floor.html">الدور 6</a>
+    <a href="office-2d.html">مسطّح 1</a><a href="studio-2d.html">مسطّح 2</a><a href="films-2d.html">مسطّح 3</a><a href="admin-2d.html">مسطّح 4</a><a href="islamic-2d.html">مسطّح 5</a><a href="teams-2d.html">مسطّح 6</a>
+    <a href="index.html">الرئيسية</a></nav>
+  <script>/* if the 3D engine (CDN) does not load in 12 s, say so and point to the links instead of "…يحمّل" forever */
+  (function(){function fail(msg){var g=document.getElementById("go");if(!g||!g.disabled)return;g.textContent="ما قدرنا نحمّل المبنى";document.getElementById("start").classList.add("fail");
+   document.getElementById("blinkt").textContent=msg||"المبنى الـ3D ما حمّل (الاتصال أو المتصفح). افتح المكتب من هنا:";var l=document.getElementById("load");if(l&&/يحمّل|يقرأ|يبني/.test(l.textContent))l.textContent=""}
+   window.__bfail=fail;setTimeout(fail,12000)})();</script>
 </div></div>
 
 <div class="side" id="dash"></div>
@@ -1452,7 +1466,7 @@ renderer.setAnimationLoop(() => {
   composer.render();
 });
 window.__walk = {people, floors, setFloor, travel, openAgent, player, applyStatus, setNight, setTP, setDrone, setRain, POI, flyTo, get tp() { return tp; }, get office() { return office; }, set office(v) { office = v; }};
-init().catch(e => { loadEl.textContent = "صار خطأ: " + e.message; console.error(e); });
+init().catch(e => { loadEl.textContent = "صار خطأ: " + e.message; console.warn(e); if (window.__bfail) window.__bfail("صار خطأ وما حمّل المبنى. افتح المكتب من هنا:"); });
 </script>
 </body>
 </html>
