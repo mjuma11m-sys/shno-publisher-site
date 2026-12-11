@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 22:44",
+ "updated": "2026-12-11 23:27",
  "zones": [
   {
    "id": "research",
@@ -268,8 +268,8 @@
    "zone": "research",
    "x": 0.15,
    "y": 0.7,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "بحث ومصادر · ح2 «ألبا 1971» (10/12)",
    "head": true,
    "contract": {
     "kpi": "نسبة الشورتات اللي وصلت الكاتب وعندها صف مصدرين كامل (الهدف 100%)",
@@ -277,13 +277,14 @@
     "to": "sources.md + research.md ← الكاتب والمدقق",
     "done": "كل معلومة بمصدرين برابط"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 20,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "8d92798c · shno-episodes/bahrain-how/02-alba-1971/sources.md"
   },
   {
    "id": "writer",
@@ -292,21 +293,22 @@
    "zone": "research",
    "x": 1.55,
    "y": 0.7,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "سكربت · الأندية والشركات",
    "contract": {
     "kpi": "درجة الناقد والصريح لأول مسودة (الهدف ≥ 8.5)، ونسبة المشاهدة عند النص",
     "from": "research.md + package.md",
     "to": "script.json ← المدقق ومراجع المعايير",
     "done": "الهوك أول 2 ث، كل جملة لها مصدر، الطول ضمن الهدف"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 20,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/script.json"
   },
   {
    "id": "factchecker",
@@ -316,20 +318,21 @@
    "x": 0.15,
    "y": 2.0,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: تدقيق · البحرين اللي طلعت من البحر (07/12)",
    "contract": {
     "kpi": "عدد «صورة تحت سنة/مكان غلط» اللي توصل المشاهد الأول (الهدف صفر)",
     "from": "script.json + sources.md",
     "to": "checks.md ← الصوت",
     "done": "كل سطر ✅ أو انشال"
    },
-   "last": null,
+   "last": "2026-12-07 11:15",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 20,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "e2e3c4f3 · shno-episodes/ep-2026-12-07-bahrain-reclamation/checks.md"
   },
   {
    "id": "standards",
@@ -339,27 +342,28 @@
    "x": 1.55,
    "y": 2.0,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: تدقيق · البحرين اللي طلعت من البحر (07/12)",
    "contract": {
     "kpi": "صفر شكاوى أو حذف من المنصات",
     "from": "script.json + الصور",
     "to": "checks.md (قسم المعايير) ← الصوت",
     "done": "لا تشهير، لا حقوق ناقصة، الإفصاح موجود"
    },
-   "last": null,
+   "last": "2026-12-07 11:15",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 20,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "e2e3c4f3 · shno-episodes/ep-2026-12-07-bahrain-reclamation/checks.md"
   },
   {
    "id": "archivist",
    "name": "أمين الأرشيف",
    "en": "Archivist",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "صور مرخّصة ومصادرها · مارشالات الفورمولا 1 البحرينيين",
    "zone": "research",
    "x": 0.15,
    "y": 3.3,
@@ -369,13 +373,14 @@
     "to": "shno-assets/INDEX.md + الصور ← المونتير",
     "done": "كل صورة بترخيص ومصدر بالفهرس"
    },
-   "last": null,
+   "last": "2026-12-11 23:27",
    "rank": {
     "name": "👤 موظف",
     "points": 17,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
-   }
+   },
+   "ev": "شغل للحين ما انحفظ · shno-episodes/ep-2026-12-bahrain-marshals/img/g/3d_fire_b_dark.png"
   },
   {
    "id": "showrunner",
@@ -384,8 +389,8 @@
    "zone": "production",
    "x": 3.35,
    "y": 0.7,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "جدول الحلقات",
    "head": true,
    "contract": {
     "kpi": "نسبة الحلقات اللي تطلع بموعدها، وعدد جولات الجودة لكل حلقة (الهدف ≤ 4)",
@@ -393,13 +398,14 @@
     "to": "brief.md ← مدير التغليف والباحث",
     "done": "الموضوع + الزاوية + خريطة الفصول + الميزانية مكتوبة"
    },
-   "last": null,
+   "last": "2026-12-11 23:17",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 41,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "a2b1613f · shno-ops/long-calendar.md"
   },
   {
    "id": "ops",
@@ -416,14 +422,14 @@
     "to": "shno-ops/board.md ← المالك",
     "done": "كل شغل له مرحلة ومسؤول وموعد، والإنذارات فوق"
    },
-   "last": "2026-12-11 22:46",
+   "last": "2026-12-11 23:17",
    "rank": {
     "name": "👤 موظف",
     "points": 17,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
    },
-   "ev": "شغل للحين ما انحفظ · shno-ops/gate/f1c7c2bb4ddaa1cbb97fbbb8d04c29b6.json"
+   "ev": "a2b1613f · shno-ops/gate/29d6d458a72ca61bef9c41115654c2f7.json"
   },
   {
    "id": "autopilot",
@@ -433,10 +439,11 @@
    "x": 3.35,
    "y": 2.0,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: تشغيل آلي (08/12)",
+   "last": "2026-12-08 10:00",
    "system": true,
-   "kind": "نظام آلي (روتين النشر)"
+   "kind": "نظام آلي (روتين النشر)",
+   "ev": "4e859ced · shno-autopilot/PROMPT.md"
   },
   {
    "id": "editor",
@@ -445,28 +452,29 @@
    "zone": "production",
    "x": 4.75,
    "y": 2.0,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "مونتاج · مارشالات الفورمولا 1 البحرينيين",
    "contract": {
     "kpi": "نسبة النجاح بأول فحص مشترك (qa + photo_lint + kit_fresh) وبعده المشاهد الأول",
     "from": "الصوت + الصور + المكس",
     "to": "mp4 ← المشاهد الأول",
     "done": "qa.py PASS"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 26,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-bahrain-marshals/edit/plan.md"
   },
   {
    "id": "longform",
    "name": "مونتير الحلقات الطويلة",
    "en": "Long-form editor",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "مونتاج · جولة 24 · ملاك الفورمولا 1",
    "zone": "production",
    "x": 3.35,
    "y": 3.3,
@@ -476,13 +484,14 @@
     "to": "الحلقة mp4 + ad-breaks.txt ← المشاهد الأول",
     "done": "لقطة كل 4–6 ث، شاشة نهاية، qa.py PASS"
    },
-   "last": null,
+   "last": "2026-12-11 23:10",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 26,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "64abed95 · shno-episodes/ep-2026-12-f1-owners/edit/data/eyecheck.json"
   },
   {
    "id": "shorts",
@@ -491,21 +500,22 @@
    "zone": "production",
    "x": 4.75,
    "y": 3.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "رندر بلندر · شورت سوق المنامة (بلندر) (قبل 12 ساعة)",
    "contract": {
     "kpi": "وسيط مشاهدة الشورتات (هدف فوق 35%)",
     "from": "الحلقة + package.md",
     "to": "3 شورتات ← المشاهد الأول ثم الطابور",
     "done": "≤45 ث، رقم أول، qa.py + المشاهد الأول PASS"
    },
-   "last": null,
+   "last": "2026-12-11 11:27",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 29,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "d95af78b · shno-films/souq-manama-blender/credits.json"
   },
   {
    "id": "publisher",
@@ -514,8 +524,8 @@
    "zone": "publish",
    "x": 6.55,
    "y": 0.7,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "ملف الرفع · جولة 24 · ملاك الفورمولا 1",
    "head": true,
    "contract": {
     "kpi": "صفر نشر مكرر أو على منصة غلط",
@@ -523,13 +533,14 @@
     "to": "ملف الرفع + رسالة كلود كروم ← المالك",
     "done": "كل حقل جاهز، الإفصاح Yes، الموعد مكتوب"
    },
-   "last": null,
+   "last": "2026-12-11 23:10",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 17,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "64abed95 · shno-episodes/ep-2026-12-f1-owners/edit/kitdoc.py"
   },
   {
    "id": "chrome",
@@ -539,10 +550,11 @@
    "x": 7.95,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: رسائل كروم (05/12)",
+   "last": "2026-12-05 13:52",
    "system": true,
-   "kind": "نظام آلي (متصفح كروم)"
+   "kind": "نظام آلي (متصفح كروم)",
+   "ev": "1f4c8be6 · shno-chrome/itam-sources.txt"
   },
   {
    "id": "generator",
@@ -598,22 +610,23 @@
    "zone": "art",
    "x": 0.15,
    "y": 2.0,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "غلاف · مارشالات الفورمولا 1 البحرينيين (قبل 11 ساعة)",
    "contract": {
     "kpi": "CTR الكفر",
     "from": "package.md",
     "to": "covers A/B ← الناشر",
     "done": "≤4 كلمات، تباين عالي، صورة حقيقية"
    },
-   "last": null,
+   "last": "2026-12-11 12:17",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 23,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
    },
-   "floor": 2
+   "floor": 2,
+   "ev": "8ef3aa62 · shno-episodes/ep-2026-12-bahrain-marshals/edit/covers.py"
   },
   {
    "id": "illustrator",
@@ -623,7 +636,7 @@
    "x": 6.55,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: رسم (04/12)",
    "contract": {
     "kpi": "نسبة المشاهد الجاهزة بأول محاولة",
     "from": "script.json",
@@ -636,8 +649,9 @@
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
    },
-   "last": null,
-   "floor": 2
+   "last": "2026-12-04 13:49",
+   "floor": 2,
+   "ev": "d1d23931 · shno-art/anime-tv-study/STUDY.md"
   },
   {
    "id": "sound",
@@ -647,7 +661,7 @@
    "x": 0.15,
    "y": 5.5,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: صوت (03/12)",
    "contract": {
     "kpi": "LUFS −14 ±1 بكل فيديو",
     "from": "script.json + الصوت",
@@ -662,7 +676,8 @@
    },
    "floor": 2,
    "head": true,
-   "last": null
+   "last": "2026-12-03 19:48",
+   "ev": "3f90a3dd · shno-audio/README.md"
   },
   {
    "zone": "art",
@@ -672,21 +687,22 @@
    "x": 1.55,
    "y": 2.0,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: إنفوجرافيك (27/11)",
    "contract": {
     "kpi": "نسبة شورتات الأرقام اللي تعدّي الصريح ≥ 9 من أول مرة، ونسبة المشاهدة لها",
     "from": "script.json + الأرقام",
     "to": "mp4 ← المشاهد الأول",
     "done": "يمر qa.py والنص داخل المنطقة الآمنة"
    },
-   "last": null,
+   "last": "2026-11-27 18:21",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 12,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
    },
-   "floor": 2
+   "floor": 2,
+   "ev": "696d9c53 · shno-tools/hyperframes/raqm/README.md"
   },
   {
    "id": "analyst",
@@ -695,8 +711,8 @@
    "zone": "growth",
    "x": 3.35,
    "y": 5.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "الأرقام اليومية",
    "head": true,
    "contract": {
     "kpi": "دقة توقع الحلقة الجاية",
@@ -704,20 +720,21 @@
     "to": "تقرير أسبوعي ← المنتج المنفذ والأكاديمية",
     "done": "3 توصيات بأرقام"
    },
-   "last": null,
+   "last": "2026-12-11 20:50",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "f7afa4ba · shno-analytics/stats-2026-12-11.json"
   },
   {
    "id": "monetization",
    "name": "مدير الأرباح",
    "en": "Monetization lead",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: الأرباح (05/12)",
    "zone": "growth",
    "x": 4.75,
    "y": 5.5,
@@ -727,20 +744,21 @@
     "to": "shno-monetization/progress.md + فحص الأرباح ← المالك",
     "done": "الطول، الإعلانات، شاشة النهاية، أصلي"
    },
-   "last": null,
+   "last": "2026-12-05 12:55",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "7bede0dc · shno-monetization/progress.md"
   },
   {
    "id": "packager",
    "name": "مدير التغليف",
    "en": "Packaging lead",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تغليف شورت اليوم (قبل 13 ساعة)",
    "zone": "growth",
    "x": 3.35,
    "y": 6.8,
@@ -750,20 +768,21 @@
     "to": "package.md / shno-trends/<date>-package.md ← الكاتب والمصمم",
     "done": "عنوان + بديل + كفر ≤4 كلمات + هوكين، والصدق 10/10"
    },
-   "last": null,
+   "last": "2026-12-11 09:29",
    "rank": {
     "name": "👤 موظف",
     "points": 16,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
-   }
+   },
+   "ev": "2203743e · shno-trends/2026-12-11-package.md"
   },
   {
    "id": "trends",
    "name": "رادار الترند",
    "en": "Trend radar",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "رادار الترند (قبل 13 ساعة)",
    "zone": "growth",
    "x": 4.75,
    "y": 6.8,
@@ -773,20 +792,21 @@
     "to": "shno-trends/<date>.md ← المنتج المنفذ والطيار الآلي",
     "done": "5 مواضيع، كل وحدة بمصدرين ومخاطرها"
    },
-   "last": null,
+   "last": "2026-12-11 09:29",
    "rank": {
     "name": "👤 موظف",
     "points": 16,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
-   }
+   },
+   "ev": "2203743e · shno-trends/2026-12-11.md"
   },
   {
    "id": "seo",
    "name": "مدير البحث",
    "en": "Search (SEO)",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "الفصول والوصف · الأندية والشركات (قبل 3 ساعات)",
    "zone": "growth",
    "x": 3.35,
    "y": 8.1,
@@ -796,20 +816,21 @@
     "to": "العنوان والوصف والهاشتاقات بملف الرفع ← الناشر",
     "done": "الكلمة المبحوثة بأول 3 كلمات، المصادر بالوصف"
    },
-   "last": null,
+   "last": "2026-12-11 20:22",
    "rank": {
     "name": "👤 موظف",
     "points": 16,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
-   }
+   },
+   "ev": "901efd8d · shno-episodes/ep-2026-12-clubs-brands/chapters.json"
   },
   {
    "id": "community",
    "name": "مدير المجتمع",
    "en": "Community manager",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: التعليقات (07/12)",
    "zone": "community",
    "x": 6.55,
    "y": 5.5,
@@ -820,20 +841,21 @@
     "to": "مسودات + shno-community/ideas-*.md ← المالك والرادار",
     "done": "بلا أسماء، بلا وعود"
    },
-   "last": null,
+   "last": "2026-12-07 19:05",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "d51d034c · shno-analytics/comments-2026-12-07.md"
   },
   {
    "id": "localizer",
    "name": "مكتب الترجمة",
    "en": "Localization",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "ترجمة إنقليزية · الأندية والشركات",
    "zone": "community",
    "x": 7.95,
    "y": 5.5,
@@ -843,13 +865,14 @@
     "to": "subs/*.en.srt + عنوان إنقليزي ← الناشر",
     "done": "الأرقام نفس الأصل بالضبط"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/en_script.json"
   },
   {
    "zone": "community",
@@ -859,28 +882,29 @@
    "x": 6.55,
    "y": 6.8,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: تعلّم كلود · تعلّم كلود (08/12)",
    "contract": {
     "kpi": "صفر ادعاء غلط عن كلود",
     "from": "صفحات Claude الرسمية",
     "to": "script.json + facts.md ← مخرج الموشن",
     "done": "كل ادعاء خطة/ميزة باقتباس ورابط"
    },
-   "last": null,
+   "last": "2026-12-08 15:18",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "ee9ef7cb · shno-episodes/claude-101/montage-claude/comp.html"
   },
   {
    "id": "subscribers",
    "name": "مدير المشتركين",
    "en": "Audience growth",
    "zone": "growth",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "المشتركين",
    "x": 4.75,
    "y": 8.1,
    "contract": {
@@ -889,21 +913,22 @@
     "to": "shno-subscribers/week-*.md + سطور الاشتراك ← الكاتب والناشر",
     "done": "3 اقتراحات نظيفة بلا تفاعل مزيف"
    },
-   "last": null,
+   "last": "2026-12-11 20:50",
    "rank": {
     "name": "👤 موظف",
     "points": 15,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
-   }
+   },
+   "ev": "f7afa4ba · shno-subscribers/attribution.md"
   },
   {
    "id": "firstviewer",
    "name": "المشاهد الأول",
    "en": "First viewer (final review)",
    "zone": "visual",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "مشاهدة أولى · الأندية والشركات (قبل 13 ساعة)",
    "x": 0.15,
    "y": 6.8,
    "contract": {
@@ -912,21 +937,22 @@
     "to": "firstview.md ← الناشر أو الطابور",
     "done": "شاف كل اللقطات بعينه، كل البنود ✅"
    },
-   "last": null,
+   "last": "2026-12-11 10:15",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 29,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "79c85593 · shno-episodes/ep-2026-12-clubs-brands/firstview.md"
   },
   {
    "id": "security",
    "name": "مسؤول الأمن",
    "en": "Security & privacy",
    "zone": "it",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تقرير الأمن (قبل 13 ساعة)",
    "x": 6.45,
    "y": 5.5,
    "contract": {
@@ -935,14 +961,15 @@
     "to": "shno-security/week-*.md ← المالك",
     "done": "كل بند ✅/⚠️/❌ بدليل، بلا طباعة أسرار"
    },
-   "last": null,
+   "last": "2026-12-11 09:29",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 4
+   "floor": 4,
+   "ev": "2203743e · shno-security/week-2026-W50.md"
   },
   {
    "id": "sponsorships",
@@ -950,7 +977,7 @@
    "en": "Sponsorships",
    "zone": "crm",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: الرعايات (01/12)",
    "x": 1.55,
    "y": 5.5,
    "contract": {
@@ -959,22 +986,23 @@
     "to": "shno-sponsorships/media-kit.md + prospects.md ← المالك",
     "done": "أرقام حقيقية بس، بلا تواصل"
    },
-   "last": null,
+   "last": "2026-12-01 09:43",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 4
+   "floor": 4,
+   "ev": "795981b0 · shno-sponsorships/media-kit.md"
   },
   {
    "id": "bh-historian",
    "name": "باحث تاريخ البحرين",
    "en": "Bahrain historian",
    "zone": "research",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "بحث ومصادر · ح2 «ألبا 1971» (10/12)",
    "x": 1.55,
    "y": 3.3,
    "contract": {
@@ -983,13 +1011,14 @@
     "to": "sources.md + research.md (مع الاختلافات) ← الكاتب",
     "done": "المصدر الأصلي أول، والاختلافات مكتوبة"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "⭐ موظف أول",
     "points": 20,
     "perk": "يقترح دروس للكتاب (الأكاديمية تثبتها بالأرقام)",
     "next": 20
-   }
+   },
+   "ev": "8d92798c · shno-episodes/bahrain-how/02-alba-1971/sources.md"
   },
   {
    "id": "retention",
@@ -997,7 +1026,7 @@
    "en": "Retention analyst",
    "zone": "publish",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: الاحتفاظ (28/11)",
    "x": 7.95,
    "y": 3.3,
    "contract": {
@@ -1006,13 +1035,14 @@
     "to": "shno-retention/<video>.md ← الكاتب والمونتير",
     "done": "3 تصليحات محددة بالثواني"
    },
-   "last": null,
+   "last": "2026-11-28 10:47",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "a2f2ff0f · shno-retention/in/.gitkeep"
   },
   {
    "id": "distribution",
@@ -1020,7 +1050,7 @@
    "en": "Distribution",
    "zone": "community",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: التوزيع (07/12)",
    "x": 6.55,
    "y": 8.1,
    "contract": {
@@ -1029,20 +1059,21 @@
     "to": "shno-distribution/<slug>.md ← المالك",
     "done": "نفس الأرقام والمصادر، مسودات بس"
    },
-   "last": null,
+   "last": "2026-12-07 14:22",
    "rank": {
     "name": "🌱 متدرب",
     "points": 7,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
-   }
+   },
+   "ev": "b5fa1d0a · shno-distribution/bahrain-reclamation-ep.md"
   },
   {
    "id": "competitors",
    "name": "مراقب المنافسين",
    "en": "Competitor watch",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: المنافسين (05/12)",
    "zone": "teams-pack",
    "x": 2.55,
    "y": 8.3,
@@ -1052,14 +1083,15 @@
     "to": "shno-competitors/<date>.md ← المنتج المنفذ ورادار الترند",
     "done": "الجدول طلع، وأقوى 5 محللة، و3 أفكار بمصدرين مبدئيين"
    },
-   "last": null,
+   "last": "2026-12-05 12:10",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "3f9ab93d · shno-competitors/2026-12-05.md"
   },
   {
    "id": "art-director",
@@ -1094,8 +1126,8 @@
    "x": 3.35,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: شخصيات (03/12)",
+   "last": "2026-12-03 19:51",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1108,7 +1140,8 @@
     "to": "shno-art/characters/<name>/ (sheet.jpg + bible.md + refs.json) ← الرسام ومخرج البودكاست",
     "done": "الورقة فيها 3 زوايا + 4 تعابير، والمرجع ≥2560 ويعدّي check_art.py"
    },
-   "floor": 2
+   "floor": 2,
+   "ev": "34237a67 · shno-art/characters/README.md"
   },
   {
    "id": "storyboard",
@@ -1211,9 +1244,9 @@
    "id": "voice-director",
    "name": "مخرج الأصوات",
    "en": "Voice Director",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "status": "working",
+   "task": "تسجيل الصوت · الأندية والشركات",
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1229,15 +1262,16 @@
     "from": "script.json + ورقة الشخصيات",
     "to": "vo/*.wav معتمدة + takes.md ← مصمم المؤثرات ومهندس الصوت",
     "done": "كل جملة انسمعت، النطق صح، نفس الصوت لكل شخصية"
-   }
+   },
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/vo/chars.log"
   },
   {
    "id": "foley",
    "name": "مصمم المؤثرات",
    "en": "Foley Artist",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "status": "recent",
+   "task": "مؤثرات صوتية · الأندية والشركات (قبل 3 ساعات)",
+   "last": "2026-12-11 20:22",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1253,15 +1287,16 @@
     "from": "storyboard.md + الأنيميشن النهائي",
     "to": "sfx-map.md + stems/sfx.wav ← مهندس الصوت",
     "done": "كل لقطة لها جو، كل ملف له ترخيص بـ LICENSES.md"
-   }
+   },
+   "ev": "901efd8d · shno-episodes/ep-2026-12-clubs-brands/sfx_at.json"
   },
   {
    "id": "music",
    "name": "مشرف الموسيقى",
    "en": "Music Supervisor",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: موسيقى · جولة 2 · ح1 «النفط 1932» (08/12)",
+   "last": "2026-12-08 23:26",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
@@ -1277,15 +1312,16 @@
     "from": "storyboard.md / فصول السكربت",
     "to": "music.md + stems/music.wav ← مهندس الصوت",
     "done": "كل مقطع له مصدر وترخيص، والهوية الصوتية موجودة بالحلقة"
-   }
+   },
+   "ev": "dead5a93 · shno-episodes/bahrain-how/01-oil-1932/mkmusic.py"
   },
   {
    "id": "critic",
    "name": "ناقد المحتوى",
    "en": "Content Critic",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "status": "working",
+   "task": "نقد المحتوى",
+   "last": "2026-12-11 23:17",
    "rank": {
     "name": "👤 موظف",
     "points": 6,
@@ -1300,15 +1336,16 @@
     "from": "الكاتب (السكربت) + المشاهد الأول (الفيديو بعد qa.py)",
     "to": "shno-critic/<id>.md (درجة + 3 تصليحات + حكم) ← المنتج المنفذ والمونتير",
     "done": "كل نقد فيه ثانية وتصليح، والحكم مبني على PLAYBOOK، والدرجة النهائية 9+"
-   }
+   },
+   "ev": "a2b1613f · F1 owners R24 PASS gate (honest 9.0, critic 9.4); calendar ready for 17 Dec"
   },
   {
    "id": "honest",
    "name": "المقيّم الصريح",
    "en": "Honest Reviewer",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "status": "working",
+   "task": "تقييم صريح",
+   "last": "2026-12-11 23:17",
    "rank": {
     "name": "🌱 متدرب",
     "points": 0,
@@ -1323,7 +1360,8 @@
     "from": "المونتير / مخرج البودكاست / الناقد، بعد qa.py.",
     "to": "shno-honest/<id>.md ← المنتج المنفذ، واللي ينقبل بس يروح للمالك.",
     "done": "الدرجة 9 أو فوق والأسباب مكتوبة، أو رجع للقسم المسؤول مع أقوى 3 تصليحات."
-   }
+   },
+   "ev": "a2b1613f · F1 owners R24 PASS gate (honest 9.0, critic 9.4); calendar ready for 17 Dec"
   },
   {
    "id": "lipsync",
@@ -1430,8 +1468,8 @@
    "x": 1.55,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: إنتاج أنميشن (03/12)",
+   "last": "2026-12-03 19:54",
    "rank": {
     "name": "🌱 متدرب",
     "points": 7,
@@ -1444,7 +1482,8 @@
     "from": "المالك / المنتج المنفذ (الفكرة)",
     "to": "bible.md + budget.md ← المالك للموافقة، بعدها المخرج والوحدات",
     "done": "الإنجيل كامل، الميزانية بالأرقام، والمالك وافق"
-   }
+   },
+   "ev": "9a574b01 · shno-films/README.md"
   },
   {
    "id": "animation-director",
@@ -1602,8 +1641,8 @@
    "x": 0.15,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: السجل التجاري (03/12)",
+   "last": "2026-12-03 20:03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1615,7 +1654,8 @@
     "from": "المالك (بيانات السجل) + مجلس الشركة (أي نشاط جديد)",
     "to": "shno-admin/cr.md + تذكيرات ← المالك",
     "done": "كل نشاط عندنا مغطى، والتجديد القادم معروف ومذكَّر"
-   }
+   },
+   "ev": "e8e6aa3d · shno-admin/cr.md"
   },
   {
    "id": "legal",
@@ -1651,8 +1691,8 @@
    "x": 5.05,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: الحسابات (03/12)",
+   "last": "2026-12-03 20:03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1665,7 +1705,8 @@
     "from": "المالك (فواتير وكشوفات) + مراقب المصاريف",
     "to": "إقفال شهري ← المالك ومسؤول الضريبة",
     "done": "كل حركة مصنّفة، والصافي مطابق لكشف الحساب"
-   }
+   },
+   "ev": "e8e6aa3d · shno-admin/finance/ledger.csv"
   },
   {
    "id": "vat",
@@ -1700,8 +1741,8 @@
    "x": 7.85,
    "y": 0.7,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: الاشتراكات (03/12)",
+   "last": "2026-12-03 20:03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 4,
@@ -1713,7 +1754,8 @@
     "from": "كل الأقسام (طلبات صرف)",
     "to": "subscriptions.md + تنبيهات ← المالك والمحاسب",
     "done": "كل اشتراك له سعر وتاريخ تجديد"
-   }
+   },
+   "ev": "e8e6aa3d · shno-admin/finance/subscriptions.md"
   },
   {
    "id": "revenue",
@@ -1797,8 +1839,8 @@
    "x": 5.05,
    "y": 5.5,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: التقنية (04/12)",
+   "last": "2026-12-04 10:48",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
@@ -1811,15 +1853,16 @@
     "from": "مسؤول الأمن + الروتينات",
     "to": "inventory.md + تنبيهات ← المالك",
     "done": "كل خدمة لها مالك وتاريخ تجديد ونسخة احتياطية"
-   }
+   },
+   "ev": "46bf8423 · shno-admin/it/anime-local-setup.md"
   },
   {
    "id": "islamic-head",
    "name": "رئيس المحتوى الإسلامي",
    "en": "Head of Islamic Content",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: موجز · سيرة آل البيت (05/12)",
+   "last": "2026-12-05 13:52",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
@@ -1836,7 +1879,8 @@
     "from": "التقويم + طلب المالك",
     "to": "shno-islamic/<slug>/brief.md ← الباحث",
     "done": "الموجز فيه المناسبة والمصدر الأساسي والشكل البصري بدون وجوه"
-   }
+   },
+   "ev": "1f4c8be6 · shno-islamic/shorts/003-itam/brief.md"
   },
   {
    "id": "islamic-researcher",
@@ -1867,8 +1911,8 @@
    "name": "المراجع الشرعي",
    "en": "Religious Reviewer",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: مراجعة شرعية · سيرة آل البيت (05/12)",
+   "last": "2026-12-05 14:00",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
@@ -1884,15 +1928,16 @@
     "from": "script.md + الفيديو النهائي",
     "to": "shno-islamic/<slug>/review.md (جدول البنود العشرة ✅/❌) ← المالك",
     "done": "كل البنود العشرة ✅، والنقاط اللي تحتاج شيخ مكتوبة بوضوح"
-   }
+   },
+   "ev": "c09e6609 · shno-islamic/shorts/003-itam/review.md"
   },
   {
    "id": "islamic-calendar",
    "name": "منسّق المناسبات",
    "en": "Occasions Calendar",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: تقويم المناسبات · سيرة آل البيت (04/12)",
+   "last": "2026-12-04 09:03",
    "rank": {
     "name": "🌱 متدرب",
     "points": 5,
@@ -1908,15 +1953,16 @@
     "from": "مصادر التقويم الهجري",
     "to": "shno-islamic/calendar/<سنة هجرية>.md ← الرئيس",
     "done": "كل مناسبة لها تاريخين ومصدر وتنبيه قبلها بأسبوعين"
-   }
+   },
+   "ev": "89d4bcd4 · shno-islamic/calendar/1448.md"
   },
   {
    "id": "islamic-writer",
    "name": "كاتب المحتوى الإسلامي",
    "en": "Islamic Writer",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: سكربت · سيرة آل البيت (05/12)",
+   "last": "2026-12-05 14:00",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
@@ -1932,15 +1978,16 @@
     "from": "sources.md",
     "to": "shno-islamic/<slug>/script.md ← المراجع الشرعي",
     "done": "كل جملة مربوطة بمصدر، والطول مطابق للموجز"
-   }
+   },
+   "ev": "c09e6609 · shno-islamic/shorts/003-itam/script.json"
   },
   {
    "id": "islamic-visuals",
    "name": "مصمم الخط والبصريات",
    "en": "Calligraphy & Visuals",
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "status": "working",
+   "task": "بصريات",
+   "last": "2026-12-11 20:35",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
@@ -1956,15 +2003,16 @@
     "from": "script.md + review.md",
     "to": "المشاهد والغلاف ← المونتير",
     "done": "كل آية مطابقة للمصحف، وكل صورة لها ترخيص، وولا وجه ممنوع"
-   }
+   },
+   "ev": "961fdde3 · shno-islamic/README.md"
   },
   {
    "id": "logo-designer",
    "name": "مصمم الشعارات",
    "en": "Logo Designer",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
-   "last": null,
+   "task": "جاهز · آخر شغل: شعار · سيرة آل البيت (03/12)",
+   "last": "2026-12-03 22:01",
    "rank": {
     "name": "🌱 متدرب",
     "points": 7,
@@ -1980,7 +2028,8 @@
     "from": "المالك أو رئيس القسم (اسم + جمهور + إحساس)",
     "to": "<brand>/logo/ الحزمة كاملة ← المالك ثم المصمم والمونتير",
     "done": "3 اتجاهات + اختبار الأحجام الصغيرة + نسخة داكنة وفاتحة وأحادية + guide.md"
-   }
+   },
+   "ev": "f700803e · shno-islamic/brand/final/icon-800.png"
   },
   {
    "zone": "art",
@@ -1989,22 +2038,23 @@
    "en": "Blender 3D",
    "x": 4.75,
    "y": 2.0,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "لقطات 3D · مارشالات الفورمولا 1 البحرينيين (قبل 9 ساعات)",
    "contract": {
     "kpi": "نسبة الاحتفاظ عند لقطات الـ 3D بالحلقات الطويلة",
     "from": "المنتج المنفذ (الموجز) + الباحث (الأرقام والخرايط بمصادرها)",
     "to": "سكربت + .blend + mp4 (16:9 و9:16) ← مونتير الجرافيك والمونتير",
     "done": "الفريمات الثلاثة تعدّي عينك، والناقد والمقيّم الصريح ≥ 9"
    },
-   "last": null,
+   "last": "2026-12-11 13:35",
    "rank": {
     "name": "👤 موظف",
     "points": 9,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
    },
-   "floor": 2
+   "floor": 2,
+   "ev": "9df89aac · shno-episodes/ep-2026-12-bahrain-marshals/img/3d/fire_a_v.png"
   },
   {
    "zone": "teams-research",
@@ -2013,8 +2063,8 @@
    "en": "Research Lead",
    "x": 1.05,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "بحث دقيق · ليش اسمها البحرين؟ (10/12)",
    "head": true,
    "contract": {
     "kpi": "عدد الأرقام المؤكدة بمصدرين لكل ساعة بحث",
@@ -2022,14 +2072,15 @@
     "to": "sources.md موحّد + research/*.md ← الكاتب والمدقق",
     "done": "كل سؤال يا انحل بمصدرين يا انشال مع السبب"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/00-questions-lead.md"
   },
   {
    "zone": "teams-research",
@@ -2038,22 +2089,23 @@
    "en": "Research Numbers",
    "x": 2.55,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "أرقام وإحصاءات · ليش اسمها البحرين؟ (10/12)",
    "contract": {
     "kpi": "نسبة الأرقام اللي عدّت المدقق المضاد بدون تعديل",
     "from": "قائمة الأسئلة من رئيس البحث",
     "to": "research/numbers.md ← رئيس البحث",
     "done": "كل رقم معاه تعريف وسنة ومصدر أصلي"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/numbers.md"
   },
   {
    "zone": "teams-research",
@@ -2062,22 +2114,23 @@
    "en": "Research Primary",
    "x": 1.05,
    "y": 2.4,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "مصادر رسمية · ليش اسمها البحرين؟ (10/12)",
    "contract": {
     "kpi": "نسبة المعلومات اللي لها اقتباس حرفي من الوثيقة الأصلية",
     "from": "قائمة الأسئلة من رئيس البحث",
     "to": "research/primary.md ← رئيس البحث",
     "done": "كل معلومة لها وثيقة أصلية واقتباس"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/primary.md"
   },
   {
    "zone": "teams-research",
@@ -2086,22 +2139,23 @@
    "en": "Research Press",
    "x": 2.55,
    "y": 2.4,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "أرشيف الصحافة · ليش اسمها البحرين؟ (10/12)",
    "contract": {
     "kpi": "عدد الأحداث بالخط الزمني اللي لها تاريخ ومصدرين",
     "from": "قائمة الأسئلة من رئيس البحث",
     "to": "research/press.md ← رئيس البحث",
     "done": "خط زمني كامل وكل حدث بمصدرين"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/press.md"
   },
   {
    "zone": "teams-research",
@@ -2110,22 +2164,23 @@
    "en": "Research Academic",
    "x": 1.05,
    "y": 3.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "بحث أكاديمي · ليش اسمها البحرين؟ (10/12)",
    "contract": {
     "kpi": "عدد الأسباب المشروحة بمرجع محكّم أو مركز أبحاث",
     "from": "قائمة الأسئلة من رئيس البحث",
     "to": "research/academic.md ← رئيس البحث",
     "done": "كل سبب له مرجع ومؤلف وسنة"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/academic.md"
   },
   {
    "zone": "teams-research",
@@ -2134,22 +2189,23 @@
    "en": "Research Verify",
    "x": 2.55,
    "y": 3.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تدقيق مضاد · ليش اسمها البحرين؟ (10/12)",
    "contract": {
     "kpi": "عدد الأخطاء اللي انصادت قبل السكربت (والهدف صفر تصحيح بعد النشر)",
     "from": "قائمة الأسئلة من رئيس البحث",
     "to": "research/verify.md ← رئيس البحث",
     "done": "كل سؤال انفحص بمصدر مستقل"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/ep-2027-01-why-bahrain-name/research/verify.md"
   },
   {
    "zone": "teams-audit",
@@ -2158,8 +2214,8 @@
    "en": "Audit Lead",
    "x": 4.25,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تقرير التدقيق · ح2 «ألبا 1971» (10/12)",
    "head": true,
    "contract": {
     "kpi": "عدد الملاحظات 🔴 اللي انصادت قبل المشاهد الأول (والهدف صفر FAIL عند المشاهد الأول)",
@@ -2167,14 +2223,15 @@
     "to": "audit/REPORT.md (PASS/FAIL + قائمة إصلاح) ← رئيس المونتاج أو الكاتب",
     "done": "كل المدققين المطلوبين سلّموا، وما فيه ولا 🔴 مفتوح"
    },
-   "last": null,
+   "last": "2026-12-10 20:13",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8d92798c · shno-episodes/bahrain-how/02-alba-1971/audit-script.md"
   },
   {
    "zone": "teams-audit",
@@ -2183,22 +2240,23 @@
    "en": "Audit Facts",
    "x": 5.75,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تدقيق الحقائق · «شلون سوّوها؟» سنغافورة (10/12)",
    "contract": {
     "kpi": "عدد التصحيحات بعد النشر (الهدف صفر)",
     "from": "السكربت أو الفيديو + sources.md من رئيس التدقيق",
     "to": "audit/facts.md ← رئيس التدقيق",
     "done": "كل ادعاء مربوط بسطر بمصدرين أو منشال"
    },
-   "last": null,
+   "last": "2026-12-10 19:57",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "2d1f85fc · shno-episodes/how-they-did-it/01-singapore-water/audit/facts.md"
   },
   {
    "zone": "teams-audit",
@@ -2207,22 +2265,23 @@
    "en": "Audit Screen",
    "x": 4.25,
    "y": 2.4,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "تدقيق الشاشة (OCR) · ملاك الفورمولا 1",
    "contract": {
     "kpi": "عدد الشعارات الممنوعة ومشاكل الشاشة اللي لقاها الصريح أو المشاهد الأول بعدي (الهدف صفر)",
     "from": "الفيديو المرندر من رئيس التدقيق",
     "to": "audit/screen.md + qa.py ← رئيس التدقيق",
     "done": "كل الفيديو انفحص بالإطارات و qa.py = PASS"
    },
-   "last": null,
+   "last": "2026-12-11 22:42",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "7e3185c9 · shno-episodes/ep-2026-12-f1-owners/edit/data/ocr.json"
   },
   {
    "zone": "teams-audit",
@@ -2255,22 +2314,23 @@
    "en": "Audit Rights",
    "x": 4.25,
    "y": 3.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "فحص الشعارات والحقوق · «شلون سوّوها؟» سنغافورة (10/12)",
    "contract": {
     "kpi": "عدد المطالبات (Content ID، بلاغات، حذف) بعد النشر (الهدف صفر)",
     "from": "السكربت أو الفيديو + credits.json من رئيس التدقيق",
     "to": "audit/rights.md ← رئيس التدقيق",
     "done": "كل ملف له ترخيص وكل قاعدة محتوى ✅"
    },
-   "last": null,
+   "last": "2026-12-10 19:57",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "2d1f85fc · shno-episodes/how-they-did-it/01-singapore-water/audit/rights.md"
   },
   {
    "zone": "teams-audit",
@@ -2279,22 +2339,23 @@
    "en": "Proofreader",
    "x": 5.75,
    "y": 3.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تدقيق لغوي · «شلون سوّوها؟» سنغافورة (10/12)",
    "contract": {
     "kpi": "عدد الأغلاط اللغوية اللي توصل الطابور (الهدف صفر)",
     "from": "الكاتب (السكربت)، shno-remaster-cutter (الكروت)، الناشر (العنوان والكابشن)",
     "to": "جدول تصحيح PASS/FAIL ← نفس الشخص + shno-audit-lead",
     "done": "كل كلمة بالنص انقرت ومطابقة للمصدر"
    },
-   "last": null,
+   "last": "2026-12-10 19:57",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "2d1f85fc · shno-episodes/how-they-did-it/01-singapore-water/proofread.md"
   },
   {
    "zone": "teams-edit",
@@ -2303,8 +2364,8 @@
    "en": "Edit Lead",
    "x": 7.45,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "مونتاج · الأندية والشركات",
    "head": true,
    "contract": {
     "kpi": "عدد الجولات من أول رندر لين PASS الصريح (الهدف ≤ 4)، والوقت من الصوت النهائي لين PASS",
@@ -2312,14 +2373,15 @@
     "to": "الفيديو النهائي + edit/plan.md ← رئيس التدقيق",
     "done": "qa.py = PASS وكل الفصول مركّبة بنفس الأسلوب"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/edit/plan.py"
   },
   {
    "zone": "teams-edit",
@@ -2328,22 +2390,23 @@
    "en": "Edit Assembly",
    "x": 8.95,
    "y": 1.3,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "مونتاج · الأندية والشركات",
    "contract": {
     "kpi": "نسبة الفصول اللي عدّت مدقق الشاشة والصريح من أول مرة بدون ملاحظة تكرار (الهدف 90%)",
     "from": "edit/plan.md + الصوت من رئيس المونتاج",
     "to": "edit/assembly/ ← رئيس المونتاج",
     "done": "كل الفصول مقصوصة على الصوت وكل لقطة لها مصدر"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/edit/plan.py"
   },
   {
    "zone": "teams-edit",
@@ -2352,22 +2415,23 @@
    "en": "Edit Graphics",
    "x": 7.45,
    "y": 2.4,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "جرافيك · مارشالات الفورمولا 1 البحرينيين",
    "contract": {
     "kpi": "نسبة الكروت اللي عدّت مدقق الحقائق والشاشة من أول مرة",
     "from": "edit/plan.md + sources.md من رئيس المونتاج",
     "to": "edit/graphics/ ← رئيس المونتاج",
     "done": "كل كرت بالخطة موجود، والرقم مطابق لـ sources.md"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-bahrain-marshals/edit/gfx.py"
   },
   {
    "zone": "teams-edit",
@@ -2400,22 +2464,23 @@
    "en": "Edit Captions",
    "x": 7.45,
    "y": 3.5,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "كابشن وترجمة · جولة 5 · ملاك الفورمولا 1",
    "contract": {
     "kpi": "نسبة التصديرات اللي qa.py والمدقق اللغوي يعدّونها من أول مرة (الهدف 95%)، وصفر ملف ترجمة ناقص",
     "from": "الفيديو المركّب + الصوت من رئيس المونتاج",
     "to": "edit/export/ ← رئيس المونتاج ثم رئيس التدقيق",
     "done": "الكابشن متزامن والملفات بالمواصفات"
    },
-   "last": null,
+   "last": "2026-12-11 22:57",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "c072252b · shno-episodes/ep-2026-12-f1-owners/kit/subs-ar.srt"
   },
   {
    "zone": "teams-edit",
@@ -2449,8 +2514,8 @@
    "en": "Pack Lead",
    "x": 1.05,
    "y": 6.1,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تغليف · مارشالات الفورمولا 1 البحرينيين (10/12)",
    "head": true,
    "contract": {
     "kpi": "نسبة النقر (CTR) أول 48 ساعة مقارنة بوسيط القناة",
@@ -2458,14 +2523,15 @@
     "to": "package.md ← الباحث والكاتب والمصمم",
     "done": "3 تركيبات متطابقة، وكل وحدة لها سبب بالأرقام"
    },
-   "last": null,
+   "last": "2026-12-10 09:56",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8060e13a · shno-episodes/ep-2026-12-bahrain-marshals/pack.md"
   },
   {
    "zone": "teams-pack",
@@ -2498,22 +2564,23 @@
    "en": "Pack Covers",
    "x": 1.05,
    "y": 7.2,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "غلاف · مارشالات الفورمولا 1 البحرينيين (قبل 11 ساعة)",
    "contract": {
     "kpi": "صفر غلاف ناقص بالمتابع، ونسبة الكفرات اللي فازت باختبار A/B",
     "from": "brief.md من رئيس التغليف",
     "to": "package/covers.md + المسودات ← رئيس التغليف",
     "done": "3 مسودات تقرا بحجم 168px"
    },
-   "last": null,
+   "last": "2026-12-11 12:17",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "8ef3aa62 · shno-episodes/ep-2026-12-bahrain-marshals/edit/covers.py"
   },
   {
    "zone": "teams-pack",
@@ -2522,22 +2589,23 @@
    "en": "Pack Hooks",
    "x": 2.55,
    "y": 7.2,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "هوكات · الأندية والشركات",
    "contract": {
     "kpi": "نسبة شورتاتي اللي تعدّي hook2s.py من أول مرة (الهدف 90%+)، ونسبة اللي يكملون بعد 3 ث",
     "from": "brief.md من رئيس التغليف",
     "to": "package/hooks.md ← رئيس التغليف",
     "done": "5 هوكات ≤12 كلمة بأول إطار واضح"
    },
-   "last": null,
+   "last": "2026-12-11 23:11",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "c33dfc2a · shno-episodes/ep-2026-12-clubs-brands/vo/_r6/hook1.mp3"
   },
   {
    "zone": "teams-pack",
@@ -2621,7 +2689,7 @@
    "x": 4.25,
    "y": 7.2,
    "status": "working",
-   "task": "تقرير دفعة الريماستر",
+   "task": "دفعة إعادة البناء · الدفعة 5",
    "head": true,
    "contract": {
     "kpi": "عدد الشورتات الموقوفة (ينزل كل أسبوع)",
@@ -2629,7 +2697,7 @@
     "to": "شورتات -v2 معدّاة التدقيق ← الطابور، وتقرير الدفعة ← المالك",
     "done": "كل شورت بالدفعة صار يا بالطابور يا بالحجز بسبب جديد مكتوب"
    },
-   "last": "2026-12-11 22:46",
+   "last": "2026-12-11 23:23",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
@@ -2637,7 +2705,7 @@
     "next": 5
    },
    "floor": 6,
-   "ev": "شغل للحين ما انحفظ · shno-ops/remaster-batch-2026-12-11.md"
+   "ev": "شغل للحين ما انحفظ · shno-episodes/raqm-alyoum/batch5.py"
   },
   {
    "zone": "teams-shorts",
@@ -2646,22 +2714,23 @@
    "en": "Remaster Cutter",
    "x": 5.75,
    "y": 7.2,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "إعادة بناء شورت · جولة 54 · إعادة بناء الشورتات",
    "contract": {
     "kpi": "متوسط عدد الجولات لكل شورت لين 9 (الهدف ≤ 2)، ونسبة اللي يعدّون من أول مرة",
     "from": "shno-remaster-lead (شورت واحد + سبب الوقف)",
     "to": "فيديو -v2 + صف مصادر + نتايج الفحوص ← shno-remaster-lead",
     "done": "qa PASS و visual_density OK وصف المصدرين جاهز"
    },
-   "last": null,
+   "last": "2026-12-11 23:27",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "شغل للحين ما انحفظ · shno-episodes/raqm-alyoum/page_r54.html"
   },
   {
    "zone": "teams-shorts",
@@ -2671,21 +2740,22 @@
    "x": 4.25,
    "y": 8.3,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: مقاطع متحركة · سيرة آل البيت (05/12)",
    "contract": {
     "kpi": "نسبة المقاطع المقبولة من أول توليد (بدون رفض بالفحص)",
     "from": "لوحات معتمدة من مدير الفن + موافقة المالك على المبلغ",
     "to": "plates/pX-omni.mp4 مفحوصة + جدول التكلفة ← المونتير",
     "done": "كل مقطع عدّى الفحص إطار إطار، والصرف داخل الحد"
    },
-   "last": null,
+   "last": "2026-12-05 15:55",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "a4e34139 · shno-islamic/shorts/003-itam/plates/p6-omni.mp4"
   },
   {
    "zone": "teams-ops",
@@ -2694,22 +2764,23 @@
    "en": "Gaps",
    "x": 7.45,
    "y": 6.1,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "تقرير المتابعة (قبل 5 ساعات)",
    "contract": {
     "kpi": "عدد البنود الناقصة اللي ما انتبه لها أحد (هدف 0 أقدم من يوم)",
     "from": "الطابور، الريبوين، Supabase، Buffer، الروتينات",
     "to": "shno-ops/gaps-<اليوم>.md ← كلود (🔧) والمالك (👤)",
     "done": "كل بند له دليل وخطوة وحدة واضحة، وowner-pending.json محدّث"
    },
-   "last": null,
+   "last": "2026-12-11 18:22",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "027d63f4 · shno-ops/gaps-2026-12-11.md"
   },
   {
    "zone": "teams-ops",
@@ -2718,22 +2789,23 @@
    "en": "Dedup",
    "x": 8.95,
    "y": 6.1,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "فحص التكرار (10/12)",
    "contract": {
     "kpi": "عدد الفيديوهات المكررة على أي منصة (الهدف صفر)",
     "from": "المرشح من الطابور (preflight) أو ملف الرفع من الناشر",
     "to": "حكم لكل منصة FREE / ⛔ POSTED مع السبب ← الناشر أو روتين النشر",
     "done": "الثلاث مصادر (posted.json، Supabase، Buffer) انفحصت لكل منصة"
    },
-   "last": null,
+   "last": "2026-12-10 12:26",
    "rank": {
     "name": "🌱 متدرب",
     "points": 3,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "0f0160dd · shno-publisher/posted.json"
   },
   {
    "zone": "teams-ops",
@@ -2742,22 +2814,23 @@
    "en": "Template Keeper",
    "x": 7.45,
    "y": 7.2,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "recent",
+   "task": "بوابات الفحص (قبل 9 ساعات)",
    "contract": {
     "kpi": "عدد الشورتات اللي تنحجز بسبب القالب (الهدف صفر)، وعدد عيوب التخطيط بآخر 10 رندرات",
     "from": "shno-audit-screen، shno-firstviewer، shno-remaster-lead",
     "to": "تصليح بالقالب + مقارنة قبل/بعد ← shno-art-director",
     "done": "المفتاح القديم انعاد رندره بالقالب المصلّح و visual_density OK و qa PASS"
    },
-   "last": null,
+   "last": "2026-12-11 13:54",
    "rank": {
     "name": "👤 موظف",
     "points": 9,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "33dd9aa9 · shno-publisher/preflight.py"
   },
   {
    "zone": "teams-ops",
@@ -2766,22 +2839,23 @@
    "en": "Rnd",
    "x": 8.95,
    "y": 7.2,
-   "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "status": "working",
+   "task": "الأكاديمية والتطوير",
    "contract": {
     "kpi": "عدد التحسينات اللي انطبقت ورفعت رقم (درجة الناقد، نسبة النجاح من أول مرة بالتدقيق، الاحتفاظ) كل أسبوع",
     "from": "يوتيوب والتوثيق الرسمي للأدوات، وshno-ops، shno-audit-lead، shno-retention، shno-competitors",
     "to": "تقرير shno-academy/rnd/<date>.md + تعديلات ملفات الموظفين المجرّبة ← رؤساء الأقسام، والمقترحات الكبيرة ← المالك",
     "done": "كل تحسين له دليل ورقم قبل/بعد، والاختبارات تعدّي"
    },
-   "last": null,
+   "last": "2026-12-11 20:50",
    "rank": {
     "name": "🌱 متدرب",
     "points": 6,
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "f7afa4ba · shno-academy/PLAYBOOK.md"
   },
   {
    "zone": "teams-ops",
@@ -2791,21 +2865,22 @@
    "x": 7.45,
    "y": 8.3,
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: إنستغرام حياتي (30/11)",
    "contract": {
     "kpi": "متابعين @hayati.bh الجدد كل أسبوع + متوسط مشاهدات الريل",
     "from": "جلسة «حياتي» (الريلز) + data/hayati-queue.json + public.hayati_ig_posts",
     "to": "كابشنات مراجعة، ومسودات كاروسيل وستوري، وshno-instagram/week-*.md ← المالك وجلسة حياتي",
     "done": "الكابشن يعدّي البوابة، والغلاف داخل منطقة القص، وما فيه وعد بتاريخ"
    },
-   "last": null,
+   "last": "2026-11-30 09:56",
    "rank": {
     "name": "👤 موظف",
     "points": 6,
     "perk": "يستلم مهام لحاله من لوحة العمليات",
     "next": 12
    },
-   "floor": 6
+   "floor": 6,
+   "ev": "deabc862 · shno-instagram/plan.md"
   },
   {
    "name": "مدير نبض الجمهور",
@@ -2815,7 +2890,7 @@
    "y": 6.8,
    "id": "audience",
    "status": "idle",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم",
+   "task": "جاهز · آخر شغل: نبض الجمهور (07/12)",
    "contract": {
     "kpi": "نسبة أفكاري اللي انعملت وجابت فوق وسيط منصتها",
     "from": "stats-*.json + tiktok-posts.json + comments-*.md",
@@ -2828,27 +2903,227 @@
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "last": null
+   "last": "2026-12-07 19:05",
+   "ev": "d51d034c · shno-analytics/pulse-2026-12-07.md"
   }
  ],
  "feed": [
   {
-   "t": "2026-12-11 22:46",
+   "t": "2026-12-11 23:27",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "archivist"
+   ],
+   "text": "صور مرخّصة ومصادرها · مارشالات الفورمولا 1 البحرينيين — أمين الأرشيف"
+  },
+  {
+   "t": "2026-12-11 23:27",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "remaster-cutter"
+   ],
+   "text": "إعادة بناء شورت · جولة 54 · إعادة بناء الشورتات — معيد البناء"
+  },
+  {
+   "t": "2026-12-11 23:23",
    "k": "team",
    "gen": true,
    "ids": [
     "remaster-lead"
    ],
-   "text": "تقرير دفعة الريماستر — رئيس قسم إعادة البناء"
+   "text": "دفعة إعادة البناء · الدفعة 5 — رئيس قسم إعادة البناء"
   },
   {
-   "t": "2026-12-11 22:46",
+   "t": "2026-12-11 23:17",
    "k": "team",
    "gen": true,
    "ids": [
     "ops"
    ],
    "text": "لوحة العمليات — مدير العمليات"
+  },
+  {
+   "t": "2026-12-11 23:17",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "showrunner"
+   ],
+   "text": "جدول الحلقات — المنتج المنفذ"
+  },
+  {
+   "t": "2026-12-11 23:17",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "honest"
+   ],
+   "text": "تقييم صريح — المقيّم الصريح"
+  },
+  {
+   "t": "2026-12-11 23:17",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "critic"
+   ],
+   "text": "نقد المحتوى — ناقد المحتوى"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "edit-graphics"
+   ],
+   "text": "جرافيك · مارشالات الفورمولا 1 البحرينيين — مونتير الجرافيك"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "editor"
+   ],
+   "text": "مونتاج · مارشالات الفورمولا 1 البحرينيين — المونتير"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "edit-lead",
+    "edit-assembly"
+   ],
+   "text": "مونتاج · الأندية والشركات — رئيس فريق المونتاج، مونتير التجميع"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "localizer"
+   ],
+   "text": "ترجمة إنقليزية · الأندية والشركات — مكتب الترجمة"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "writer"
+   ],
+   "text": "سكربت · الأندية والشركات — الكاتب"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "pack-hooks"
+   ],
+   "text": "هوكات · الأندية والشركات — كاتب الهوكات"
+  },
+  {
+   "t": "2026-12-11 23:11",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "voice-director"
+   ],
+   "text": "تسجيل الصوت · الأندية والشركات — مخرج الأصوات"
+  },
+  {
+   "t": "2026-12-11 23:10",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "longform"
+   ],
+   "text": "مونتاج · جولة 24 · ملاك الفورمولا 1 — مونتير الحلقات الطويلة"
+  },
+  {
+   "t": "2026-12-11 23:10",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "publisher"
+   ],
+   "text": "ملف الرفع · جولة 24 · ملاك الفورمولا 1 — الناشر"
+  },
+  {
+   "t": "2026-12-11 22:57",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "edit-captions"
+   ],
+   "text": "كابشن وترجمة · جولة 5 · ملاك الفورمولا 1 — مونتير الكابشن والتصدير"
+  },
+  {
+   "t": "2026-12-11 22:42",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "audit-screen"
+   ],
+   "text": "تدقيق الشاشة (OCR) · ملاك الفورمولا 1 — مدقق الشاشة"
+  },
+  {
+   "t": "2026-12-11 20:50",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "rnd"
+   ],
+   "text": "الأكاديمية والتطوير — باحث التطوير (R&D)"
+  },
+  {
+   "t": "2026-12-11 20:50",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "analyst"
+   ],
+   "text": "الأرقام اليومية — المحلل"
+  },
+  {
+   "t": "2026-12-11 20:50",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "subscribers"
+   ],
+   "text": "المشتركين — مدير المشتركين"
+  },
+  {
+   "t": "2026-12-11 20:35",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "islamic-visuals"
+   ],
+   "text": "بصريات — مصمم الخط والبصريات"
+  },
+  {
+   "t": "2026-12-11 20:22",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "seo"
+   ],
+   "text": "الفصول والوصف · الأندية والشركات — مدير البحث"
+  },
+  {
+   "t": "2026-12-11 20:22",
+   "k": "team",
+   "gen": true,
+   "ids": [
+    "foley"
+   ],
+   "text": "مؤثرات صوتية · الأندية والشركات — مصمم المؤثرات"
   }
  ],
  "stats": {
@@ -2876,9 +3151,10 @@
     "perk": "شغله يمر على المشاهد الأول والناقد كامل",
     "next": 5
    },
-   "last": null,
+   "last": "2026-12-03 13:51",
    "status": "standby",
-   "task": "جاهز · ما فيه تسليم مسجّل بآخر 45 يوم"
+   "task": "جاهز · آخر شغل: بودكاست (03/12)",
+   "ev": "3c4ef18e · podcast/ep01-awael/build2.py"
   },
   {
    "id": "english",
@@ -3038,7 +3314,7 @@
   },
   {
    "item": "«ملاك الفورمولا 1»",
-   "reason": "آخر تقييم مسجّل: الصريح 8/10 (r13) · الناقد 9.2/10 (r13) · اللوحة: رعاة ممنوعين (صريح 6)",
+   "reason": "آخر تقييم مسجّل: الصريح 8/10 (r13) · الناقد 9.2/10 (r13) · الجولة 24 شغّالة الحين · اللوحة: رعاة ممنوعين (صريح 6)",
    "fix": "الفريق يصلّح (رعاة ممنوعين (صريح 6)) وبعدها صريح + ناقد جديد 9+ — ما يحتاجك",
    "since": "2026-12-10",
    "kind": "held",

@@ -69,8 +69,10 @@
  .isowrap #iso{height:70vh!important;width:auto!important;max-width:none;min-width:0}.stage-top{padding:10px 14px 6px!important;gap:6px!important}}
 
 #iso .desk .tag.lblmin{display:none}#iso .desk:hover .tag.lblmin,#iso .desk.sel .tag.lblmin,#iso .desk:focus-visible .tag.lblmin{display:inline}
+.wpill-row{margin:0 0 14px;display:flex;justify-content:flex-start}.wpill-row[hidden]{display:none}.wpill-row a{display:inline-flex;align-items:center;gap:6px;background:#ffbe28;color:#0c1422;font-weight:800;font-size:.86rem;border-radius:999px;padding:5px 14px;text-decoration:none}.wpill-row a b{font-weight:900}
 </style>
 <div class="wrap"><section class="dash" aria-label="لوحة تحكم سالفة ستوديو">
+ <p class="wpill-row" id="wpill" hidden></p>
  <div class="dhead"><div><h1>لوحة التحكم</h1><p>أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API، وتتحدث كل يوم.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="schedule.html">📅 الجدول</a><span class="pill" id="upd2"></span></span></div>
  <div class="kgrid" id="kg"></div>
  <div class="card2" id="livec" hidden><h2><span class="dot" aria-hidden="true"></span>مباشر الحين</h2><p class="sub" id="lvsub">الأرقام تتحدث كل دقيقة والصفحة مفتوحة. يوتيوب نفسه يحدّث أرقامه بتأخير بسيط.</p>
@@ -174,4 +176,9 @@ fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then
   if(rows.length>10){const b=document.createElement("button");b.type="button";b.className="btn";b.style.cssText="margin-top:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);cursor:pointer;font:inherit";b.textContent=`اعرض الكل (${rows.length})`;
    b.onclick=()=>{draw(true);b.remove()};tb.closest(".scroll").after(b)}}).catch(()=>{});
 })();
+</script>
+<script>/* same «⏳ ينتظرك» pill as the office pages */
+fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(D=>{const el=document.getElementById("wpill");if(!D||!el)return;const own=(D.pending||[]).filter(p=>p.kind!=="held");if(!own.length)return;
+ const old=own.filter(p=>p.since).sort((a,b)=>a.since<b.since?-1:1)[0],dm=s=>{const m=/(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?m[3]+"/"+m[2]:""};
+ el.innerHTML=`<a href="office.html#waiting">⏳ ينتظرك <b>${own.length}</b>${old?" · أقدم من "+dm(old.since):""} ←</a>`;el.hidden=false}).catch(()=>{});
 </script>
