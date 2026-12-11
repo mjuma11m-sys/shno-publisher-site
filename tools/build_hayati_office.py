@@ -35,7 +35,7 @@ HLOGO = r"""function logoTex(sz){return tex(sz,sz,(x,w)=>{const r=w*0.22;x.fillS
  x.fillStyle="#FF6B4A";x.beginPath();x.arc(cx+R*Math.cos(Math.PI*0.15),cy+R*Math.sin(Math.PI*0.15),w*0.045,0,Math.PI*2);x.fill();
  x.fillStyle="#E8DCC4";x.font=`700 ${Math.round(w*0.3)}px 'IBM Plex Sans Arabic',Tajawal,sans-serif`;x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("ح",cx,cy+w*0.02);
  x.font=`700 ${Math.round(w*0.13)}px 'IBM Plex Sans Arabic',Tajawal,sans-serif`;x.fillText("حياتي",cx,w*0.87)})}"""
-KPI = r'Object.values(s).map(k=>`<div class="kpi" title="المصدر: ${k.src}"><b>${k.v}</b><span>${k.label}</span>${k.src==="يحتاج ربط"?"<small>يحتاج ربط</small>":""}</div>`).join("")'
+KPI = r'Object.values(s).map(k=>`<div class="kpi" title="المصدر: ${k.src}"><b><bdi dir="ltr">${k.v}</bdi></b><span>${k.label}</span>${k.src==="يحتاج ربط"?"<small>يحتاج ربط</small>":""}</div>`).join("")'
 
 def must(t, old, new, n=None):
     if old not in t: raise SystemExit(f"template changed, not found: {old[:60]}")
@@ -71,6 +71,9 @@ def adapt(t, f, flat):
                  'x.fillStyle="#E8DCC4";x.font="700 200px \'IBM Plex Sans Arabic\',Tajawal,sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";x.fillText("ح",128,140)')
         t = t.replace("0xffc21c", "0xe9b872")
         t = must(t, "سالفة ستوديو · المنامة، البحرين", "مكتب حياتي · المنامة، البحرين")
+        t = must(t, '"الحلقة الجاية · الطابور · الأرقام"', '"التذاكر · الاختبارات · الإصدار"')
+        # phones: title on its own line above the buttons instead of a squeezed column
+        t = must(t, "@media (max-width:600px){.stage3d{height:64vh}", "@media (max-width:600px){.hud{flex-direction:column;align-items:stretch}.stage3d{height:64vh}")
         t = must(t, "frowdhbazytcmwhrlnmv.supabase.co", "gqpagtblgqxzwjgsrech.supabase.co")
         t = must(t, "قاعدة البيانات، دوال النشر (الطابور، إنستغرام حياتي)، والجدولة كل 10 دقايق", "قاعدة بيانات «حياتي» (المزامنة اختيارية، والبيانات محلية أول)")
         t = must(t, "موقع سالفة ستوديو والاستوديو", "صفحة المكتب هذي")
@@ -88,6 +91,7 @@ def adapt(t, f, flat):
     # every panel says which team the person sits in: a head lists the team, a specialist names the head
     t = must(t, '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">',
              '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}')
+    t = must(t, "<h3>الجاي</h3>", "<h3>آخر الأحداث</h3>")  # Salfa's "upcoming" list is our event log
     # owner rule: 12-hour times (clock + feed)
     t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
              'new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bahrain",hour:"numeric",minute:"2-digit",hour12:true})')
