@@ -55,6 +55,20 @@
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .ypp{display:grid;gap:10px;margin-top:14px}.ypp .r{display:grid;gap:4px}.ypp .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.ypp .bar i{display:block;height:100%;background:var(--ac)}
 @media (max-width:700px){.live{grid-template-columns:1fr 1fr}}
+/* phone: header + nav in one ≤60 px row, nav fades at both edges, active tab centred */
+@media (max-width:600px){header.top .wrap{flex-wrap:nowrap!important;gap:6px!important;padding-block:6px!important;align-items:center}
+ header.top .brand span{display:none}header.top .brand img{width:32px;height:32px}
+ header.top nav.links{order:2!important;flex:1 1 auto;min-width:0;width:auto!important;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);padding-inline:14px;scroll-padding-inline:30px}
+ header.top nav.links a{padding:6px 9px;font-size:.84rem}
+ header.top .login-btn{order:3!important;margin:0!important;padding:6px 10px!important;font-size:.8rem}
+ .navcue{display:none!important}}
+
+.stage-top h2{white-space:nowrap;flex:none}.stage-top .chips{flex:1 1 auto;justify-content:flex-end;min-width:0}
+@media (max-width:760px){.stage-top .chips{justify-content:flex-start}.isowrap{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.isowrap::-webkit-scrollbar{display:none}
+ .stage-top .chip2{padding:4px 9px;font-size:.74rem}.stage-top .chips{gap:5px}
+ .isowrap #iso{height:70vh!important;width:auto!important;max-width:none;min-width:0}.stage-top{padding:10px 14px 6px!important;gap:6px!important}}
+
+#iso .desk .tag.lblmin{display:none}#iso .desk:hover .tag.lblmin,#iso .desk.sel .tag.lblmin,#iso .desk:focus-visible .tag.lblmin{display:inline}
 </style>
 <div class="wrap"><section class="dash" aria-label="لوحة تحكم سالفة ستوديو">
  <div class="dhead"><div><h1>لوحة التحكم</h1><p>أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API، وتتحدث كل يوم.</p></div><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="schedule.html">📅 الجدول</a><span class="pill" id="upd2"></span></span></div>
@@ -146,6 +160,8 @@ fetch("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_list_ideas",{m
  document.getElementById("topideas").innerHTML=t.length?t.map(x=>`<li><b>👍 ${x.votes}${x.status==="planned"?" · بنسويها":""}</b>${e(x.title)}</li>`).join(""):"<li>ما في أفكار منشورة للحين.</li>"}).catch(()=>{document.getElementById("topideas").innerHTML="<li>ما قدرنا نجيب الأفكار.</li>"});
 fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.updated!==window.DASH.updated){window.DASH=d;draw(d)}}).catch(()=>{});
 })();
+
+(function(){const n=document.querySelector("nav.links"),a=n&&n.querySelector('a[aria-current]');if(!n||!a)return;const go=()=>{if(n.scrollWidth<=n.clientWidth)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();addEventListener("load",go)})();
 </script>
 <script>
 (function(){const f=n=>Number(n).toLocaleString("en-US"),esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
