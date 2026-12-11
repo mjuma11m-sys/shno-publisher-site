@@ -9,9 +9,11 @@ from shell import page
 D = json.load(open("data/hayati-office.json"))
 office = "window.OFFICE=" + json.dumps(D, ensure_ascii=False) + ";"
 FLOORS = {1: ("hayati-office.html", "hayati-office-2d.html", "مكتب حياتي · الدور الأول"),
-          2: ("hayati-office-f2.html", "hayati-office-2d-f2.html", "مكتب حياتي · الدور الثاني")}
+          2: ("hayati-office-f2.html", "hayati-office-2d-f2.html", "مكتب حياتي · الدور الثاني"),
+          3: ("hayati-office-f3.html", "hayati-office-2d-f3.html", "مكتب حياتي · الدور الثالث")}
 DESC = {1: "مكتب «حياتي» الافتراضي، الدور الأول: الإدارة والمنتج والدعم والتصميم. فريق وكلاء ذكاء اصطناعي يشتغل على تطبيق «حياتي».",
-        2: "مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية."}
+        2: "مكتب «حياتي» الافتراضي، الدور الثاني: الهندسة والجوال والبيانات والجودة والأمن والإصدارات والنمو والمالية.",
+        3: "مكتب «حياتي» الافتراضي، الدور الثالث: القانونية والمحتوى والعمليات والشراكات واللغات والأداء."}
 
 # the elevator nav: reuse build_pages.nav() as is (exec just its def, no page rebuild)
 src = open("tools/build_pages.py").read()
@@ -38,7 +40,7 @@ def must(t, old, new, n=None):
     return t.replace(old, new) if n is None else t.replace(old, new, n)
 
 def adapt(t, f, flat):
-    other = 2 if f == 1 else 1
+    other = f % len(FLOORS) + 1
     t = must(t, "data/office.json", "data/hayati-office.json")
     t = re.sub(r'\[\[s\.subscribers.*?\.join\(""\)', lambda m: KPI, t, count=1)
     if "s.subscribers" in t: raise SystemExit("kpi line not replaced")
@@ -72,6 +74,10 @@ def adapt(t, f, flat):
         t = must(t, 'href="office-2d.html"', f'href="{FLOORS[f][1]}"')
         t = must(t, 'href="studio-floor.html"', f'href="{FLOORS[other][0]}"')
         t = re.sub(r'<span class="chip2 opt"><a href="studio3d-live.html"[^<]*</a></span>', "", t)
+    # owner rule: 12-hour times (clock + feed)
+    t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
+             'new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bahrain",hour:"numeric",minute:"2-digit",hour12:true})')
+    t = must(t, '${f.t.slice(11)}</time>', '${(h=>((+h[0]%12)||12)+":"+h[1]+(+h[0]<12?" AM":" PM"))(f.t.slice(11).split(":"))}</time>')
     for a, b in COLORS: t = t.replace(a, b).replace(a.upper(), b)
     t = t.replace("company logo (Salfa Studio)", "company logo (Hayati)")
     m = re.search(r".{0,40}(سالفة|Salfa).{0,40}", t)
@@ -79,7 +85,7 @@ def adapt(t, f, flat):
     return t
 
 T3, T2 = open("office3d.src.html").read(), open("office.src.html").read()
-for f in (1, 2):
+for f in FLOORS:
     lift = ns["nav"](f, False)
     for a, b in COLORS: lift = lift.replace(a, b)
     lift2 = ns["nav"](f, True)
