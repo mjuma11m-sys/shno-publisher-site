@@ -85,6 +85,9 @@ def adapt(t, f, flat):
     # waiting-for-owner tickets: one line each (title bold, why muted), not one run-on paragraph
     t = must(t, '`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`',
              '`<p style="margin:10px 0 4px;font-weight:700">⏸ تنتظر اختيارك</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
+    # every panel says which team the person sits in: a head lists the team, a specialist names the head
+    t = must(t, '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">',
+             '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}')
     # owner rule: 12-hour times (clock + feed)
     t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
              'new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bahrain",hour:"numeric",minute:"2-digit",hour12:true})')
