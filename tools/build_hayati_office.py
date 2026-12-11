@@ -90,7 +90,7 @@ def adapt(t, f, flat):
              '`<p style="margin:10px 0 4px;font-weight:700">⏸ تنتظر اختيارك</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
     # every panel says which team the person sits in: a head lists the team, a specialist names the head
     t = must(t, '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">',
-             '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}')
+             '<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6">${a.org?`<div><dt style="color:var(--mut)">👥 القسم</dt><dd style="margin:0">${E(a.org)}</dd></div>`:""}${a.rating!=null?`<div><dt style="color:var(--mut)">⭐ تقييم ملف الموظف</dt><dd style="margin:0"><bdi dir="ltr">${a.rating}/10</bdi> ${a.rating>=9?"✅":"🔁 يتطوّر"}</dd></div>`:""}')
     t = must(t, "<h3>الجاي</h3>", "<h3>آخر الأحداث</h3>")  # Salfa's "upcoming" list is our event log
     # owner rule: 12-hour times (clock + feed)
     t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
