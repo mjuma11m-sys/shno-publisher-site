@@ -20,6 +20,8 @@ src = open("tools/build_pages.py").read()
 ns = {"json": json, "FLOORS": FLOORS}
 exec(re.search(r"(?ms)^def nav\(f, flat\):.*?(?=^page\()", src).group(0), ns)
 
+# phones: the plan scrolls sideways inside .stage; RTL starts it on the right edge, so open it centred
+CENTER = """<style>@media (max-width:760px){.stage>:not(svg){position:sticky;right:0;left:0;box-sizing:border-box;width:var(--sw,100%)}}</style><script>addEventListener("load",function(){var s=document.querySelector(".stage");if(!s||s.scrollWidth<=s.clientWidth)return;s.style.setProperty("--sw",s.clientWidth+"px");var m=s.scrollWidth-s.clientWidth;s.scrollLeft=getComputedStyle(s).direction=="rtl"?-m/2:m/2})</script>"""
 COLORS = [("#ffbe28", "#E9B872"), ("#FFB81C", "#E9B872"), ("#0b1222", "#0A1A1E"), ("#0c1422", "#0A1A1E"), ("#1d2540", "#10262B")]
 THEME = """<style>
 :root{--bg:#0A1A1E;--bg2:#10262B;--card:#163238;--line:#1F3D43;--fg:#EFE8DA;--mut:#9EAEAF;--ac:#E9B872;--ac2:#F2CD94;--ok:#4FC79E;color-scheme:dark}
@@ -94,5 +96,5 @@ for f in FLOORS:
     rm = f'<script>try{{if(matchMedia("(prefers-reduced-motion: reduce)").matches)location.replace("{FLOORS[f][1]}")}}catch(e){{}}</script>'
     back = '<p style="margin:10px 16px;font-size:14px"><a href="building.html" style="color:var(--ac)">← رجوع للمبنى</a> · <b style="color:var(--fg)">حياتي</b> · فريق التطبيق</p>'
     page(FLOORS[f][0], FLOORS[f][2] + " · حياتي", DESC[f], rm + THEME + lift + back + adapt(T3, f, False).replace("/*DATA*/", data), nav="building.html")
-    page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · حياتي", DESC[f], THEME + lift2 + back + adapt(T2, f, True).replace("/*DATA*/", data), nav="building.html")
+    page(FLOORS[f][1], FLOORS[f][2] + " (مسطّح) · حياتي", DESC[f], THEME + lift2 + back + adapt(T2, f, True).replace("/*DATA*/", data) + CENTER, nav="building.html")
 print("built", [v[0] for v in FLOORS.values()] + [v[1] for v in FLOORS.values()])
