@@ -76,6 +76,9 @@ def adapt(t, f, flat):
         t = must(t, 'href="office-2d.html"', f'href="{FLOORS[f][1]}"')
         t = must(t, 'href="studio-floor.html"', f'href="{FLOORS[other][0]}"')
         t = re.sub(r'<span class="chip2 opt"><a href="studio3d-live.html"[^<]*</a></span>', "", t)
+    # waiting-for-owner tickets: one line each (title bold, why muted), not one run-on paragraph
+    t = must(t, '`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`',
+             '`<p style="margin:10px 0 4px;font-weight:700">⏸ تنتظر اختيارك</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
     # owner rule: 12-hour times (clock + feed)
     t = must(t, 'new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",minute:"2-digit"})',
              'new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Bahrain",hour:"numeric",minute:"2-digit",hour12:true})')
