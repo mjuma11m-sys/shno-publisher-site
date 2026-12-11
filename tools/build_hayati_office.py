@@ -79,6 +79,9 @@ def adapt(t, f, flat):
         t = must(t, 'href="office-2d.html"', f'href="{FLOORS[f][1]}"')
         t = must(t, 'href="studio-floor.html"', f'href="{FLOORS[other][0]}"')
         t = re.sub(r'<span class="chip2 opt"><a href="studio3d-live.html"[^<]*</a></span>', "", t)
+        # 6 teams per floor = up to 22 name tags: heads and anyone working/blocked keep their name, the rest show a dot until hovered or picked
+        t = must(t, 'tg.className="tag3 "+a.status;', 'tg.className="tag3 "+a.status+(a.head?" head":"");')
+        t = must(t, '.tag3 .d{', '.tag3:not(.head):not(.working):not(.blocked):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}\n.tag3 .d{')
     # waiting-for-owner tickets: one line each (title bold, why muted), not one run-on paragraph
     t = must(t, '`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`',
              '`<p style="margin:10px 0 4px;font-weight:700">⏸ تنتظر اختيارك</p><ul style="margin:0;padding:0 18px 0 0;display:grid;gap:6px">${D.standby.map(s=>`<li><b>${s.name}</b><br><span style="color:var(--mut);font-size:.85rem">${s.when.replace("ينتظر اختيارك · ","")}</span></li>`).join("")}</ul>`')
