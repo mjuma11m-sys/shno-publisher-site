@@ -54,6 +54,9 @@ def adapt(t, f, flat):
     if flat:
         t = must(t, '.textContent="سالفة ستوديو"', '.textContent="حياتي"')
         t = must(t, 'href="studio-2d.html"', f'href="{FLOORS[other][1]}"')
+        # wall sign: the site icon is Salfa's yellow «؟» -> draw the Hayati mark (sea tile, pearl arc, «ح», coral dot)
+        t = must(t, 'el("image",{href:"assets/icon-192.png",x:-22,y:-22,width:44,height:44,transform:`translate(${lp[0]} ${lp[1]}) skewY(-26.57)`})',
+                 'const g=el("g",{transform:`translate(${lp[0]} ${lp[1]}) skewY(-26.57)`});el("rect",{x:-22,y:-22,width:44,height:44,rx:10,fill:"#0E3B43"},g);el("path",{d:"M -11 -2 A 12 12 0 1 1 11 -2",fill:"none",stroke:"#E8DCC4","stroke-width":2.2,"stroke-linecap":"round"},g);el("text",{x:0,y:9,fill:"#E8DCC4","font-family":"IBM Plex Sans Arabic,Tajawal,sans-serif","font-weight":"700","font-size":"17","text-anchor":"middle"},g).textContent="ح";el("circle",{cx:12,cy:-12,r:3,fill:"#FF6B4A"},g)')
     else:
         t = must(t, 'x.fillText("سالفة ستوديو",512,110)', 'x.fillText("حياتي",512,110)')
         t = must(t, 'x.fillText("Salfa Studio",512,205)', 'x.fillText("HAYATI",512,205)')
