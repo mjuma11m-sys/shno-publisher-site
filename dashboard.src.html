@@ -56,11 +56,9 @@
 .ypp{display:grid;gap:10px;margin-top:14px}.ypp .r{display:grid;gap:4px}.ypp .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.ypp .bar i{display:block;height:100%;background:var(--ac)}
 @media (max-width:700px){.live{grid-template-columns:1fr 1fr}}
 /* phone: header + nav in one ≤60 px row, nav fades at both edges, active tab centred */
-@media (max-width:600px){header.top .wrap{flex-wrap:nowrap!important;gap:6px!important;padding-block:6px!important;align-items:center}
+@media (max-width:600px){header.top .wrap{flex-wrap:wrap!important;gap:6px!important;padding-block:6px!important;align-items:center}
  header.top .brand span{display:none}header.top .brand img{width:32px;height:32px}
- header.top nav.links{order:2!important;flex:1 1 auto;min-width:0;width:auto!important;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);padding-inline:14px;scroll-padding-inline:30px}
- header.top nav.links a{padding:6px 9px;font-size:.84rem}
- header.top .login-btn{order:3!important;margin:0!important;padding:6px 10px!important;font-size:.8rem}
+ header.top .login-btn{order:3!important;margin:0!important;margin-inline-start:auto!important;padding:6px 10px!important;font-size:.8rem}
  .navcue{display:none!important}}
 
 .stage-top h2{white-space:nowrap;flex:none}.stage-top .chips{flex:1 1 auto;justify-content:flex-end;min-width:0}

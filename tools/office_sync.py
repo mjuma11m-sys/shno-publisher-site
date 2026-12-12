@@ -311,7 +311,7 @@ KEYS = [  # (regex on the item text, key, item, reason, fix)
     (r"@claude|Anthropic", "anthropic", "أكشن @claude بـ GitHub", "مفتاح Anthropic مرفوض", "مفتاح Anthropic جديد + رصيد بأسرار GitHub Actions"),
     (r"منشور.*فاشل|فاشلة مكررة|فاشلين", "buffer-failed", "Buffer: منشورات فاشلة مكررة", "النسخ الأصلية انرسلت والفاشلة باقية بالطابور",
      "وافق على حذفها (6b0d1c2f… · 6afae260… شورت المحرق · 6afae25f… شورت الدينار) أو احذفها من Buffer"),
-    (r"تيك توك.*Content Posting|Content Posting", "tiktok-api", "موافقة تيك توك (Content Posting API)", "In review", "ما عليك شي الحين: ننتظر تيك توك"),
+    (r"تيك توك.*Content Posting|Content Posting", "tiktok-api", "موافقة تيك توك (Content Posting API)", "قيد المراجعة", "ما عليك شي الحين: ننتظر تيك توك"),
     (r"Higgsfield|المكتب الواقعي", "higgsfield", "المكتب الواقعي", "رصيد Higgsfield 0.1", "قول «ج» (3D ببلاش) أو اشحن Higgsfield"),
     (r"الأيتام|سيرة آل البيت ح1", "seerat-ep1", "سيرة آل البيت ح1 «الأيتام»", "9/10 ويحتاج مراجعة شرعية",
      "مراجعة الشيخ + موافقتك: shno-islamic/shorts/003-itam/short.mp4"),
@@ -485,7 +485,7 @@ def approvals(board, prev, rows):
     if yt:
         out.append({"name": "YouTube رفع تلقائي (Data API)", "state": "done" if "✅" in yt else "todo", "note": "auth OK " + re.sub(r"[^\d-]", "", yt) if "✅" in yt else yt})
     if tt:
-        out.append({"name": "TikTok Content Posting API", "state": "done" if "✅" in tt else "todo", "note": "In review من 29/11 · ننتظر تيك توك" if "⏳" in tt else tt})
+        out.append({"name": "TikTok Content Posting API", "state": "done" if "✅" in tt else "todo", "note": "قيد المراجعة من 29/11 · ننتظر تيك توك" if "⏳" in tt else tt})
     keys = {r["item"] for r in rows}
     out.append({"name": "Buffer (النشر الحالي)", "state": "keys" if any(k.startswith("Buffer: إعادة ربط") for k in keys) else "done",
                 "note": "يحتاج إعادة ربط بصلاحية رفع الملفات (فترات تيك توك واقفة)" if any(k.startswith("Buffer: إعادة ربط") for k in keys) else "شغّال"})

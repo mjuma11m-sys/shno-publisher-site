@@ -79,24 +79,21 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 
 #iso .pdot{display:none}
 .pop2{display:none}
-@media (max-width:760px){#iso .sign{display:none}#iso .desk .tag{display:none}#iso .desk .pdot{display:inline}#iso .desk.sel .pdot:not(.ps){stroke:#ffbe28;stroke-width:5}#iso .desk.inclu .pdot{display:none}
-.chip2.names{display:none}
+@media (max-width:760px){#iso .sign{display:none}#iso .desk:not(.st-working):not(.st-recent) .tag{display:none}#iso .desk.st-working .tag,#iso .desk.st-recent .tag{display:inline}#iso:not(.notags) .desk.lbl .pdot{display:none}#iso .desk .pdot{display:inline}#iso .desk.sel .pdot:not(.ps){stroke:#ffbe28;stroke-width:5}#iso .desk.inclu .pdot{display:none}
 .pop2{display:block;position:absolute;z-index:4;inset-inline:12px;max-width:none;background:rgba(11,18,34,.95);border:1px solid #ffbe28;border-radius:14px;padding:10px 12px;color:#fff;font-size:.9rem;line-height:1.5}
 .pop2[hidden]{display:none}.pop2 b{font-size:1rem}.pop2 .st{color:#cbd5e1;font-size:.8rem}.pop2 button{all:unset;cursor:pointer;float:left;padding:0 4px;font-size:1.1rem}}
 @media (max-width:760px){#iso .desk.st-idle .pdot,#iso .desk.st-standby .pdot{opacity:.6}}
 @media (max-width:760px){.pop2 .plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pop2 .pl{float:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #334155;border-radius:999px;font-size:.85rem;font-weight:700}.pop2 .pl i{width:8px;height:8px;border-radius:50%;display:inline-block}#iso .clu2{cursor:pointer;outline:none}#iso .clu2:focus-visible circle{stroke:#fff;stroke-width:5}}
 .stage-top h2 .fs{display:none}
-@media (max-width:600px){.stage-top h2{white-space:nowrap}.stage-top h2 small,.stage-top h2 #floorname{display:none}.stage-top h2 .fs{display:inline}}
+@media (max-width:600px){.stage-top h2{white-space:nowrap}.stage-top h2 small{display:none}}
 
 .legend1{flex-basis:100%;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.76rem;color:#e5e7eb;pointer-events:none}.legend1 span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.legend1 i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .chip2.quiet i{background:#8a94a6!important;animation:none!important;box-shadow:none!important}
 
 /* phone: header + nav in one ≤60 px row, nav fades at both edges, active tab centred */
-@media (max-width:600px){header.top .wrap{flex-wrap:nowrap!important;gap:6px!important;padding-block:6px!important;align-items:center}
+@media (max-width:600px){header.top .wrap{flex-wrap:wrap!important;gap:6px!important;padding-block:6px!important;align-items:center}
  header.top .brand span{display:none}header.top .brand img{width:32px;height:32px}
- header.top nav.links{order:2!important;flex:1 1 auto;min-width:0;width:auto!important;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);padding-inline:14px;scroll-padding-inline:30px}
- header.top nav.links a{padding:6px 9px;font-size:.84rem}
- header.top .login-btn{order:3!important;margin:0!important;padding:6px 10px!important;font-size:.8rem}
+ header.top .login-btn{order:3!important;margin:0!important;margin-inline-start:auto!important;padding:6px 10px!important;font-size:.8rem}
  .navcue{display:none!important}}
 
 .stage-top h2{white-space:nowrap;flex:none}.stage-top .chips{flex:1 1 auto;justify-content:flex-end;min-width:0}
@@ -111,7 +108,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
 <section class="office" aria-label="مكتب سالفة ستوديو">
  <section class="waiting" id="waiting" aria-label="ينتظرك"></section>
  <div class="stage">
-  <div class="stage-top"><h2><span class="fs" id="fshort"></span><span id="floorname">مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
+  <div class="stage-top"><h2><span class="fs" id="fshort"></span><span id="floorname">الدور 1 · مكتب سالفة ستوديو</span><small>فريق وكلاء الذكاء الاصطناعي حق قناة «شنو السالفة؟»</small></h2>
    <div class="chips"><span class="chip2 live"><i></i><span id="working"></span></span><span class="chip2" id="clock"></span><span class="chip2"><a id="floorlink" href="studio-2d.html" style="color:#ffbe28;text-decoration:none;font-weight:700">🎬 الدور الثاني</a></span><span class="chip2 names"><button id="names2" type="button" aria-pressed="true" style="background:none;border:0;color:#fff;font:inherit;cursor:pointer">الأسماء</button></span><div class="legend1" id="legend1"></div></div></div>
   <div class="isowrap" id="isowrap"><svg id="iso" viewBox="20 40 1360 900" preserveAspectRatio="xMidYMid meet" role="group" aria-label="مخطط المكتب وفريق الوكلاء"></svg></div>
   <div id="roster" class="roster"></div>
@@ -285,17 +282,19 @@ function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.l
 
 // desk labels never sit on each other (desktop): working first, then heads, then the rest; each tries a few
 // vertical offsets and otherwise collapses to hover-only. Labels also keep out of the title/chips band.
-function declutter(){const sv=document.getElementById("iso");if(!sv||matchMedia("(max-width:760px)").matches)return;const tags=[...sv.querySelectorAll(".desk .tag")];if(!tags.length)return;
- tags.forEach(t=>{t.removeAttribute("transform");t.classList.remove("lblmin")});
+function declutter(){const sv=document.getElementById("iso");if(!sv)return;sv.querySelectorAll(".desk .tag.lblmin").forEach(t=>t.classList.remove("lblmin"));const tags=[...sv.querySelectorAll(".desk .tag")].filter(t=>getComputedStyle(t).display!=="none");if(!tags.length)return; // phone: only the working / just-delivered names are shown, still never on top of each other
+ tags.forEach(t=>{t.removeAttribute("transform");t.classList.remove("lblmin");t.parentNode.classList.add("lbl")});sv.querySelectorAll(".desk.lbl").forEach(d=>{if(!tags.includes(d.querySelector(".tag")))d.classList.remove("lbl")});
  const ctm=sv.getScreenCTM();if(!ctm)return;const top=document.querySelector(".stage-top");let ban=-1e9;
  if(top&&getComputedStyle(top).position==="absolute"){const r=top.getBoundingClientRect();const p=sv.createSVGPoint();p.x=r.left;p.y=r.bottom+4;ban=p.matrixTransform(ctm.inverse()).y}
  const pr=t=>{const d=t.parentNode;return d.classList.contains("working")?0:d.getAttribute("data-head")==="1"?1:2};
  const L=tags.map(t=>({t,b:t.getBBox(),p:pr(t)})).sort((a,b)=>a.p-b.p||b.b.y-a.b.y);const placed=[];
- const hit=(x,y,w,h)=>y<ban||placed.some(q=>x<q.x+q.w+3&&q.x<x+w+3&&y<q.y+q.h+3&&q.y<y+h+3);
- L.forEach(o=>{const b=o.b;for(const [dx,dy] of [[0,0],[0,-32],[0,32],[b.width/2+8,0],[-b.width/2-8,0],[0,-64],[0,64],[b.width/2+8,-32],[-b.width/2-8,-32],[0,-96]]){if(!hit(b.x+dx,b.y+dy,b.width,b.height)){if(dx||dy)o.t.setAttribute("transform",`translate(${dx} ${dy})`);placed.push({x:b.x+dx,y:b.y+dy,w:b.width,h:b.height});return}}o.t.classList.add("lblmin")})}
+ let xlo=-1e9,xhi=1e9;if(matchMedia("(max-width:760px)").matches){const vb=sv.viewBox.baseVal,sw=sv.getBoundingClientRect(),vr=(document.getElementById("isowrap")||sv.parentNode).getBoundingClientRect(),k=vb.width/sw.width;xlo=vb.x+(Math.max(vr.left,sw.left)-sw.left)*k+6;xhi=vb.x+(Math.min(vr.right,sw.right)-sw.left)*k-6} // phone: a name never hangs off the visible map
+ const hit=(x,y,w,h)=>y<ban||x<xlo||x+w>xhi||placed.some(q=>x<q.x+q.w+3&&q.x<x+w+3&&y<q.y+q.h+3&&q.y<y+h+3);
+ L.forEach(o=>{const b=o.b;for(const [dx,dy] of [[0,0],[0,-32],[0,32],[b.width/2+8,0],[-b.width/2-8,0],[0,-64],[0,64],[b.width/2+8,-32],[-b.width/2-8,-32],[0,-96],[b.width,0],[-b.width,0],[b.width,32],[-b.width,32],[b.width,-32],[-b.width,-32]]){if(!hit(b.x+dx,b.y+dy,b.width,b.height)){if(dx||dy)o.t.setAttribute("transform",`translate(${dx} ${dy})`);placed.push({x:b.x+dx,y:b.y+dy,w:b.width,h:b.height});return}}o.t.classList.add("lblmin");o.t.parentNode.classList.remove("lbl")})}
 // phone: pins closer than 64 px merge into one «+N» pin; tapping it lists the names
 function clu2d(){const sv=document.getElementById("iso");if(!sv)return;sv.querySelectorAll(".clu2").forEach(n=>n.remove());const ds=[...sv.querySelectorAll(".desk")];ds.forEach(d=>d.classList.remove("inclu"));if(!matchMedia("(max-width:760px)").matches)return;
- const pts=ds.map(d=>{const c=d.querySelector(".pdot:not(.ps)");if(!c)return null;const r=c.getBoundingClientRect();if(!r.width)return null;return {d,x:r.left+r.width/2,y:r.top+r.height/2,cx:+c.getAttribute("cx"),cy:+c.getAttribute("cy")}}).filter(Boolean);
+ const named=d=>!sv.classList.contains("notags")&&(d.classList.contains("st-working")||d.classList.contains("st-recent"))&&!d.querySelector(".tag.lblmin"); // a desk with its name showing stays out of «+N»
+ const pts=ds.filter(d=>!named(d)).map(d=>{const c=d.querySelector(".pdot:not(.ps)");if(!c)return null;const r=c.getBoundingClientRect();if(!r.width)return null;return {d,x:r.left+r.width/2,y:r.top+r.height/2,cx:+c.getAttribute("cx"),cy:+c.getAttribute("cy")}}).filter(Boolean);
  const vb=sv.viewBox&&sv.viewBox.baseVal,sw=sv.getBoundingClientRect(),vw=document.getElementById("isowrap")||sv.parentNode,vr=vw.getBoundingClientRect(),k=vb&&vb.width?vb.width/sw.width:1;
  // merge until no two groups sit closer than 64 px, measured where the chip is really drawn (after it is kept inside the frame)
  const lo=vb&&vb.width?vb.x+(Math.max(vr.left,sw.left)-sw.left)*k+24:-1e9,hi=vb&&vb.width?vb.x+(Math.min(vr.right,sw.right)-sw.left)*k-24:1e9,y0=vb&&vb.width?vb.y+24:-1e9,y1=vb&&vb.width?vb.y+vb.height-24:1e9,TH=64*k;
@@ -306,13 +305,17 @@ function clu2d(){const sv=document.getElementById("iso");if(!sv)return;sv.queryS
   c.m.forEach(p=>p.d.classList.add("inclu"));const g=el("g",{class:"clu2",tabindex:0,role:"button","aria-label":c.m.length+" موظفين هنا، اضغط تشوف أسماءهم"},sv);
   el("circle",{cx:c.cx,cy:c.cy,r:18,fill:"#0c1422",stroke:"#e8edf5","stroke-width":2},g);const t=el("text",{x:c.cx,y:c.cy+6,"text-anchor":"middle","font-family":"Tajawal","font-weight":"900","font-size":"17",fill:"#fff",direction:"ltr"},g);t.textContent="+"+c.m.length;
   const open=()=>popList(c.m.map(p=>p.d),g);g.addEventListener("click",open);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})})}
-function popList(ds,g){const p=document.getElementById("pop2");if(!p)return;const st=p.parentNode.getBoundingClientRect(),r=g.getBoundingClientRect();
- p.innerHTML=`<button type="button" aria-label="سكّر">×</button><b>${ds.length} موظفين هنا</b><div class="plist">${ds.map((d,i)=>`<button type="button" class="pl" data-i="${i}"><i style="background:${STF(d._a.status)[1]}"></i>${E((d._a.head?"★ ":"")+d._a.name)}</button>`).join("")}</div>`;p.hidden=false;
+function popList(ds,g,ttl){const p=document.getElementById("pop2");if(!p)return;const st=p.parentNode.getBoundingClientRect(),r=g.getBoundingClientRect();
+ p.innerHTML=`<button type="button" aria-label="سكّر">×</button><b>${ttl||ds.length+" موظفين هنا"}</b><div class="plist">${ds.map((d,i)=>`<button type="button" class="pl" data-i="${i}"><i style="background:${STF(d._a.status)[1]}"></i>${E((d._a.head?"★ ":"")+d._a.name)}${ttl&&d._a.task?`<small style="display:block;color:#cbd5e1;font-weight:400">${E(String(d._a.task).replace(/\s*\([^)]*\)\s*$/,"").replace(/جولة\s*\d+\s*·\s*/g,"").replace(/\s*·\s*\d{4}-\d{2}-\d{2}/g,"").trim().replace(/^(.{29}).+$/,(m,x)=>x.trim()+"…"))}</small>`:""}</button>`).join("")}</div>`;p.hidden=false;
  const top=r.bottom-st.top+6;p.style.top=Math.min(top,st.height-p.offsetHeight-6)+"px";if(top>st.height-p.offsetHeight-6)p.style.top=Math.max(6,r.top-st.top-p.offsetHeight-6)+"px";
- p.querySelector("button").onclick=()=>{p.hidden=true};p.querySelectorAll(".pl").forEach(b=>b.onclick=()=>ds[+b.dataset.i]._pick())}
+ p.querySelector("button").onclick=()=>{p.hidden=true};p.querySelectorAll(".pl").forEach(b=>b.onclick=()=>ds[+b.dataset.i]._pick());if(+p.style.top.replace("px","")<6)p.style.top="6px"}
+// the header count («N يشتغلون الحين») opens the list of who is working, so every one of them is reachable on phone too
+(function(){const w=document.getElementById("working"),ch=w&&w.parentNode;if(!ch)return;ch.setAttribute("role","button");ch.tabIndex=0;ch.style.cursor="pointer";ch.style.pointerEvents="auto";
+ const go=e=>{e.stopPropagation();const ds=[...document.querySelectorAll("#iso .desk")].filter(g=>g._a&&!g._a.system&&g._a.status==="working");if(ds.length)popList(ds,ch,ds.length+" يشتغلون الحين")};
+ ch.addEventListener("click",go);ch.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}})})();
 let _dc;addEventListener("resize",()=>{clearTimeout(_dc);_dc=setTimeout(()=>{declutter();clu2d()},150)});
 // cluster only once the layout has settled: fonts in, two frames later, and again whenever the map changes size
-function clu2dSoon(){const go=()=>requestAnimationFrame(()=>requestAnimationFrame(clu2d));try{document.fonts.ready.then(go)}catch(e){go()}}
+function clu2dSoon(){const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{declutter();clu2d()}));try{document.fonts.ready.then(go)}catch(e){go()}}
 (function(){const sv=document.getElementById("iso");if(sv&&window.ResizeObserver){let w0=0,h0=0;new ResizeObserver(e=>{const r=e[0].contentRect;if(Math.abs(r.width-w0)<1&&Math.abs(r.height-h0)<1)return;w0=r.width;h0=r.height;clu2dSoon()}).observe(sv)}})();
 function render(D){
  svg.innerHTML="";defs();room(D);
@@ -327,7 +330,7 @@ function render(D){
  {const w=document.getElementById("working");w.textContent=workingText(D);w.parentNode.classList.toggle("quiet",!D.agents.some(a=>!a.system&&a.status==="working"))}legend1();
  kpis(D);feed(D);waiting(D);
 }
-(function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true")})})();
+(function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true");clu2d()})})();
 function tick(){const n=BNOW();const c=document.getElementById("clock");if(c&&n)c.textContent="البحرين · "+T12(n.slice(11))}
 render(window.OFFICE);tick();setInterval(tick,30000);
 fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);render(window.OFFICE)}}).catch(()=>{});
