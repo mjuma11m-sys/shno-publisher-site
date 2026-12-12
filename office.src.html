@@ -265,7 +265,9 @@ function desk(a,i,D,zc){
  return g;
 }
 (function(){const w=document.getElementById("isowrap");if(!w)return;const c=()=>{const sv=document.getElementById("iso");if(matchMedia("(max-width:760px)").matches&&sv&&!sv.dataset.vb){try{ // crop to the desks (no wall or sky band) so the desks start at the top of the phone frame
- const ds=[...sv.querySelectorAll(".desk")].map(d=>d.getBBox()).filter(b=>b.width>0);if(ds.length){const x0=Math.min(...ds.map(b=>b.x)),y0=Math.min(...ds.map(b=>b.y)),x1=Math.max(...ds.map(b=>b.x+b.width)),y1=Math.max(...ds.map(b=>b.y+b.height));sv.dataset.vb=sv.getAttribute("viewBox");sv.setAttribute("viewBox",`${x0-16} ${y0-24} ${x1-x0+32} ${y1-y0+40}`)}}catch(e){}if(typeof clu2d==="function")setTimeout(clu2d,60);}if(w.scrollWidth<=w.clientWidth)return;const s=getComputedStyle(w).direction==="rtl"?-1:1;w.scrollLeft=s*(w.scrollWidth-w.clientWidth)/2};if(document.readyState==="complete")c();else addEventListener("load",c);setTimeout(c,600)})();
+ sv.querySelectorAll(".clu2").forEach(n=>n.remove());sv.querySelectorAll(".inclu").forEach(d=>d.classList.remove("inclu")); // measure every pin, not just the ones left out of a «+N»
+ const ds=[...sv.querySelectorAll(".desk")].map(d=>d.getBBox()).filter(b=>b.width>0);if(ds.length){const x0=Math.min(...ds.map(b=>b.x)),y0=Math.min(...ds.map(b=>b.y)),x1=Math.max(...ds.map(b=>b.x+b.width)),y1=Math.max(...ds.map(b=>b.y+b.height));sv.dataset.vb=sv.getAttribute("viewBox");sv.setAttribute("viewBox",`${x0-16} ${y0-24} ${x1-x0+32} ${y1-y0+40}`)}}catch(e){}if(typeof clu2dSoon==="function")clu2dSoon();}if(w.scrollWidth<=w.clientWidth)return;const s=getComputedStyle(w).direction==="rtl"?-1:1;w.scrollLeft=s*(w.scrollWidth-w.clientWidth)/2};const cc=()=>{try{document.fonts.ready.then(()=>requestAnimationFrame(c))}catch(e){c()}}; // crop once the names have their real font, so every load crops the same
+ if(document.readyState==="complete")cc();else addEventListener("load",cc);setTimeout(cc,600)})();
 function pop2(a,g){const p=document.getElementById("pop2");if(!p||!matchMedia("(max-width:760px)").matches)return;const st=p.parentNode.getBoundingClientRect(),r=g.getBoundingClientRect();
  p.innerHTML=`<button type="button" aria-label="سكّر">×</button><b>${E((a.system?"⚙️ ":a.head?"★ ":"")+a.name)}</b> <span class="st">· ${E(STF(a.status)[0])}</span><div>${E(a.task)}</div>`;p.hidden=false;
  const top=r.bottom-st.top+6;p.style.top=Math.min(top,st.height-p.offsetHeight-6)+"px";if(top>st.height-p.offsetHeight-6)p.style.top=Math.max(6,r.top-st.top-p.offsetHeight-6)+"px";
@@ -293,25 +295,31 @@ function declutter(){const sv=document.getElementById("iso");if(!sv||matchMedia(
 // phone: pins closer than 64 px merge into one «+N» pin; tapping it lists the names
 function clu2d(){const sv=document.getElementById("iso");if(!sv)return;sv.querySelectorAll(".clu2").forEach(n=>n.remove());const ds=[...sv.querySelectorAll(".desk")];ds.forEach(d=>d.classList.remove("inclu"));if(!matchMedia("(max-width:760px)").matches)return;
  const pts=ds.map(d=>{const c=d.querySelector(".pdot:not(.ps)");if(!c)return null;const r=c.getBoundingClientRect();if(!r.width)return null;return {d,x:r.left+r.width/2,y:r.top+r.height/2,cx:+c.getAttribute("cx"),cy:+c.getAttribute("cy")}}).filter(Boolean);
- const CL=[];pts.sort((a,b)=>a.y-b.y).forEach(p=>{const c=CL.find(c=>Math.hypot(c.x-p.x,c.y-p.y)<64);if(c){c.m.push(p);const n=c.m.length;["x","y","cx","cy"].forEach(k=>c[k]=(c[k]*(n-1)+p[k])/n)}else CL.push({x:p.x,y:p.y,cx:p.cx,cy:p.cy,m:[p]})});
  const vb=sv.viewBox&&sv.viewBox.baseVal,sw=sv.getBoundingClientRect(),vw=document.getElementById("isowrap")||sv.parentNode,vr=vw.getBoundingClientRect(),k=vb&&vb.width?vb.width/sw.width:1;
+ // merge until no two groups sit closer than 64 px, measured where the chip is really drawn (after it is kept inside the frame)
+ const lo=vb&&vb.width?vb.x+(Math.max(vr.left,sw.left)-sw.left)*k+24:-1e9,hi=vb&&vb.width?vb.x+(Math.min(vr.right,sw.right)-sw.left)*k-24:1e9,y0=vb&&vb.width?vb.y+24:-1e9,y1=vb&&vb.width?vb.y+vb.height-24:1e9,TH=64*k;
+ const fix=c=>{if(c.m.length>1){c.cx=Math.min(Math.max(c.cx,lo),hi);c.cy=Math.min(Math.max(c.cy,y0),y1)}return c};
+ let CL=pts.map(p=>({cx:p.cx,cy:p.cy,m:[p]}));for(;;){let bi=-1,bj=-1,bd=TH;for(let i=0;i<CL.length;i++)for(let j=i+1;j<CL.length;j++){const d=Math.hypot(CL[i].cx-CL[j].cx,CL[i].cy-CL[j].cy);if(d<bd){bd=d;bi=i;bj=j}}if(bi<0)break;
+  const m=CL[bi].m.concat(CL[bj].m),av=key=>m.reduce((s,p)=>s+p[key],0)/m.length;CL.splice(bj,1);CL[bi]=fix({cx:av("cx"),cy:av("cy"),m})}
  CL.filter(c=>c.m.length>1).forEach(c=>{ // keep the whole chip inside the visible frame
-  if(vb&&vb.width){const lo=vb.x+(Math.max(vr.left,sw.left)-sw.left)*k+24,hi=vb.x+(Math.min(vr.right,sw.right)-sw.left)*k-24;c.cx=Math.min(Math.max(c.cx,lo),hi);c.cy=Math.min(Math.max(c.cy,vb.y+24),vb.y+vb.height-24)}
   c.m.forEach(p=>p.d.classList.add("inclu"));const g=el("g",{class:"clu2",tabindex:0,role:"button","aria-label":c.m.length+" موظفين هنا، اضغط تشوف أسماءهم"},sv);
-  el("circle",{cx:c.cx,cy:c.cy,r:18,fill:"#ffbe28",stroke:"#0c1422","stroke-width":3},g);const t=el("text",{x:c.cx,y:c.cy+6,"text-anchor":"middle","font-family":"Tajawal","font-weight":"900","font-size":"18",fill:"#0c1422",direction:"ltr"},g);t.textContent="+"+c.m.length;
+  el("circle",{cx:c.cx,cy:c.cy,r:18,fill:"#0c1422",stroke:"#e8edf5","stroke-width":2},g);const t=el("text",{x:c.cx,y:c.cy+6,"text-anchor":"middle","font-family":"Tajawal","font-weight":"900","font-size":"17",fill:"#fff",direction:"ltr"},g);t.textContent="+"+c.m.length;
   const open=()=>popList(c.m.map(p=>p.d),g);g.addEventListener("click",open);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})})}
 function popList(ds,g){const p=document.getElementById("pop2");if(!p)return;const st=p.parentNode.getBoundingClientRect(),r=g.getBoundingClientRect();
  p.innerHTML=`<button type="button" aria-label="سكّر">×</button><b>${ds.length} موظفين هنا</b><div class="plist">${ds.map((d,i)=>`<button type="button" class="pl" data-i="${i}"><i style="background:${STF(d._a.status)[1]}"></i>${E((d._a.head?"★ ":"")+d._a.name)}</button>`).join("")}</div>`;p.hidden=false;
  const top=r.bottom-st.top+6;p.style.top=Math.min(top,st.height-p.offsetHeight-6)+"px";if(top>st.height-p.offsetHeight-6)p.style.top=Math.max(6,r.top-st.top-p.offsetHeight-6)+"px";
  p.querySelector("button").onclick=()=>{p.hidden=true};p.querySelectorAll(".pl").forEach(b=>b.onclick=()=>ds[+b.dataset.i]._pick())}
 let _dc;addEventListener("resize",()=>{clearTimeout(_dc);_dc=setTimeout(()=>{declutter();clu2d()},150)});
+// cluster only once the layout has settled: fonts in, two frames later, and again whenever the map changes size
+function clu2dSoon(){const go=()=>requestAnimationFrame(()=>requestAnimationFrame(clu2d));try{document.fonts.ready.then(go)}catch(e){go()}}
+(function(){const sv=document.getElementById("iso");if(sv&&window.ResizeObserver){let w0=0,h0=0;new ResizeObserver(e=>{const r=e[0].contentRect;if(Math.abs(r.width-w0)<1&&Math.abs(r.height-h0)<1)return;w0=r.width;h0=r.height;clu2dSoon()}).observe(sv)}})();
 function render(D){
  svg.innerHTML="";defs();room(D);
  const zc={};D.zones.forEach(z=>zc[z.id]=z.color);
  const items=D.agents.map((a,i)=>({k:a.x+a.y,f:()=>desk(a,i,D,zc[a.zone]||"#888")}));
  [[9.5,0.4],[0.5,9.5],[9.5,9.5],[4.95,4.95]].forEach(p=>items.push({k:p[0]+p[1],f:()=>plant(p[0],p[1])}));
  items.sort((a,b)=>a.k-b.k).forEach(it=>it.f());
- requestAnimationFrame(declutter);setTimeout(clu2d,350);
+ requestAnimationFrame(declutter);clu2dSoon();
  intro(D);
  const R=document.getElementById("roster");R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}" aria-pressed="false">${a.system?"⚙️ ":a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const a=D.agents.find(x=>x.id===b.dataset.id);if(!a)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");document.querySelectorAll(".desk.sel").forEach(n=>n.classList.remove("sel"));const g=[...document.querySelectorAll(".desk")].find(n=>(n.getAttribute("aria-label")||"").startsWith(a.name+":"));if(g)g.classList.add("sel");show(a,D,zc[a.zone]||"#888");document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}));

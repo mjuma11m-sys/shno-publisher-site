@@ -1,8 +1,9 @@
 <style>
 .stage3d.notags .tag3:not(.sel){opacity:0!important;pointer-events:none}
 @media (max-width:600px){.tag3.min:not(.sel):not(:hover):not(:focus-visible){transform:translate(-50%,-100%) scale(.7)}}
-.clu{direction:ltr;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#ffbe28;color:#0c1422;border:2px solid #0c1422;font:900 .72rem "Tajawal",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.clu{direction:ltr;position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#0c1422;color:#fff;border:1.5px solid #e8edf5;font:900 .72rem "Tajawal",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .stage3d.notags .clu,.stage3d.notags .lead{display:none!important}
+.cpop{position:absolute;z-index:3000;max-width:min(320px,calc(100% - 24px));background:#0c1422;color:#fff;border:1px solid #334155;border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:700 .85rem "Tajawal",sans-serif}.cpop[hidden]{display:none}.cpop .x{position:absolute;inset-inline-end:6px;top:4px;background:none;border:0;color:#cbd5e1;font-size:1.1rem;cursor:pointer}.cpop .pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cpop .pl{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #334155;border-radius:999px;background:#111b2e;color:#fff;font:700 .8rem "Tajawal",sans-serif;cursor:pointer}.cpop .pl i{width:8px;height:8px;border-radius:50%}
 .lead{position:absolute;height:2px;margin-top:-1px;background:#0c1422;transform-origin:0 50%;pointer-events:none;z-index:1;box-shadow:0 0 0 1px rgba(255,255,255,.85)}.lead::after{content:"";position:absolute;left:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#0c1422;box-shadow:0 0 0 1px #fff}
 .roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
@@ -592,10 +593,11 @@ const SEGHIT=(x1,y1,x2,y2,q)=>{const Ln=Math.hypot(x2-x1,y2-y1)||1;for(let d=14;
 function LAYOUT(items,W,H,hud,wallY){const placed=[],leads=[],pos=new Map();items.forEach(({r,p,w,x0,y})=>{if(p>0&&(y<-10||y>H+20))return;
   for(const [dx,dy] of NUDGE(w)){const x=Math.min(Math.max(x0+dx,w/2+12),W-w/2-12),yy=Math.min(Math.max(y+dy,hud+30),H-12),bx={l:x-w/2-3,r:x+w/2+3,t:yy-26,b:yy+2};
    if(p>0&&bx.t+13<Math.max(wallY(bx.l),wallY(bx.r),wallY(x)))continue;
-   const ey=yy>y+4?yy-26:yy,ins=x0>bx.l&&x0<bx.r&&y>bx.t&&y<bx.b,ll=ins?0:Math.hypot(x-x0,ey-y),lg=ll>8; // anchor under its own label = no leader
+   const ex=Math.min(Math.max(x0,bx.l+8),bx.r-8),ey=Math.min(Math.max(y,bx.t+2),bx.b-2),ins=x0>bx.l&&x0<bx.r&&y>bx.t&&y<bx.b,ll=ins?0:Math.hypot(ex-x0,ey-y),lg=ll>8; // leader ends at the nearest edge of its label, never runs inside it // anchor under its own label = no leader
    if(lg&&(ll>LMAX||x0<22||x0>W-22))continue;
-   if(p===0||(!placed.some(q=>HITB(bx,q))&&!(lg&&placed.some(q=>SEGHIT(x0,y,x,ey,q)))&&!leads.some(Ld=>SEGHIT(Ld[0],Ld[1],Ld[2],Ld[3],bx)))){placed.push(bx);pos.set(r,{x,yy});if(lg)leads.push([x0,y,x,ey,ll]);return}}});return {placed,leads,pos}}
-const TW=(()=>{let c=null;return t=>{try{c=c||document.createElement("canvas").getContext("2d");c.font="700 11.2px Tajawal, sans-serif";return Math.ceil(c.measureText(t).width)+34}catch(e){return t.length*7+40}}})();
+   if(p===0||(!placed.some(q=>HITB(bx,q))&&!(lg&&placed.some(q=>SEGHIT(x0,y,ex,ey,q)))&&!leads.some(Ld=>SEGHIT(Ld[0],Ld[1],Ld[2],Ld[3],bx)))){placed.push(bx);pos.set(r,{x,yy});if(lg)leads.push([x0,y,ex,ey,ll]);return}}});return {placed,leads,pos}}
+// ★ comes from a fallback font that varies by load: TW counts it as a fixed 14 px so every device picks the same names
+const TW=(()=>{let c=null;return t=>{try{c=c||document.createElement("canvas").getContext("2d");c.font="700 11.2px Tajawal, sans-serif";const st=/★/.test(t);return Math.ceil(c.measureText(t.replace(/\s*★/g,"")).width)+34+(st?14:0)}catch(e){return t.length*7+40}}})();
 function pickNames(){const rk=r=>r.a.status==="working"?0:r.a.head?1:2;
  const L=agents.filter(r=>!r.a.system).sort((a,b)=>rk(a)-rk(b)||((b.a.last||"")>(a.a.last||"")?1:(b.a.last||"")<(a.a.last||"")?-1:0)||agents.indexOf(a)-agents.indexOf(b));
  // two phone screens (canvas = 60vh: a short and a tall phone); a name counts only if both can label it
@@ -608,7 +610,8 @@ function pickNames(){const rk=r=>r.a.status==="working"?0:r.a.head?1:2;
  const fitsV=tr=>{for(const m of [null,...tr]){const o=m?[m,...tr.filter(q=>q!==m)]:tr.slice();if(LAYOUT(o,tr.W,tr.H,26,tr.wy).pos.size===tr.length)return true}return false};
  for(const r of L){if(out.length>=LBLN)break;if(V.every(v=>{const p=v.sp(r);return p.ok&&p.fit}))tryAdd(r)} // only names every phone layout can really label
  for(const r of L){if(out.length>=LBLN)break;if(!out.includes(r)&&V.every(v=>v.sp(r).ok))tryAdd(r)} // fewer than 5 fit = fewer names, on every device
- return new Set(out)}
+ const dk=out.slice();for(const r of L){if(dk.length>=LBLN)break;if(!dk.includes(r))dk.push(r)} // desk has room: the same list, topped up to 5 in the same order
+ return {ph:new Set(out),dk:new Set(dk)}}
 var PHR=window.PHR||1.15;function resize(){const w=stage.clientWidth,h=renderer.domElement.clientHeight||stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!selected){rad=cam.aspect<1?Math.min(72,37/Math.max(.55,cam.aspect)):29;if(cam.aspect<1)phi=0.62;if(cam.aspect<1){const f=phoneFit(cam.aspect);theta=Math.PI/4;target.copy(f.tg);rad=f.rd} else if(agents.length){ // desk: centre on the desks actually on this floor so nobody sits outside the frame
   const bb=new THREE.Box3().setFromPoints(agents.map(r=>r.g.position)),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
   target.set(c.x,0.5,c.z);rad=Math.max(29,Math.min(44,Math.hypot(sz.x,sz.z)*0.95))}}}
@@ -618,8 +621,9 @@ const v=new THREE.Vector3();const clk=new THREE.Clock();
 // otherwise overlapping tags are nudged up so names never sit on top of each other
 let tagN=0,HUDH=70;const PHONE=matchMedia("(max-width:600px)").matches;{const h=stage.querySelector(".hud"),m=()=>{HUDH=h&&getComputedStyle(h).position==="absolute"?Math.max(70,h.offsetHeight+4):26};m();if(h&&window.ResizeObserver)new ResizeObserver(m).observe(h)}function placeTags(){tagN++;const W=stage.clientWidth,L=agents.filter(r=>r.vz<1);
  // who gets a name: the same 5 on phone and desk: working first, then heads, then whoever delivered last
- if(!LBL||tagN%120===1)LBL=pickNames();
- const pri=r=>r.tg.classList.contains("sel")?0:!LBL.has(r)?9:r.a.status==="working"?1:r.a.head?2:3,H=renderer.domElement.clientHeight;
+ const sig=agents.map(r=>r.a.status+(r.a.last||"")+(r.a.head?1:0)).join("|"); // re-pick as soon as the data changes, so a slow desk and a fast phone never pick from different data
+ if(!LBL||sig!==LBLSIG||tagN%120===1){LBLSIG=sig;const pk=pickNames();LBL=PHONE?pk.ph:pk.dk;LBLS=pk.ph;LBL.forEach(r=>{if(r.act&&r.act.k==="coffee")r.act.t0=-1e9})} // a named person who was up for coffee goes back to the desk
+ const pri=r=>r.tg.classList.contains("sel")?0:!LBL.has(r)?9:(LBLS.has(r)?0:3)+(r.a.status==="working"?1:r.a.head?2:3),H=renderer.domElement.clientHeight;
  // the room's wall line (top edge of the back walls): no label goes above it
  const pj=(x,y,z)=>{PV.set(x,y,z).project(cam);return [(PV.x+1)/2*W,(1-PV.y)/2*H]},WA=pj(-HALF,WHt,HALF),WB=pj(-HALF,WHt,-HALF),WC=pj(XR,WHt,-HALF),sg=(P,Q,x)=>P[1]+(Q[1]-P[1])*(x-P[0])/((Q[0]-P[0])||1);
  const wallY=x=>{const ys=[];if((x-WA[0])*(x-WB[0])<=0)ys.push(sg(WA,WB,x));if((x-WB[0])*(x-WC[0])<=0)ys.push(sg(WB,WC,x));return ys.length?Math.max(...ys):-1e9};
@@ -643,7 +647,7 @@ dots.sort((a,b)=>a.y-b.y).forEach(d=>{const c=CL.find(c=>Math.hypot(c.x-d.x,c.y-
   if(!mv){c.m.forEach(d=>{d.r.tg.style.opacity=0;d.r.tg.style.pointerEvents="none"});return}c.x=mv[0];c.y=mv[1];chips.push({l:c.x-hw-3,r:c.x+hw+3,t:c.y-27,b:c.y+3});
   if(c.m.length===1){const d=c.m[0],tg=d.r.tg;tg.style.left=c.x+"px";tg.style.top=c.y+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=500;return}
   c.m.forEach(d=>{d.r.tg.style.opacity=0;d.r.tg.style.pointerEvents="none"});
-  let el=CLU[ci];if(!el){el=document.createElement("button");el.type="button";el.className="clu";el.addEventListener("click",()=>{const m=el._m||[];if(!m.length)return;const v2=new THREE.Vector3();m.forEach(r=>v2.add(r.g.position));v2.divideScalar(m.length);target.set(v2.x+0.9,0.5,v2.z+0.4);rad=Math.max(12,rad*0.55);auto=false});tagsEl.appendChild(el);CLU.push(el)}
+  let el=CLU[ci];if(!el){el=document.createElement("button");el.type="button";el.className="clu";el.addEventListener("click",e=>{e.stopPropagation();const m=el._m||[];if(m.length)popNames(m,el)});tagsEl.appendChild(el);CLU.push(el)}
   ci++;el._m=c.m.map(d=>d.r);el.textContent="+"+c.m.length;el.setAttribute("aria-label",c.m.length+" موظفين هنا، اضغط وقرّب");el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.display="";});
  for(;ci<CLU.length;ci++)CLU[ci].style.display="none";
  leads.forEach((L,i)=>{let el=LEAD[i];if(!el){el=document.createElement("i");el.className="lead";el.setAttribute("aria-hidden","true");tagsEl.appendChild(el);LEAD.push(el)}
@@ -651,7 +655,13 @@ dots.sort((a,b)=>a.y-b.y).forEach(d=>{const c=CL.find(c=>Math.hypot(c.x-d.x,c.y-
  for(let i=leads.length;i<LEAD.length;i++)LEAD[i].style.display="none";
  agents.forEach(r=>{if(!(r.vz<1)){r.tg.style.opacity=0;r.tg.style.pointerEvents="none"}})}
 {const rf=()=>{agents.forEach(r=>r.w=0);try{LBL=null}catch(e){}};try{document.fonts.addEventListener("loadingdone",rf);document.fonts.ready.then(rf)}catch(e){}} // fonts in: re-measure and re-pick the names (desk can be slow to reach the 120-frame re-pick)
-if(location.hash==="#dbg"){window.__ag=agents;window.__d={hud:()=>HUDH,TW:t=>TW(t),SHORT:a=>SHORT(a),LBL:()=>LBL}}let LBL=null;const CLU=[],LEAD=[],PV=new THREE.Vector3();function SHORT(a){const n=a.name.replace(/^(رئيس فريق|رئيس قسم|مشرف وحدة|رئيس)\s+/,"");return (a.system?"⚙️ ":"")+n+(a.head?" ★":"")}
+// tapping a «+N» chip lists who is there; each name opens that person (same as the 2D phone map)
+function popNames(m,el){let p=stage.querySelector(".cpop");if(!p){p=document.createElement("div");p.className="cpop";p.hidden=true;stage.appendChild(p);document.addEventListener("click",ev=>{if(!p.hidden&&!p.contains(ev.target))p.hidden=true})}
+ const E=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),col=r=>(ST[r.a.status]||ST.idle)[1];
+ p.innerHTML=`<button type="button" class="x" aria-label="سكّر">×</button><b>${m.length} موظفين هنا</b><div class="pls">${m.map((r,i)=>`<button type="button" class="pl" data-i="${i}"><i style="background:${col(r)}"></i>${E((r.a.head?"★ ":"")+r.a.name)}</button>`).join("")}</div>`;p.hidden=false;
+ const sr=stage.getBoundingClientRect(),er=el.getBoundingClientRect();p.style.left=Math.max(12,Math.min(er.left-sr.left+er.width/2-p.offsetWidth/2,sr.width-p.offsetWidth-12))+"px";const top=er.bottom-sr.top+6;p.style.top=(top+p.offsetHeight>sr.height-6?Math.max(6,er.top-sr.top-p.offsetHeight-6):top)+"px";
+ p.querySelector(".x").onclick=ev=>{ev.stopPropagation();p.hidden=true};p.querySelectorAll(".pl").forEach(b=>b.onclick=ev=>{ev.stopPropagation();p.hidden=true;select(m[+b.dataset.i])})}
+if(location.hash==="#dbg"){window.__ag=agents;window.__d={pnN:()=>{const W=348,H=398,{vc}=phoneFit(W/H);return [vc.position.toArray().map(v=>+v.toFixed(3)),FLR,FC]},pick:()=>{const k=pickNames();return [[...k.ph].map(r=>r.a.name),[...k.dk].map(r=>r.a.name)]},hud:()=>HUDH,TW:t=>TW(t),SHORT:a=>SHORT(a),LBL:()=>LBL}}let LBL=null,LBLS=null,LBLSIG="";const CLU=[],LEAD=[],PV=new THREE.Vector3();function SHORT(a){const n=a.name.replace(/^(رئيس فريق|رئيس قسم|مشرف وحدة|رئيس)\s+/,"");return (a.system?"⚙️ ":"")+n+(a.head?" ★":"")}
 const LBLN=5,LMAX=PHONE?120:120,NUDGE=w=>{const c=[];[0,-30,30,-42,42,-56,56,70,-84,84,98,112,126,140,168,196,224].forEach(dy=>[0,w/2+14,-w/2-14,w*0.65,-w*0.65,w*0.9,-w*0.9,w*1.15,-w*1.15,w*1.4,-w*1.4,w*1.9,-w*1.9].forEach(dx=>c.push([dx,dy])));return c.sort((p,q)=>Math.hypot(p[0]*0.6,p[1])-Math.hypot(q[0]*0.6,q[1]))};
 function frame(){const t=clk.getElapsedTime();
  if(auto)theta=Math.PI/4; // still camera: labels stay put (drag to turn)
