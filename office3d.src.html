@@ -590,12 +590,14 @@ function phoneFit(asp){const vc=new THREE.PerspectiveCamera(36,asp,0.1,200),ph=0
 // first label wins; a later one is nudged with a short leader (never over a label or another leader, never from the frame edge,
 // label centre below the wall line, the first 14 px of a leader = the pin itself); no spot = it stays a pin
 const SEGHIT=(x1,y1,x2,y2,q)=>{const Ln=Math.hypot(x2-x1,y2-y1)||1;for(let d=14;d<Ln;d+=3){const u=d/Ln,X=x1+(x2-x1)*u,Y=y1+(y2-y1)*u;if(X>q.l&&X<q.r&&Y>q.t&&Y<q.b)return true}return false},HITB=(a,q)=>a.l<q.r&&q.l<a.r&&a.t<q.b&&q.t<a.b;
+// hard rules for leaders: both ends stay clear of every other label (the pin stays visible), and no two leaders cross
+const NEAR=(x,y,q)=>x>q.l-3&&x<q.r+3&&y>q.t-3&&y<q.b+3,XSEG=(x1,y1,x2,y2,L)=>{const d=(ax,ay,bx,by,cx,cy)=>(cx-ax)*(by-ay)-(cy-ay)*(bx-ax);return d(x1,y1,x2,y2,L[0],L[1])*d(x1,y1,x2,y2,L[2],L[3])<0&&d(L[0],L[1],L[2],L[3],x1,y1)*d(L[0],L[1],L[2],L[3],x2,y2)<0};
 function LAYOUT(items,W,H,hud,wallY){const placed=[],leads=[],pos=new Map();items.forEach(({r,p,w,x0,y})=>{if(p>0&&(y<-10||y>H+20))return;
   for(const [dx,dy] of NUDGE(w)){const x=Math.min(Math.max(x0+dx,w/2+12),W-w/2-12),yy=Math.min(Math.max(y+dy,hud+30),H-12),bx={l:x-w/2-3,r:x+w/2+3,t:yy-26,b:yy+2};
    if(p>0&&bx.t+13<Math.max(wallY(bx.l),wallY(bx.r),wallY(x)))continue;
    const ex=Math.min(Math.max(x0,bx.l+8),bx.r-8),ey=Math.min(Math.max(y,bx.t+2),bx.b-2),ins=x0>bx.l&&x0<bx.r&&y>bx.t&&y<bx.b,ll=ins?0:Math.hypot(ex-x0,ey-y),lg=ll>8; // leader ends at the nearest edge of its label, never runs inside it // anchor under its own label = no leader
    if(lg&&(ll>LMAX||x0<22||x0>W-22))continue;
-   if(p===0||(!placed.some(q=>HITB(bx,q))&&!(lg&&placed.some(q=>SEGHIT(x0,y,ex,ey,q)))&&!leads.some(Ld=>SEGHIT(Ld[0],Ld[1],Ld[2],Ld[3],bx)))){placed.push(bx);pos.set(r,{x,yy});if(lg)leads.push([x0,y,ex,ey,ll]);return}}});return {placed,leads,pos}}
+   if(p===0||(!placed.some(q=>HITB(bx,q))&&!(lg&&placed.some(q=>SEGHIT(x0,y,ex,ey,q)||NEAR(x0,y,q)||NEAR(ex,ey,q)))&&!leads.some(Ld=>SEGHIT(Ld[0],Ld[1],Ld[2],Ld[3],bx)||NEAR(Ld[0],Ld[1],bx)||NEAR(Ld[2],Ld[3],bx)||(lg&&XSEG(x0,y,ex,ey,Ld))))){placed.push(bx);pos.set(r,{x,yy});if(lg)leads.push([x0,y,ex,ey,ll]);return}}});return {placed,leads,pos}}
 // ★ comes from a fallback font that varies by load: TW counts it as a fixed 14 px so every device picks the same names
 const TW=(()=>{let c=null;return t=>{try{c=c||document.createElement("canvas").getContext("2d");c.font="700 11.2px Tajawal, sans-serif";const st=/★/.test(t);return Math.ceil(c.measureText(t.replace(/\s*★/g,"")).width)+34+(st?14:0)}catch(e){return t.length*7+40}}})();
 function pickNames(){const rk=r=>r.a.status==="working"?0:r.a.head?1:2;
@@ -648,7 +650,7 @@ dots.sort((a,b)=>a.y-b.y).forEach(d=>{const c=CL.find(c=>Math.hypot(c.x-d.x,c.y-
   if(c.m.length===1){const d=c.m[0],tg=d.r.tg;tg.style.left=c.x+"px";tg.style.top=c.y+"px";tg.style.opacity=1;tg.style.pointerEvents="";tg.style.zIndex=500;return}
   c.m.forEach(d=>{d.r.tg.style.opacity=0;d.r.tg.style.pointerEvents="none"});
   let el=CLU[ci];if(!el){el=document.createElement("button");el.type="button";el.className="clu";el.addEventListener("click",e=>{e.stopPropagation();const m=el._m||[];if(m.length)popNames(m,el)});tagsEl.appendChild(el);CLU.push(el)}
-  ci++;el._m=c.m.map(d=>d.r);el.textContent="+"+c.m.length;el.setAttribute("aria-label",c.m.length+" موظفين هنا، اضغط وقرّب");el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.display="";});
+  ci++;el._m=c.m.map(d=>d.r);el.textContent="+"+c.m.length;el.setAttribute("aria-label",c.m.length+" موظفين هنا، اضغط تشوف أسماءهم");el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.display="";});
  for(;ci<CLU.length;ci++)CLU[ci].style.display="none";
  leads.forEach((L,i)=>{let el=LEAD[i];if(!el){el=document.createElement("i");el.className="lead";el.setAttribute("aria-hidden","true");tagsEl.appendChild(el);LEAD.push(el)}
   el.style.cssText=`display:block;left:${L[0]}px;top:${L[1]}px;width:${L[4]}px;transform:rotate(${Math.atan2(L[3]-L[1],L[2]-L[0])}rad)`});
