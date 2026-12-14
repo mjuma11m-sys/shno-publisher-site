@@ -27,7 +27,7 @@ def links():
     for f in sorted(glob.glob("*.html")):
         if f.endswith(".src.html") or f.startswith("google"): continue
         for h in re.findall(r'(?:href|src)="([^"#?]+)', open(f, encoding="utf-8", errors="ignore").read()):
-            if h.startswith(("http", "mailto:", "tel:", "data:", "//", "javascript:", "blob:")) or "${" in h or "'+" in h or h == "/": continue
+            if h.startswith(("http", "mailto:", "tel:", "data:", "//", "javascript:", "blob:", "/_vercel/")) or "${" in h or "'+" in h or h == "/": continue
             if not os.path.exists(h.lstrip("/")): bad.append(f"{f}: {h}")
     return bad
 

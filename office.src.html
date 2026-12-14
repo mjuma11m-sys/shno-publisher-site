@@ -16,6 +16,10 @@
 .side{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
 .panel h3{margin:0 0 10px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tk-row{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.86rem;margin:5px 0}
+.tk-bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.tk-bar i{display:block;height:100%;background:#f5c518}
+.tk-note{color:var(--mut);font-size:.8rem;margin:8px 0 0}.tk-gate{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tk-gate span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.82rem}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .kpi b{display:block;font:900 1.35rem/1.2 "Tajawal",sans-serif;color:var(--ac)}
@@ -118,6 +122,7 @@ nav.links a[aria-current]{scroll-margin-inline:40px}
  <aside class="side">
   <div class="panel" id="agent"></div>
   <div class="panel"><h3>القناة <span class="pill" id="upd"></span></h3><div class="kpis" id="kpis"></div></div>
+  <div class="panel" id="tok" hidden></div>
   <div class="panel"><h3>آخر الأحداث</h3><ul class="feed" id="feed"></ul></div>
  </aside>
 </section>
@@ -275,7 +280,7 @@ function plant(x,y){const q=iso(x,y);el("ellipse",{cx:q[0],cy:q[1]+4,rx:18,ry:8,
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function show(a,D,zc){const z=D.zones.find(z=>z.id===a.zone)||{};
  document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" style="background:${zc}">${a.name.replace("ال","").slice(0,1)}</div><div><h3 style="margin:0">${a.name}</h3><p>${E(a.en)} · ${E(z.name||"")}${a.head?" · ★ رئيس المكتب":""}${a.system?" · ⚙️ "+E(a.kind||"نظام آلي")+"، مو موظف":""}</p></div></div>
- <div class="task"><span class="pill" style="margin-bottom:6px"><i style="background:${STF(a.status)[1]};border-radius:50%"></i>${STF(a.status)[0]}</span><div style="margin-top:6px">${E(a.task)}</div></div>${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(LT(a.last))}${a.ev?`<br><span dir="ltr" style="unicode-bidi:isolate;font-size:.78rem;overflow-wrap:anywhere">📎 ${E(a.ev)}</span>`:""}</p>`:""}`;}
+ <div class="task"><span class="pill" style="margin-bottom:6px"><i style="background:${STF(a.status)[1]};border-radius:50%"></i>${STF(a.status)[0]}</span><div style="margin-top:6px">${E(a.task)}</div></div>${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(LT(a.last))}${a.ev?`<br><span dir="ltr" style="unicode-bidi:isolate;font-size:.78rem;overflow-wrap:anywhere">📎 ${E(a.ev)}</span>`:""}</p>`:""}`+tokFor(a.id);}
 function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.length;document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)"><b style="color:var(--fg)">${st.length} بهالدور من ${D.staff_total||st.length}</b> وكيل ذكاء اصطناعي${sy?` (+ ${sy} أنظمة آلية)`:""}، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
  <div class="legend">${D.zones.map(z=>`<span class="pill"><i style="background:${z.color}"></i>${z.name}</span>`).join("")}</div>
  <div class="legend">${Object.entries(ST).filter(([k])=>st.some(a=>a.status===k)).map(([k,v])=>`<span class="pill"><i style="background:${v[1]};border-radius:50%"></i>${v[0]} · ${st.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
@@ -333,6 +338,21 @@ function render(D){
 (function(){const b=document.getElementById("names2"),sv=document.getElementById("iso");if(!b||!sv)return;b.addEventListener("click",()=>{const on=sv.classList.toggle("notags");b.setAttribute("aria-pressed",on?"false":"true");clu2d()})})();
 function tick(){const n=BNOW();const c=document.getElementById("clock");if(c&&n)c.textContent="البحرين · "+T12(n.slice(11))}
 render(window.OFFICE);tick();setInterval(tick,30000);
+
+/* 🔋 Real work + token ledger (data/tokens.json, from shno-ops/tokens.py) */
+function tokPanel(T){const el=document.getElementById("tok");if(!el||!T)return;window.TOK=T;
+ const f=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"K":String(n),nm=id=>{if(id==="coordinator")return"المنسّق";if(id==="other")return"وكلاء عامّين";return (window.TOKN||{})[id]||id};
+ const row=(l,p)=>`<div class="tk-row"><span>${E(l)}</span><span class="tk-bar"><i style="width:${Math.min(100,p)}%"></i></span><b>${p}%</b></div>`;
+ const g=T.gate||{counts:{}},c=g.counts||{},last=(T.by_day||[]).slice(-7),wk=last.reduce((a,d)=>a+d.share,0).toFixed(0);
+ el.innerHTML=`<h3>🔋 الشغل الفعلي والتوكنز <span class="pill">${E(T.days)} يوم</span></h3>
+ <p style="margin:0 0 6px"><b>${f(T.total.tokens)}</b> توكن جديد · ${f(T.total.cache_read)} من الذاكرة · <b>${T.total.agent_runs}</b> تشغيل وكيل · آخر 7 أيام = ${wk}% من الصرف</p>
+ <h4 style="margin:10px 0 2px;font-size:.9rem">بوابة 9/10 (الفيديوهات اللي دخلت الفحص)</h4>
+ <div class="tk-gate"><span>✅ عدّى ${c.pass||0}</span><span>📝 تحت 9 ${c.low||0}</span><span>⏳ ينتظر تقييم ${c.wait||0}</span><span>❌ فشل الفحص الآلي ${c.fail||0}</span></div>
+ <h4 style="margin:10px 0 2px;font-size:.9rem">مين يصرف (حصة من التكلفة)</h4>${(T.by_staff||[]).slice(0,6).map(r=>row(nm(r.id),r.share)).join("")}
+ <h4 style="margin:10px 0 2px;font-size:.9rem">أثقل الشغلات</h4>${(T.top_runs||[]).slice(0,4).map(r=>row(r.desc||nm(r.staff),r.share)).join("")}
+ <p class="tk-note">${E(T.scope)} الحصة = وزن التكلفة (الكتابة ×5، القراءة من الذاكرة ×0.1). تحديث ${E(T.updated)}.</p>`;el.hidden=false}
+function tokFor(id){const T=window.TOK;if(!T)return"";const r=(T.by_staff||[]).find(x=>x.id===id);return r?`<p style="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 آخر ${T.days} يوم: ${r.req} طلب · ${(r.tokens/1e6).toFixed(1)}M توكن · ${r.share}% من الصرف</p>`:`<p style="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 ما صرف توكنز بآخر ${T.days} يوم</p>`}
+Promise.all([fetch("data/tokens.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),fetch("data/office.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([T,O])=>{window.TOKN={};((O&&O.agents)||[]).forEach(a=>window.TOKN[a.id]=a.name);tokPanel(T)}).catch(()=>{});
 fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);render(window.OFFICE)}}).catch(()=>{});
 })();
 </script>
