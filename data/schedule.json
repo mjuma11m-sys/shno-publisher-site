@@ -1,246 +1,6 @@
 {
- "updated": "2026-12-11T17:48Z",
+ "updated": "2026-12-15T06:23Z",
  "items": [
-  {
-   "id": "6b12fd33806128bcd44369fb",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "ثواني وقود وبس! قصة هبوط أبولو 11 🌕 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ المصدر: T",
-   "status": "sent",
-   "at": "2026-12-04T17:50:22.422Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7715507494587632914?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/sf4PSGSHzeh27xSCDr3oPnKWw773gB8S6pq7s-yBE4k?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-055.mp4&offset=2500"
-  },
-  {
-   "id": "6b13000f86052b0f3f2815ab",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "التحلية مو السبب الرئيسي",
-   "status": "sent",
-   "at": "2026-12-04T18:00:16.000Z",
-   "link": "https://www.youtube.com/shorts/LZGdUTK5EVw",
-   "thumb": "https://i.ytimg.com/vi/LZGdUTK5EVw/hqdefault.jpg"
-  },
-  {
-   "id": "6b130a3b1925655da3b455a8",
-   "platform": "youtube",
-   "kind": "hayati",
-   "title": "وش نطبخ اليوم؟ المطبخ بـ «حياتي»",
-   "status": "sent",
-   "at": "2026-12-04T18:45:17.755Z",
-   "link": "https://www.youtube.com/shorts/9BpGMqlYR-c",
-   "thumb": "https://images.buffer.com/thumbnail/NGunrbAKtSd_FB_4XU1jZICHAHZrJZ_3z3UzDZKchJM?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-live-r5.mp4&offset=2500"
-  },
-  {
-   "id": "6b13d30feaa13026b656e474",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "49 سنة انتظار… والرميحي يسجّل! 🏆",
-   "status": "sent",
-   "at": "2026-12-05T09:02:08.723Z",
-   "link": "https://www.youtube.com/shorts/1vJGAgUdraM",
-   "thumb": "https://images.buffer.com/thumbnail/zirFVgfHS9NZnYDdr7TfzWKrKfK_QFyU03jc0gu5zeA?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-037.mp4&offset=2500"
-  },
-  {
-   "id": "6b13d301553e4aa09c057771",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "49 سنة انتظار… والرميحي يسجّل! 🏆 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ المصدر: الجز",
-   "status": "sent",
-   "at": "2026-12-05T09:02:38.671Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7715742297152851201?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/zirFVgfHS9NZnYDdr7TfzWKrKfK_QFyU03jc0gu5zeA?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-037.mp4&offset=2500"
-  },
-  {
-   "id": "6b13ef195db538c5a598a1ee",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "تهريب بطائرة شراعية؟! ✈️",
-   "status": "sent",
-   "at": "2026-12-05T11:00:16.000Z",
-   "link": "https://www.youtube.com/shorts/w7HsRhv29sE",
-   "thumb": "https://i.ytimg.com/vi/w7HsRhv29sE/hqdefault.jpg"
-  },
-  {
-   "id": "6b10fb3ad3dcc50e95190869",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "ليش قوتشي ولويس فيتون دخلوا الفورمولا 1؟ البراندات والحلبة",
-   "status": "sent",
-   "at": "2026-12-05T17:04:25.053Z",
-   "link": "https://www.youtube.com/watch?v=bZsq5EqoUj8",
-   "thumb": "https://images.buffer.com/thumbnail/4IPsNuxPCcalyCVs4eJ5mEdD1aIQRmZyaLoWCN5ivN4?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Ff1-brands.mp4%3Fv%3D2&offset=3000"
-  },
-  {
-   "id": "6b1454848f3fff7d72765b47",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "أول مدرسة نظامية حديثة بالبحرين… 1919 بالمحرق 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟",
-   "status": "sent",
-   "at": "2026-12-05T18:15:12.063Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7715885003405561109?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/tEDu8FeZyRd4mX_cU_vPFOBELPlu2jAOvvGTsN_shc4?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-040.mp4&offset=2500"
-  },
-  {
-   "id": "6b1521828f3fff7d72d4dc07",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "أول كونكورد تجاري بالعالم… للبحرين! ✈️",
-   "status": "sent",
-   "at": "2026-12-06T08:49:07.912Z",
-   "link": "https://www.youtube.com/shorts/PmdW_kLbbNs",
-   "thumb": "https://images.buffer.com/thumbnail/Q7BV27WnQIyjK6IBd3eicOgdBA8ERW_TNTppL5-JzL8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-043.mp4&offset=2500"
-  },
-  {
-   "id": "6b1521751c202fc1dc6c5663",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "أول كونكورد تجاري بالعالم… للبحرين! ✈️ 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ برعاية",
-   "status": "sent",
-   "at": "2026-12-06T08:50:36.785Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7716109895572983092?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/Q7BV27WnQIyjK6IBd3eicOgdBA8ERW_TNTppL5-JzL8?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-043.mp4&offset=2500"
-  },
-  {
-   "id": "6b1540a0f842895a519279d6",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "مخدرات بالشوكولاتة والكتب 📚",
-   "status": "sent",
-   "at": "2026-12-06T11:00:20.000Z",
-   "link": "https://www.youtube.com/shorts/3A1_SxuEVU0",
-   "thumb": "https://i.ytimg.com/vi/3A1_SxuEVU0/hqdefault.jpg"
-  },
-  {
-   "id": "6b15409c5074235c6ab8ee2c",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "ذا لاين: 170 كم صارت 2.4؟",
-   "status": "sent",
-   "at": "2026-12-06T11:00:24.000Z",
-   "link": "https://www.youtube.com/shorts/I3IvTOx6SXw",
-   "thumb": "https://i.ytimg.com/vi/I3IvTOx6SXw/hqdefault.jpg"
-  },
-  {
-   "id": "6b1548171c202fc1dc7fa592",
-   "platform": "youtube",
-   "kind": "hayati",
-   "title": "الصق رسالة البنك… وتنسجل",
-   "status": "sent",
-   "at": "2026-12-06T11:33:45.440Z",
-   "link": "https://www.youtube.com/shorts/yFBdd-VdNJY",
-   "thumb": "https://images.buffer.com/thumbnail/uZW-KybmLlPRWLpQK4A5K0NX1CWOWtOF8eCYp5pueiw?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-sms.mp4&offset=1000"
-  },
-  {
-   "id": "6b15954ef689360a26e7da34",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "شنو صار بنيوم؟ قصة ذا لاين من 2017 لليوم",
-   "status": "sent",
-   "at": "2026-12-06T17:00:20.000Z",
-   "link": "https://www.youtube.com/watch?v=BZbBUShh2fI",
-   "thumb": "https://i.ytimg.com/vi/BZbBUShh2fI/hqdefault.jpg"
-  },
-  {
-   "id": "6b15956df689360a26e7dab7",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "1971: السنة اللي تغيّرت فيها خريطة الخليج",
-   "status": "sent",
-   "at": "2026-12-06T17:00:34.000Z",
-   "link": "https://www.youtube.com/watch?v=Vo43cWoV47g",
-   "thumb": "https://i.ytimg.com/vi/Vo43cWoV47g/hqdefault.jpg"
-  },
-  {
-   "id": "6b11337ce4c8a096b45caa77",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "قبل 1965 البحرين ما كان عندها عملة! قصة الدينار البحريني",
-   "status": "sent",
-   "at": "2026-12-06T17:04:43.600Z",
-   "link": "https://www.youtube.com/watch?v=uFQ5986vF6U",
-   "thumb": "https://images.buffer.com/thumbnail/qB3Ey24gk-BzkU9aLRY5pDkvA0NmaWE07C_bIkRjy2M?url=https%3A%2F%2Fsalfa-studio.vercel.app%2Fmedia%2Fepisodes%2Fbahrain-money.mp4&offset=5000"
-  },
-  {
-   "id": "6b15c9093ac61fbde4ec4572",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
-   "status": "sent",
-   "at": "2026-12-06T18:00:00.000Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7706412190131064072?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6afad9ee0661b733a573be03/6afada11ece6dfde5fe259c9/6b15c9093ac61fbde4ec4572_thumbnail.webp"
-  },
-  {
-   "id": "6b15a3036d9437bbab5ef64f",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "ليش العيد الوطني البحريني 16 ديسمبر، مو أغسطس؟ 🇧🇭",
-   "status": "sent",
-   "at": "2026-12-06T18:00:08.000Z",
-   "link": "https://www.youtube.com/shorts/CDyPN1eBF5w",
-   "thumb": "https://i.ytimg.com/vi/CDyPN1eBF5w/hqdefault.jpg"
-  },
-  {
-   "id": "6b1691f458d0c033f8337c0b",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "شبكة تنشغل من داخل السجن؟",
-   "status": "sent",
-   "at": "2026-12-07T11:00:00.000Z",
-   "link": "https://www.youtube.com/shorts/FP3ZqgsRXP8",
-   "thumb": "https://i.ytimg.com/vi/FP3ZqgsRXP8/hqdefault.jpg"
-  },
-  {
-   "id": "6b16921adb92f08d599888cb",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "الألعاب الشتوية راحت من نيوم لألماتي ❄️",
-   "status": "sent",
-   "at": "2026-12-07T11:00:10.000Z",
-   "link": "https://www.youtube.com/shorts/1tO4bFZrrdU",
-   "thumb": "https://i.ytimg.com/vi/1tO4bFZrrdU/hqdefault.jpg"
-  },
-  {
-   "id": "6b1726b2492a2c00d4794838",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "1970: الأمم المتحدة سألت أهل البحرين: شنو تبون؟",
-   "status": "sent",
-   "at": "2026-12-07T18:00:00.000Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7706412676984900871?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://buffer-updates-media-backfill-bucket.s3.amazonaws.com/6afad9ee0661b733a573be03/6afada11ece6dfde5fe259c9/6b1726b2492a2c00d4794838_thumbnail.webp"
-  },
-  {
-   "id": "6b16f4c363041dd0e0e1d159",
-   "platform": "youtube",
-   "kind": "short",
-   "title": "1970: الأمم المتحدة سألت أهل البحرين: شنو تبون؟",
-   "status": "sent",
-   "at": "2026-12-07T18:00:30.000Z",
-   "link": "https://www.youtube.com/shorts/7wWdL6k3SJY",
-   "thumb": "https://i.ytimg.com/vi/7wWdL6k3SJY/hqdefault.jpg"
-  },
-  {
-   "id": "6b16f66e6adf7a9748ce4715",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "القرض البحريني وأزمة ماكلارين بكورونا 🧡 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ المصد",
-   "status": "sent",
-   "at": "2026-12-07T18:10:35.527Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7716625962305178900?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/UuGBzFQ6ryt1a6TZRoz7t236032sBURqBjTk1H_Vg0Q?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-058-v2.mp4&offset=2500"
-  },
-  {
-   "id": "6b16fa0fd77e45e9d1b13a63",
-   "platform": "youtube",
-   "kind": "hayati",
-   "title": "تنسى تسجّل مصاريفك؟ الصق رسالة البنك بـ «حياتي»",
-   "status": "sent",
-   "at": "2026-12-07T18:25:20.622Z",
-   "link": "https://www.youtube.com/shorts/qNt_POlBITs",
-   "thumb": "https://images.buffer.com/thumbnail/Tmp1KICqVnk_ftjIX4vGIgdQMkkcxoAP30muT0SW7xU?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fhayati%2Fhayati-live-r4.mp4&offset=2500"
-  },
   {
    "id": "6b17c4eb0d89778d6200ba16",
    "platform": "tiktok",
@@ -446,39 +206,109 @@
    "platform": "tiktok",
    "kind": "short",
    "title": "البحرين عندها 3 مواقع تراث عالمي! زرت كم وحدة؟",
-   "status": "scheduled",
-   "at": "2026-12-11T18:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-11T18:09:32.895Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7718110020633627924",
    "thumb": "https://images.buffer.com/thumbnail/r5MGM_lyvMTi_3PNjY5xrNPXR6Ph_CfSKWG1EH0ogz4?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-024.mp4&offset=1500"
+  },
+  {
+   "id": "6b1d2981e4127730e157542b",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "علم البحرين كان فيه 8 رؤوس بيضا… وسنة 2002 صارت 5 🇧🇭",
+   "status": "sent",
+   "at": "2026-12-12T11:02:39.452Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7718371022533168385",
+   "thumb": "https://images.buffer.com/thumbnail/QfWVZv6siQRrGBpdBcdgohofnFnxsL5v3SF2PMYbklg?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fshort-189-v2.mp4"
+  },
+  {
+   "id": "6b1d7df3dd0c560b210fcf3f",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "كرة اليد البحرينية: إنجازات تاريخية وطريق طويل نحو كأس العالم",
+   "status": "sent",
+   "at": "2026-12-12T17:00:07.000Z",
+   "link": "https://www.youtube.com/watch?v=LEBOKOWE6ug",
+   "thumb": "https://i.ytimg.com/vi/LEBOKOWE6ug/hqdefault.jpg"
+  },
+  {
+   "id": "6b1d8c5930d174e2c400c82e",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "البحرين بطل آسيا لكرة اليد لأول مرة! 🏆🇧🇭",
+   "status": "sent",
+   "at": "2026-12-12T18:00:26.000Z",
+   "link": "https://www.youtube.com/shorts/32qILboip70",
+   "thumb": "https://i.ytimg.com/vi/32qILboip70/hqdefault.jpg"
   },
   {
    "id": "6afadd630b49b20d0d083406",
    "platform": "tiktok",
    "kind": "short",
    "title": "ليش ما فيه ضريبة دخل بالبحرين؟ 💰",
-   "status": "scheduled",
-   "at": "2026-12-12T18:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-12T18:07:37.490Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7718480593687792917",
    "thumb": "https://images.buffer.com/thumbnail/w6IlZvd_7VaHUZdsEL5CD9ocRnjqgnwhHah7eOOuWis?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-025.mp4&offset=1500"
+  },
+  {
+   "id": "6b1e5be050e88b25d999c468",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "49 سنة انتظار وجات الكأس 🏆",
+   "status": "sent",
+   "at": "2026-12-13T08:47:29.000Z",
+   "link": "https://www.youtube.com/shorts/ZQSxZWfUzuI",
+   "thumb": "https://i.ytimg.com/vi/ZQSxZWfUzuI/hqdefault.jpg"
+  },
+  {
+   "id": "6b1ecf7bf559ae7cdc86c09c",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "كأس الخليج: شلون البحرين أخذتها مرتين؟",
+   "status": "sent",
+   "at": "2026-12-13T17:00:07.000Z",
+   "link": "https://www.youtube.com/watch?v=-r40yLivo0s",
+   "thumb": "https://i.ytimg.com/vi/-r40yLivo0s/hqdefault.jpg"
   },
   {
    "id": "6afadd64d2a6b9d4fcac5018",
    "platform": "tiktok",
    "kind": "short",
    "title": "القيمة المضافة: من 5% لـ10%… على المصروف مو الراتب",
-   "status": "scheduled",
-   "at": "2026-12-13T18:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-13T18:08:17.338Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7718851761552919828",
    "thumb": "https://images.buffer.com/thumbnail/0HGVd6B3qugfk0LHv5qcUYsQqBKadROdbQpBWV9quZE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-026.mp4&offset=1500"
+  },
+  {
+   "id": "6b1fad61d5cf5dd12464b1a5",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "البحرين قلبتها على عُمان بدقيقتين ⚽",
+   "status": "sent",
+   "at": "2026-12-14T08:47:29.000Z",
+   "link": "https://www.youtube.com/shorts/-tXXFCRgUSc",
+   "thumb": "https://i.ytimg.com/vi/-tXXFCRgUSc/hqdefault.jpg"
+  },
+  {
+   "id": "6b202f33267b40da98e67aeb",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "أول فوز أولمبي لمنتخب بحريني بلعبة جماعية 🤾",
+   "status": "sent",
+   "at": "2026-12-14T18:00:16.000Z",
+   "link": "https://www.youtube.com/shorts/3DWh97yzgZI",
+   "thumb": "https://i.ytimg.com/vi/3DWh97yzgZI/hqdefault.jpg"
   },
   {
    "id": "6afadd65d2a6b9d4fcac5082",
    "platform": "tiktok",
    "kind": "short",
    "title": "شركات النفط 46%… والعملاقة 15%… و2027؟",
-   "status": "scheduled",
-   "at": "2026-12-14T18:00:00.000Z",
-   "link": null,
+   "status": "sent",
+   "at": "2026-12-14T18:11:14.429Z",
+   "link": "https://tiktok.com/@shnoalsalfa_bh/video/7719223570076929300",
    "thumb": "https://images.buffer.com/thumbnail/0uLUSnkDz1jcWZLcA-mzKqXz3fr15S44Y0V-41zRvdE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-027.mp4&offset=1500"
   },
   {
