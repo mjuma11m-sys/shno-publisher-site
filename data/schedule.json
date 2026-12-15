@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-15T06:23Z",
+ "updated": "2026-12-15T10:34Z",
  "items": [
-  {
-   "id": "6b17c4eb0d89778d6200ba16",
-   "platform": "tiktok",
-   "kind": "short",
-   "title": "بلد المليون نخلة… كم فيها اليوم؟ 🌴 🤖 صوت بالذكاء الاصطناعي 📺 القصص الكاملة على يوتيوب: شنو السالفة؟ برعاية «حي",
-   "status": "sent",
-   "at": "2026-12-08T08:52:34.842Z",
-   "link": "https://www.tiktok.com/@shnoalsalfa_bh/video/7716852987544571142?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "thumb": "https://images.buffer.com/thumbnail/22I9IGS5smdZz1gNoOKkTtea_0RZ1w5Xn_wrCidfsDI?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-130.mp4&offset=2500"
-  },
   {
    "id": "6b17e3b5b55c808e1c673a1c",
    "platform": "youtube",
@@ -310,6 +300,16 @@
    "at": "2026-12-14T18:11:14.429Z",
    "link": "https://tiktok.com/@shnoalsalfa_bh/video/7719223570076929300",
    "thumb": "https://images.buffer.com/thumbnail/0uLUSnkDz1jcWZLcA-mzKqXz3fr15S44Y0V-41zRvdE?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjuma11m-sys%2Fshno-publisher-site%2Fmain%2Fmedia%2Fs%2Fshort-027.mp4&offset=1500"
+  },
+  {
+   "id": "6b20fec8e7063d00006fedbf",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "أول كأس خليج كانت بالبحرين 1970",
+   "status": "sent",
+   "at": "2026-12-15T08:47:03.000Z",
+   "link": "https://www.youtube.com/shorts/uI0mSEet_tQ",
+   "thumb": "https://i.ytimg.com/vi/uI0mSEet_tQ/hqdefault.jpg"
   },
   {
    "id": "6afadd650b49b20d0d083467",
