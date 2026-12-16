@@ -637,10 +637,10 @@ const RVFN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-review";
 let RV=null,RVU=null,RVN=[],RVP=null,RVPX=1,RVIN=null,RVOUT=null,RVSEL=null,RVRAF=0;
 const rvf=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),x=t-m*60;return m+":"+(x<10?"0":"")+x.toFixed(1)};
 const rvMsg=(c,t)=>{const x=$("rvM");x.className="msg "+(c||"");x.textContent=t||""};
-const RVST={open:"مفتوحة",fixed:"✅ تصلّحت",wontfix:"ما راح تتصلّح"};
+const RVST={open:"مفتوحة",fixed:"✅ تصلّحت",wontfix:"ما راح تتصلّح"};const rvS=x=>RVST.hasOwnProperty(x)?x:"open";
 async function loadRV(){const sel=$("rvSel");try{const j=await call({action:"list"},RVFN);const rs=j.reviews||[];$("tcr").textContent=rs.reduce((a,r)=>a+(r.open||0),0)||"";
  if(!rs.length){sel.innerHTML='<option value="">ما فيه فيديو للمراجعة بعد</option>';return}
- const keep=sel.value||(RV&&String(RV.id))||String(rs[0].id);sel.innerHTML=rs.map(r=>'<option value="'+r.id+'">'+esc(r.title)+(r.open?" · "+r.open+" مفتوحة":"")+'</option>').join("");
+ const keep=sel.value||(RV&&String(RV.id))||String(rs[0].id);sel.innerHTML=rs.map(r=>'<option value="'+(+r.id)+'">'+esc(r.title)+(r.open?" · "+r.open+" مفتوحة":"")+'</option>').join("");
  sel.value=rs.some(r=>String(r.id)===keep)?keep:String(rs[0].id);if(!RV||String(RV.id)!==sel.value)await openRV(sel.value)}catch(e){rvMsg("bad",e.message)}}
 async function openRV(id){if(!id)return;rvMsg("","يحمّل…");try{const j=await call({action:"get",id:+id},RVFN);RV=j.review;RVU=j.urls||{};RVN=j.notes||[];RVP=null;RVIN=RVOUT=null;RVSEL=null;
  const v=$("rvV");v.src=RVU["video.mp4"]||"";if(RVU["peaks.json"])fetch(RVU["peaks.json"]).then(r=>r.json()).then(p=>{RVP=p;rvWave()}).catch(()=>{});
@@ -649,14 +649,14 @@ function rvFit(){const w=$("rvTL").clientWidth-2;RVPX=RV&&RV.duration?Math.max(.
 function rvBuild(){const IN=$("rvIn");if(!RV){IN.innerHTML="";return}const D=RV.duration,W=Math.max(1,Math.round(D*RVPX));IN.style.width=W+"px";
  const steps=[1,2,5,10,15,30,60,120,300,600];const st=steps.find(x=>x*RVPX>=64)||600;let h='<div class="rvrow rvrul" id="rvRul">';for(let t=0;t<=D;t+=st)h+='<span style="left:'+(t*RVPX)+'px">'+rvf(t).replace(/\.0$/,"")+'</span>';h+="</div>";
  if(RVU["sprite.jpg"]){const ev=RV.thumb_every||2,cols=RV.thumb_cols||20,n=Math.ceil(D/ev),dw=80,dh=45,k=Math.max(1,Math.ceil(dw/(ev*RVPX)));h+='<div class="rvrow rvth">';
-  for(let i=0;i<n;i+=k){const x=i*ev*RVPX,w=Math.min(k*ev*RVPX,W-x);h+='<i style="left:'+x+'px;width:'+w+'px;background-image:url(\''+RVU["sprite.jpg"]+'\');background-size:'+(cols*dw)+'px auto;background-position:-'+((i%cols)*dw)+'px -'+(Math.floor(i/cols)*dh)+'px"></i>'}h+="</div>"}
+  for(let i=0;i<n;i+=k){const x=i*ev*RVPX,w=Math.min(k*ev*RVPX,W-x);h+='<i style="left:'+x+'px;width:'+w+'px;background-image:url(\''+esc(encodeURI(decodeURI(RVU["sprite.jpg"]))).replace(/'/g,'%27')+'\');background-size:'+(cols*dw)+'px auto;background-position:-'+((i%cols)*dw)+'px -'+(Math.floor(i/cols)*dh)+'px"></i>'}h+="</div>"}
  (RV.tracks||[]).forEach((tr,ti)=>{h+='<div class="rvrow rvtr'+(ti===0&&(RV.tracks||[]).length>1?" g":"")+'" title="'+esc(tr.name||"")+'">';(tr.items||[]).forEach(it=>{const x=it.t*RVPX,w=Math.max(2,(it.end-it.t)*RVPX-1);h+='<b style="left:'+x+'px;width:'+w+'px" title="'+esc(it.label)+" · "+rvf(it.t)+'">'+(w>24?esc(it.label):"")+'</b>'});h+="</div>"});
  h+='<div class="rvrow rvwv"><canvas id="rvWv"></canvas></div><div class="rvrow rvnt" id="rvNt"></div><div class="rvrg" id="rvRg" hidden></div><div class="rvph" id="rvPh"></div>';
  IN.innerHTML=h;rvWave();rvPins();rvRange();rvHead();
  $("rvRul").addEventListener("pointerdown",e=>{e.preventDefault();const r=$("rvRul");r.setPointerCapture(e.pointerId);const mv=ev=>rvSeekX(ev.clientX);mv(e);r.addEventListener("pointermove",mv);r.addEventListener("pointerup",()=>r.removeEventListener("pointermove",mv),{once:true})})}
 function rvWave(){const c=$("rvWv");if(!c||!RV)return;const W=Math.max(1,Math.round(RV.duration*RVPX)),cw=Math.min(W,16000);c.width=cw;c.height=80;c.style.width=W+"px";const g=c.getContext("2d");g.clearRect(0,0,cw,80);
  if(!RVP||!RVP.length)return;g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||"#f5c542";const n=RVP.length;for(let x=0;x<cw;x++){const v=RVP[Math.min(n-1,Math.floor(x/cw*n))]||0;const hh=Math.max(1,v*76);g.fillRect(x,40-hh/2,1,hh)}}
-function rvPins(){const r=$("rvNt");if(!r)return;r.innerHTML=RVN.map(n=>'<b data-id="'+n.id+'" class="'+n.status+(RVSEL===n.id?" sel":"")+'" style="left:'+(n.t*RVPX)+'px;'+(n.t_end!=null?"width:"+Math.max(10,(n.t_end-n.t)*RVPX)+"px;transform:none":"")+'" title="'+esc(rvf(n.t)+" · "+n.text)+'"></b>').join("");
+function rvPins(){const r=$("rvNt");if(!r)return;r.innerHTML=RVN.map(n=>'<b data-id="'+(+n.id)+'" class="'+rvS(n.status)+(RVSEL===n.id?" sel":"")+'" style="left:'+(n.t*RVPX)+'px;'+(n.t_end!=null?"width:"+Math.max(10,(n.t_end-n.t)*RVPX)+"px;transform:none":"")+'" title="'+esc(rvf(n.t)+" · "+n.text)+'"></b>').join("");
  r.querySelectorAll("b").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();rvPick(+b.dataset.id,true)}))}
 function rvRange(){const g=$("rvRg");if(!g)return;if(RVIN==null){g.hidden=true;$("rvAdd").textContent="📌 ملاحظة هني";return}const a=RVIN,b=RVOUT!=null?RVOUT:$("rvV").currentTime;const lo=Math.min(a,b),hi=Math.max(a,b);g.hidden=false;g.style.left=lo*RVPX+"px";g.style.width=Math.max(2,(hi-lo)*RVPX)+"px";
  $("rvAdd").textContent=RVOUT!=null?"📌 ملاحظة على "+rvf(lo)+"–"+rvf(hi):"📌 ملاحظة هني"}
@@ -668,8 +668,8 @@ function rvSeekX(cx){const r=$("rvIn").getBoundingClientRect();rvSeek((cx-r.left
 function rvPick(id,seek){RVSEL=id;const n=RVN.find(x=>x.id===id);if(n&&seek)rvSeek(n.t);rvPins();rvNotes();const li=document.querySelector('#rvL li[data-id="'+id+'"]');if(li)li.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function rvNotes(){const L=$("rvL");const open=RVN.filter(n=>n.status==="open").length;$("tcr").textContent=open||"";
  if(!RVN.length){L.innerHTML='<li><p class="hint" style="grid-column:1/-1">ما فيه ملاحظات على هالنسخة.</p></li>';return}
- L.innerHTML=RVN.map(n=>'<li data-id="'+n.id+'" class="'+n.status+(RVSEL===n.id?" sel":"")+'"><button type="button" class="tc2" data-seek="'+n.id+'">▶ '+rvf(n.t)+(n.t_end!=null?"–"+rvf(n.t_end):"")+'</button><p>'+esc(n.text)+' <span class="hint">· '+RVST[n.status]+'</span></p>'+(n.reply?'<p class="rp">↳ كلود: '+esc(n.reply)+'</p>':"")+
-  '<div class="ac"><button type="button" class="btn3" data-st="'+n.id+'">'+(n.status==="open"?"✅ تصلّحت":"↩️ ارجعها مفتوحة")+'</button><button type="button" class="btn3" data-del="'+n.id+'">🗑️ احذف</button></div></li>').join("");
+ L.innerHTML=RVN.map(n=>'<li data-id="'+(+n.id)+'" class="'+rvS(n.status)+(RVSEL===n.id?" sel":"")+'"><button type="button" class="tc2" data-seek="'+(+n.id)+'">▶ '+rvf(n.t)+(n.t_end!=null?"–"+rvf(n.t_end):"")+'</button><p>'+esc(n.text)+' <span class="hint">· '+RVST[rvS(n.status)]+'</span></p>'+(n.reply?'<p class="rp">↳ كلود: '+esc(n.reply)+'</p>':"")+
+  '<div class="ac"><button type="button" class="btn3" data-st="'+(+n.id)+'">'+(n.status==="open"?"✅ تصلّحت":"↩️ ارجعها مفتوحة")+'</button><button type="button" class="btn3" data-del="'+(+n.id)+'">🗑️ احذف</button></div></li>').join("");
  L.querySelectorAll("[data-seek]").forEach(b=>b.addEventListener("click",()=>rvPick(+b.dataset.seek,true)));
  L.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",async()=>{const n=RVN.find(x=>x.id===+b.dataset.st);const ns=n.status==="open"?"fixed":"open";b.disabled=true;try{await call({action:"note_status",id:n.id,status:ns},RVFN);n.status=ns;rvNotes();rvPins()}catch(e){rvMsg("bad",e.message);b.disabled=false}}));
  L.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{if(!b.dataset.sure){b.dataset.sure="1";b.textContent="متأكد؟ اضغط مرة ثانية";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="🗑️ احذف"}},3000);return}
