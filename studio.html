@@ -90,6 +90,7 @@
 .rvl .tc2{direction:ltr;font:700 .8rem ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ac);cursor:pointer}
 .rvl p{margin:0;overflow-wrap:anywhere}.rvl .rp{grid-column:2;font-size:.85rem;color:var(--mut)}.rvl .ac{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.rvl .ac button{padding:4px 10px;font-size:.82rem}
 @media (hover:none){.rvkeys{display:none}}
+#cmP [aria-pressed="true"]{background:var(--ac);color:#0b1626;border-color:var(--ac)}
 </style>
 <div class="wrap"><section class="st" aria-labelledby="sth">
  <div><h1 id="sth">النشر على يوتيوب وتيك توك</h1><p class="muted">صفحة صاحب القناة بس. كل فيديو تشوفه وتأكد نشره بنفسك.</p></div>
@@ -315,7 +316,8 @@
    <p class="msg" id="rvM" role="status"></p>
    <ol class="rvl" id="rvL"></ol>
   </section>
-  <section class="sbox" data-tp="tp-cmt" style="display:grid;gap:12px"><h2>تعليقات يوتيوب</h2><p class="hint">اللي ما رديت عليها أول. لكل تعليق رد مقترح باللهجة تقدر تعدّله، والزر ينسخ الرد ويفتح التعليق في يوتيوب، وإنت تلصق وترد. الرد ما ينتشر بروحه عشان ما يعتبره يوتيوب سبام.</p>
+  <section class="sbox" data-tp="tp-cmt" style="display:grid;gap:12px"><h2>التعليقات (كل المنصات)</h2><p class="hint">اللي ما رديت عليها أول، من كل القنوات المربوطة. لكل تعليق رد مقترح تقدر تعدّله، و«📤 أرسل الرد» ينشره باسم القناة بعد ما تأكّد. ولا رد ينتشر بروحه.</p>
+   <div class="row" id="cmP" role="group" aria-label="المنصة" style="gap:8px;flex-wrap:wrap"></div>
    <p class="msg" id="cmm" role="status"></p><div id="cml" style="display:grid;gap:12px"></div></section>
   <section class="sbox" id="ideasbox" data-tp="tp-ideas"><h2>أفكار الحلقات <span class="hint" id="idn"></span></h2><p class="hint" style="margin-bottom:10px">من <a href="ideas.html">صفحة الأفكار</a>. الفكرة الجديدة ما تطلع للناس إلا لما تضغط «انشرها».</p><div id="idl" style="display:grid;gap:10px"></div></section>
   <section class="sbox" id="inbox" data-tp="tp-msg"><h2>رسائل الزوار <span class="hint" id="inbn"></span></h2><p class="hint" style="margin-bottom:10px">من <a href="contact.html">صفحة التواصل</a>. التصحيحات تطلع أول.</p><div id="inbl" style="display:grid;gap:10px"></div></section>
@@ -526,18 +528,28 @@ $("gf").addEventListener("submit",async ev=>{ev.preventDefault();const k=genKind
  if(p.length<5){m.className="msg err";m.textContent="اكتب وصف أطول شوي";return}
  if(k.startsWith("hf_")&&!$("gc").checked){m.className="msg err";m.textContent="أكّد إنه يصرف من رصيد Higgsfield";return}
  $("gb").disabled=true;try{renderGen(await call({action:"gen_create",kind:k,prompt:p,aspect:$("ga").value,model:k.startsWith("hf_")?$("gm").value:undefined,confirm:k.startsWith("hf_")?true:undefined},QFN));$("gp").value="";$("gc").checked=false;m.className="msg ok";m.textContent="انطلب ✓ ينسوى بالدفعة الجاية"}catch(e){m.className="msg err";m.textContent=e.message}finally{$("gb").disabled=false}});
-async function loadComments(){let r;try{r=await call({action:"comments"},QFN)}catch(e){$("cmm").className="msg err";$("cmm").textContent=e.message;return}
- $("tcc").textContent=r.unanswered?String(r.unanswered):"";const fmtd=t=>t?new Date(t).toLocaleDateString("ar-BH",{day:"numeric",month:"short"}):"";
- $("cmm").className="msg";$("cmm").textContent=r.source==="daily"?"من آخر سحب يومي. لما ينضاف مفتاح يوتيوب بـ Supabase تصير القائمة مباشرة.":"";
- $("cml").innerHTML=r.comments.length?r.comments.map((c,i)=>`<article style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px">
-  <div class="hint">${esc(c.video)} · ${fmtd(c.at)}${c.answered?' · <b style="color:var(--ok)">✓ رديت</b>':' · <b style="color:var(--ac)">بدون رد</b>'}</div>
-  <p style="margin:0;white-space:pre-wrap">${esc(c.text)}</p>
-  ${!c.answered?`<label class="f">الرد المقترح<textarea data-cd="${i}" maxlength="1000" style="min-height:70px">${esc(c.draft||"")}</textarea></label>
-  <div class="row"><button class="btn2" type="button" data-cc="${i}">انسخ الرد وافتح التعليق</button>${c.draft?`<button class="btn3" type="button" data-cx="${i}">تخطّى</button>`:""}</div>`:`<a class="hint" href="${esc(c.url)}" target="_blank" rel="noopener">افتح في يوتيوب</a>`}</article>`).join(""):'<p class="hint">ما فيه تعليقات تحتاج رد 👌</p>';
- $("cml").querySelectorAll("[data-cc]").forEach(b=>b.addEventListener("click",async()=>{const c=r.comments[+b.dataset.cc],t=$("cml").querySelector(`[data-cd="${b.dataset.cc}"]`).value.trim();
-  if(t){try{await navigator.clipboard.writeText(t);b.textContent="انتسخ ✓ الصقه بيوتيوب"}catch(e){const ta=$("cml").querySelector(`[data-cd="${b.dataset.cc}"]`);ta.select();b.textContent="انسخ النص المحدد"}}
-  window.open(c.url,"_blank","noopener");if(c.draft)call({action:"draft_set",id:c.id,status:"used"},QFN).catch(()=>{})}));
- $("cml").querySelectorAll("[data-cx]").forEach(b=>b.addEventListener("click",async()=>{const c=r.comments[+b.dataset.cx];try{await call({action:"draft_set",id:c.id,status:"dismissed"},QFN);loadComments()}catch(e){}}))}
+const CMFN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-comments";let CMR=null,CMP="all";
+async function loadComments(){let r;try{r=await call({action:"list"},CMFN)}catch(e){$("cmm").className="msg err";$("cmm").textContent=e.message;return}CMR=r;
+ const un=r.comments.filter(c=>!c.answered&&!c.dismissed).length;$("tcc").textContent=un?String(un):"";
+ $("cmP").innerHTML='<button type="button" class="btn3" data-p="all" aria-pressed="'+(CMP==="all")+'">الكل'+(un?" · "+un:"")+'</button>'+r.platforms.map(p=>'<button type="button" class="btn3" data-p="'+esc(p.key)+'" aria-pressed="'+(CMP===p.key)+'"'+(p.ok?"":' style="opacity:.6"')+'>'+esc(p.label)+(p.ok?(p.unanswered?" · "+p.unanswered:" ✓"):" ⏸")+'</button>').join("");
+ $("cmP").querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{CMP=b.dataset.p;loadCommentsRender()}));loadCommentsRender()}
+function loadCommentsRender(){const r=CMR;if(!r)return;$("cmP").querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===CMP)));
+ const fmtd=t=>t?new Date(t).toLocaleDateString("ar-BH",{day:"numeric",month:"short"}):"";const pl=r.platforms.find(p=>p.key===CMP);
+ const off=r.platforms.filter(p=>!p.ok&&(CMP==="all"||p.key===CMP));
+ $("cmm").className="msg";$("cmm").innerHTML=off.map(p=>"⏸ <b>"+esc(p.label)+"</b>: "+esc(p.reason)+(p.link?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">افتح</a>':"")).join("<br>");
+ const list=r.comments.map((c,i)=>({c,i})).filter(x=>(CMP==="all"||x.c.platform===CMP)&&!x.c.dismissed);
+ const lbl=k=>{const p=r.platforms.find(x=>x.key===k);return p?p.label:k};
+ $("cml").innerHTML=list.length?list.map(({c,i})=>`<article style="background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;min-width:0">
+  <div class="hint">${esc(lbl(c.platform))} · ${esc(c.author)} · ${fmtd(c.at)}${c.answered?' · <b style="color:var(--ok)">✓ رديت</b>':' · <b style="color:var(--ac)">بدون رد</b>'}</div>
+  <p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>
+  ${!c.answered?`<label class="f">ردك<textarea data-cd="${i}" maxlength="1000" style="min-height:70px">${esc(c.draft||"")}</textarea></label>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn2" type="button" data-cs="${i}">📤 أرسل الرد</button><a class="btn3" href="${esc(c.url)}" target="_blank" rel="noopener">افتح بيوتيوب</a>${c.draft?`<button class="btn3" type="button" data-cx="${i}">تخطّى</button>`:""}</div>`:`<a class="hint" href="${esc(c.url)}" target="_blank" rel="noopener">افتح بيوتيوب</a>`}</article>`).join(""):'<p class="hint">ما فيه تعليقات هني تحتاج رد 👌</p>';
+ $("cml").querySelectorAll("[data-cs]").forEach(b=>b.addEventListener("click",async()=>{const c=r.comments[+b.dataset.cs],t=$("cml").querySelector(`[data-cd="${b.dataset.cs}"]`).value.trim();
+  if(!t){$("cmm").className="msg err";$("cmm").textContent="اكتب الرد أول";return}
+  if(!b.dataset.sure){b.dataset.sure="1";b.textContent="متأكد؟ بينتشر باسم القناة";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="📤 أرسل الرد"}},4000);return}
+  b.disabled=true;b.textContent="يرسل…";try{await call({action:"reply",channel:c.platform,parent_id:c.id,text:t},CMFN);c.answered=true;loadCommentsRender();$("cmm").className="msg ok";$("cmm").textContent="انرسل الرد ✓"}
+  catch(e){b.disabled=false;b.textContent="📤 أرسل الرد";$("cmm").className="msg err";$("cmm").textContent=e.message}}));
+ $("cml").querySelectorAll("[data-cx]").forEach(b=>b.addEventListener("click",async()=>{const c=r.comments[+b.dataset.cx];try{await call({action:"draft_set",id:c.id,status:"dismissed"},QFN);c.dismissed=true;loadCommentsRender()}catch(e){}}))}
 // «ملخص اليوم»: mirrors the tab counters and the next auto-post; live subscribers from salfa-live
 function renderToday(){const n=x=>{const t=$(x).textContent.trim();return t||"0"};$("td-msg").textContent=n("tcm");$("td-cmt").textContent=n("tcc");
  const f=document.querySelector("#aql li b");$("td-next").textContent=f?f.textContent:"—"}
@@ -691,7 +703,7 @@ async function rvAdd(){if(!RV)return;const tx=$("rvTx").value.trim();if(!tx){rvM
  document.addEventListener("keydown",e=>{if($("app").dataset.tab!=="tp-rv"||!RV||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))){if(e.key==="Escape")tg.blur();return}
   const k=e.key;if(k===" "||k==="k"||k==="K"){e.preventDefault();v.paused?v.play():v.pause()}else if(k==="ArrowRight"){e.preventDefault();rvSeek(v.currentTime+(e.shiftKey?5:1))}else if(k==="ArrowLeft"){e.preventDefault();rvSeek(v.currentTime-(e.shiftKey?5:1))}
   else if(k==="."){rvSeek(v.currentTime+1/30)}else if(k===","){rvSeek(v.currentTime-1/30)}else if(k==="i"||k==="I"){setI()}else if(k==="o"||k==="O"){setO()}else if(k==="m"||k==="M"){e.preventDefault();v.pause();$("rvTx").focus()}else if(k==="Escape"){RVIN=RVOUT=null;rvRange();rvMsg("","")}})})();
-function tab(t){$("app").dataset.tab=t;document.querySelectorAll(".tabs3 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));try{localStorage.setItem("salfa_tab",t)}catch(e){}if(t==="tp-yt")loadYT();if(t==="tp-rv")loadRV()}
+function tab(t){$("app").dataset.tab=t;document.querySelectorAll(".tabs3 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));try{localStorage.setItem("salfa_tab",t)}catch(e){}if(t==="tp-yt")loadYT();if(t==="tp-rv")loadRV();if(t==="tp-cmt")loadComments()}
 document.querySelectorAll(".tabs3 button").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.t)));
 try{const t=localStorage.getItem("salfa_tab");if(t)tab(t)}catch(e){}
 const PN=p=>({"/":"الرئيسية","/episodes.html":"الحلقات","/ideas.html":"أفكار الحلقات","/contact.html":"تواصل","/search.html":"بحث","/dashboard.html":"لوحة التحكم","/about.html":"من نحن","/office.html":"المكتب","/studio.html":"صفحة النشر","/en.html":"English"})[p]||p.replace(/^\//,"");
