@@ -3,7 +3,7 @@
 <meta property="og:title" content="النشر · Salfa Studio"><meta property="og:description" content="صفحة صاحب قناة «شنو السالفة؟» لنشر فيديوهات القناة على يوتيوب وتيك توك بعد مراجعتها."><meta property="og:image" content="https://salfa-studio.vercel.app/assets/og.png"><meta property="og:type" content="website"><meta name="theme-color" content="#0b1222">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1222"><meta name="apple-mobile-web-app-title" content="سالفة ستوديو">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Tajawal:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/motion.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"سالفة ستوديو · Salfa Studio","alternateName":["Salfa Studio","سالفة ستوديو"],"url":"https://salfa-studio.vercel.app/","inLanguage":["ar","en"]},{"@type":"SoftwareApplication","name":"Salfa Studio","alternateName":"سالفة ستوديو","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"In-house publishing tool of the Arabic channel «شنو السالفة؟» that posts the channel's own short videos to its own YouTube account on a schedule and to its own TikTok account after the creator confirms each post.","url":"https://salfa-studio.vercel.app/","image":"https://salfa-studio.vercel.app/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"شنو السالفة؟","url":"https://www.youtube.com/@shnoalsalfa_bh","sameAs":["https://www.youtube.com/@shnoalsalfa_bh","https://www.tiktok.com/@shnoalsalfa_bh"]}}]}</script>
 <meta property="og:url" content="https://salfa-studio.vercel.app/studio.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,9 +68,28 @@
 .tabs3 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .tc{display:inline-block;min-width:1.4em;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.75rem;text-align:center}.tc:empty{display:none}
 #app[data-tab] [data-tp]{display:none!important}
-#app[data-tab="tp-up"] [data-tp="tp-up"],#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"]{display:revert!important}
+#app[data-tab="tp-up"] [data-tp="tp-up"],#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"],#app[data-tab="tp-yt"] [data-tp="tp-yt"],#app[data-tab="tp-rv"] [data-tp="tp-rv"]{display:revert!important}
 #app[data-tab="tp-post"] form[data-tp]:not([hidden]){display:grid!important}
 @media (max-width:760px){.sgrid2{grid-template-columns:1fr}}
+
+.rvwrap{display:grid;gap:10px;min-width:0}.rvv{width:100%;max-height:56vh;background:#000;border-radius:12px;display:block}
+.rvbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rvbar .btn3{padding:6px 10px}.rvtime{font:700 .95rem ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;color:var(--ac);min-width:9.5em}
+.rvtl{direction:ltr;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg2);touch-action:pan-x;position:relative}
+.rvin{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none}
+.rvrow{position:relative;border-bottom:1px solid var(--line)}.rvrow:last-child{border-bottom:0}
+.rvrul{height:22px;cursor:ew-resize}.rvrul span{position:absolute;top:0;height:22px;border-inline-start:1px solid var(--line);padding-inline-start:3px;font:600 .68rem ui-monospace,monospace;color:var(--mut);white-space:nowrap}
+.rvth{height:45px;overflow:hidden}.rvth i{position:absolute;top:0;height:45px;background-repeat:no-repeat;border-inline-end:1px solid rgba(0,0,0,.35)}
+.rvtr{height:24px}.rvtr b{position:absolute;top:3px;height:18px;border-radius:5px;font:600 .66rem system-ui,sans-serif;line-height:18px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#0b1626;background:#8fb3e8;border:1px solid rgba(0,0,0,.25);box-sizing:border-box}.rvtr b:nth-child(even){background:#c4d6f2}.rvtr.g b{background:#f5c542}.rvtr.g b:nth-child(even){background:#f8d877}
+.rvtn{position:absolute;inset-inline-start:4px;top:2px;font:700 .6rem system-ui;color:var(--mut);pointer-events:none;z-index:2}
+.rvwv{height:40px}.rvwv canvas{display:block;height:40px}
+.rvnt{height:26px}.rvnt b{position:absolute;top:4px;min-width:10px;height:18px;border-radius:9px;background:#ef4444;border:2px solid #fff;box-sizing:border-box;transform:translateX(-5px);cursor:pointer}.rvnt b.fixed{background:#22c55e}.rvnt b.wontfix{background:#94a3b8}.rvnt b.sel{outline:3px solid var(--ac)}
+.rvph{position:absolute;top:0;bottom:0;width:2px;background:#ef4444;pointer-events:none;z-index:3}.rvph::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#ef4444}
+.rvrg{position:absolute;top:0;bottom:0;background:rgba(245,197,66,.22);border-inline:2px solid #f5c542;pointer-events:none;z-index:1}
+.rvf{display:flex;gap:8px;flex-wrap:wrap}.rvf textarea{flex:1 1 240px;min-height:44px;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
+.rvl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rvl li{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.rvl li.fixed{opacity:.6}.rvl li.sel{border-color:var(--ac)}
+.rvl .tc2{direction:ltr;font:700 .8rem ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--ac);cursor:pointer}
+.rvl p{margin:0;overflow-wrap:anywhere}.rvl .rp{grid-column:2;font-size:.85rem;color:var(--mut)}.rvl .ac{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.rvl .ac button{padding:4px 10px;font-size:.82rem}
+@media (hover:none){.rvkeys{display:none}}
 </style>
 <div class="wrap"><section class="st" aria-labelledby="sth">
  <div><h1 id="sth">النشر على يوتيوب وتيك توك</h1><p class="muted">صفحة صاحب القناة بس. كل فيديو تشوفه وتأكد نشره بنفسك.</p></div>
@@ -101,6 +120,8 @@
   <div class="tabs3" role="tablist" aria-label="أقسام صفحة النشر">
    <button type="button" role="tab" data-t="tp-post" aria-selected="true">النشر</button>
    <button type="button" role="tab" data-t="tp-up" aria-selected="false">📤 رفع</button>
+   <button type="button" role="tab" data-t="tp-yt" aria-selected="false">📅 الجدول <span class="tc" id="tcy"></span></button>
+   <button type="button" role="tab" data-t="tp-rv" aria-selected="false">🎞️ مراجعة <span class="tc" id="tcr"></span></button>
    <button type="button" role="tab" data-t="tp-msg" aria-selected="false">الرسائل <span class="tc" id="tcm"></span></button>
    <button type="button" role="tab" data-t="tp-cmt" aria-selected="false">التعليقات <span class="tc" id="tcc"></span></button>
    <button type="button" role="tab" data-t="tp-ideas" aria-selected="false">الأفكار <span class="tc" id="tci"></span></button>
@@ -129,7 +150,6 @@
    <div id="aqsch" hidden><h3 style="margin:10px 0 4px;font-size:1rem">📅 المجدولة</h3><ol id="aqschl" class="aqlist"></ol></div>
    <h3 style="margin:10px 0 4px;font-size:1rem">الجاي بالترتيب</h3>
    <ol id="aql" class="aqlist"></ol><p class="msg" id="aqm" role="status"></p>
-   <div id="aqlong" hidden><h3 style="margin:10px 0 4px;font-size:1rem">🎬 الحلقات الطويلة (يوتيوب)</h3><p class="hint">تنرفع مخفية قبل موعدها بـ3 أيام وتطلع للناس بموعدها. «📅» ينقلها ليوم ثاني الساعة 8 بالليل، و«تخطّى» يوقفها. بعد ما تنرفع، أي تغيير يصير من YouTube Studio.</p><ol id="aqlongl" class="aqlist"></ol></div>
    <details id="aqs" hidden><summary class="hint">المتخطّاة</summary><ol id="aqsl" class="aqlist" style="margin-top:8px"></ol></details></div>
   <div class="sbox" id="ti" data-tp="tp-post" hidden><h2>📡 رادار الفريق</h2>
    <p class="hint" id="tirules"></p>
@@ -275,6 +295,26 @@
    <p class="msg" id="adm" role="status"></p><ul id="adl" style="margin:0;padding:0;list-style:none;display:grid;gap:8px"></ul>
    <p class="hint">لو تبيه يدخل بقوقل وتطبيق قوقل بوضع «Testing»، لازم إيميله ينضاف بعد كـ Test user في Google Cloud.</p></section>
   <section class="sbox" id="hitsbox" data-tp="tp-hits"><h2>زيارات الموقع <span class="hint" id="hitn"></span></h2><p class="hint" style="margin-bottom:10px">كم مرة انفتحت كل صفحة بآخر 7 أيام. أرقام إجمالية بس، بدون أي معلومة عن الزوار.</p><div id="hitd" style="display:flex;gap:4px;align-items:flex-end;height:60px;margin-bottom:10px" aria-hidden="true"></div><ol id="hitl" style="margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:.9rem"></ol></section>
+  <section class="sbox" data-tp="tp-yt" id="yt" style="display:grid;gap:12px"><h2>📅 جدول يوتيوب (رفع مباشر من الموقع)</h2>
+   <p class="hint">الموقع يرفع الحلقات والشورتات بنفسه لقناة يوتيوب كل 5 دقايق، كـ «خاص» وينزل للعامة على موعده. ولا شي يدخل هالطابور إلا اللي عدّى الفحص (gate PASS).</p>
+   <div class="sbox" id="yqConn" style="display:grid;gap:8px;padding:10px 12px"></div>
+   <div class="row" id="yqCh" role="group" aria-label="القناة" style="gap:8px;flex-wrap:wrap"></div>
+   <p id="yqLast" class="hint"></p>
+   <ol class="ql" id="yqL" style="list-style:none;padding:0;margin:0;display:grid;gap:8px"></ol>
+   <p class="msg" id="yqM" role="status"></p>
+   <button class="btn3" type="button" id="yqR">تحديث</button>
+  </section>
+  <section class="sbox rvwrap" data-tp="tp-rv" id="rv"><h2>🎞️ مراجعة الفيديو</h2>
+   <p class="hint">شغّل الفيديو، وأي شي تبيه يتصلّح اكتبه وثبّته على الوقت. كلود يقرا الملاحظات المفتوحة قبل الرندر الجاي ويعلّم عليها «تصلّحت» مع الرد.</p>
+   <label class="f">الفيديو<select id="rvSel"></select></label>
+   <video id="rvV" class="rvv" controls playsinline preload="metadata"></video>
+   <div class="rvbar"><button class="btn3" type="button" id="rvPl" aria-label="تشغيل أو إيقاف">⏯</button><button class="btn3" type="button" id="rvB" aria-label="رجوع ثانية">−1ث</button><button class="btn3" type="button" id="rvF" aria-label="قدّام ثانية">+1ث</button><span class="rvtime" id="rvT">0:00.0 / 0:00.0</span><button class="btn3" type="button" id="rvI">⟦ بداية</button><button class="btn3" type="button" id="rvO">نهاية ⟧</button><button class="btn3" type="button" id="rvZo" aria-label="تصغير">−</button><button class="btn3" type="button" id="rvZi" aria-label="تكبير">+</button></div>
+   <div class="rvtl" id="rvTL"><div class="rvin" id="rvIn"></div></div>
+   <p class="hint rvkeys">المسافة: تشغيل/إيقاف · ←/→ ثانية (Shift خمس) · I و O بداية ونهاية مقطع · M تكتب ملاحظة · Esc يلغي المقطع</p>
+   <form class="rvf" id="rvFm" novalidate><textarea id="rvTx" maxlength="2000" placeholder="شنو يتصلّح هني؟ (مثلاً: الصورة تتكرر، النص مقصوص، الصوت عالي)"></textarea><button class="btn2" type="submit" id="rvAdd">📌 ملاحظة هني</button></form>
+   <p class="msg" id="rvM" role="status"></p>
+   <ol class="rvl" id="rvL"></ol>
+  </section>
   <section class="sbox" data-tp="tp-cmt" style="display:grid;gap:12px"><h2>تعليقات يوتيوب</h2><p class="hint">اللي ما رديت عليها أول. لكل تعليق رد مقترح باللهجة تقدر تعدّله، والزر ينسخ الرد ويفتح التعليق في يوتيوب، وإنت تلصق وترد. الرد ما ينتشر بروحه عشان ما يعتبره يوتيوب سبام.</p>
    <p class="msg" id="cmm" role="status"></p><div id="cml" style="display:grid;gap:12px"></div></section>
   <section class="sbox" id="ideasbox" data-tp="tp-ideas"><h2>أفكار الحلقات <span class="hint" id="idn"></span></h2><p class="hint" style="margin-bottom:10px">من <a href="ideas.html">صفحة الأفكار</a>. الفكرة الجديدة ما تطلع للناس إلا لما تضغط «انشرها».</p><div id="idl" style="display:grid;gap:10px"></div></section>
@@ -389,10 +429,6 @@ function dupTag(id){return DUP[id]?` <span class="wb" title="${esc(DUP[id])}">�
 function aqRow(x,i,mode){const tag=x.flag==="next"?' <span class="tc" style="background:var(--ac);color:#1a1300">الجاي</span>':"";
  const b=x.flag==="skip"?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">رجّعه</button>`:(x.flag==="next"||x.flag==="date")?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">إلغاء</button>`:`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="next">⏫ قدّمه</button><button class="btn3" type="button" data-d="${esc(x.id)}">📅</button><button class="btn3" type="button" data-q="${esc(x.id)}" data-f="skip">تخطّى</button>`;
  return `<li class="th">${whenBox(x,i,mode)}${thumbBox(x)}<div class="what"><span class="cap"><b>${esc(x.caption.split("#")[0].trim().slice(0,90))}</b>${tag}${scoreTag(x.id)}${dupTag(x.id)}<br><small class="hint">${esc(x.id)}</small></span><span class="acts">${b}</span><div class="row" data-dp="${esc(x.id)}" hidden style="gap:6px"><input type="date" min="${bhDay(1)}" max="${bhDay(90)}" value="${bhDay(1)}" aria-label="يوم النشر"><button class="btn2" type="button" data-ds="${esc(x.id)}">ثبّت اليوم</button></div></div></li>`}
-function lgRow(x){const when=x.due?x.due+"T17:00:00Z":x.publishAt,d=new Date(when),dl=d.toLocaleDateString("ar-BH",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Bahrain"});
- const st=x.uploaded?'<span class="tc">انرفعت ✅</span>':x.flag==="skip"?'<span class="tc">موقوفة ⏸</span>':x.flag==="date"?'<span class="tc" style="background:var(--ac);color:#1a1300">يوم محجوز</span>':"";
- const b=x.uploaded?"":x.flag?`<button class="btn3" type="button" data-q="${esc(x.id)}" data-f="">إلغاء</button>`:`<button class="btn3" type="button" data-d="${esc(x.id)}">📅</button><button class="btn3" type="button" data-q="${esc(x.id)}" data-f="skip">تخطّى</button>`;
- return `<li class="th"><div class="when"><b>${esc(dl)}</b><small>8:00 م</small></div>${x.cover?`<img class="thumb" src="${esc(x.cover)}" alt="" loading="lazy" style="width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px">`:""}<div class="what"><span class="cap"><b>${esc(x.title||x.id)}</b> ${st}<br><small class="hint">${esc(x.id)}</small></span><span class="acts">${b}</span><div class="row" data-dp="${esc(x.id)}" hidden style="gap:6px"><input type="date" min="${bhDay(1)}" max="${bhDay(90)}" value="${bhDay(1)}" aria-label="يوم النشر"><button class="btn2" type="button" data-ds="${esc(x.id)}">ثبّت اليوم</button></div></div></li>`}
 const HYP={instagram:"إنستغرام",tiktok:"تيك توك",youtube:"يوتيوب"};
 function hyRow(x,mode){const tag=x.flag==="next"?' <span class="tc" style="background:var(--ac);color:#1a1300">الجاي</span>':"";
  const on=Object.entries(x.posted||{}).filter(([,v])=>v).map(([k])=>HYP[k]||k);
@@ -426,11 +462,11 @@ async function loadAQ(body){const m=$("aqm");try{const r=await call(body||{actio
  const tot=r.total!=null?r.total:r.next.length,pd=r.perDay||2,days=Math.ceil(tot/pd),end=slotAt(Math.max(0,tot-1)).d.toLocaleDateString("ar-BH",{day:"numeric",month:"long",timeZone:"UTC"});
  $("aqstats").innerHTML=`<span>📦 بالطابور: <b>${tot}</b></span><span>⚡ ${pd} باليوم + شورت الطيار الآلي</span><span>🏁 يخلص تقريباً: <b>${tot?end:"—"}</b> (${days} يوم)</span>`;
  $("aql").innerHTML=r.next.length?r.next.map((x,i)=>aqRow(x,i)).join(""):'<li class="hint" style="display:block">ما فيه شي بالطابور. الطيار الآلي يكمّل ينزّل شورت جديد كل يوم.</li>';
- $("aqs").hidden=!r.skipped.length;$("aqsl").innerHTML=r.skipped.map((x,i)=>aqRow(x,i,"skip")).join("");const lg=r.long||[];$("aqlong").hidden=!lg.length;$("aqlongl").innerHTML=lg.map(lgRow).join("");thumbFallback($("aq"));
+ $("aqs").hidden=!r.skipped.length;$("aqsl").innerHTML=r.skipped.map((x,i)=>aqRow(x,i,"skip")).join("");thumbFallback($("aq"));
  document.querySelectorAll("#aq [data-q]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await loadAQ({action:"flag",id:b.dataset.q,flag:b.dataset.f||null});if(m.className!=="msg err"){m.className="msg ok";m.textContent=b.dataset.f==="next"?"بينزل بالنشر الجاي":b.dataset.f==="skip"?"انشال من النشر التلقائي":"رجع لمكانه"}}));
  document.querySelectorAll("#aq [data-d]").forEach(b=>b.addEventListener("click",()=>{const p=document.querySelector(`#aq [data-dp="${b.dataset.d}"]`);p.hidden=!p.hidden;if(!p.hidden)p.querySelector("input").focus()}));
  document.querySelectorAll("#aq [data-ds]").forEach(b=>b.addEventListener("click",async()=>{const d=document.querySelector(`#aq [data-dp="${b.dataset.ds}"] input`).value;b.disabled=true;
-  m.className="msg";m.textContent="";await loadAQ({action:"flag",id:b.dataset.ds,flag:"date",due:d});if(m.className!=="msg err"){m.className="msg ok";m.textContent=`انجدول: ينزل ${fmtDue(d)} الساعة ${b.dataset.ds.startsWith("ep-")?"8":"8:43"} بالليل`}}))}
+  m.className="msg";m.textContent="";await loadAQ({action:"flag",id:b.dataset.ds,flag:"date",due:d});if(m.className!=="msg err"){m.className="msg ok";m.textContent=`انجدول: ينزل ${fmtDue(d)} الساعة 8:43 بالليل`}}))}
  catch(e){$("aq").hidden=false;m.className="msg err";m.textContent=e.message}}
 $("aqauto").addEventListener("change",async ev=>{const on=ev.target.checked;ev.target.disabled=true;await loadAQ({action:"auto",on});ev.target.disabled=false;const m=$("aqm");if(m.className!=="msg err"){m.className="msg ok";m.textContent=on?"النشر التلقائي رجع يشتغل":"وقّفنا النشر التلقائي لين ترجّعه"}});
 const GK={motion:"🎬 موشن",voice:"🎙️ صوت",hf_image:"🖼️ صورة Higgsfield",hf_video:"🎥 فيديو Higgsfield"},GS={new:"ينتظر",running:"قاعد ينسوى",done:"جاهز ✓",failed:"ما زبط",cancelled:"ملغي"};let GM={};
@@ -572,7 +608,90 @@ $("out").addEventListener("click",async()=>{try{localStorage.removeItem("salfa_s
 $("f").addEventListener("input",e=>{if(e.target.id!=="pick")refresh()});
 $("pick").addEventListener("change",e=>show(e.target.value));
 const MS={new:"جديدة",seen:"انقرت",done:"خلصت"};
-function tab(t){$("app").dataset.tab=t;document.querySelectorAll(".tabs3 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));try{localStorage.setItem("salfa_tab",t)}catch(e){}}
+// DW-159 م1: YouTube queue (salfa-yt-publish)
+const YTFN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-yt-publish";
+const YCFN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-yt-connect";
+const YCMSG={connected:["ok","✅ انربطت القناة. الرفع لها يبدأ من الطابور."],cancelled:["err","انلغى الربط."],expired:["err","الرابط انتهى (10 دقايق). اضغط «اربط» مرة ثانية."],failed:["err","قوقل ما عطانا الإذن. جرّب مرة ثانية."],nochannel:["err","الحساب اللي اخترته ما فيه قناة يوتيوب."],wrongchannel:["err","اخترت قناة غير المربوطة قبل. اختار نفس القناة."]};
+async function ytConnect(slug,b){b.disabled=true;try{const r=await call({action:"start",channel:slug},YCFN);location.href=r.url}catch(e){b.disabled=false;const m=$("yqM");m.className="msg err";m.textContent=e.message==="unauthorized"?"لازم تسجّل دخول بحساب المالك (مو جلسة تيك توك).":e.message}}
+const YTS={queued:"⏳ بالطابور",uploading:"⬆️ يترفع",done:"✅ ترفع",failed:"❌ فشل",paused:"⏸ موقّف"};
+const bhT=d=>d?new Date(d).toLocaleString("ar-BH",{timeZone:"Asia/Bahrain",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"بدون موعد (غير مدرج)";
+let YQCH="all";
+function ytRow(x){const pct=x.bytes_total?Math.round(100*x.bytes_sent/x.bytes_total):0;
+ const b=x.status==="queued"||x.status==="uploading"?`<button class="btn3" type="button" data-y="${x.id}" data-a="pause">إيقاف</button>`:x.status==="paused"?`<button class="btn3" type="button" data-y="${x.id}" data-a="resume">كمّل</button>`:x.status==="failed"?`<button class="btn3" type="button" data-y="${x.id}" data-a="retry">أعد المحاولة</button>`:"";
+ const link=x.video_id?` · <a href="https://studio.youtube.com/video/${esc(x.video_id)}/edit" target="_blank" rel="noopener">افتح بـ Studio</a>`:"";
+ return `<li class="sbox" style="display:grid;gap:4px;padding:10px 12px"><b>${x.channel==="seerat"?"🕌 ":"🎬 "}${esc(x.title)}</b><small class="hint">${esc(YTS[x.status]||x.status)} · ${esc(bhT(x.publish_at))} · ${esc(({episode:"حلقة",short:"شورت",podcast:"بودكاست",trailer:"إعلان"})[x.kind]||x.kind)}${x.status==="uploading"?" · "+pct+"%":""}${link}</small>${x.channel==="seerat"&&!x.islamic_ok&&x.status!=="done"?'<small class="msg err" style="margin:0">⏳ ينتظر المراجعة الشرعية قبل الرفع</small>':""}${x.error?`<small class="msg err" style="margin:0">${esc(x.error)}</small>`:""}${b?`<div>${b}</div>`:""}</li>`}
+async function loadYT(body){const m=$("yqM");try{if(body){await call(body,YTFN)}const r=await call({action:"list"},YTFN);const js=(r.jobs||[]).filter(x=>YQCH==="all"||x.channel===YQCH);
+ const chs=r.channels||[];$("yqCh").innerHTML=[{slug:"all",name:"الكل",connected:true}].concat(chs).map(c=>`<button type="button" class="btn3" data-ch="${esc(c.slug)}" aria-pressed="${YQCH===c.slug}" style="${YQCH===c.slug?"font-weight:700;text-decoration:underline":""}">${esc(c.name)}${c.connected?"":" · ⚠️ مو مربوطة"}</button>`).join("")+(r.upload_budget?`<span class="hint" style="align-self:center">رفعات اليوم: ${r.uploads_today}/${r.upload_budget}</span>`:"");
+ $("yqConn").innerHTML=chs.map(c=>`<div class="row" style="gap:8px;align-items:center;justify-content:space-between"><span>${c.islamic?"🕌":"🎬"} <b>${esc(c.name)}</b> <small class="hint">${c.connected?"✅ مربوطة"+(c.yt_title?" · "+esc(c.yt_title):""):"⚠️ مو مربوطة"}</small></span><button type="button" class="btn3" data-conn="${esc(c.slug)}">${c.connected?"أعد الربط":"🔗 اربط القناة"}</button></div>`).join("");
+ document.querySelectorAll("#yqConn [data-conn]").forEach(b=>b.addEventListener("click",()=>ytConnect(b.dataset.conn,b)));
+ document.querySelectorAll("#yqCh [data-ch]").forEach(b=>b.addEventListener("click",()=>{YQCH=b.dataset.ch;loadYT()}));
+ const open=js.filter(x=>x.status!=="done");$("tcy").textContent=open.length||"";
+ $("yqL").innerHTML=js.length?open.concat(js.filter(x=>x.status==="done").slice(-10)).map(ytRow).join(""):'<li class="hint">الطابور فاضي.</li>';
+ const age=r.last_run?(Date.now()-new Date(r.last_run))/36e5:null;const l=$("yqLast");
+ l.textContent=r.last_run?"آخر تشغيل: "+bhT(r.last_run)+(age>12&&open.length?" · ⚠️ ما اشتغل من أكثر من 12 ساعة":""):"ما اشتغل بعد";l.className=age>12&&open.length?"msg err":"hint";
+ document.querySelectorAll("#yqL [data-y]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;loadYT({action:b.dataset.a,id:Number(b.dataset.y)})}));
+ if(body){m.className="msg ok";m.textContent="تم."}}catch(e){m.className="msg err";m.textContent=e.message==="unauthorized"?"لازم تسجّل دخول بحساب المالك (مو جلسة تيك توك).":e.message}}
+$("yqR").addEventListener("click",()=>loadYT());
+(function(){const m=/^#yt-(\w+)$/.exec(location.hash);if(!m||!YCMSG[m[1]])return;history.replaceState(null,"",location.pathname);const t=()=>{tab("tp-yt");const x=$("yqM");x.className="msg "+YCMSG[m[1]][0];x.textContent=YCMSG[m[1]][1]};if(document.readyState==="complete")setTimeout(t,800);else addEventListener("load",()=>setTimeout(t,800))})();
+const RVFN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-review";
+let RV=null,RVU=null,RVN=[],RVP=null,RVPX=1,RVIN=null,RVOUT=null,RVSEL=null,RVRAF=0;
+const rvf=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),x=t-m*60;return m+":"+(x<10?"0":"")+x.toFixed(1)};
+const rvMsg=(c,t)=>{const x=$("rvM");x.className="msg "+(c||"");x.textContent=t||""};
+const RVST={open:"مفتوحة",fixed:"✅ تصلّحت",wontfix:"ما راح تتصلّح"};
+async function loadRV(){const sel=$("rvSel");try{const j=await call({action:"list"},RVFN);const rs=j.reviews||[];$("tcr").textContent=rs.reduce((a,r)=>a+(r.open||0),0)||"";
+ if(!rs.length){sel.innerHTML='<option value="">ما فيه فيديو للمراجعة بعد</option>';return}
+ const keep=sel.value||(RV&&String(RV.id))||String(rs[0].id);sel.innerHTML=rs.map(r=>'<option value="'+r.id+'">'+esc(r.title)+(r.open?" · "+r.open+" مفتوحة":"")+'</option>').join("");
+ sel.value=rs.some(r=>String(r.id)===keep)?keep:String(rs[0].id);if(!RV||String(RV.id)!==sel.value)await openRV(sel.value)}catch(e){rvMsg("bad",e.message)}}
+async function openRV(id){if(!id)return;rvMsg("","يحمّل…");try{const j=await call({action:"get",id:+id},RVFN);RV=j.review;RVU=j.urls||{};RVN=j.notes||[];RVP=null;RVIN=RVOUT=null;RVSEL=null;
+ const v=$("rvV");v.src=RVU["video.mp4"]||"";if(RVU["peaks.json"])fetch(RVU["peaks.json"]).then(r=>r.json()).then(p=>{RVP=p;rvWave()}).catch(()=>{});
+ rvFit();rvBuild();rvNotes();rvMsg("","")}catch(e){rvMsg("bad",e.message)}}
+function rvFit(){const w=$("rvTL").clientWidth-2;RVPX=RV&&RV.duration?Math.max(.3,w/RV.duration):1}
+function rvBuild(){const IN=$("rvIn");if(!RV){IN.innerHTML="";return}const D=RV.duration,W=Math.max(1,Math.round(D*RVPX));IN.style.width=W+"px";
+ const steps=[1,2,5,10,15,30,60,120,300,600];const st=steps.find(x=>x*RVPX>=64)||600;let h='<div class="rvrow rvrul" id="rvRul">';for(let t=0;t<=D;t+=st)h+='<span style="left:'+(t*RVPX)+'px">'+rvf(t).replace(/\.0$/,"")+'</span>';h+="</div>";
+ if(RVU["sprite.jpg"]){const ev=RV.thumb_every||2,cols=RV.thumb_cols||20,n=Math.ceil(D/ev),dw=80,dh=45,k=Math.max(1,Math.ceil(dw/(ev*RVPX)));h+='<div class="rvrow rvth">';
+  for(let i=0;i<n;i+=k){const x=i*ev*RVPX,w=Math.min(k*ev*RVPX,W-x);h+='<i style="left:'+x+'px;width:'+w+'px;background-image:url(\''+RVU["sprite.jpg"]+'\');background-size:'+(cols*dw)+'px auto;background-position:-'+((i%cols)*dw)+'px -'+(Math.floor(i/cols)*dh)+'px"></i>'}h+="</div>"}
+ (RV.tracks||[]).forEach((tr,ti)=>{h+='<div class="rvrow rvtr'+(ti===0&&(RV.tracks||[]).length>1?" g":"")+'" title="'+esc(tr.name||"")+'">';(tr.items||[]).forEach(it=>{const x=it.t*RVPX,w=Math.max(2,(it.end-it.t)*RVPX-1);h+='<b style="left:'+x+'px;width:'+w+'px" title="'+esc(it.label)+" · "+rvf(it.t)+'">'+(w>24?esc(it.label):"")+'</b>'});h+="</div>"});
+ h+='<div class="rvrow rvwv"><canvas id="rvWv"></canvas></div><div class="rvrow rvnt" id="rvNt"></div><div class="rvrg" id="rvRg" hidden></div><div class="rvph" id="rvPh"></div>';
+ IN.innerHTML=h;rvWave();rvPins();rvRange();rvHead();
+ $("rvRul").addEventListener("pointerdown",e=>{e.preventDefault();const r=$("rvRul");r.setPointerCapture(e.pointerId);const mv=ev=>rvSeekX(ev.clientX);mv(e);r.addEventListener("pointermove",mv);r.addEventListener("pointerup",()=>r.removeEventListener("pointermove",mv),{once:true})})}
+function rvWave(){const c=$("rvWv");if(!c||!RV)return;const W=Math.max(1,Math.round(RV.duration*RVPX)),cw=Math.min(W,16000);c.width=cw;c.height=80;c.style.width=W+"px";const g=c.getContext("2d");g.clearRect(0,0,cw,80);
+ if(!RVP||!RVP.length)return;g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||"#f5c542";const n=RVP.length;for(let x=0;x<cw;x++){const v=RVP[Math.min(n-1,Math.floor(x/cw*n))]||0;const hh=Math.max(1,v*76);g.fillRect(x,40-hh/2,1,hh)}}
+function rvPins(){const r=$("rvNt");if(!r)return;r.innerHTML=RVN.map(n=>'<b data-id="'+n.id+'" class="'+n.status+(RVSEL===n.id?" sel":"")+'" style="left:'+(n.t*RVPX)+'px;'+(n.t_end!=null?"width:"+Math.max(10,(n.t_end-n.t)*RVPX)+"px;transform:none":"")+'" title="'+esc(rvf(n.t)+" · "+n.text)+'"></b>').join("");
+ r.querySelectorAll("b").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();rvPick(+b.dataset.id,true)}))}
+function rvRange(){const g=$("rvRg");if(!g)return;if(RVIN==null){g.hidden=true;$("rvAdd").textContent="📌 ملاحظة هني";return}const a=RVIN,b=RVOUT!=null?RVOUT:$("rvV").currentTime;const lo=Math.min(a,b),hi=Math.max(a,b);g.hidden=false;g.style.left=lo*RVPX+"px";g.style.width=Math.max(2,(hi-lo)*RVPX)+"px";
+ $("rvAdd").textContent=RVOUT!=null?"📌 ملاحظة على "+rvf(lo)+"–"+rvf(hi):"📌 ملاحظة هني"}
+function rvHead(){const v=$("rvV"),ph=$("rvPh");const t=v.currentTime||0;if(ph)ph.style.left=t*RVPX+"px";$("rvT").textContent=rvf(t)+" / "+rvf(RV?RV.duration:0);if(RVIN!=null&&RVOUT==null)rvRange();
+ if(!v.paused&&ph){const tl=$("rvTL"),x=t*RVPX;if(x<tl.scrollLeft+20||x>tl.scrollLeft+tl.clientWidth-40)tl.scrollLeft=x-tl.clientWidth*.25}}
+function rvLoop(){rvHead();if(!$("rvV").paused)RVRAF=requestAnimationFrame(rvLoop)}
+function rvSeek(t){const v=$("rvV");if(!RV)return;v.currentTime=Math.max(0,Math.min(RV.duration-.05,t));rvHead()}
+function rvSeekX(cx){const r=$("rvIn").getBoundingClientRect();rvSeek((cx-r.left)/RVPX)}
+function rvPick(id,seek){RVSEL=id;const n=RVN.find(x=>x.id===id);if(n&&seek)rvSeek(n.t);rvPins();rvNotes();const li=document.querySelector('#rvL li[data-id="'+id+'"]');if(li)li.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function rvNotes(){const L=$("rvL");const open=RVN.filter(n=>n.status==="open").length;$("tcr").textContent=open||"";
+ if(!RVN.length){L.innerHTML='<li><p class="hint" style="grid-column:1/-1">ما فيه ملاحظات على هالنسخة.</p></li>';return}
+ L.innerHTML=RVN.map(n=>'<li data-id="'+n.id+'" class="'+n.status+(RVSEL===n.id?" sel":"")+'"><button type="button" class="tc2" data-seek="'+n.id+'">▶ '+rvf(n.t)+(n.t_end!=null?"–"+rvf(n.t_end):"")+'</button><p>'+esc(n.text)+' <span class="hint">· '+RVST[n.status]+'</span></p>'+(n.reply?'<p class="rp">↳ كلود: '+esc(n.reply)+'</p>':"")+
+  '<div class="ac"><button type="button" class="btn3" data-st="'+n.id+'">'+(n.status==="open"?"✅ تصلّحت":"↩️ ارجعها مفتوحة")+'</button><button type="button" class="btn3" data-del="'+n.id+'">🗑️ احذف</button></div></li>').join("");
+ L.querySelectorAll("[data-seek]").forEach(b=>b.addEventListener("click",()=>rvPick(+b.dataset.seek,true)));
+ L.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",async()=>{const n=RVN.find(x=>x.id===+b.dataset.st);const ns=n.status==="open"?"fixed":"open";b.disabled=true;try{await call({action:"note_status",id:n.id,status:ns},RVFN);n.status=ns;rvNotes();rvPins()}catch(e){rvMsg("bad",e.message);b.disabled=false}}));
+ L.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{if(!b.dataset.sure){b.dataset.sure="1";b.textContent="متأكد؟ اضغط مرة ثانية";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="🗑️ احذف"}},3000);return}
+  const id=+b.dataset.del;b.disabled=true;try{await call({action:"note_delete",id},RVFN);RVN=RVN.filter(x=>x.id!==id);rvNotes();rvPins()}catch(e){rvMsg("bad",e.message);b.disabled=false}}))}
+async function rvAdd(){if(!RV)return;const tx=$("rvTx").value.trim();if(!tx){rvMsg("bad","اكتب شنو يتصلّح أول");$("rvTx").focus();return}
+ const v=$("rvV");let t=RVIN!=null?RVIN:v.currentTime,te=RVIN!=null&&RVOUT!=null?RVOUT:null;if(te!=null&&te<t){const k=t;t=te;te=k}if(te!=null&&Math.abs(te-t)<.05)te=null;
+ $("rvAdd").disabled=true;try{const j=await call({action:"note",review_id:RV.id,t:+t.toFixed(2),t_end:te==null?null:+te.toFixed(2),text:tx},RVFN);RVN.push(j.note);RVN.sort((a,b)=>a.t-b.t);$("rvTx").value="";RVIN=RVOUT=null;RVSEL=j.note.id;rvRange();rvPins();rvNotes();rvMsg("ok","انحفظت على "+rvf(t)+" ✓")}
+ catch(e){rvMsg("bad",e.message)}finally{$("rvAdd").disabled=false}}
+(function(){const v=$("rvV");v.addEventListener("play",()=>{cancelAnimationFrame(RVRAF);rvLoop()});v.addEventListener("pause",rvHead);v.addEventListener("seeked",rvHead);v.addEventListener("loadedmetadata",rvHead);
+ $("rvSel").addEventListener("change",e=>openRV(e.target.value));$("rvIn").addEventListener("click",e=>{if(e.target.closest(".rvrul"))return;rvSeekX(e.clientX)});
+ $("rvPl").addEventListener("click",()=>v.paused?v.play():v.pause());$("rvB").addEventListener("click",()=>rvSeek(v.currentTime-1));$("rvF").addEventListener("click",()=>rvSeek(v.currentTime+1));
+ const setI=()=>{RVIN=v.currentTime;RVOUT=null;rvRange();rvMsg("","بداية المقطع "+rvf(RVIN)+"، روح للنهاية واضغط «نهاية ⟧» (O)")},setO=()=>{if(RVIN==null){rvMsg("bad","حدد البداية أول (I)");return}RVOUT=v.currentTime;rvRange();rvMsg("","المقطع جاهز، اكتب الملاحظة");$("rvTx").focus()};
+ $("rvI").addEventListener("click",setI);$("rvO").addEventListener("click",setO);
+ const zm=f=>{if(!RV)return;const tl=$("rvTL"),c=(tl.scrollLeft+tl.clientWidth/2)/RVPX;const min=Math.max(.3,(tl.clientWidth-2)/RV.duration);RVPX=Math.min(80,Math.max(min,RVPX*f));rvBuild();tl.scrollLeft=c*RVPX-tl.clientWidth/2};
+ $("rvZi").addEventListener("click",()=>zm(1.6));$("rvZo").addEventListener("click",()=>zm(1/1.6));
+ $("rvFm").addEventListener("submit",e=>{e.preventDefault();rvAdd()});$("rvTx").addEventListener("focus",()=>v.pause());
+ $("rvTx").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();rvAdd()}});
+ addEventListener("resize",()=>{if(RV&&$("app").dataset.tab==="tp-rv"){rvFit();rvBuild()}});
+ document.addEventListener("keydown",e=>{if($("app").dataset.tab!=="tp-rv"||!RV||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))){if(e.key==="Escape")tg.blur();return}
+  const k=e.key;if(k===" "||k==="k"||k==="K"){e.preventDefault();v.paused?v.play():v.pause()}else if(k==="ArrowRight"){e.preventDefault();rvSeek(v.currentTime+(e.shiftKey?5:1))}else if(k==="ArrowLeft"){e.preventDefault();rvSeek(v.currentTime-(e.shiftKey?5:1))}
+  else if(k==="."){rvSeek(v.currentTime+1/30)}else if(k===","){rvSeek(v.currentTime-1/30)}else if(k==="i"||k==="I"){setI()}else if(k==="o"||k==="O"){setO()}else if(k==="m"||k==="M"){e.preventDefault();v.pause();$("rvTx").focus()}else if(k==="Escape"){RVIN=RVOUT=null;rvRange();rvMsg("","")}})})();
+function tab(t){$("app").dataset.tab=t;document.querySelectorAll(".tabs3 button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));try{localStorage.setItem("salfa_tab",t)}catch(e){}if(t==="tp-yt")loadYT();if(t==="tp-rv")loadRV()}
 document.querySelectorAll(".tabs3 button").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.t)));
 try{const t=localStorage.getItem("salfa_tab");if(t)tab(t)}catch(e){}
 const PN=p=>({"/":"الرئيسية","/episodes.html":"الحلقات","/ideas.html":"أفكار الحلقات","/contact.html":"تواصل","/search.html":"بحث","/dashboard.html":"لوحة التحكم","/about.html":"من نحن","/office.html":"المكتب","/studio.html":"صفحة النشر","/en.html":"English"})[p]||p.replace(/^\//,"");
@@ -608,7 +727,7 @@ SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>boot(session||null),0)})
 })();
 </script>
 </main>
-<footer class="bot"><div class="wrap"><span>© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</span><span><a href="contact.html">تواصل</a> · <a href="advertise.html">أعلن معنا</a> · <a href="seerat.html">سيرة آل البيت</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="data-deletion.html">Data Deletion</a> · <a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener">@shnoalsalfa_bh</a></span></div></footer>
+<footer class="bot"><div class="wrap"><span>© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</span><span><a href="contact.html">تواصل</a> · <a href="advertise.html">أعلن معنا</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="data-deletion.html">Data Deletion</a> · <a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener">@shnoalsalfa_bh</a></span></div></footer>
 <script src="assets/motion.js" defer></script>
 <script>(function(){if(location.hostname!=="mjuma11m-sys.github.io")return;var p=location.pathname.replace(/^\/shno-publisher-site\//,"");var b=document.createElement("div");b.id="moved";b.setAttribute("role","note");b.style.cssText="background:var(--ac);color:#1a1300;text-align:center;padding:8px max(16px,env(safe-area-inset-left,0px));font-weight:700;font-size:.92rem";b.innerHTML='الموقع انتقل إلى <a style="color:inherit;text-decoration:underline" href="https://salfa-studio.vercel.app/'+p.replace(/[^\w.\-\/]/g,"")+'">salfa-studio.vercel.app</a>';document.body.insertBefore(b,document.body.firstChild)})();</script>
 <script>if(location.hostname==="salfa-studio.vercel.app"&&"serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});(function(){if(!/^(salfa-studio\.vercel\.app|mjuma11m-sys\.github\.io)$/.test(location.hostname))return;var p=("/"+location.pathname.replace(/^\/(shno-publisher-site\/)?/,"")).toLowerCase().replace(/[^a-z0-9\/_.-]/g,"").slice(0,80);try{fetch("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_hit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:"sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla",Authorization:"Bearer sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla"},body:JSON.stringify({p_path:p})}).catch(function(){})}catch(e){}})();</script>
