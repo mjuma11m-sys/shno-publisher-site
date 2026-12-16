@@ -1,0 +1,1 @@
+var p=new URLSearchParams(location.search);if((p.get("state")||"").indexOf("studio-")===0&&p.get("code")){location.replace("studio.html?tt_code="+encodeURIComponent(p.get("code"))+"&tt_state="+encodeURIComponent(p.get("state")))}document.getElementById("c").textContent=p.get("code")||p.get("error_description")||p.get("error")||"لا يوجد كود · No code";

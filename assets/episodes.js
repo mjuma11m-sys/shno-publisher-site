@@ -1,0 +1,1 @@
+document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".sh").forEach(a=>a.hidden=!!b.dataset.t&&a.dataset.t!==b.dataset.t)}))

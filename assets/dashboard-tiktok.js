@@ -1,0 +1,10 @@
+(function(){const f=n=>Number(n).toLocaleString("en-US"),esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.tiktok;if(!t||!t.rows.length)return;
+  document.getElementById("ttc").hidden=false;
+  document.getElementById("ttsub").textContent=`من Buffer · آخر تحديث ${t.updated.replace("T"," ")} UTC · ${t.posts} شورت`;
+  document.getElementById("ttk").innerHTML=[["مشاهدات تيك توك",f(t.views)],["إعجابات",f(t.likes)],["معدل مدة المشاهدة",t.avg_ret!=null?t.avg_ret+"%":"–"]].map(([l,v])=>`<div class="lv"><b>${v}</b><span>${esc(l)}</span></div>`).join("");
+  const rows=[...t.rows].sort((a,b)=>b.views-a.views),tb=document.getElementById("ttt");
+  const draw=all=>{tb.innerHTML=(all?rows:rows.slice(0,10)).map(r=>`<tr><td>${esc(r.text.length>48?r.text.slice(0,46)+"…":r.text)}</td><td class="n">${f(r.views)}</td><td class="n">${f(r.likes)}</td><td class="n" style="color:${r.ret>=50?"var(--ok)":"var(--mut)"}">${r.ret!=null?r.ret+"%":"–"} <small>(${r.avg_watch}/${r.dur}ث)</small></td></tr>`).join("")};draw(false);
+  if(rows.length>10){const b=document.createElement("button");b.type="button";b.className="btn";b.style.cssText="margin-top:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);cursor:pointer;font:inherit";b.textContent=`اعرض الكل (${rows.length})`;
+   b.onclick=()=>{draw(true);b.remove()};tb.closest(".scroll").after(b)}}).catch(()=>{});
+})();

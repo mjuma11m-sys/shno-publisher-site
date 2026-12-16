@@ -5,7 +5,7 @@
 
 The API key is injected by the network proxy (header x-goog-api-key); nothing secret lives here.
 """
-import html, json, os, re, subprocess, sys, urllib.parse, urllib.request
+import html, json, os, re, sys, urllib.parse, urllib.request
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://salfa-studio.vercel.app/"
 API = "https://youtube.googleapis.com/youtube/v3/"
@@ -262,7 +262,7 @@ def build():
 <h1>{e_(e['title'])}</h1>
 <div class="meta"><span class="pill">{ardate(e['published'])}</span><span class="pill">{mmss(e['secs'])} دقيقة</span>{f'<a class="pill" href="topic-{TOPIC_PAGES[topic(e["title"])][0]}.html">{TOPIC_PAGES[topic(e["title"])][1]}</a>' if topic(e["title"]) in TOPIC_PAGES else '<span class="pill">باللهجة البحرينية</span>'}</div>
 <div class="pwrap"><a class="poster" href="{watch}" target="_blank" rel="noopener" data-yt="{e['id']}"><img src="{thumb}" alt="غلاف حلقة {e_(e['title'])}" loading="eager" width="1280" height="720"><span>▶ شغّل الحلقة هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط بس · <a href="{watch}" target="_blank" rel="noopener">أو افتحها على يوتيوب</a></p></div>
-<script>document.querySelectorAll(".poster[data-yt]").forEach(a=>a.addEventListener("click",e=>{{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0";f.title=a.querySelector("img").alt;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="poster";f.style.border="0";a.replaceWith(f);f.focus()}}))</script>
+<script src="assets/episode.js" defer></script>
 <div class="ecols">
  <div style="display:grid;gap:20px;align-content:start">
   <section class="box"><h2>شنو السالفة؟</h2><p class="lead">{e_(summary)}</p></section>
@@ -277,7 +277,6 @@ def build():
 {rel_html}
 {tr_html}
 {pn_html}
-<script>document.querySelectorAll(".share .cp").forEach(b=>b.addEventListener("click",async()=>{{const m=b.parentNode.querySelector(".cpm");try{{await navigator.clipboard.writeText(b.dataset.u);m.textContent="انسخ ✓"}}catch(e){{const i=document.createElement("input");i.value=b.dataset.u;b.after(i);i.select();m.textContent="انسخ الرابط من الخانة"}}}}))</script>
 </article></div>"""
         title = f"{e['title']} · شنو السالفة؟"
         crumbs = [("الرئيسية", BASE), ("الحلقات", f"{BASE}episodes.html")]
@@ -292,7 +291,7 @@ def build():
         tiles = "".join(f'<a class="sh" data-t="{topic(x["title"])}" href="short-{x["id"]}.html"><img src="{x["thumb"]}" alt="" loading="lazy" width="480" height="360"><span>{e_(x["title"])}</span></a>' for x in shorts)
         shorts_html = (f'<div style="display:grid;gap:12px;margin-top:12px"><h2 style="margin:0;font:900 1.5rem Tajawal,sans-serif">الشورتس <small style="color:var(--mut);font-size:.9rem;font-weight:400">{len(shorts)}</small></h2>'
                        f'<div class="chips" role="group" aria-label="الموضوع">{chips}</div><div class="sgrid">{tiles}</div></div>'
-                       '<script>document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".sh").forEach(a=>a.hidden=!!b.dataset.t&&a.dataset.t!==b.dataset.t)}))</script>')
+                       '<script src="assets/episodes.js" defer></script>')
     cards = "".join(f'<a class="card3" href="episode-{e["id"]}.html"><img src="https://i.ytimg.com/vi/{e["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><div><b>{e_(e["title"])}</b><small>{ardate(e["published"])} · {mmss(e["secs"])} دقيقة</small></div></a>' for e in eps)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "حلقات شنو السالفة؟",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}episode-{e['id']}.html"} for i, e in enumerate(eps)]}
@@ -351,7 +350,7 @@ def build():
               + (f'<a href="topic-{TOPIC_PAGES[k][0]}.html">{TOPIC_PAGES[k][1]}</a>' if k in TOPIC_PAGES else "") + '</div>'
               f'<div style="display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start" class="scol">'
               f'<div class="pwrap"><a class="sh" href="{yurl}" target="_blank" rel="noopener" data-yt="{x["id"]}"><img src="{x["thumb"]}" alt="غلاف شورت {e_(x["title"])}" width="480" height="360"><span>▶ شغّل هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط · <a href="{yurl}" target="_blank" rel="noopener">أو على يوتيوب</a></p></div>'
-              '<script>document.querySelectorAll(".sh[data-yt]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0";f.title=a.querySelector("img").alt;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.className="sh";f.style.border="0";a.replaceWith(f);f.focus()}))</script>'
+              '<script src="assets/short.js" defer></script>'
               f'<div style="display:grid;gap:16px"><section class="box"><h2>عن الشورت</h2><p class="lead">{e_(desc)}</p></section>'
               + srcbox + corshort
               + (f'<a class="card3" href="episode-{parent["id"]}.html"><img src="https://i.ytimg.com/vi/{parent["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><div><small>الحلقة الكاملة</small><b>{e_(parent["title"])}</b></div></a>' if parent else "")
@@ -458,14 +457,13 @@ def build():
     open("llms.txt", "w").write("\n".join(L))
     # sitemap
     sm = open("sitemap.xml").read()
-    sm = re.sub(r"<url><loc>[^<]*(?:episodes|episode-|topic-|short-|sources\.html|en\.html)[^<]*</loc>.*?</url>", "", sm)
+    sm = re.sub(r"<url><loc>[^<]*(?:episodes|episode-|topic-|short-|sources\\.html|en\\.html)[^<]*</loc>.*?</url>", "", sm)
     add = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in
                   [("episodes.html", eps[0]["published"][:10]), ("sources.html", shorts[0]["published"][:10]), ("en.html", "2026-11-23")] + [(f"episode-{e['id']}.html", e["published"][:10]) for e in eps]
                   + [(f"short-{x['id']}.html", x["published"][:10]) for x in shorts]
                   + [(f"topic-{v[0]}.html", eps[0]["published"][:10]) for k, v in TOPIC_PAGES.items() if any(topic(x["title"]) == k for x in eps + shorts)])
     open("sitemap.xml", "w").write(sm.replace("</urlset>", add + "</urlset>"))
     print("built", len(eps), "episode pages")
-    subprocess.run([sys.executable, "tools/site_check.py"])   # dedupe sitemap, date static pages, check links
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+(function(){var F=+document.body.dataset.floor,U={"1": "office.html", "2": "studio-floor.html", "3": "films-floor.html", "4": "admin-floor.html", "5": "islamic-floor.html", "6": "teams-floor.html"},N={"1": "مكتب سالفة ستوديو", "2": "الدور 2 · استوديو الأنميشن والصوت", "3": "الدور 3 · استوديو الأفلام والمسلسلات", "4": "الدور 4 · الإدارة والمالية", "5": "الدور 5 · المحتوى الإسلامي", "6": "الدور 6 · الفرق المتوازية"};
+function lift(){var o=document.getElementById('elev');if(!o){o=document.createElement('div');o.id='elev';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';document.body.appendChild(o)}return o}
+function go(t){if(t==F)return;var o=lift();o.querySelector('.ind').textContent=(t>F?'▲ ':'▼ ')+t;void o.offsetWidth;o.classList.add('shut');try{sessionStorage.setItem('liftArrive','1')}catch(e){}setTimeout(function(){location.href=U[t]},750)}
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('floorname');if(n)n.textContent=N[F];
+var arr=false;try{arr=sessionStorage.getItem('liftArrive')==='1';sessionStorage.removeItem('liftArrive')}catch(e){}
+if(arr){var o=document.createElement('div');o.id='elev';o.className='shut';o.setAttribute('aria-hidden','true');o.innerHTML='<div class="d l"></div><div class="d r"></div><div class="ind"></div>';o.querySelector('.ind').textContent='● '+F;document.body.appendChild(o);setTimeout(function(){o.classList.remove('shut')},400);setTimeout(function(){o.remove()},1300)}
+var l=document.getElementById('floorlink');if(!l)return;var b=document.createElement('button');b.type='button';b.className='liftbtn';b.textContent='🛗 المصعد · الدور '+F;b.setAttribute('aria-expanded','false');l.replaceWith(b);
+var p=null;b.addEventListener('click',function(){if(p){p.remove();p=null;b.setAttribute('aria-expanded','false');return}
+p=document.createElement('div');p.id='liftpanel';p.setAttribute('role','menu');p.innerHTML='<b>🛗 اختر الدور</b>';
+Object.keys(U).sort(function(a,c){return c-a}).forEach(function(k){var x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');if(k==F)x.className='cur';x.innerHTML='<span>'+k+'</span>'+N[k];x.onclick=function(){go(+k)};p.appendChild(x)});
+document.body.appendChild(p);b.setAttribute('aria-expanded','true')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p){p.remove();p=null}})})})()

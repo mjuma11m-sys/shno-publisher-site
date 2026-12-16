@@ -2,8 +2,8 @@
    Pages: network first, cached copy if offline, offline.html as last resort.
    Static assets: stale-while-revalidate. Data JSON: network first. Never touched: other origins
    (Supabase, YouTube, fonts), POST requests, video files, studio.html (always live). */
-const V = "salfa-v2";
-const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/icon-192.png", "/favicon.ico"];
+const V = "salfa-v3";
+const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/icon-192.png", "/assets/offline.js", "/favicon.ico"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

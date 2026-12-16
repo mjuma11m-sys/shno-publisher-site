@@ -337,7 +337,9 @@ Deno.serve(async (req) => {
         const day = (d: Date) => new Date(d.getTime() + 3 * 3600e3).toISOString().slice(0, 10);
         const now = new Date(), min = day(new Date(now.getTime() + 864e5)), max = day(new Date(now.getTime() + 90 * 864e5));
         if (!/^\d{4}-\d{2}-\d{2}$/.test(due) || due < min || due > max) return json({ error: "اختار يوم من بكرة لين 90 يوم" }, 400);
-        const { data: taken } = await admin.from("salfa_queue_flags").select("item_id").eq("flag", "date").eq("due", due).neq("item_id", id);
+        // shorts: one per day; long episodes (ep-…) only clash with other episodes
+        const { data: taken0 } = await admin.from("salfa_queue_flags").select("item_id").eq("flag", "date").eq("due", due).neq("item_id", id);
+        const taken = (taken0 || []).filter((x) => x.item_id.startsWith("ep-") === id.startsWith("ep-"));
         if (taken && taken.length) return json({ error: `هاليوم محجوز لـ ${taken[0].item_id}` }, 409);
         await admin.from("salfa_queue_flags").upsert({ item_id: id, flag: "date", due, at: new Date().toISOString() });
       } else {
@@ -369,6 +371,9 @@ Deno.serve(async (req) => {
       scheduled: scheduled.map((x) => pick(x, "date")),
       next: [...pinned.map((x) => pick(x, "next")), ...rest.slice(0, 14 - pinned.length).map((x) => pick(x, null))],
       skipped: skipped.map((x) => pick(x, "skip")),
+      // long episodes (site data/long-queue.json from shno-publisher/episodes.json): skip holds, date moves the day (8 PM Bahrain)
+      long: (await fetch(`${BASE}/data/long-queue.json`, { cache: "no-store" }).then((x) => (x.ok ? x.json() : [])).catch(() => []) as { id: string }[])
+        .map((e) => ({ ...e, flag: fl.get(e.id) || null, due: dues.get(e.id) || null })),
     });
   } catch (e) {
     return json({ error: (e as Error).message.slice(0, 200) }, 502);

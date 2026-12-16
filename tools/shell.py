@@ -3,11 +3,12 @@ import html, json, re
 
 BASE = "https://salfa-studio.vercel.app/"
 _src = open("index.html").read()
-HEAD, _rest = _src.split("<main>", 1)
+MAIN = '<main id="main" tabindex="-1">'
+HEAD, _rest = _src.split(MAIN, 1)
 FOOT = "</main>" + _rest.split("</main>", 1)[1]
 
 
-def page(path, title, desc, body, nav=None, image=None, og_type="website", ld=None):
+def page(path, title, desc, body, nav=None, image=None, og_type="website", ld=None, lang="ar"):
     e = lambda s: html.escape(s, quote=True)
     url = BASE + ("" if path == "index.html" else path)
     h = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", HEAD, count=1)
@@ -31,7 +32,13 @@ def page(path, title, desc, body, nav=None, image=None, og_type="website", ld=No
     h = h.replace(' aria-current="page"', "")
     if nav:
         h = h.replace(f'<a href="{nav}">', f'<a href="{nav}" aria-current="page">', 1)
-    open(path, "w").write(h + "<main>" + body + FOOT)
+    foot = FOOT
+    if lang != "ar":  # page body is LTR; keep the Arabic header/footer chrome RTL
+        h = h.replace('<html lang="ar" dir="rtl">', f'<html lang="{lang}" dir="ltr">', 1)
+        h = h.replace('>تخطّى للمحتوى</a>', '>Skip to content</a>', 1).replace('<a class="skip"', '<a class="skip" lang="en"', 1)
+        h = h.replace('<header class="top">', '<header class="top" lang="ar" dir="rtl">', 1)
+        foot = foot.replace('<footer class="bot">', '<footer class="bot" lang="ar" dir="rtl">', 1)
+    open(path, "w").write(h + MAIN + body + foot)
 
 
 def stamp_index():
