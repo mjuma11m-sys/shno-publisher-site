@@ -1,0 +1,8 @@
+# DW-162: internal files never go to the public site
+supabase/
+tests/
+tools/
+*.src.html
+shno-publisher-site-upgrade.zip
+.github/
+*.py
