@@ -1,0 +1,5 @@
+#sr a{display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--fg);text-decoration:none}
+#sr a:hover b{color:var(--ac)}#sr small{color:var(--mut)}#sr p{margin:0;color:var(--mut);line-height:1.8;font-size:.92rem}
+#sr mark{background:var(--ac);color:#1a1300;border-radius:4px;padding:0 2px}
+#q:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#sr .sgh{margin:10px 0 0}#sr .sgh h2{margin:0;font-size:1.05rem}

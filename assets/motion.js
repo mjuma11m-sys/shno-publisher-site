@@ -1,3 +1,11 @@
+/* CSP (style-src without 'unsafe-inline'): JS-rendered markup carries data-css="css" instead of style="css"; apply it through CSSOM, which CSP allows. */
+(function(){
+  var BAD = /expression|@import|javascript:|[<\\]|url\((?!\s*['"]?(https:|data:image\/))/i;
+  function one(el){ var v = el.getAttribute("data-css"); if (v === null) return; el.removeAttribute("data-css"); if (v && !BAD.test(v)) el.style.cssText += (el.style.cssText && !/;\s*$/.test(el.style.cssText) ? ";" : "") + v; }
+  function scan(n){ if (n.nodeType !== 1) return; if (n.hasAttribute("data-css")) one(n); var l = n.querySelectorAll("[data-css]"); for (var i = 0; i < l.length; i++) one(l[i]); }
+  scan(document.documentElement);
+  new MutationObserver(function(ms){ for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) scan(a[j]); } }).observe(document.documentElement, {childList: true, subtree: true});
+})();
 /* Salfa Studio motion layer (DW-142). No libraries. Skips everything when the user prefers reduced motion. */
 (function(){
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,7 +43,7 @@
   if (reduce || !("IntersectionObserver" in window)) return;
   // reveal on scroll (content is visible without JS; the class is only added here)
   var sel = "main section > h2, main .card, main .lc, main .card3, main .sh, main details, main .hk > div, main .sbox, main article section, main .ways li, main .steps li, main .card2, main .k";
-  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){ return el.getBoundingClientRect().top > innerHeight * 0.9; });
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(el){ var t = el.getBoundingClientRect().top; return t > innerHeight * 0.9 && t < innerHeight * 2.4; });
   if (!els.length) return;
   document.documentElement.classList.add("mo");
   els.forEach(function(el, i){ el.classList.add("rv"); el.style.setProperty("--d", ((i % 4) * 0.07) + "s"); });
@@ -44,6 +52,7 @@
   function reveal(){ if (!pending.length) return; var lim = innerHeight * 0.92;
     pending = pending.filter(function(el){ if (el.getBoundingClientRect().top < lim){ el.classList.add("in"); return false; } return true; }); }
   addEventListener("scroll", function(){ requestAnimationFrame(reveal); }, {passive: true}); addEventListener("resize", reveal); reveal();
+  setTimeout(function(){ pending.forEach(function(el){ el.classList.add("in"); }); pending = []; document.documentElement.classList.add("rv-all"); }, 2500);
   // count-up for the stat strip
   var nums = document.querySelectorAll(".hk b, .kgrid .k b, .kpi b");
   var cio = new IntersectionObserver(function(es){ es.forEach(function(en){ if (!en.isIntersecting) return; cio.unobserve(en.target);

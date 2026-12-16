@@ -1,0 +1,7 @@
+@media (max-width:640px){.scol{grid-template-columns:1fr!important}.scol .pwrap a.sh,.scol iframe.sh{max-width:240px}}
+/* DW-165 r4: side column = full-episode text link + «شورتس ثانية» (no second 16:9 cover) */
+.fullep{margin:0;display:grid;gap:2px;line-height:1.6}.fullep small{color:var(--mut)}.fullep a{color:var(--fg);font-weight:700;text-decoration:none}.fullep a:hover{color:var(--ac)}
+.scol .more-sh{padding:14px 16px}.scol .more-sh .sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scol .more-sh .sh{max-width:none;margin:0;width:auto}
+.scol .more-sh .sh span{font-size:.82rem;line-height:1.5}
+@media (max-width:640px){.scol .more-sh .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.scol .more-sh .sh:nth-child(3){display:none}}

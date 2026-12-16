@@ -1,10 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لوحة التحكم · Salfa Studio</title><meta name="keywords" content="سالفة ستوديو, Salfa Studio, شنو السالفة, shnoalsalfa_bh"><meta name="description" content="أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات."><link rel="canonical" href="https://salfa-studio.vercel.app/dashboard.html">
-<meta property="og:title" content="لوحة التحكم · Salfa Studio"><meta property="og:description" content="أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات."><meta property="og:image" content="https://salfa-studio.vercel.app/assets/og.png"><meta property="og:type" content="website"><meta name="theme-color" content="#0b1222">
+<meta property="og:title" content="لوحة التحكم · Salfa Studio"><meta property="og:description" content="أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API: المشاهدات لكل فيديو، المواضيع، طابور النشر والموافقات."><meta property="og:image" content="https://salfa-studio.vercel.app/assets/og.png"><meta property="og:type" content="website"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1222">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0b1222"><meta name="apple-mobile-web-app-title" content="سالفة ستوديو">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/motion.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"سالفة ستوديو · Salfa Studio","alternateName":["Salfa Studio","سالفة ستوديو"],"url":"https://salfa-studio.vercel.app/","inLanguage":["ar","en"]},{"@type":"SoftwareApplication","name":"Salfa Studio","alternateName":"سالفة ستوديو","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"In-house publishing tool of the Arabic channel «شنو السالفة؟» that posts the channel's own short videos to its own YouTube account on a schedule and to its own TikTok account after the creator confirms each post.","url":"https://salfa-studio.vercel.app/","image":"https://salfa-studio.vercel.app/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"شنو السالفة؟","url":"https://www.youtube.com/@shnoalsalfa_bh","sameAs":["https://www.youtube.com/@shnoalsalfa_bh","https://www.tiktok.com/@shnoalsalfa_bh"]}}]}</script>
+<link rel="preload" href="/assets/fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/tajawal-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/u.css"><link rel="stylesheet" href="assets/motion.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"سالفة ستوديو · Salfa Studio","alternateName":["Salfa Studio","سالفة ستوديو"],"url":"https://salfa-studio.vercel.app/","inLanguage":["ar","en"]},{"@type":"SoftwareApplication","name":"Salfa Studio","alternateName":"سالفة ستوديو","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"In-house publishing tool of the Arabic channel «شنو السالفة؟» that posts the channel's own short videos to its own YouTube account on a schedule and to its own TikTok account after the creator confirms each post.","url":"https://salfa-studio.vercel.app/","image":"https://salfa-studio.vercel.app/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"شنو السالفة؟","url":"https://www.youtube.com/@shnoalsalfa_bh","sameAs":["https://www.youtube.com/@shnoalsalfa_bh","https://www.tiktok.com/@shnoalsalfa_bh"]}}]}</script>
 <meta property="og:url" content="https://salfa-studio.vercel.app/dashboard.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ar" href="https://salfa-studio.vercel.app/">
@@ -14,86 +13,30 @@
 <link rel="alternate" type="application/rss+xml" title="شورتس شنو السالفة؟" href="https://salfa-studio.vercel.app/feed-shorts.xml">
 </head><body>
 <a class="skip" href="#main">تخطّى للمحتوى</a>
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="40" height="40"><span>سالفة ستوديو<small>Salfa Studio</small></span></a><nav class="links" aria-label="القائمة"><a href="episodes.html">الحلقات</a><a href="search.html">بحث</a><a href="ideas.html">أفكار</a><a href="dashboard.html" aria-current="page">لوحة التحكم</a><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="en.html" lang="en" hreflang="en">English</a></nav><a class="login-btn" href="studio.html">🔐 دخول</a></div></header>
-<main id="main" tabindex="-1"><style>
-.dash{padding-block:28px 8px;display:grid;gap:18px}
-.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.dhead h1{margin:0;font:900 clamp(1.6rem,3vw,2.2rem)/1.2 "Tajawal",sans-serif}
-.dhead p{margin:4px 0 0;color:var(--mut)}
-.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
-.k span{color:var(--mut);font-size:.85rem}
-.k b{display:block;font:900 2rem/1.15 "Tajawal",sans-serif;color:var(--fg);margin-top:4px;font-variant-numeric:tabular-nums}
-.k em{font-style:normal;font-size:.82rem;color:var(--ok)}
-.k em.zero{color:var(--mut)}
-.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
-.card2{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
-.card2 h2{margin:0 0 4px;font-size:1.1rem}
-.card2 .sub{color:var(--mut);font-size:.85rem;margin:0 0 14px}
-.bars{display:flex;flex-direction:column;gap:9px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px;align-items:center}
-.bar .lbl{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .track{grid-column:1/-1;height:10px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:-4px}
-.bar .fill{height:100%;border-radius:999px}
-.bar .bnum{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.85rem;direction:ltr;display:flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:.85rem}
-.tabs button[aria-pressed="true"]{background:var(--ac);color:#1a1300;border-color:var(--ac);font-weight:700}
-.tbl{width:100%;border-collapse:collapse;font-size:.9rem}
-.tbl th{color:var(--mut);font-weight:600;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
-.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl td.n{font-variant-numeric:tabular-nums;direction:ltr;text-align:left;white-space:nowrap}
-.tbl a{color:var(--fg);text-decoration:none}.tbl a:hover{color:var(--ac)}
-.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--mut);margin-inline-start:6px}
-.scroll{overflow-x:auto}
-.appr{display:flex;flex-direction:column;gap:10px}
-.appr div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
-.appr i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:.8rem}
-.appr b{font-size:.95rem}.appr small{display:block;color:var(--mut);font-size:.82rem}
-.ls{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-.ls li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
-.ls li b{color:var(--ac);font-size:.8rem;display:block;margin-bottom:2px}
-.qp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.qp h3{margin:0 0 6px;font-size:.95rem;display:flex;justify-content:space-between}.qp h3 span{color:var(--mut);font-weight:400;font-size:.82rem;font-variant-numeric:tabular-nums}.qp ol{margin:8px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}.qp ol li::marker{color:var(--mut)}@media (max-width:640px){.qp{grid-template-columns:1fr}}
-.qwarn{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.45);font-size:.85rem}.qok{margin:4px 0 8px;color:var(--mut);font-size:.82rem}
-.cal{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.cal li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
-.cal .d{background:var(--bg2);border:1px solid var(--line);border-radius:12px;text-align:center;padding:6px 0;line-height:1.1}
-.cal .d b{display:block;font:900 1.15rem "Tajawal",sans-serif}.cal .d small{color:var(--mut);font-size:.72rem}
-@media (max-width:980px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kgrid .k:last-child:nth-child(odd){grid-column:span 2}.row2{grid-template-columns:1fr}}
-.gp{display:grid;gap:12px;margin-top:6px}.gp .r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4px 12px;align-items:center}.gp .bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.gp .bar i{display:block;height:100%;background:var(--ac);border-radius:99px}.gp .v{text-align:left;font-variant-numeric:tabular-nums;direction:ltr}.gp small{color:var(--mut)}
-.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
-.live .lv{background:var(--bg2,#111a2e);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
-.live .lv b{display:block;font-size:clamp(28px,6vw,40px);line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
-.live .lv span{color:var(--mut);font-size:14px}
-.live .lv.up b{color:var(--ok,#4cc38a)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444;margin-inline-end:8px;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
-.ypp{display:grid;gap:10px;margin-top:14px}.ypp .r{display:grid;gap:4px}.ypp .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.ypp .bar i{display:block;height:100%;background:var(--ac)}
-@media (max-width:700px){.live{grid-template-columns:1fr 1fr}}
-</style>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-96.png" alt="" width="40" height="40"><span>سالفة ستوديو<small>Salfa Studio</small></span></a><nav class="links" id="nv" aria-label="القائمة"><a href="episodes.html">الحلقات</a><a href="episodes.html#shorts">الشورتس</a><a href="search.html">بحث</a><a href="best.html" class="x">أفضل ما عندنا</a><a href="schedule.html" class="x">الجدول</a><a href="about.html">من نحن</a><a href="en.html" class="x" lang="en" hreflang="en">English</a><a href="ideas.html" class="x own" hidden>أفكار</a><a href="dashboard.html" class="x own" aria-current="page" hidden>لوحة التحكم</a><a href="studio.html" class="x own" hidden>لوحة النشر</a><button class="more" type="button" aria-expanded="false" aria-controls="nv" aria-label="المزيد من الروابط">⋯</button></nav><a class="sub-btn" href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" rel="noopener">اشترك بالقناة</a></div></header>
+<main id="main" tabindex="-1"><link rel="stylesheet" href="assets/pg-dashboard.css">
 <div class="wrap"><section class="dash" aria-label="لوحة تحكم سالفة ستوديو">
  <div class="dhead"><div><h1>لوحة التحكم</h1><p>أرقام قناة «شنو السالفة؟» الحقيقية من YouTube Data API، وتتحدث كل يوم.</p></div><span class="pill" id="upd2"></span></div>
  <div class="kgrid" id="kg"></div>
  <div class="card2" id="livec" hidden><h2><span class="dot" aria-hidden="true"></span>مباشر الحين</h2><p class="sub" id="lvsub">الأرقام تتحدث كل دقيقة والصفحة مفتوحة. يوتيوب نفسه يحدّث أرقامه بتأخير بسيط.</p>
   <div class="live" id="lv"></div>
-  <h2 style="margin-top:18px">الأرباح</h2><p class="sub" id="ernsub">القناة للحين مو داخلة برنامج شركاء يوتيوب، فما فيه أرباح. هذا الباقي على الشروط (تقدير):</p>
+  <h2 class="u86de7a">الأرباح</h2><p class="sub" id="ernsub">القناة للحين مو داخلة برنامج شركاء يوتيوب، فما فيه أرباح. هذا الباقي على الشروط (تقدير):</p>
   <div class="ypp" id="ypp"></div></div>
  <div class="card2" id="gpc" hidden><h2>خطة النمو · 90 يوم</h2><p class="sub">الأهداف من <a href="https://github.com/mjuma11m-sys/claude/blob/claude/zealous-maxwell-yg7vha/shno-publisher/GROWTH-PLAN.md" rel="noopener">خطة النمو</a> (24/11/2026). أهداف، مو توقعات. الشريط = الطريق لهدف 30 يوم.</p><div class="gp" id="gp"></div></div>
- <div class="card2"><h2>المشاهدات مع الوقت</h2><p class="sub" id="hsub">مجموع مشاهدات القناة بكل سحبة يومية</p><div id="hc" style="direction:ltr"></div></div>
+ <div class="card2"><h2>المشاهدات مع الوقت</h2><p class="sub" id="hsub">مجموع مشاهدات القناة بكل سحبة يومية</p><div class="udacb4d" id="hc"></div></div>
  <div class="row2">
   <div class="card2"><h2>أداء الفيديوهات</h2><p class="sub">«باليوم» = معدل المشاهدات اليومي من يوم النشر · الأخضر = الزيادة من آخر سحبة</p>
    <div class="tabs" role="group" aria-label="نوع الفيديو"><button type="button" data-f="all" aria-pressed="true">الكل</button><button type="button" data-f="short" aria-pressed="false">شورتس</button><button type="button" data-f="long" aria-pressed="false">حلقات طويلة</button></div>
    <div class="scroll"><table class="tbl"><thead><tr><th>الفيديو</th><th>مشاهدات</th><th>باليوم</th><th>+</th><th>👍</th><th>💬</th></tr></thead><tbody id="vt"></tbody></table></div></div>
-  <div style="display:grid;gap:18px;align-content:start">
+  <div class="uba92bb">
    <div class="card2"><h2>المواضيع</h2><p class="sub">مجموع المشاهدات حسب الموضوع</p><div class="bars" id="tp"></div></div>
    <div class="card2"><h2>الموافقات</h2><p class="sub">النشر المباشر من «سالفة ستوديو»</p><div class="appr" id="ap"></div></div>
   </div>
  </div>
  <div class="card2" id="ttc" hidden><h2>تيك توك · أداء كل شورت</h2><p class="sub" id="ttsub">من Buffer (يتحدث مرة باليوم)</p>
   <div class="live" id="ttk"></div>
-  <div class="scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>الشورت</th><th>مشاهدات</th><th>❤️</th><th title="معدل الثواني اللي انشافت من الفيديو">مدة المشاهدة</th></tr></thead><tbody id="ttt"></tbody></table></div>
-  <p class="sub" style="margin-top:8px">«مدة المشاهدة» = كم ثانية يتفرج الشخص بالمعدل من طول الشورت. فوق 50% يعني الهوك ماسك.</p></div>
+  <div class="scroll u56f435"><table class="tbl"><thead><tr><th>الشورت</th><th>مشاهدات</th><th>❤️</th><th title="معدل الثواني اللي انشافت من الفيديو">مدة المشاهدة</th></tr></thead><tbody id="ttt"></tbody></table></div>
+  <p class="sub u8a77e5">«مدة المشاهدة» = كم ثانية يتفرج الشخص بالمعدل من طول الشورت. فوق 50% يعني الهوك ماسك.</p></div>
  <div class="card2"><h2>طابور النشر</h2><p class="sub">الشورتات اللي بينشرها الطيار الآلي، بالترتيب · ينتقل لـ «سالفة ستوديو» بعد الموافقات</p><div class="qp" id="qp"></div></div>
  <div class="row2">
   <div class="card2"><h2>دروس الأكاديمية</h2><p class="sub">اللي تعلّمه الفريق من الأرقام</p><ul class="ls" id="ls"></ul></div>
@@ -105,7 +48,8 @@
 <script src="assets/dashboard.js" defer></script>
 <script src="assets/dashboard-tiktok.js" defer></script>
 </main>
-<footer class="bot"><div class="wrap"><span>© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</span><span><a href="contact.html">تواصل</a> · <a href="advertise.html">أعلن معنا</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="data-deletion.html">Data Deletion</a> · <a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener">@shnoalsalfa_bh</a></span></div></footer>
+<footer class="bot"><div class="wrap"><p class="cp">© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</p><nav class="fl" aria-label="روابط الموقع"><a href="contact.html">تواصل</a><a href="advertise.html">أعلن معنا</a><a href="seerat.html">سيرة آل البيت</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط</a><a href="data-deletion.html">حذف البيانات</a><a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>يوتيوب <bdi dir="ltr">@shnoalsalfa_bh</bdi></a><a href="https://www.tiktok.com/@shnoalsalfa_bh" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.4 7.4 0 0 0 4.2 1.3V6.7A4.3 4.3 0 0 1 16.6 2z"/></svg>تيك توك</a><a class="team" href="studio.html">للفريق</a></nav></div></footer>
 <script src="assets/motion.js" defer></script>
 <script src="assets/sw-hit.js" defer></script>
+<script src="assets/nav.js" defer></script>
 </body></html>

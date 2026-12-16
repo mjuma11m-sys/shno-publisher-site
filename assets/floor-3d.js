@@ -7,7 +7,7 @@ window.FLOOR=+document.body.dataset.floor;
 const D0=window.OFFICE;
 const ST={working:["يشتغل الحين","#4cc38a"],recent:["سلّم آخر 48 ساعة","#7dd3fc"],idle:["جاهز","#a9b6cc"],scheduled:["مجدول","#ffbe28"],blocked:["موقف","#ef5350"],standby:["بالانتظار","#a9b6cc"]};
 const STF=s=>ST[s]||ST.idle;
-const EW=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EW=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DM=t=>t?t.slice(8,10)+"/"+t.slice(5,7):"";
 // one clock source for the chip, the ticker and every "قبل" (Bahrain time, 12-hour Arabic)
 const BNOW=()=>{try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=t=>(p.find(x=>x.type===t)||{}).value;return `${g("year")}-${g("month")}-${g("day")} ${g("hour")==="24"?"00":g("hour")}:${g("minute")}`}catch(e){return ""}};
@@ -15,7 +15,7 @@ const T12=t=>{const m=/(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return t||"";let h=+
 const MINS=(a,b)=>Math.round((Date.parse((a||"").replace(" ","T")+":00")-Date.parse((b||"").replace(" ","T")+":00"))/6e4);
 const AGO=t=>{const n=MINS(BNOW(),t);if(!(n>=0))return "";if(n<1)return "الحين";if(n<60)return "قبل "+n+" د";if(n<1440)return "قبل "+Math.round(n/60)+" س";const d=Math.round(n/1440);return "قبل "+d+(d>2&&d<11?" أيام":" يوم")};
 const LT=t=>t?DM(t)+" · "+T12(t.slice(11)):"";
-function legend1(){const el=document.getElementById("legend1");if(el)el.innerHTML=[["working","يشتغل"],["recent","سلّم مؤخراً"],["idle","جاهز"]].map(([k,l])=>`<span><i style="background:${ST[k][1]}"></i>${l}</span>`).join("")}
+function legend1(){const el=document.getElementById("legend1");if(el)el.innerHTML=[["working","يشتغل"],["recent","سلّم مؤخراً"],["idle","جاهز"]].map(([k,l])=>`<span><i data-css="background:${ST[k][1]}"></i>${l}</span>`).join("")}
 
 const FULLW=true;
 function waiting(D){const el=document.getElementById("waiting");if(!el)return;const own=(D.pending||[]).filter(p=>p.kind!=="held");
@@ -32,11 +32,11 @@ function waiting(D){const el=document.getElementById("waiting");if(!el)return;co
  el.querySelectorAll(".wmore").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.l).classList.remove("clip");b.remove()}))}
 function workingText(D){const st=D.agents.filter(a=>!a.system),n=st.filter(a=>a.status==="working").length;if(n)return n===1?"واحد يشتغل الحين":n===2?"اثنين يشتغلون الحين":n+" يشتغلون الحين";const l=st.map(a=>a.last||"").sort().pop();if(!l)return "ما فيه شغل مفتوح";const m=MINS(BNOW(),l),d=Math.round(m/1440);return m>7*1440?"هادي من "+d+(d<11?" أيام":" يوم")+" · آخر تسليم: "+DM(l):"ما فيه شغل مفتوح · آخر تسليم: "+DM(l)}
 function kpis(D){const s=D.stats||{},f=n=>n==null?"–":Number(n).toLocaleString("en-US");const k=document.getElementById("kpis");if(!k)return;
- k.innerHTML=[[f(s.subscribers),"مشترك يوتيوب"],[f(s.views),"مشاهدة يوتيوب"],[f(s.videos),"فيديو منشور"],[s.tiktok_views!=null?f(s.tiktok_views):(s.tiktok_views_7d!=null?f(s.tiktok_views_7d):"–"),s.tiktok_views!=null?"مشاهدة تيك توك (Buffer)":"تيك توك · 7 أيام"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")+(s.source?`<p style="grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:.78rem">نفس أرقام <a href="dashboard.html">لوحة التحكم</a> · ${EW((s.at||"").slice(5,10).split("-").reverse().join("/"))} ${EW(T12((s.at||"").slice(11)))}</p>`:"");
+ k.innerHTML=[[f(s.subscribers),"مشترك يوتيوب"],[f(s.views),"مشاهدة يوتيوب"],[f(s.videos),"فيديو منشور"],[s.tiktok_views!=null?f(s.tiktok_views):(s.tiktok_views_7d!=null?f(s.tiktok_views_7d):"–"),s.tiktok_views!=null?"مشاهدة تيك توك (Buffer)":"تيك توك · 7 أيام"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")+(s.source?`<p data-css="grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:.78rem">نفس أرقام <a href="dashboard.html">لوحة التحكم</a> · ${EW((s.at||"").slice(5,10).split("-").reverse().join("/"))} ${EW(T12((s.at||"").slice(11)))}</p>`:"");
  const u=document.getElementById("upd");if(u)u.textContent="تحديث "+DM(D.updated)}
 function feedList(D){return (D.feed||[]).slice().sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:0)}
 function feed(D){const el=document.getElementById("feed");if(!el)return;const KC2={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981",team:"#4cc38a"};
- el.innerHTML=feedList(D).slice(0,12).map(f=>`<li><span class="dot" style="background:${KC2[f.k]||"#a9b6cc"}"></span><time>${DM(f.t)} · ${EW(T12(f.t.slice(11)))}</time><span>${EW(f.text)}</span></li>`).join("")}
+ el.innerHTML=feedList(D).slice(0,12).map(f=>`<li><span class="dot" data-css="background:${KC2[f.k]||"#a9b6cc"}"></span><time>${DM(f.t)} · ${EW(T12(f.t.slice(11)))}</time><span>${EW(f.text)}</span></li>`).join("")}
 (function(){const n=document.querySelector("nav.links"),a=n&&n.querySelector('a[aria-current]');if(!n||!a)return;const go=()=>{if(n.scrollWidth<=n.clientWidth)return;const r=a.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();addEventListener("load",go);})();
 const KC={publish:"#8b5cf6",auto:"#f59e0b",report:"#10b981"};
@@ -46,13 +46,13 @@ function panels(D){
  {const w=document.getElementById("working");w.textContent=workingText(D);w.parentNode.classList.toggle("quiet",!D.agents.some(a=>!a.system&&a.status==="working"))}legend1();
  kpis(D);feed(D);waiting(D);intro(D);if(typeof ticker==="function")ticker();
 }
-function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.length;document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p style="margin:0;color:var(--mut)"><b style="color:var(--fg)">${st.length} بهالدور من ${D.staff_total||st.length}</b> وكيل ذكاء اصطناعي${sy?` (+ ${sy} أنظمة آلية)`:""}، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p style="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${s.name}</b> (${s.when})`).join(" · ")}</p>`:""}
- <div class="legend">${D.zones.map(z=>`<span class="pill"><i style="background:${z.color}"></i>${z.name}</span>`).join("")}</div>
- <div class="legend">${Object.entries(ST).filter(([k])=>st.some(a=>a.status===k)).map(([k,v])=>`<span class="pill"><i style="background:${v[1]};border-radius:50%"></i>${v[0]} · ${st.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
-const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function intro(D){const st=D.agents.filter(a=>!a.system),sy=D.agents.length-st.length;document.getElementById("agent").innerHTML=`<h3>الفريق</h3><p data-css="margin:0;color:var(--mut)"><b data-css="color:var(--fg)">${st.length} بهالدور من ${D.staff_total||st.length}</b> وكيل ذكاء اصطناعي${sy?` (+ ${sy} أنظمة آلية)`:""}، وصاحب القناة يعتمد قبل النشر.</p>${(D.standby||[]).length?`<p data-css="margin:8px 0 0;color:var(--mut);font-size:.9rem">⏸ بالانتظار: ${D.standby.map(s=>`<b>${E(s.name)}</b> (${E(s.when)})`).join(" · ")}</p>`:""}
+ <div class="legend">${D.zones.map(z=>`<span class="pill"><i data-css="background:${E(z.color)}"></i>${E(z.name)}</span>`).join("")}</div>
+ <div class="legend">${Object.entries(ST).filter(([k])=>st.some(a=>a.status===k)).map(([k,v])=>`<span class="pill"><i data-css="background:${v[1]};border-radius:50%"></i>${v[0]} · ${st.filter(a=>a.status===k).length}</span>`).join("")}</div>`;}
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function show(a,D){const z=D.zones.find(z=>z.id===a.zone)||{};
- document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" style="background:${z.color}">${a.name.replace(/^ال/,"").slice(0,1)}</div><div><h3 style="margin:0">${E(a.name)}</h3><p>${E(a.en)} · ${E(z.name||"")}${a.system?" · ⚙️ "+E(a.kind||"نظام آلي")+"، مو موظف":""}</p></div></div>
- <div class="task"><span class="pill"><i style="background:${STF(a.status)[1]};border-radius:50%"></i>${STF(a.status)[0]}</span><div style="margin-top:8px">${E(a.task)}</div></div>${a.contract?`<dl class="ctr" style="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt style="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd style="margin:0">${E(a.contract.kpi)}</dd></div><div><dt style="color:var(--mut)">📥 يستلم من</dt><dd style="margin:0">${E(a.contract.from)}</dd></div><div><dt style="color:var(--mut)">📤 يسلّم</dt><dd style="margin:0">${E(a.contract.to)}</dd></div><div><dt style="color:var(--mut)">✅ جاهز لما</dt><dd style="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" style="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${a.rank.points} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${a.rank.next} للرتبة الجاية`:""}<br><span style="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(LT(a.last))}${a.ev?`<br><span dir="ltr" style="unicode-bidi:isolate;font-size:.78rem;overflow-wrap:anywhere">📎 ${E(a.ev)}</span>`:""}</p>`:""}`+tokFor(a.id);}
+ document.getElementById("agent").innerHTML=`<div class="agent-head"><div class="avatar" data-css="background:${E(z.color)}">${E(a.name.replace(/^ال/,"").slice(0,1))}</div><div><h3 data-css="margin:0">${E(a.name)}</h3><p>${E(a.en)} · ${E(z.name||"")}${a.system?" · ⚙️ "+E(a.kind||"نظام آلي")+"، مو موظف":""}</p></div></div>
+ <div class="task"><span class="pill"><i data-css="background:${STF(a.status)[1]};border-radius:50%"></i>${STF(a.status)[0]}</span><div data-css="margin-top:8px">${E(a.task)}</div></div>${a.contract?`<dl class="ctr" data-css="margin:10px 0 0;display:grid;gap:6px;font-size:.88rem;line-height:1.6"><div><dt data-css="color:var(--mut)">📊 الرقم اللي يملكه</dt><dd data-css="margin:0">${E(a.contract.kpi)}</dd></div><div><dt data-css="color:var(--mut)">📥 يستلم من</dt><dd data-css="margin:0">${E(a.contract.from)}</dd></div><div><dt data-css="color:var(--mut)">📤 يسلّم</dt><dd data-css="margin:0">${E(a.contract.to)}</dd></div><div><dt data-css="color:var(--mut)">✅ جاهز لما</dt><dd data-css="margin:0">${E(a.contract.done)}</dd></div></dl>`:""}${a.rank?`<div class="rank" data-css="margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;line-height:1.6"><b>${E(a.rank.name)}</b> · ${E(a.rank.points)} نقطة${a.rank.next===0?" · ⬆️ مستحق ترقية":a.rank.next?` · باقي ${E(a.rank.next)} للرتبة الجاية`:""}<br><span data-css="color:var(--mut)">${E(a.rank.perk)}</span></div>`:""}${a.last?`<p data-css="margin:8px 0 0;font-size:.85rem;color:var(--mut)">🕒 آخر شغل مسجّل: ${E(LT(a.last))}${a.ev?`<br><span dir="ltr" data-css="unicode-bidi:isolate;font-size:.78rem;overflow-wrap:anywhere">📎 ${E(a.ev)}</span>`:""}</p>`:""}`+tokFor(a.id);}
 function clock(){const n=BNOW();const c=document.getElementById("clock");if(c&&n)c.textContent="البحرين · "+T12(n.slice(11));if(typeof ticker==="function")ticker()}
 function bahrainHour(){try{return +new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bahrain",hour:"2-digit",hour12:false}).format(new Date())}catch(e){return 12}}
 panels(D0);clock();setInterval(clock,30000);
@@ -172,7 +172,7 @@ D0.agents.forEach((a,i)=>{
  const bc=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),new THREE.MeshBasicMaterial({color:STF(a.status)[1],toneMapped:false}));bc.position.set(0.36,0.98,-0.28);g.add(bc);
  if(a.status==="blocked"){const l=new THREE.PointLight(0xef5350,.5,2.5);l.position.set(0,1.3,0);g.add(l)}
  if(night){const l=new THREE.PointLight(0xa8c6ff,.18,2);l.position.set(0,1.25,0.1);g.add(l)} // monitor glow
- const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status+(a.system?" sys":"");tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" style="background:${STF(a.status)[1]}"></span><span class="tx"><span class="nm">${a.system?"⚙️ ":a.head?"★ ":""}${E(a.name)}</span><span class="sn">${E(SHORT(a))}</span>${a.status==="working"&&TASK(a)?`<span class="tk">${E(TASK(a))}</span>`:""}</span>`;tg.title=a.name;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
+ const tg=document.createElement("button");tg.type="button";tg.className="tag3 "+a.status+(a.system?" sys":"");tg.style.setProperty("--z",z.color);tg.innerHTML=`<span class="d" data-css="background:${STF(a.status)[1]}"></span><span class="tx"><span class="nm">${a.system?"⚙️ ":a.head?"★ ":""}${E(a.name)}</span><span class="sn">${E(SHORT(a))}</span>${a.status==="working"&&TASK(a)?`<span class="tk">${E(TASK(a))}</span>`:""}</span>`;tg.title=a.name;tg.setAttribute("aria-label",a.name+": "+a.task);tagsEl.appendChild(tg);
  const rec={a,g,p,armL,armR,head,bc,tg,torso,chair,thobe,shirt,skinC:SK[i%5],hairC:HR[i%5],phase:Math.random()*6,next:4+Math.random()*25,act:null};agents.push(rec);
  g.traverse(o=>{if(o.isMesh)o.userData.rec=rec});clickables.push(g);
  tg.addEventListener("click",()=>select(rec));
@@ -208,13 +208,13 @@ const SYS={supabase:null,github:null,vercel:true};
 function ping(url){return fetch(url,{mode:"no-cors",cache:"no-store"}).then(()=>true).catch(()=>false)}
 function checkSystems(){Promise.all([ping("https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-live"),ping("https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/robots.txt")]).then(([sb,gh])=>{SYS.supabase=sb;SYS.github=gh;SRV.down=!(sb&&gh);if(document.getElementById("agent").dataset.server)showServer()})}
 checkSystems();setInterval(checkSystems,120000);
-function showServer(){const el=document.getElementById("agent");el.dataset.server="1";const L=(v)=>v===null?`<span class="hint">· نفحص…</span>`:v?`<b style="color:#22c55e">● شغّال</b>`:`<b style="color:#ef4444">● ما يرد</b>`;el.innerHTML=`<h3>🖥️ غرفة السيرفر</h3><p style="margin:0 0 8px;color:var(--mut)">الأنظمة اللي يشتغل عليها الفريق، وحالتها الحين (فحص من متصفحك كل دقيقتين):</p>
- <ul style="margin:0;padding-inline-start:18px;line-height:1.9">
+function showServer(){const el=document.getElementById("agent");el.dataset.server="1";const L=(v)=>v===null?`<span class="hint">· نفحص…</span>`:v?`<b data-css="color:#22c55e">● شغّال</b>`:`<b data-css="color:#ef4444">● ما يرد</b>`;el.innerHTML=`<h3>🖥️ غرفة السيرفر</h3><p data-css="margin:0 0 8px;color:var(--mut)">الأنظمة اللي يشتغل عليها الفريق، وحالتها الحين (فحص من متصفحك كل دقيقتين):</p>
+ <ul data-css="margin:0;padding-inline-start:18px;line-height:1.9">
  <li><b>Supabase</b> ${L(SYS.supabase)}: قاعدة البيانات، دوال النشر (الطابور، إنستغرام حياتي)، والجدولة كل 10 دقايق</li>
  <li><b>Vercel</b> ${L(SYS.vercel)}: موقع سالفة ستوديو والاستوديو</li>
  <li><b>GitHub</b> ${L(SYS.github)}: ملفات الفريق والفيديوهات الجاهزة للنشر</li>
  <li><b>Buffer</b> <span class="hint">(حالته بالاستوديو)</span>: النشر على يوتيوب وتيك توك (لين يوافق تيك توك على تطبيقنا)</li></ul>
- <p class="hint" style="margin:8px 0 0">لو نظام ما يرد، أضواء الرفوف تصير حمرا.</p>`}
+ <p class="hint" data-css="margin:8px 0 0">لو نظام ما يرد، أضواء الرفوف تصير حمرا.</p>`}
 
 // ===== company wing (x 10..18): meeting room, lounge, reception, printer, wall clock =====
 const wood=M(0x8b6a4a,{roughness:.5}),walnut=M(0x5b4130,{roughness:.45}),fabric=(c)=>M(c,{roughness:.95}),chrome=M(0xd5d9de,{metalness:.85,roughness:.25});
@@ -434,7 +434,7 @@ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function pick(e){const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(clickables,true)[0];if(hit&&hit.object.userData.rec){if(hit.object.userData.rec.server){showServer();target.set(SRV.g.position.x+1,0.9,SRV.g.position.z);rad=Math.min(rad,16);auto=false;selected=null;agents.forEach(r=>r.tg.classList.remove("sel"))}else select(hit.object.userData.rec)}}
 let selected=null;
 function roster(){const D=window.OFFICE,R=document.getElementById("roster");if(!R||!agents.length)return;
- R.innerHTML='<h3 style="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i style="background:${z.color}"></i>${z.name}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${a.id}">${a.system?"⚙️ ":a.head?"★ ":""}${a.name}</button>`).join("")}</div></div>`).join("");
+ R.innerHTML='<h3 data-css="margin:0;font-size:1rem">كل الموظفين حسب المكتب</h3>'+D.zones.map(z=>`<div><h4><i data-css="background:${E(z.color)}"></i>${E(z.name)}</h4><div class="rw">${D.agents.filter(a=>a.zone===z.id).map(a=>`<button type="button" data-id="${E(a.id)}">${a.system?"⚙️ ":a.head?"★ ":""}${E(a.name)}</button>`).join("")}</div></div>`).join("");
  R.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const rec=agents.find(r=>r.a.id===b.dataset.id);if(!rec)return;R.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));select(rec);document.getElementById("agent").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}))}
 function select(rec){delete document.getElementById("agent").dataset.server;selected=rec;agents.forEach(r=>r.tg.classList.toggle("sel",r===rec));show(rec.a,window.OFFICE);target.set(rec.g.position.x,0.8,rec.g.position.z);rad=Math.min(rad,22);auto=false}
 {const nb=document.getElementById("names");nb.setAttribute("aria-pressed","true");nb.addEventListener("click",()=>{const on=stage.classList.toggle("notags");nb.setAttribute("aria-pressed",on?"false":"true")})}
@@ -530,8 +530,8 @@ dots.sort((a,b)=>a.y-b.y).forEach(d=>{const c=CL.find(c=>Math.hypot(c.x-d.x,c.y-
 {const rf=()=>{agents.forEach(r=>r.w=0);try{LBL=null}catch(e){}};try{document.fonts.addEventListener("loadingdone",rf);document.fonts.ready.then(rf)}catch(e){}} // fonts in: re-measure and re-pick the names (desk can be slow to reach the 120-frame re-pick)
 // tapping a «+N» chip lists who is there; each name opens that person (same as the 2D phone map)
 function popNames(m,el,ttl){let p=stage.querySelector(".cpop");if(!p){p=document.createElement("div");p.className="cpop";p.hidden=true;stage.appendChild(p);document.addEventListener("click",ev=>{if(!p.hidden&&!p.contains(ev.target))p.hidden=true})}
- const E=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),col=r=>(ST[r.a.status]||ST.idle)[1];
- p.innerHTML=`<button type="button" class="x" aria-label="سكّر">×</button><b>${ttl||m.length+" موظفين هنا"}</b><div class="pls">${m.map((r,i)=>`<button type="button" class="pl" data-i="${i}"><i style="background:${col(r)}"></i>${E((r.a.head?"★ ":"")+r.a.name)}${r.a.status==="working"&&TASK(r.a)?`<small style="display:block;color:#cbd5e1;font-weight:400">${E(TASK(r.a))}</small>`:""}</button>`).join("")}</div>`;p.hidden=false;
+ const E=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),col=r=>(ST[r.a.status]||ST.idle)[1];
+ p.innerHTML=`<button type="button" class="x" aria-label="سكّر">×</button><b>${E(ttl||m.length+" موظفين هنا")}</b><div class="pls">${m.map((r,i)=>`<button type="button" class="pl" data-i="${i}"><i data-css="background:${col(r)}"></i>${E((r.a.head?"★ ":"")+r.a.name)}${r.a.status==="working"&&TASK(r.a)?`<small data-css="display:block;color:#cbd5e1;font-weight:400">${E(TASK(r.a))}</small>`:""}</button>`).join("")}</div>`;p.hidden=false;
  const sr=stage.getBoundingClientRect(),er=el.getBoundingClientRect();p.style.left=Math.max(12,Math.min(er.left-sr.left+er.width/2-p.offsetWidth/2,sr.width-p.offsetWidth-12))+"px";const top=er.bottom-sr.top+6;p.style.top=Math.max(6,top+p.offsetHeight>sr.height-6?er.top-sr.top-p.offsetHeight-6:top)+"px";
  p.querySelector(".x").onclick=ev=>{ev.stopPropagation();p.hidden=true};p.querySelectorAll(".pl").forEach(b=>b.onclick=ev=>{ev.stopPropagation();p.hidden=true;select(m[+b.dataset.i])})}
 // the header count («N يشتغلون الحين») opens the list of who is working, so every one of them is reachable
@@ -557,16 +557,16 @@ frame();
 /* 🔋 Real work + token ledger (data/tokens.json, from shno-ops/tokens.py) */
 function tokPanel(T){const el=document.getElementById("tok");if(!el||!T)return;window.TOK=T;
  const f=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"K":String(n),nm=id=>{if(id==="coordinator")return"المنسّق";if(id==="other")return"وكلاء عامّين";return (window.TOKN||{})[id]||id};
- const row=(l,p)=>`<div class="tk-row"><span>${E(l)}</span><span class="tk-bar"><i style="width:${Math.min(100,p)}%"></i></span><b>${p}%</b></div>`;
+ const row=(l,p)=>`<div class="tk-row"><span>${E(l)}</span><span class="tk-bar"><i data-css="width:${Math.min(100,p)}%"></i></span><b>${E(p)}%</b></div>`;
  const g=T.gate||{counts:{}},c=g.counts||{},last=(T.by_day||[]).slice(-7),wk=last.reduce((a,d)=>a+d.share,0).toFixed(0);
  el.innerHTML=`<h3>🔋 الشغل الفعلي والتوكنز <span class="pill">${E(T.days)} يوم</span></h3>
- <p style="margin:0 0 6px"><b>${f(T.total.tokens)}</b> توكن جديد · ${f(T.total.cache_read)} من الذاكرة · <b>${T.total.agent_runs}</b> تشغيل وكيل · آخر 7 أيام = ${wk}% من الصرف</p>
- <h4 style="margin:10px 0 2px;font-size:.9rem">بوابة 9/10 (الفيديوهات اللي دخلت الفحص)</h4>
- <div class="tk-gate"><span>✅ عدّى ${c.pass||0}</span><span>📝 تحت 9 ${c.low||0}</span><span>⏳ ينتظر تقييم ${c.wait||0}</span><span>❌ فشل الفحص الآلي ${c.fail||0}</span></div>
- <h4 style="margin:10px 0 2px;font-size:.9rem">مين يصرف (حصة من التكلفة)</h4>${(T.by_staff||[]).slice(0,6).map(r=>row(nm(r.id),r.share)).join("")}
- <h4 style="margin:10px 0 2px;font-size:.9rem">أثقل الشغلات</h4>${(T.top_runs||[]).slice(0,4).map(r=>row(r.desc||nm(r.staff),r.share)).join("")}
+ <p data-css="margin:0 0 6px"><b>${f(T.total.tokens)}</b> توكن جديد · ${f(T.total.cache_read)} من الذاكرة · <b>${E(T.total.agent_runs)}</b> تشغيل وكيل · آخر 7 أيام = ${wk}% من الصرف</p>
+ <h4 data-css="margin:10px 0 2px;font-size:.9rem">بوابة 9/10 (الفيديوهات اللي دخلت الفحص)</h4>
+ <div class="tk-gate"><span>✅ عدّى ${E(c.pass||0)}</span><span>📝 تحت 9 ${E(c.low||0)}</span><span>⏳ ينتظر تقييم ${E(c.wait||0)}</span><span>❌ فشل الفحص الآلي ${E(c.fail||0)}</span></div>
+ <h4 data-css="margin:10px 0 2px;font-size:.9rem">مين يصرف (حصة من التكلفة)</h4>${(T.by_staff||[]).slice(0,6).map(r=>row(nm(r.id),r.share)).join("")}
+ <h4 data-css="margin:10px 0 2px;font-size:.9rem">أثقل الشغلات</h4>${(T.top_runs||[]).slice(0,4).map(r=>row(r.desc||nm(r.staff),r.share)).join("")}
  <p class="tk-note">${E(T.scope)} الحصة = وزن التكلفة (الكتابة ×5، القراءة من الذاكرة ×0.1). تحديث ${E(T.updated)}.</p>`;el.hidden=false}
-function tokFor(id){const T=window.TOK;if(!T)return"";const r=(T.by_staff||[]).find(x=>x.id===id);return r?`<p style="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 آخر ${T.days} يوم: ${r.req} طلب · ${(r.tokens/1e6).toFixed(1)}M توكن · ${r.share}% من الصرف</p>`:`<p style="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 ما صرف توكنز بآخر ${T.days} يوم</p>`}
+function tokFor(id){const T=window.TOK;if(!T)return"";const r=(T.by_staff||[]).find(x=>x.id===id);return r?`<p data-css="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 آخر ${E(T.days)} يوم: ${E(r.req)} طلب · ${(r.tokens/1e6).toFixed(1)}M توكن · ${E(r.share)}% من الصرف</p>`:`<p data-css="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 ما صرف توكنز بآخر ${E(T.days)} يوم</p>`}
 Promise.all([fetch("data/tokens.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),fetch("data/office.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([T,O])=>{window.TOKN={};((O&&O.agents)||[]).forEach(a=>window.TOKN[a.id]=a.name);tokPanel(T)}).catch(()=>{});
 fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
 })();

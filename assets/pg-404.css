@@ -1,0 +1,10 @@
+/* DW-165 r3: 404 = search box (prefilled from the URL) + latest episodes */
+.s404{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px;max-width:520px}
+.s404 input{flex:1 1 220px;min-width:0;font:inherit;font-size:1rem;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)}
+.s404 input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.s404 .btn{min-height:48px}
+.l404-w{margin:22px 0}.l404-w h2{margin:0 0 10px;font-size:1.1rem}
+.l404{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:640px}
+.l404 a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;color:var(--fg);text-decoration:none;line-height:1.6}
+.l404 a:hover{color:var(--ac);border-color:var(--ac)}
+.s404{align-items:stretch}

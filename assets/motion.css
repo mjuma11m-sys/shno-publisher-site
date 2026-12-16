@@ -20,8 +20,8 @@ main{overflow-x:clip}
  .btn.pri:hover::after{transition:transform .7s;transform:translateX(-120%)}
  .btn{transition:background .2s,transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
  .card,.lc{transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover,.lc:hover{transform:translateY(-4px);border-color:rgba(255,190,40,.45);box-shadow:0 16px 40px rgba(0,0,0,.35)}
- html.mo .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
- html.mo .rv.in{opacity:1;transform:none}
+ html.mo:not(.rv-all) .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ html.mo:not(.rv-all) .rv.in{opacity:1;transform:none}
 }
 @keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.05)}100%{transform:translate3d(-3%,2%,0) scale(1.02)}}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.5deg)}}
@@ -37,3 +37,7 @@ main{overflow-x:clip}
  .bar .track>*{animation-delay:.15s}
 }
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* DW-165 r5: hidden-until-scrolled fallbacks: no IntersectionObserver (class .mo is never added), print, 2.5s timeout (.rv-all from motion.js), reduced motion */
+@media print{html.mo .rv,.rv{opacity:1!important;transform:none!important;transition:none!important}}
+html.rv-all .rv{opacity:1;transform:none}

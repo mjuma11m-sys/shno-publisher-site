@@ -1,0 +1,100 @@
+/* Utility classes replacing inline style="" attributes (CSP: no style-src unsafe-inline). html body + doubled class keeps the weight an inline style had (beats per-page rules like .dash .sub). */
+html body .u6002dd.u6002dd{display:flex;gap:10px;flex-wrap:wrap}
+html body .u84a87a.u84a87a{color:#ffbe28;text-decoration:none;font-weight:700}
+html body .u1fdfa0.u1fdfa0{background:none;border:0;color:#fff;font:inherit;cursor:pointer}
+html body .u19054f.u19054f{color:#fff;text-decoration:none}
+html body .u07fa7b.u07fa7b{flex:1 1 200px}
+html body .u116966.u116966{margin:0}
+html body .u86de7a.u86de7a{margin-top:18px}
+html body .udacb4d.udacb4d{direction:ltr}
+html body .uba92bb.uba92bb{display:grid;gap:18px;align-content:start}
+html body .u56f435.u56f435{margin-top:12px}
+html body .u8a77e5.u8a77e5{margin-top:8px}
+html body .uceb36a.uceb36a{display:grid;gap:20px;align-content:start}
+html body .uc98abd.uc98abd{color:var(--mut);margin:6px 0 0}
+html body .u1d3c1e.u1d3c1e{margin:6px 0 0;font-size:.95rem}
+html body .ubaa215.ubaa215{margin:6px 0 0;font-size:.85rem;color:var(--mut)}
+html body .u937691.u937691{display:grid;gap:12px;margin-top:12px}
+html body .u953bc9.u953bc9{margin:0;font:900 1.5rem Tajawal,sans-serif}
+html body .u51491e.u51491e{color:var(--mut);font-size:.9rem;font-weight:400}
+html body .u9aa121.u9aa121{display:grid;gap:10px}
+html body .u1ecdb4.u1ecdb4{margin:18px 0 10px}
+html body .u18976f.u18976f{margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap}
+html body .u34626a.u34626a{padding-block:48px;text-align:center}
+html body .u752d00.u752d00{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html body .ue1aad5.ue1aad5{display:block;color:var(--mut);margin-bottom:6px}
+html body .u15d1e5.u15d1e5{width:100%;font:inherit;font-size:1.05rem;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+html body .u8d75ba.u8d75ba{color:var(--mut);margin:0}
+html body .ub4fa4c.ub4fa4c{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+html body .u3922d3.u3922d3{min-width:0}
+html body .u5f4e3a.u5f4e3a{margin-top:10px;font-size:.88rem;color:var(--mut)}
+html body .ub12974.ub12974{max-width:720px}
+html body .udfd7f8.udfd7f8{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start}
+html body .u7e970f.u7e970f{display:grid;gap:16px}
+html body .u09a5de.u09a5de{max-width:820px}
+html body .u579304.u579304{color:var(--mut);margin-top:6px}
+html body .ubf5eac.ubf5eac{color:var(--mut)}
+html body .ud978b2.ud978b2{margin:10px 0 0;scroll-margin-top:110px}
+html body .uaadf00.uaadf00{display:grid;gap:14px;justify-items:center;text-align:center;padding:28px 18px}
+html body .uac1e13.uac1e13{border-radius:20px}
+html body .ud8868a.ud8868a{display:flex;align-items:center;gap:10px;background:#000;color:#fff;padding:13px 26px}
+html body .ua0ebce.ua0ebce{display:flex;align-items:center;gap:10px;background:#fff;color:#111}
+html body .u3c1d7d.u3c1d7d{width:100%;max-width:420px;text-align:right}
+html body .u3b6a3a.u3b6a3a{cursor:pointer}
+html body .ud2c171.ud2c171{margin-top:10px}
+html body .u908fe1.u908fe1{flex:1 1 220px}
+html body .ueecfdd.ueecfdd{display:grid;gap:18px}
+html body .ua562f4.ua562f4{justify-content:space-between}
+html body .u3b7ef0.u3b7ef0{flex:1 1 260px}
+html body .u08cde5.u08cde5{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+html body .ub2cb0b.ub2cb0b{padding:10px 12px;text-decoration:none;color:inherit}
+html body .u5b70e8.u5b70e8{font-size:1.6em;display:block}
+html body .uaa5b7a.uaa5b7a{padding:10px 12px;text-align:start;color:inherit;font:inherit;cursor:pointer}
+html body .u9d0961.u9d0961{font-size:1.1em;display:block;line-height:1.6}
+html body .uc24182.uc24182{align-items:end;gap:10px}
+html body .u8084b0.u8084b0{flex:1 1 180px}
+html body .u9ad6c4.u9ad6c4{align-items:end;gap:10px;margin-top:8px}
+html body .uf5ab06.uf5ab06{flex:1 1 160px}
+html body .u22bfbc.u22bfbc{margin:8px 0 0;line-height:2}
+html body .u9668f1.u9668f1{display:grid;gap:14px;margin-top:12px}
+html body .u15f7a6.u15f7a6{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:14px;background:#000}
+html body .uae3bf7.uae3bf7{margin:0;padding-inline-start:18px;line-height:1.9}
+html body .u71adf1.u71adf1{gap:10px;align-items:center;margin:4px 0 6px}
+html body .u958ab3.u958ab3{width:22px;height:22px}
+html body .u778d85.u778d85{margin:10px 0 4px;font-size:1rem}
+html body .uc9efd6.uc9efd6{white-space:pre-wrap;font:inherit;font-size:.9rem;margin:8px 0 0;max-height:420px;overflow:auto}
+html body .u6788b4.u6788b4{display:grid;gap:12px}
+html body .ud4e4c8.ud4e4c8{margin-top:8px;text-align:center}
+html body .u993172.u993172{justify-self:start}
+html body .uf6641f.uf6641f{display:grid;gap:8px}
+html body .ua28362.ua28362{background:var(--bg2);color:var(--fg);border:1px solid var(--line)}
+html body .u15fa78.u15fa78{gap:10px;align-items:center}
+html body .u249d01.u249d01{margin:0 0 12px}
+html body .ucff7c9.ucff7c9{margin:0;font-size:1rem}
+html body .uf41ada.uf41ada{margin:16px 0 0;font-size:1rem}
+html body .u95767c.u95767c{border:0;padding:0;margin:0;display:grid;gap:6px}
+html body .uc81ce4.uc81ce4{margin-bottom:4px}
+html body .u01ef7f.u01ef7f{display:flex;gap:8px;align-items:center}
+html body .u81ac49.u81ac49{flex:none;width:20px;height:20px}
+html body .u0b3aae.u0b3aae{color:var(--ok)}
+html body .uca6f5d.uca6f5d{gap:6px;flex-wrap:wrap}
+html body .u409862.u409862{min-height:110px}
+html body .ue4a423.ue4a423{gap:10px;flex-wrap:wrap}
+html body .u061383.u061383{flex:1 1 140px}
+html body .ud757a2.ud757a2{margin:6px 0 0;font-size:1rem}
+html body .u33ec94.u33ec94{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+html body .u7a96d9.u7a96d9{max-width:140px}
+html body .u21e8bb.u21e8bb{max-width:160px}
+html body .u0cd258.u0cd258{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+html body .u761d3a.u761d3a{margin-bottom:10px}
+html body .ubd8b3e.ubd8b3e{display:flex;gap:4px;align-items:flex-end;height:60px;margin-bottom:10px}
+html body .uc0083b.uc0083b{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:.9rem}
+html body .u2061a0.u2061a0{display:grid;gap:8px;padding:10px 12px}
+html body .u4725bb.u4725bb{gap:8px;flex-wrap:wrap}
+html body .ue219a2.ue219a2{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+html body .u0ddf06.u0ddf06{overflow-x:auto}
+html body .ud6e47a.ud6e47a{font-size:.9rem}
+html body .u46f5b5.u46f5b5{margin:0;font-size:1.2rem}
+html body .u29826e.u29826e{margin:8px 0 0;font-size:1.2rem}
+html body .u84f4c5.u84f4c5{margin:6px 0 0}
+html body .uc1f73b.uc1f73b{margin:0;padding-inline-start:20px;line-height:2}

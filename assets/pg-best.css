@@ -1,0 +1,5 @@
+.best{padding-block:28px 8px;display:grid;gap:18px}.best h1{margin:0;font:900 clamp(1.6rem,3.6vw,2.4rem)/1.3 "Tajawal",sans-serif;text-wrap:balance}
+.best .lead{color:var(--mut);margin:0;max-width:65ch}.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bgrid .lc{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;color:var(--fg);text-decoration:none;min-width:0}
+.bgrid .lc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--bg2)}.bgrid .lc small{color:var(--mut)}
+.subbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}

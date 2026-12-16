@@ -1,0 +1,41 @@
+.ad{padding-block:28px 8px;display:grid;gap:18px;max-width:860px}
+.ad h1{margin:0;font:900 clamp(1.6rem,3.4vw,2.4rem)/1.3 "Tajawal",sans-serif}
+.ad .lead{color:var(--mut);line-height:1.9;margin:6px 0 0}
+.abox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:12px;min-width:0}
+.abox h2{margin:0;font-size:1.15rem}
+.anum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.anum div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.anum b{display:block;font-size:clamp(22px,4.5vw,32px);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.anum span{color:var(--mut);font-size:.85rem}
+.afmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.afmt div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;min-width:0}
+.afmt h3{margin:0;font-size:1rem}
+.ad ul{margin:0;padding-inline-start:20px;line-height:2}
+.ad .hint{color:var(--mut);font-size:.85rem;margin:0}
+@media (max-width:760px){.anum{grid-template-columns:1fr 1fr}.afmt{grid-template-columns:1fr}}
+.adcta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.stickycta{display:none}@media (max-width:600px){.stickycta{display:inline-flex;position:sticky;bottom:12px;justify-self:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:5}}
+/* DW-165 r4: centered column on desktop; mobile CTA = fixed bottom bar with safe-area inset + matching bottom padding */
+.ad{margin-inline:auto;max-width:760px;width:100%}
+@media (max-width:600px){.stickycta{position:fixed;inset-inline:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-self:auto;justify-content:center;min-height:48px;z-index:20}.ad{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* DW-165 r5: mobile fixed CTA bar never hides the end of the page (footer included); desktop pairs boxes side by side */
+@media (max-width:600px){body:has(.stickycta){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+.apair{display:grid;gap:18px;min-width:0}
+@media (min-width:900px){
+.ad{max-width:1000px}
+.apair{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.apair-b{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+.apair .anum{grid-template-columns:repeat(2,minmax(0,1fr))}
+.apair-b .abox:last-child{background:linear-gradient(160deg,#16233f,#0e1730);border-color:rgba(255,190,40,.35)}
+}
+.apair .abox{align-content:start}
+
+/* DW-165 r6: paired boxes fill their row: topics list spreads evenly, contact content is centred with the CTA at the bottom */
+@media (min-width:900px){
+.apair .abox{display:flex;flex-direction:column;align-content:normal}
+.apair #a-top{flex:1;display:grid;grid-auto-rows:1fr;align-items:center;padding-block:4px}
+.apair #adnum .hint{margin-top:auto}
+.apair-b .abox:last-child{justify-content:center;gap:16px}
+.apair-b .abox:last-child .hint{font-size:.95rem;line-height:1.8}
+.apair-b .abox:last-child p:last-child{margin:0}
+}

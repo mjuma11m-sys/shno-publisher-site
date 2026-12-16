@@ -1,20 +1,27 @@
+/* DW-165 r3: self-hosted fonts (OFL: IBM Plex Sans Arabic, Tajawal), subset Arabic+Latin. No Google Fonts. */
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-700.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/tajawal-700.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/tajawal-900.woff2) format("woff2")}
+@font-face{font-family:"Plex Fallback";src:local("Tahoma"),local("Arial"),local("Noto Sans Arabic");size-adjust:97%;ascent-override:104%;descent-override:34%;line-gap-override:0%}
+@font-face{font-family:"Tajawal Fallback";src:local("Tahoma"),local("Arial"),local("Noto Sans Arabic");size-adjust:95%;ascent-override:100%;descent-override:36%;line-gap-override:0%}
 :root{--bg:#0b1222;--bg2:#111a2e;--card:#152038;--line:#24324d;--fg:#eef2f8;--mut:#a9b6cc;--ac:#ffbe28;--ac2:#ffd36b;--ok:#4cc38a;--r:18px;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "IBM Plex Sans Arabic","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "IBM Plex Sans Arabic","Tajawal","Plex Fallback",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 a{color:var(--ac);text-underline-offset:3px}
 a:hover{color:var(--ac2)}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 header.top{position:sticky;top:0;z-index:10;background:rgba(11,18,34,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand{white-space:nowrap;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);font-family:"Tajawal",sans-serif;font-weight:900;font-size:1.15rem}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);font-family:"Tajawal","Tajawal Fallback",sans-serif;font-weight:900;font-size:1.15rem}
 .brand img{width:40px;height:40px;border-radius:11px}
-.brand small{display:block;font:500 .78rem/1.2 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}
+.brand small{display:block;font:400 .78rem/1.2 "IBM Plex Sans Arabic","Plex Fallback",sans-serif;color:var(--mut)}
 nav.links{display:flex;gap:6px;flex-wrap:wrap}
 nav.links a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.95rem}
 nav.links a:hover,nav.links a[aria-current]{color:var(--fg);background:var(--card)}
 .hero{padding-block:72px 48px;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center}
-.hero h1{font-family:"Tajawal",sans-serif;font-weight:900;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.2;margin:0 0 14px;text-wrap:balance}
+.hero h1{font-family:"Tajawal","Tajawal Fallback",sans-serif;font-weight:900;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.2;margin:0 0 14px;text-wrap:balance}
 .hero h1 span{color:var(--ac)}
 .hero p.lead{font-size:1.12rem;color:var(--mut);max-width:58ch;margin:0 0 26px}
 .hero .art{justify-self:center}
@@ -26,13 +33,13 @@ nav.links a:hover,nav.links a[aria-current]{color:var(--fg);background:var(--car
 .btn.sec{border:1px solid var(--line);color:var(--fg)}
 .btn.sec:hover{background:var(--card);color:var(--fg)}
 section{padding-block:40px}
-h2.sec{font-family:"Tajawal",sans-serif;font-weight:900;font-size:1.7rem;margin:0 0 6px}
+h2.sec{font-family:"Tajawal","Tajawal Fallback",sans-serif;font-weight:900;font-size:1.7rem;margin:0 0 6px}
 p.sub{color:var(--mut);margin:0 0 26px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
 .card h3{margin:6px 0 6px;font-size:1.12rem}
 .card p{margin:0;color:var(--mut);font-size:.98rem}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,190,40,.14);color:var(--ac);font-weight:800;font-family:"Tajawal",sans-serif}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,190,40,.14);color:var(--ac);font-weight:800;font-family:"Tajawal","Tajawal Fallback",sans-serif}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--bg2);color:var(--mut);padding:6px 14px;border-radius:999px;font-size:.9rem}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
@@ -40,7 +47,7 @@ summary{cursor:pointer;font-weight:700}
 details p{color:var(--mut);margin:10px 0 0}
 .en{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .doc{max-width:760px;margin:0 auto;padding-block:48px 24px}
-.doc h1{font-family:"Tajawal",sans-serif;font-weight:900;font-size:2.1rem;margin:0 0 4px;color:var(--fg)}
+.doc h1{font-family:"Tajawal","Tajawal Fallback",sans-serif;font-weight:900;font-size:2.1rem;margin:0 0 4px;color:var(--fg)}
 .doc .meta{color:var(--mut);margin:0 0 28px;font-size:.95rem}
 .doc h2{font-size:1.2rem;margin:30px 0 8px;color:var(--ac)}
 .doc ul{padding-inline-start:22px}
@@ -78,4 +85,70 @@ footer.bot a{padding-inline:6px}
 .srow a.st{padding-block:10px}
 .tbl td a{padding-block:10px}
 main button:not(.thb):not([aria-hidden]),.btn2,.btn3{min-height:44px!important}
+}
+
+/* DW-165 UX layer */
+[hidden],nav.links a[hidden],footer.bot a[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sub-btn{order:3;display:inline-flex;align-items:center;padding:8px 18px;border-radius:999px;background:var(--ac);color:#1a1300;font-weight:800;text-decoration:none;white-space:nowrap;flex:none;font-size:.95rem}
+.sub-btn:hover{background:var(--ac2);color:#1a1300}
+nav.links .more{display:none;font:inherit;font-size:.88rem;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;flex:none}
+nav.links .own{color:var(--ac)}
+nav.links .more[data-cur]{border-color:var(--ac);color:var(--ac)}
+@media (max-width:760px){
+ header.top .sub-btn{order:2;margin-inline-start:auto;padding:7px 14px}
+ header.top nav.links{mask-image:none;-webkit-mask-image:none;overflow:visible;flex-wrap:wrap;gap:6px}
+ nav.links .more{display:inline-flex;align-items:center;min-height:44px}
+ nav.links a.x{display:none!important}
+ .msheet{position:absolute;inset-inline:0;top:100%;z-index:30;display:grid;gap:2px;padding:8px 16px 14px;background:var(--bg2);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.6)}
+ .mback{position:fixed;inset:0;z-index:9;background:rgba(3,6,14,.62)}
+ .mback[hidden]{display:none}
+ .msheet[hidden]{display:none}
+ .msheet a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;color:var(--fg);text-decoration:none;font-weight:600}
+ .msheet a:hover,.msheet a[aria-current]{background:var(--card);color:var(--ac)}
+ .msheet .msx{font:inherit;font-weight:600;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--mut);cursor:pointer}
+ .msheet .msx:hover{color:var(--fg)}
+ .msheet a:focus-visible,.msheet .msx:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+}
+@media (min-width:761px){.msheet,.mback{display:none!important}}
+/* footer */
+footer.bot .wrap{display:grid;gap:14px;justify-content:stretch}
+footer.bot .cp{margin:0}
+footer.bot .fl{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer.bot .fl a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mut)}
+footer.bot .fl a:hover{color:var(--ac)}
+footer.bot .fl svg{width:18px;height:18px;flex:none}
+
+@media (max-width:600px){footer.bot .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}footer.bot .fl a[href*="youtube.com"]{grid-column:1/-1}}
+/* cover fallback: navy 16:9 box with the title when an image fails */
+.imgfb{aspect-ratio:16/9;width:100%;display:grid;place-items:center;text-align:center;padding:12px;overflow:hidden;color:var(--fg);font:700 .95rem/1.5 "Tajawal",sans-serif;background:linear-gradient(135deg,#152038,#0b1222);position:relative}
+.imgfb::before{content:"";position:absolute;inset:0;background:url(icon-192.png) center/56px no-repeat;opacity:.35}
+.imgfb span{position:relative}
+.ls .imgfb,.sh .imgfb{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.sh{position:relative}
+.poster .imgfb{height:100%;aspect-ratio:auto;font-size:1.2rem}
+.poster img,.card3 img,.lc img,.ls img,.sh img{color:transparent;font-size:0}
+/* sources page filter + sticky ad CTA */
+.sfilter{width:100%;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){html.mo .rv,.rv{opacity:1!important;transform:none!important;transition:none!important}}
+.it .imgfb{width:38px;height:50px;aspect-ratio:auto;padding:0;border-radius:8px}
+
+/* DW-165 r5: <=600px header = one row <=64px: logo, subscribe, "more" (all nav links live in the sheet) */
+@media (max-width:600px){
+ header.top .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}
+ header.top nav.links{order:3;flex:none;width:auto;gap:0;overflow:visible}
+ header.top nav.links a{display:none!important}
+ header.top .brand{gap:8px;min-width:0;font-size:1.05rem}
+ header.top .brand small{display:none}
+ header.top .sub-btn{order:2;min-height:44px;font-size:.9rem;padding-inline:14px}
+ .msheet{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto}
+}
+/* DW-165 r6: WCAG 2.5.8 - every text link is at least 24x24 CSS px */
+p a:not(.btn),li a:not(.btn),nav.crumb a,.pnote a{display:inline-block;min-height:24px;line-height:24px;box-sizing:border-box}
+/* DW-165 r7: mobile footer = compact 3-column grid (<=4 rows), tap targets >=32px */
+@media (max-width:600px){
+footer.bot .wrap{padding-block:16px;gap:8px}
+footer.bot .fl{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+footer.bot .fl a[href*="youtube.com"]{grid-column:span 2}
+footer.bot .fl a{font-size:.88rem;padding-inline:2px;min-height:32px!important}
 }

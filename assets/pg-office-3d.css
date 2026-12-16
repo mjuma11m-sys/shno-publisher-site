@@ -1,0 +1,49 @@
+.stage3d.notags .tag3:not(.sel){opacity:0!important;pointer-events:none}
+@media (max-width:600px){.tag3:not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:5px;gap:0}}
+.roster{display:grid;gap:10px;margin-top:12px;padding:0 18px 18px}.roster h4{margin:0 0 4px;font-size:.9rem;display:flex;align-items:center;gap:8px}.roster h4 i{width:10px;height:10px;border-radius:3px;display:inline-block}.roster .rw{display:flex;flex-wrap:wrap;gap:6px}.roster button{font:inherit;font-size:.85rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.roster button:hover,.roster button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac)}.roster button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.office{display:grid;grid-template-columns:1fr;gap:18px;padding-block:24px 8px}
+.stage3d{position:relative;height:min(72vh,720px);min-height:460px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#0b1222;touch-action:none}
+.stage3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.hud{position:absolute;inset-inline:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px;pointer-events:none;z-index:3}
+.hud h2{margin:0;font:900 1.3rem/1.2 "Tajawal",sans-serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hud h2 small{display:block;font:500 .8rem "IBM Plex Sans Arabic",sans-serif;color:#cbd5e1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.chip2{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(11,18,34,.72);border:1px solid rgba(255,255,255,.12);font-size:.85rem;color:#fff;backdrop-filter:blur(8px)}
+.chip2 i{width:8px;height:8px;border-radius:50%;display:inline-block;background:#4cc38a;animation:ring 2s infinite}
+.chip2 button{all:unset;cursor:pointer}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(76,195,138,.6)}70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.tags{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tag3{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:12px;background:rgba(255,255,255,.96);color:#0b1222;font:800 .82rem "Tajawal",sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);border-inline-end:4px solid var(--z);transition:transform .15s,opacity .2s}
+.tag3:hover,.tag3.sel{transform:translate(-50%,-100%) scale(1.08);outline:2px solid #ffbe28}
+.tag3 .d{width:8px;height:8px;border-radius:50%}
+.tag3.working .d{animation:blink 1.4s infinite}
+.tag3::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
+@keyframes blink{50%{opacity:.3}}
+.toast{position:absolute;inset-inline-start:18px;bottom:16px;z-index:3;display:flex;flex-direction:column;gap:8px;max-width:min(380px,80%)}
+.toast div{background:rgba(11,18,34,.8);border:1px solid rgba(255,255,255,.12);color:#e5e7eb;border-radius:12px;padding:8px 12px;font-size:.85rem;backdrop-filter:blur(8px);animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hint3{position:absolute;inset-inline-end:18px;bottom:16px;z-index:3;color:#cbd5e1;font-size:.8rem;background:rgba(11,18,34,.6);padding:6px 10px;border-radius:10px}
+.fallback{padding:24px;color:var(--mut)}
+.side{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-width:0}
+.panel h3{margin:0 0 10px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font:900 1.35rem/1.2 "Tajawal",sans-serif;color:var(--ac)}
+.kpi span{color:var(--mut);font-size:.82rem}
+.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.feed li{display:grid;grid-template-columns:10px 92px 1fr;gap:10px;align-items:start;font-size:.92rem}
+.feed time{color:var(--mut);font-size:.78rem;direction:ltr;text-align:right;padding-top:2px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:7px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+.pill i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.agent-head{display:flex;gap:12px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 1.2rem "Tajawal",sans-serif;color:#0b1222;flex:none}
+.agent-head p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.task{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:.95rem}
+@media (max-width:980px){.side{grid-template-columns:1fr}}
+@media (max-width:600px){.stage3d{height:64vh}.hud{padding:10px 12px;gap:6px}.hud h2{font-size:1.05rem}.hud h2 small,.hint3,.toast{display:none}.chips{gap:4px}.chip2{padding:4px 8px;font-size:.72rem}.chip2.opt{display:none}.tag3{font-size:.7rem;padding:3px 7px}}
+@media (prefers-reduced-motion:reduce){.chip2 i,.tag3.working .d,.toast div{animation:none}}

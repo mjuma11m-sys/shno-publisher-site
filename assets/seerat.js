@@ -75,7 +75,7 @@
  "channel_id": "UC9cRb1ZtQKdpVh8-2bLxZtw"
 };
 var s=document.getElementById("sr-status");
-if(D.youtube){s.innerHTML='<a class="st live" href="'+D.youtube+'" rel="noopener"><i></i> اشترك بالقناة على يوتيوب'+(D.handle?' · <span dir="ltr">'+D.handle+'</span>':'')+'</a>';}
+if(D.youtube&&/^https:\/\//i.test(D.youtube)){var ya=document.createElement("a");ya.className="st live";ya.href=D.youtube;ya.rel="noopener";ya.appendChild(document.createElement("i"));ya.appendChild(document.createTextNode(" اشترك بالقناة على يوتيوب"));if(D.handle){ya.appendChild(document.createTextNode(" · "));var hs=document.createElement("span");hs.dir="ltr";hs.textContent=D.handle;ya.appendChild(hs);}s.replaceChildren(ya);}
 else{s.innerHTML='<span class="st"><i></i> القناة تتجهّز الحين، والرابط ينحط هني أول ما تنفتح</span>';}
 var t=new Date();t.setHours(0,0,0,0);var ul=document.getElementById("sr-occ"),n=0,first=true;
 D.occasions.forEach(function(o){var d=new Date(o.date+"T00:00:00");if(d<t||n>=8)return;n++;

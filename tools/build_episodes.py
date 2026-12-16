@@ -157,51 +157,10 @@ def mmss(s):
 
 sys.path.insert(0, "tools")
 from shell import page
+import covers as C
 
 
-CSS = """<style>
-.ep{padding-block:28px 8px;display:grid;gap:20px}
-.crumb{color:var(--mut);font-size:.88rem}.crumb a{color:var(--mut)}
-.ep h1{margin:0;font:900 clamp(1.5rem,3.2vw,2.3rem)/1.3 "Tajawal",sans-serif;text-wrap:balance}
-.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:.88rem}.meta a{color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg2)}.meta a:hover{color:var(--ac)}.meta span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg2)}
-.poster{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-width:100%;background:var(--bg2)}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.poster span{position:absolute;inset-inline-start:16px;bottom:16px;background:#d92b2b;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px}
-.ecols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
-.box h2{margin:0 0 10px;font-size:1.1rem}
-.lead{font-size:1.05rem;line-height:1.9;max-width:65ch;margin:0}
-.chap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.chap a{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}
-.chap a:hover{color:var(--ac)}.chap b{font-variant-numeric:tabular-nums;color:var(--ac);direction:ltr;text-align:right;font-weight:700}
-.cred{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.9rem;color:var(--mut);line-height:1.7}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card3{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--fg);text-decoration:none;display:flex;flex-direction:column}
-.card3 img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:var(--bg2)}
-.card3 div{padding:12px 14px;display:grid;gap:6px}.card3 b{line-height:1.5}.card3 small{color:var(--mut)}
-.card3:hover b{color:var(--ac)}
-.topics{display:flex;gap:8px;flex-wrap:wrap}.topics a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;color:var(--fg);text-decoration:none}.topics a:hover{color:var(--ac)}.topics small{color:var(--mut)}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pn a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;color:var(--fg);text-decoration:none;display:grid;gap:2px;line-height:1.5}.pn a:hover{color:var(--ac)}.pn a.old{text-align:left}.pn small{color:var(--mut)}
-@media (max-width:600px){.pn{grid-template-columns:1fr}.pn a.old{text-align:right}}
-.tk{margin:0;padding:0;list-style:none;counter-reset:k;display:grid;gap:10px}.tk li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;line-height:1.8}
-.tk li::before{content:counter(k);width:32px;height:32px;border-radius:50%;background:var(--ac);color:#1a1300;font:900 1rem/32px "Tajawal",sans-serif;text-align:center}
-.card3 small{color:var(--mut)}
-.subcta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0}.subcta span{color:var(--mut);font-size:.95rem}.share{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.share a,.share button{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;color:var(--fg)}.share a:hover,.share button:hover{color:var(--ac)}.share a:focus-visible,.share button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.share input{width:min(100%,360px);font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)}.cpm{color:var(--mut);font-size:.85rem}
-.pwrap{display:grid;gap:6px}.pnote{margin:0;color:var(--mut);font-size:.8rem}.pnote a{color:var(--mut)}iframe.poster{width:100%;height:auto}iframe.sh{width:100%;height:auto}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px dashed var(--ac);border-radius:16px;padding:14px 18px;color:var(--fg);text-decoration:none}.cta span{color:var(--ac)}.cta:hover b{color:var(--ac)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:.85rem}
-.chips button[aria-pressed="true"]{background:var(--ac);color:#1a1300;border-color:var(--ac);font-weight:700}.chips button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.sh{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);aspect-ratio:9/16;display:block;color:#fff;text-decoration:none}
-.sh img{width:100%;height:100%;object-fit:cover;display:block}
-.sh span{position:absolute;inset:auto 0 0 0;padding:28px 10px 10px;font-size:.85rem;line-height:1.5;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-.tr summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tr summary::-webkit-details-marker{display:none}
-.tr summary h2{margin:0}.tr summary h2::before{content:"▸ ";color:var(--ac)}.tr[open] summary h2::before{content:"▾ "}.tr summary span{color:var(--mut);font-size:.85rem}
-.tr section{margin-top:16px}.tr h3{margin:0 0 6px;font-size:1rem}.tr h3 a{color:var(--ac);text-decoration:none;font-variant-numeric:tabular-nums;margin-inline-end:6px}
-.tr p{margin:0;line-height:2;max-width:70ch}
-@media (max-width:900px){.ecols{grid-template-columns:1fr}}
-</style>"""
+CSS = '<link rel="stylesheet" href="assets/pg-episode.css">'
 
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -246,7 +205,7 @@ def build():
         ld.update(stat(e["id"]))
         rel = [x for x in shorts if topic(x["title"]) == topic(e["title"]) != "أخرى"][:6]
         rel_html = ("" if not rel else '<section class="box"><h2>شورتس من نفس الموضوع</h2><div class="sgrid">'
-                    + "".join(f'<a class="sh" href="short-{x["id"]}.html"><img src="{x["thumb"]}" alt="" loading="lazy" width="480" height="360"><span>{e_(x["title"])}</span></a>' for x in rel) + "</div></section>")
+                    + "".join(f'<a class="sh" href="short-{x["id"]}.html">{C.tall(x["id"], x["thumb"])}<span>{e_(x["title"])}</span></a>' for x in rel) + "</div></section>")
         newer, older = (eps[i - 1] if i > 0 else None), (eps[i + 1] if i + 1 < len(eps) else None)
         pn_html = ('<nav class="pn" aria-label="حلقات ثانية">'
                    + (f'<a href="episode-{newer["id"]}.html" rel="next"><small>الحلقة الأحدث</small>{e_(newer["title"])}</a>' if newer else "<span></span>")
@@ -261,10 +220,10 @@ def build():
 <nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html">الحلقات</a> ‹ {e_(e['title'][:40])}</nav>
 <h1>{e_(e['title'])}</h1>
 <div class="meta"><span class="pill">{ardate(e['published'])}</span><span class="pill">{mmss(e['secs'])} دقيقة</span>{f'<a class="pill" href="topic-{TOPIC_PAGES[topic(e["title"])][0]}.html">{TOPIC_PAGES[topic(e["title"])][1]}</a>' if topic(e["title"]) in TOPIC_PAGES else '<span class="pill">باللهجة البحرينية</span>'}</div>
-<div class="pwrap"><a class="poster" href="{watch}" target="_blank" rel="noopener" data-yt="{e['id']}"><img src="{thumb}" alt="غلاف حلقة {e_(e['title'])}" loading="eager" width="1280" height="720"><span>▶ شغّل الحلقة هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط بس · <a href="{watch}" target="_blank" rel="noopener">أو افتحها على يوتيوب</a></p></div>
+<div class="pwrap"><a class="poster" href="{watch}" target="_blank" rel="noopener" data-yt="{e['id']}">{C.wide(e["id"], thumb, alt="غلاف حلقة " + e["title"], w=1280, h=720, sizes="(min-width:900px) 900px, 100vw", lazy=False)}<span>▶ شغّل الحلقة هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط بس · <a href="{watch}" target="_blank" rel="noopener">أو افتحها على يوتيوب</a></p></div>
 <script src="assets/episode.js" defer></script>
 <div class="ecols">
- <div style="display:grid;gap:20px;align-content:start">
+ <div class="uceb36a">
   <section class="box"><h2>شنو السالفة؟</h2><p class="lead">{e_(summary)}</p></section>
   {('<section class="box"><h2>شنو تعلمنا</h2><ol class="tk">' + "".join(f"<li>{e_(t)}</li>" for t in takeaways[e["id"]]) + "</ol></section>") if e["id"] in takeaways else ""}
   <section class="box"><h2>المصادر والحقوق</h2><ul class="cred">{''.join(f'<li>{linkify(c)}</li>' for c in credits) or '<li>المصادر بوصف الفيديو على يوتيوب.</li>'}</ul></section>
@@ -288,14 +247,14 @@ def build():
     if shorts:
         used = [k for k in list(TOPICS) + ["أخرى"] if any(topic(x["title"]) == k for x in shorts)]
         chips = '<button type="button" data-t="" aria-pressed="true">الكل</button>' + "".join(f'<button type="button" data-t="{k}" aria-pressed="false">{k}</button>' for k in used)
-        tiles = "".join(f'<a class="sh" data-t="{topic(x["title"])}" href="short-{x["id"]}.html"><img src="{x["thumb"]}" alt="" loading="lazy" width="480" height="360"><span>{e_(x["title"])}</span></a>' for x in shorts)
-        shorts_html = (f'<div style="display:grid;gap:12px;margin-top:12px"><h2 style="margin:0;font:900 1.5rem Tajawal,sans-serif">الشورتس <small style="color:var(--mut);font-size:.9rem;font-weight:400">{len(shorts)}</small></h2>'
+        tiles = "".join(f'<a class="sh" data-t="{topic(x["title"])}" href="short-{x["id"]}.html">{C.tall(x["id"], x["thumb"])}<span>{e_(x["title"])}</span></a>' for x in shorts)
+        shorts_html = (f'<div class="u937691" id="shorts"><h2 class="u953bc9">الشورتس <small class="u51491e">{len(shorts)}</small></h2>'
                        f'<div class="chips" role="group" aria-label="الموضوع">{chips}</div><div class="sgrid">{tiles}</div></div>'
                        '<script src="assets/episodes.js" defer></script>')
-    cards = "".join(f'<a class="card3" href="episode-{e["id"]}.html"><img src="https://i.ytimg.com/vi/{e["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><div><b>{e_(e["title"])}</b><small>{ardate(e["published"])} · {mmss(e["secs"])} دقيقة</small></div></a>' for e in eps)
+    cards = "".join(f'<a class="card3" href="episode-{e["id"]}.html">{C.wide(e["id"])}<span class="dur">{mmss(e["secs"])}</span><div><b>{e_(e["title"])}</b><small>{ardate(e["published"])}</small></div></a>' for e in eps)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "حلقات شنو السالفة؟",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}episode-{e['id']}.html"} for i, e in enumerate(eps)]}
-    body = f"""{CSS}<div class="wrap"><section class="ep"><div><h1>الحلقات</h1><p style="color:var(--mut);margin:6px 0 0">كل حلقات «شنو السالفة؟» الطويلة: الملخص والفصول ومصادر كل حلقة.</p><p style="margin:6px 0 0;font-size:.95rem"><a href="ideas.html">💡 اقترح موضوع الحلقة الجاية وصوّت ←</a></p><p style="margin:6px 0 0;font-size:.85rem;color:var(--mut)">تابع بـ RSS: <a href="feed.xml">الحلقات</a> · <a href="feed-shorts.xml">الشورتس</a></p></div><div class="grid">{cards}</div>{shorts_html}</section></div>"""
+    body = f"""{CSS}<div class="wrap"><section class="ep"><div><h1>الحلقات</h1><p class="uc98abd">كل حلقات «شنو السالفة؟» الطويلة: الملخص والفصول ومصادر كل حلقة.</p><p class="u1d3c1e"><a href="ideas.html">💡 اقترح موضوع الحلقة الجاية وصوّت ←</a></p><p class="ubaa215">تابع بـ RSS: <a href="feed.xml">الحلقات</a> · <a href="feed-shorts.xml">الشورتس</a></p></div><div class="grid">{cards}</div>{shorts_html}</section></div>"""
     page("episodes.html", "الحلقات · شنو السالفة؟", "كل حلقات «شنو السالفة؟» باللهجة البحرينية: الحلقات الطويلة بملخصها وفصولها ومصادرها، والشورتس حسب الموضوع.", body, nav="episodes.html", ld=ld)
     # topic hubs
     topic_links = []
@@ -305,19 +264,19 @@ def build():
         if not te and not ts:
             continue
         topic_links.append(f'<a href="topic-{slug}.html">{name} <small>{len(te) + len(ts)}</small></a>')
-        tcards = "".join(f'<a class="card3" href="episode-{x["id"]}.html"><img src="https://i.ytimg.com/vi/{x["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><div><b>{e_(x["title"])}</b><small>{ardate(x["published"])} · {mmss(x["secs"])} دقيقة</small></div></a>' for x in te)
-        ttiles = "".join(f'<a class="sh" href="short-{x["id"]}.html"><img src="{x["thumb"]}" alt="" loading="lazy" width="480" height="360"><span>{e_(x["title"])}</span></a>' for x in ts)
+        tcards = "".join(f'<a class="card3" href="episode-{x["id"]}.html">{C.wide(x["id"])}<div><b>{e_(x["title"])}</b><small>{ardate(x["published"])} · {mmss(x["secs"])} دقيقة</small></div></a>' for x in te)
+        ttiles = "".join(f'<a class="sh" href="short-{x["id"]}.html">{C.tall(x["id"], x["thumb"])}<span>{e_(x["title"])}</span></a>' for x in ts)
         tbody = (f'{CSS}<div class="wrap"><section class="ep"><nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html">الحلقات</a> ‹ {name}</nav>'
-                 f'<div><h1>{name}</h1><p class="lead" style="color:var(--mut);margin-top:6px">{intro}</p></div>'
-                 + (f'<h2 style="margin:0;font-size:1.2rem">الحلقات</h2><div class="grid">{tcards}</div>' if te else "")
-                 + (f'<h2 style="margin:8px 0 0;font-size:1.2rem">الشورتس</h2><div class="sgrid">{ttiles}</div>' if ts else "")
+                 f'<div><h1>{name}</h1><p class="lead u579304">{intro}</p></div>'
+                 + (f'<h2 class="u46f5b5">الحلقات</h2><div class="grid">{tcards}</div>' if te else "")
+                 + (f'<h2 class="u29826e">الشورتس</h2><div class="sgrid">{ttiles}</div>' if ts else "")
                  + '</section></div>')
         tld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{name} · شنو السالفة؟", "description": intro,
                "hasPart": [{"@type": "VideoObject", "name": x["title"], "url": f"{BASE}episode-{x['id']}.html"} for x in te]}
         page(f"topic-{slug}.html", f"{name} · شنو السالفة؟", intro, tbody, nav="episodes.html",
              ld=graph(tld, [("الرئيسية", BASE), ("الحلقات", f"{BASE}episodes.html"), (name, f"{BASE}topic-{slug}.html")]))
     if topic_links:
-        hub = '<nav class="topics" aria-label="المواضيع">' + "".join(topic_links) + "</nav>"
+        hub = '<nav class="topics" aria-label="المواضيع"><a href="episodes.html" aria-current="page">الكل</a>' + "".join(topic_links) + "</nav>"
         txt = open("episodes.html").read().replace('<div class="grid">', hub + '<div class="grid">', 1)
         open("episodes.html", "w").write(txt)
     # per-short pages
@@ -339,29 +298,31 @@ def build():
         host = lambda u: re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
         cfix = [c for c in (json.load(open("data/corrections.json")) if os.path.exists("data/corrections.json") else []) if c.get("yt") == x["id"]]
         corshort = "".join(f'<section class="box"><h2>{e_(c["kind"])} · {e_(c["date"])}</h2><p class="lead">{e_(c["fix"])}</p>'
-                           f'<p class="hint" style="margin:6px 0 0"><a href="sources.html#corrections">سجل التصحيحات ←</a></p></section>' for c in cfix)
-        srcbox = (f'<section class="box"><h2>المصادر</h2><p class="lead">{e_(src["claim"])}</p><ol style="margin:0;padding-inline-start:20px;line-height:2">'
+                           f'<p class="hint u84f4c5"><a href="sources.html#corrections">سجل التصحيحات ←</a></p></section>' for c in cfix)
+        srcbox = (f'<section class="box"><h2>المصادر</h2><p class="lead">{e_(src["claim"])}</p><ol class="uc1f73b">'
                   + "".join(f'<li><a href="{e_(u)}" target="_blank" rel="noopener nofollow">{e_(host(u))}</a></li>' for u in src["sources"])
-                  + '</ol><p class="hint" style="margin:6px 0 0"><a href="sources.html">كل المصادر ←</a></p></section>') if src else ""
-        sb = (f'{CSS}<div class="wrap"><article class="ep" style="max-width:720px">'
-              f'<nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html">الحلقات</a> ‹ شورت</nav>'
+                  + '</ol><p class="hint u84f4c5"><a href="sources.html">كل المصادر ←</a></p></section>') if src else ""
+        moresh = (('<section class="box more-sh"><h2>شورتس ثانية</h2><div class="sgrid">' + "".join(f'<a class="sh" href="short-{y["id"]}.html">{C.tall(y["id"], y["thumb"])}<span>{e_(y["title"])}</span></a>' for y in ([z for z in shorts if z["id"] != x["id"] and topic(z["title"]) == k] + [z for z in shorts if z["id"] != x["id"] and topic(z["title"]) != k])[:3]) + '</div></section>') if len(shorts) > 1 else "")
+        sb = (f'{CSS}<div class="wrap"><article class="ep ub12974">'
+              f'<nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html#shorts">الشورتس</a> ‹ <span>{e_(x["title"])}</span></nav>'
               f'<h1>{e_(x["title"])}</h1>'
               f'<div class="meta"><span>{ardate(x["published"])}</span>'
               + (f'<a href="topic-{TOPIC_PAGES[k][0]}.html">{TOPIC_PAGES[k][1]}</a>' if k in TOPIC_PAGES else "") + '</div>'
-              f'<div style="display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:start" class="scol">'
-              f'<div class="pwrap"><a class="sh" href="{yurl}" target="_blank" rel="noopener" data-yt="{x["id"]}"><img src="{x["thumb"]}" alt="غلاف شورت {e_(x["title"])}" width="480" height="360"><span>▶ شغّل هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط · <a href="{yurl}" target="_blank" rel="noopener">أو على يوتيوب</a></p></div>'
+              f'<div class="scol udfd7f8">'
+              f'<div class="pwrap"><a class="sh" href="{yurl}" target="_blank" rel="noopener" data-yt="{x["id"]}">{C.tall(x["id"], x["thumb"], alt="غلاف شورت " + x["title"], lazy=False)}<span>▶ شغّل هني</span></a><p class="pnote">التشغيل من يوتيوب ويبدأ لما تضغط · <a href="{yurl}" target="_blank" rel="noopener">أو على يوتيوب</a></p></div>'
               '<script src="assets/short.js" defer></script>'
-              f'<div style="display:grid;gap:16px"><section class="box"><h2>عن الشورت</h2><p class="lead">{e_(desc)}</p></section>'
+              f'<div class="u7e970f"><section class="box"><h2>عن الشورت</h2><p class="lead">{e_(desc)}</p></section>'
               + srcbox + corshort
-              + (f'<a class="card3" href="episode-{parent["id"]}.html"><img src="https://i.ytimg.com/vi/{parent["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><div><small>الحلقة الكاملة</small><b>{e_(parent["title"])}</b></div></a>' if parent else "")
-              + '<p class="subcta"><a class="btn pri" href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" target="_blank" rel="noopener">🔔 اشترك بالقناة</a><span>كل يوم رقم جديد، موثّق من مصدرين.</span></p></div></div></article></div><style>@media (max-width:640px){.scol{grid-template-columns:1fr!important}.scol .sh{max-width:260px}}</style>')
-        sc = [("الرئيسية", BASE), ("الحلقات", f"{BASE}episodes.html")] + ([(TOPIC_PAGES[k][1], f"{BASE}topic-{TOPIC_PAGES[k][0]}.html")] if k in TOPIC_PAGES else []) + [(x["title"], f"{BASE}short-{x['id']}.html")]
-        page(f"short-{x['id']}.html", f"{x['title']} · شنو السالفة؟", desc[:155], sb, nav="episodes.html", image=x["thumb"], og_type="video.other", ld=graph(sld, sc))
+              + (f'<p class="fullep"><small>الحلقة الكاملة</small><a href="episode-{parent["id"]}.html">{e_(parent["title"])} ←</a></p>' if parent else "")
+              + moresh
+              + '<p class="subcta"><a class="btn pri" href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" target="_blank" rel="noopener">🔔 اشترك بالقناة</a><span>كل يوم رقم جديد، موثّق من مصدرين.</span></p></div></div>'
+              + '</article></div><link rel="stylesheet" href="assets/pg-short-narrow.css">')
+        sc = [("الرئيسية", BASE), ("الشورتس", f"{BASE}episodes.html#shorts")] + ([(TOPIC_PAGES[k][1], f"{BASE}topic-{TOPIC_PAGES[k][0]}.html")] if k in TOPIC_PAGES else []) + [(x["title"], f"{BASE}short-{x['id']}.html")]
+        page(f"short-{x['id']}.html", f"{x['title']} · شنو السالفة؟", desc[:155], sb, nav="episodes.html#shorts", image=x["thumb"], og_type="video.other", ld=graph(sld, sc))
     # home page: latest episodes and shorts between <!--LATEST--> markers
     home = open("index.html").read()
     if "<!--LATEST-->" in home:
-        lc = "".join(f'<a class="lc" href="episode-{x["id"]}.html"><img src="https://i.ytimg.com/vi/{x["id"]}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><b>{e_(x["title"])}</b><small>{ardate(x["published"])} · {mmss(x["secs"])} دقيقة</small></a>' for x in eps[:3])
-        ls = "".join(f'<a class="ls" href="short-{x["id"]}.html"><img src="{x["thumb"]}" alt="" loading="lazy" width="480" height="360"><span>{e_(x["title"])}</span></a>' for x in shorts[:4])
+        from home import home_strip
         # the channel in numbers (all from the daily pulls: YouTube Data API + Buffer TikTok metrics + sources table)
         _ch, _tt = _dj.get("channel", {}), _dj.get("tiktok", {})
         _nsrc = sum(1 for x in shorts if SRC_YT.get(x["id"]) or SRC.get(norm(x["title"])))
@@ -370,17 +331,7 @@ def build():
         _k += [(str(_nsrc), "رقم موثّق بمصدرين")] if _nsrc else []
         kstrip = ('<div class="hk">' + "".join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in _k)
                   + '<a href="sources.html">شوف المصادر ←</a></div>') if _k else ""
-        strip = (kstrip + '<section class="latest"><h2 class="sec">آخر الحلقات</h2><div class="lgrid">' + lc + '</div>'
-                 + ('<h3 style="margin:18px 0 10px">آخر الشورتس</h3><div class="sgr">' + ls + '</div>' if ls else "")
-                 + '<p style="margin:14px 0 0;display:flex;gap:18px;flex-wrap:wrap"><a href="episodes.html">كل الحلقات والشورتس ←</a><a href="ideas.html">💡 اقترح حلقة وصوّت ←</a></p></section>'
-                 '<style>.hk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}.hk div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;display:grid;min-width:0}'
-                 '.hk b{font-size:1.4rem;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.hk span{color:var(--mut);font-size:.85rem}.hk a{font-weight:700}'
-                 '.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}'
-                 '.lc{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--fg);text-decoration:none;padding-bottom:12px}'
-                 '.lc img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg2)}.lc b,.lc small{padding-inline:14px;line-height:1.5}.lc small{color:var(--mut)}.lc:hover b{color:var(--ac)}'
-                 '.sgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ls{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);color:#fff;text-decoration:none}'
-                 '.ls img{width:100%;height:100%;object-fit:cover}.ls span{position:absolute;inset:auto 0 0;padding:24px 10px 10px;font-size:.85rem;font-weight:700;line-height:1.5;background:linear-gradient(transparent,rgba(0,0,0,.85))}'
-                 '@media (max-width:640px){.sgr{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
+        strip = home_strip(eps, shorts, kstrip, ardate, mmss, lambda e: len(parse(e["description"])[1]))
         home = re.sub(r"<!--LATEST-->.*?<!--/LATEST-->", lambda m: "<!--LATEST-->" + strip + "<!--/LATEST-->", home, flags=re.S)
         open("index.html", "w").write(home)
     # search index + page
@@ -408,18 +359,17 @@ def build():
         rows.append(f'<li class="srow"><a class="st" href="short-{x["id"]}.html">{e_(x["title"])}</a><span class="sc">{e_(sx["claim"])}</span>'
                     f'<span class="sl">' + " · ".join(f'<a href="{e_(u)}" target="_blank" rel="noopener nofollow">{e_(hs(u))}</a>' for u in sx["sources"]) + f'</span><small>{ardate(x["published"])}</small></li>')
     cors = json.load(open("data/corrections.json")) if os.path.exists("data/corrections.json") else []
-    corbox = ('<h2 id="corrections" style="margin:10px 0 0;scroll-margin-top:110px">التصحيحات والتوضيحات</h2>'
-              '<p class="lead" style="color:var(--mut)">لو طلع إن معلومة نشرناها ناقصة أو غلط، نكتبها هني بتاريخها وبصفحة الشورت.</p>'
+    corbox = ('<h2 class="ud978b2" id="corrections">التصحيحات والتوضيحات</h2>'
+              '<p class="lead ubf5eac">لو طلع إن معلومة نشرناها ناقصة أو غلط، نكتبها هني بتاريخها وبصفحة الشورت.</p>'
               + ('<ol class="srcs">' + "".join(
                   f'<li class="srow"><span class="st">{e_(c["kind"])} · {e_(c["date"])}</span><span class="sc">انقال: «{e_(c["said"])}»</span><span class="sc">{e_(c["fix"])}</span>'
                   + (f'<span class="sl"><a href="short-{e_(c["yt"])}.html">صفحة الشورت</a></span>' if c["yt"] and os.path.exists(f'short-{c["yt"]}.html') else "") + '</li>'
                   for c in cors) + '</ol>' if cors else '<p class="lead">ما فيه تصحيحات للحين.</p>'))
-    srcbody = (f'{CSS}<style>.srcs{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}.srow{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:grid;gap:4px;min-width:0}}'
-               f'.st{{font-weight:800;color:var(--fg);text-decoration:none}}.st:hover{{color:var(--ac)}}.sc{{line-height:1.8}}.sl{{overflow-wrap:anywhere;font-size:.9rem}}.srow small{{color:var(--mut)}}</style>'
-               f'<div class="wrap"><section class="ep" style="max-width:820px"><nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html">الحلقات</a> ‹ المصادر</nav>'
-               f'<div><h1>المصادر</h1><p class="lead" style="color:var(--mut);margin-top:6px">كل رقم بالقناة من مصدرين مستقلين. هني {len(rows)} رقم نزل بشورت، مع مصادره. لو لقيت رقم غلط أو مصدر ما يفتح، '
+    srcbody = (f'{CSS}<link rel="stylesheet" href="assets/pg-sources.css"><script src="assets/sources.js" defer></script>'
+               f'<div class="wrap"><section class="ep u09a5de"><nav class="crumb" aria-label="مسار الصفحة"><a href="episodes.html">الحلقات</a> ‹ المصادر</nav>'
+               f'<div><h1>المصادر</h1><p class="lead u579304">كل رقم بالقناة من مصدرين مستقلين. هني {len(rows)} رقم نزل بشورت، مع مصادره. لو لقيت رقم غلط أو مصدر ما يفتح، '
                f'<a href="contact.html">قول لنا</a> ونصلحه ونكتب التصحيح.</p></div><ol class="srcs">{"".join(rows)}</ol>'
-               f'<p class="lead" style="color:var(--mut)">الحلقات الطويلة مصادرها مكتوبة بصفحة كل حلقة تحت «المصادر والحقوق».</p>'
+               f'<p class="lead ubf5eac">الحلقات الطويلة مصادرها مكتوبة بصفحة كل حلقة تحت «المصادر والحقوق».</p>'
                + corbox + '</section></div>')
     page("sources.html", "المصادر · شنو السالفة؟", f"كل رقم نزل بقناة «شنو السالفة؟» مع مصدرينه: {len(rows)} رقم موثّق.", srcbody, nav="episodes.html",
          ld=graph({"@context": "https://schema.org", "@type": "CollectionPage", "name": "المصادر · شنو السالفة؟", "url": f"{BASE}sources.html"},

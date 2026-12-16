@@ -1,19 +1,27 @@
 /* Salfa Studio service worker: works offline for pages already visited.
    Pages: network first, cached copy if offline, offline.html as last resort.
    Static assets: stale-while-revalidate. Data JSON: network first. Never touched: other origins
-   (Supabase, YouTube, fonts), POST requests, video files, studio.html (always live). */
-const V = "salfa-v3";
-const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/icon-192.png", "/assets/offline.js", "/favicon.ico"];
+   (Supabase, YouTube, fonts), POST requests, video files, studio.html (always live), requests that carry credentials
+   (Authorization header, auth/OAuth query params) and responses marked no-store/private/Set-Cookie. */
+const V = "salfa-v4";
+const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/u.css", "/assets/icon-192.png", "/assets/offline.js", "/favicon.ico"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-const put = (req, res) => { if (res && res.ok && res.type === "basic") { const c = res.clone(); caches.open(V).then((x) => x.put(req, c)); } return res; };
+const SENS = /[?&#](code|token|access_token|refresh_token|id_token|state|apikey|key|session)=/i;
+const put = (req, res) => {
+  if (!res || !res.ok || res.type !== "basic" || res.status !== 200) return res;
+  const cc = res.headers.get("Cache-Control") || "";
+  if (/no-store|private/i.test(cc) || res.headers.has("Set-Cookie")) return res;
+  const c = res.clone(); caches.open(V).then((x) => x.put(req, c)); return res;
+};
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
+  if (r.headers.has("Authorization") || SENS.test(u.search + u.hash) || r.cache === "no-store") return;
   if (u.pathname.startsWith("/media/") || u.pathname === "/studio.html" || u.pathname === "/callback.html") return;
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then((res) => put(r, res)).catch(() =>

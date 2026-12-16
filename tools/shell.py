@@ -7,6 +7,34 @@ MAIN = '<main id="main" tabindex="-1">'
 HEAD, _rest = _src.split(MAIN, 1)
 FOOT = "</main>" + _rest.split("</main>", 1)[1]
 
+EN = [
+    ("<header class=\"top\">", "<header class=\"top\" lang=\"en\" dir=\"ltr\">"),
+    ("<footer class=\"bot\">", "<footer class=\"bot\" lang=\"en\" dir=\"ltr\">"),
+    ("<span>سالفة ستوديو<small>Salfa Studio</small></span>", "<span>Salfa Studio<small>Shno Alsalfa channel</small></span>"),
+    ('aria-label="القائمة"', 'aria-label="Menu"'),
+    (">الحلقات</a>", ">Episodes</a>"), (">الشورتس</a>", ">Shorts</a>"), (">بحث</a>", ">Search</a>"),
+    (">أفضل ما عندنا</a>", ">Best of</a>"), (">الجدول</a>", ">Schedule</a>"), (">من نحن</a>", ">About</a>"),
+    (">أفكار</a>", ">Ideas</a>"), (">لوحة التحكم</a>", ">Dashboard</a>"), (">لوحة النشر</a>", ">Publisher</a>"),
+    ('aria-label="المزيد من الروابط"', 'aria-label="More links"'),
+    (">اشترك بالقناة</a>", ">Subscribe</a>"),
+    ("© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»", "© 2026 Salfa Studio · in-house tool for the «Shno Alsalfa?» channel"),
+    ('aria-label="روابط الموقع"', 'aria-label="Site links"'),
+    (">تواصل</a>", ">Contact</a>"), (">أعلن معنا</a>", ">Advertise</a>"), (">سيرة آل البيت</a>", ">Seerat Aal al-Bayt</a>"),
+    (">سياسة الخصوصية</a>", ">Privacy policy</a>"), (">الشروط</a>", ">Terms</a>"), (">حذف البيانات</a>", ">Data deletion</a>"),
+    ("</svg>يوتيوب ", "</svg>YouTube "), ("</svg>تيك توك</a>", "</svg>TikTok</a>"), (">للفريق</a>", ">Team</a>"),
+]
+
+
+def en_chrome(h):
+    """English header/footer for LTR pages (idempotent). Adds a switch back to the Arabic site."""
+    h = re.sub(r'<(header class="top"|footer class="bot") lang="ar" dir="rtl">', r"<\1>", h)
+    for a, b in EN:
+        h = h.replace(a, b)
+    sw = '<a href="index.html" class="x" lang="ar" hreflang="ar">العربية</a>'
+    if "hreflang=\"ar\">العربية" not in h and 'hreflang="en">English</a>' in h:
+        h = h.replace('hreflang="en">English</a>', 'hreflang="en">English</a>' + sw, 1)
+    return h
+
 
 def page(path, title, desc, body, nav=None, image=None, og_type="website", ld=None, lang="ar"):
     e = lambda s: html.escape(s, quote=True)
@@ -31,13 +59,12 @@ def page(path, title, desc, body, nav=None, image=None, og_type="website", ld=No
     h = h.replace("</head>", extra + "\n</head>", 1)
     h = h.replace(' aria-current="page"', "")
     if nav:
-        h = h.replace(f'<a href="{nav}">', f'<a href="{nav}" aria-current="page">', 1)
+        h = re.sub(r'<a href="' + re.escape(nav) + r'"( class="[^"]*")?(?=[ >])', lambda m: f'<a href="{nav}"{m.group(1) or ""} aria-current="page"', h, count=1)
     foot = FOOT
-    if lang != "ar":  # page body is LTR; keep the Arabic header/footer chrome RTL
+    if lang != "ar":  # LTR page: English header/footer chrome too (DW-165 r3)
         h = h.replace('<html lang="ar" dir="rtl">', f'<html lang="{lang}" dir="ltr">', 1)
         h = h.replace('>تخطّى للمحتوى</a>', '>Skip to content</a>', 1).replace('<a class="skip"', '<a class="skip" lang="en"', 1)
-        h = h.replace('<header class="top">', '<header class="top" lang="ar" dir="rtl">', 1)
-        foot = foot.replace('<footer class="bot">', '<footer class="bot" lang="ar" dir="rtl">', 1)
+        h, foot = en_chrome(h), en_chrome(foot)
     open(path, "w").write(h + MAIN + body + foot)
 
 

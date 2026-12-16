@@ -32,9 +32,9 @@ print("studio built")
 
 # Offline fallback for the installed app (served by sw.js when there is no connection and the page is not cached)
 page("offline.html", "ما فيه إنترنت · Salfa Studio", "الصفحة هذي تطلع لما ينقطع الإنترنت وأنت فاتح تطبيق سالفة ستوديو.",
-     '<div class="wrap" style="padding-block:48px;text-align:center"><h1>ما فيه إنترنت 📡</h1>'
+     '<div class="wrap u34626a"><h1>ما فيه إنترنت 📡</h1>'
      '<p class="muted">الصفحات اللي فتحتها قبل تشتغل بدون إنترنت. هالصفحة للحين ما انحفظت.</p>'
-     '<p style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+     '<p class="u752d00">'
      '<a class="btn pri" href="/">الرئيسية</a><a class="btn sec" href="/episodes.html">الحلقات</a>'
      '<button class="btn sec" id="rl" type="button">جرّب مرة ثانية</button></p></div><script src="assets/offline.js" defer></script>')
 s = open("offline.html").read()
