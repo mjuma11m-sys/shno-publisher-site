@@ -1,5 +1,5 @@
 (function(){let LIVE=false;const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const fmt=n=>esc(Number(n).toLocaleString("en-US")),$=id=>document.getElementById(id);
- fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ fetch("data/public-stats.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
   if(!LIVE){$("a-subs").textContent=fmt(d.channel.subscribers);$("a-views").textContent=fmt(d.channel.views)}
   const best=(d.videos||[]).reduce((a,v)=>v.views>a?v.views:a,0);$("a-best").textContent=fmt(best);
   $("a-top").innerHTML=(d.topics||[]).filter(t=>t.views>100).slice(0,4).map(t=>`<li>${esc(t.name)}: ${fmt(t.views)} مشاهدة بيوتيوب من ${fmt(t.n)} فيديو</li>`).join("");

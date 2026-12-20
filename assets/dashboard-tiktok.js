@@ -1,5 +1,5 @@
 (function(){const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),f=n=>esc(Number(n).toLocaleString("en-US"));
- fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.tiktok;if(!t||!t.rows.length)return;
+ SALFA_FETCH("dashboard.json").then(r=>r.ok?r.json():null).then(d=>{const t=d&&d.tiktok;if(!t||!t.rows.length)return;
   document.getElementById("ttc").hidden=false;
   document.getElementById("ttsub").textContent=`من Buffer · آخر تحديث ${t.updated.replace("T"," ")} UTC · ${t.posts} شورت`;
   document.getElementById("ttk").innerHTML=[["مشاهدات تيك توك",f(t.views)],["إعجابات",f(t.likes)],["معدل مدة المشاهدة",t.avg_ret!=null?t.avg_ret+"%":"–"]].map(([l,v])=>`<div class="lv"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join("");

@@ -5,10 +5,22 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, "tools")
 from shell import page, stamp_index
 
+# DW-167: internal files are not in the public repo; a fresh clone takes them from the private claude repo copy.
+PRIV = ["office.json", "dashboard.json", "team-intel.json", "long-status.json", "long-queue.json"]
+for _n in PRIV:
+    _src = "/home/user/claude/shno-publisher/site/data/" + _n
+    if not os.path.exists("data/" + _n) and os.path.exists(_src):
+        open("data/" + _n, "w").write(open(_src).read())
 office = "window.OFFICE=" + json.dumps(json.load(open("data/office.json")), ensure_ascii=False) + ";"
 dash = "window.DASH=" + json.dumps(json.load(open("data/dashboard.json")), ensure_ascii=False) + ";"
 open("data/office-data.js", "w").write(office + "\n")
 open("data/dashboard-data.js", "w").write(dash + "\n")
+_d = json.load(open("data/dashboard.json"))  # public numbers only, for advertise.html
+json.dump({"channel": {k: _d.get("channel", {}).get(k) for k in ("subscribers", "views")},
+           "videos": [{"views": v.get("views", 0)} for v in _d.get("videos", [])],
+           "topics": [{k: t.get(k) for k in ("name", "views", "n")} for t in _d.get("topics", [])],
+           "tiktok": {"views": (_d.get("tiktok") or {}).get("views"), "rows": [{k: r.get(k) for k in ("views", "text") if k in r} for r in (_d.get("tiktok") or {}).get("rows", [])]}},
+          open("data/public-stats.json", "w"), ensure_ascii=False)
 OD = "مكتب افتراضي يعرض فريق وكلاء الذكاء الاصطناعي اللي يشتغل على قناة «شنو السالفة؟»: منو يشتغل، وشنو الجاي."
 page("office.html", "مكتب سالفة ستوديو · Salfa Studio", OD, open("office3d.src.html").read(), nav="office.html")
 page("office-2d.html", "مكتب سالفة ستوديو (مسطّح) · Salfa Studio", OD, open("office.src.html").read(), nav="office.html")

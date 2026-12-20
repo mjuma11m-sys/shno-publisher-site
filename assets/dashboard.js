@@ -52,5 +52,5 @@ draw(window.DASH);
 
 fetch("https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_list_ideas",{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla",Authorization:"Bearer sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla"},body:"{}"}).then(r=>r.ok?r.json():[]).then(a=>{const t=(a||[]).filter(x=>x.status!=="done").slice(0,5);const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  document.getElementById("topideas").innerHTML=t.length?t.map(x=>`<li><b>👍 ${esc(x.votes)}${x.status==="planned"?" · بنسويها":""}</b>${e(x.title)}</li>`).join(""):"<li>ما في أفكار منشورة للحين.</li>"}).catch(()=>{document.getElementById("topideas").innerHTML="<li>ما قدرنا نجيب الأفكار.</li>"});
-fetch("data/dashboard.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.updated!==window.DASH.updated){window.DASH=d;draw(d)}}).catch(()=>{});
+SALFA_FETCH("dashboard.json").then(r=>r.ok?r.json():null).then(d=>{if(d&&d.updated!==window.DASH.updated){window.DASH=d;draw(d)}}).catch(()=>{});
 })();

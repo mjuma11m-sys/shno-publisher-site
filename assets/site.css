@@ -152,3 +152,8 @@ footer.bot .fl{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
 footer.bot .fl a[href*="youtube.com"]{grid-column:span 2}
 footer.bot .fl a{font-size:.88rem;padding-inline:2px;min-height:32px!important}
 }
+
+/* DW-167 lock card for team-only pages */
+.lockcard{max-width:520px;margin:48px auto;padding:28px 24px;border:1px solid var(--line,#2a3550);border-radius:16px;text-align:center;display:grid;gap:14px;justify-items:center}
+.lockcard h2{margin:0;font-size:1.4rem}
+.lockcard p{margin:0;opacity:.8}

@@ -3,3 +3,10 @@
 bfh-reel/
 media/episodes/bahrain-reclamation*
 __pycache__/
+data/office.json
+data/office-data.js
+data/dashboard.json
+data/dashboard-data.js
+data/team-intel.json
+data/long-status.json
+data/long-queue.json

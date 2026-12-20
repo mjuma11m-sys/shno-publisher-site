@@ -336,5 +336,5 @@ function frame(){const t=clk.getElapsedTime();
  renderer.render(scene,cam);if(!document.hidden)requestAnimationFrame(frame);else paused=true}
 let paused=false;document.addEventListener("visibilitychange",()=>{if(!document.hidden&&paused){paused=false;requestAnimationFrame(frame)}});
 frame();
-fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
+SALFA_FETCH("office.json").then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
 })();

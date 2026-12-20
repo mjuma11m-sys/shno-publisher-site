@@ -567,6 +567,6 @@ function tokPanel(T){const el=document.getElementById("tok");if(!el||!T)return;w
  <h4 data-css="margin:10px 0 2px;font-size:.9rem">أثقل الشغلات</h4>${(T.top_runs||[]).slice(0,4).map(r=>row(r.desc||nm(r.staff),r.share)).join("")}
  <p class="tk-note">${E(T.scope)} الحصة = وزن التكلفة (الكتابة ×5، القراءة من الذاكرة ×0.1). تحديث ${E(T.updated)}.</p>`;el.hidden=false}
 function tokFor(id){const T=window.TOK;if(!T)return"";const r=(T.by_staff||[]).find(x=>x.id===id);return r?`<p data-css="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 آخر ${E(T.days)} يوم: ${E(r.req)} طلب · ${(r.tokens/1e6).toFixed(1)}M توكن · ${E(r.share)}% من الصرف</p>`:`<p data-css="margin:8px 0 0;color:var(--mut);font-size:.88rem">🔋 ما صرف توكنز بآخر ${E(T.days)} يوم</p>`}
-Promise.all([fetch("data/tokens.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),fetch("data/office.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([T,O])=>{window.TOKN={};((O&&O.agents)||[]).forEach(a=>window.TOKN[a.id]=a.name);tokPanel(T)}).catch(()=>{});
-fetch("data/office.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
+Promise.all([fetch("data/tokens.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),SALFA_FETCH("office.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([T,O])=>{window.TOKN={};((O&&O.agents)||[]).forEach(a=>window.TOKN[a.id]=a.name);tokPanel(T)}).catch(()=>{});
+SALFA_FETCH("office.json").then(r=>r.ok?r.json():null).then(d=>{if(d){window.OFFICE=FLOORF(d);panels(window.OFFICE)}}).catch(()=>{});
 })();

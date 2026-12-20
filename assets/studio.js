@@ -73,7 +73,7 @@ const bhDay=o=>new Date(Date.now()+3*36e5+o*864e5).toISOString().slice(0,10);
 const fmtDue=d=>new Date(d+"T12:00:00Z").toLocaleDateString("ar-BH",{weekday:"long",day:"numeric",month:"long"});
 var TI=null;
 const md2txt=s=>s.replace(/\*\*/g,"");
-async function loadTI(){try{const r=await fetch("data/team-intel.json",{cache:"no-store"});if(!r.ok)return;TI=await r.json();$("ti").hidden=false;
+async function loadTI(){try{const r=await SALFA_FETCH("team-intel.json");if(!r.ok)return;TI=await r.json();$("ti").hidden=false;
  $("tirules").textContent="من أرقامنا ("+TI.n+" شورت، وسيط المشاهدة "+TI.median_watch+"%): "+TI.rules.map(md2txt).join(" · ");
  if(TI.trend){$("titr").hidden=false;$("tid").textContent="مواضيع اليوم · "+TI.trend.date;$("titx").textContent=TI.trend.text+(TI.trend.package?"\n\n— التغليف —\n"+TI.trend.package:"")}else $("tinone").hidden=false;
  if($("aql").children.length)loadAQ()}catch(e){}}
@@ -227,7 +227,7 @@ function loadCommentsRender(){const r=CMR;if(!r)return;$("cmP").querySelectorAll
 function renderToday(){const n=x=>{const t=$(x).textContent.trim();return t||"0"};$("td-msg").textContent=n("tcm");$("td-cmt").textContent=n("tcc");
  const f=document.querySelector("#aql li b");$("td-next").textContent=f?f.textContent:"—"}
 document.querySelectorAll("#today [data-go]").forEach(b=>b.addEventListener("click",()=>{tab(b.dataset.go);document.querySelector(".tabs3").scrollIntoView({behavior:"smooth",block:"start"})}));
-fetch("https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-live",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.youtube)$("td-subs").textContent=Number(d.youtube.subs).toLocaleString("en-US");else return fetch("data/dashboard.json").then(r=>r.json()).then(x=>{$("td-subs").textContent=x.channel.subscribers})}).catch(()=>{});
+fetch("https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-live",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.youtube)$("td-subs").textContent=Number(d.youtube.subs).toLocaleString("en-US");else return SALFA_FETCH("dashboard.json").then(r=>r.json()).then(x=>{$("td-subs").textContent=x.channel.subscribers})}).catch(()=>{});
 setInterval(renderToday,1500);
 // TikTok followers typed in by hand (until the TikTok stats API is connected) -> dashboard + live card
 function loadManual(){call({action:"manual"},QFN).then(r=>{const g=k=>(r.manual||[]).find(x=>x.key===k);const wh=g("yt_watch_hours"),sv=g("yt_shorts_views_90d");if(wh)$("yt-wh").value=wh.value;if(sv)$("yt-sv").value=sv.value;if(wh||sv)$("yt-m").textContent="الهدف: 4000 ساعة أو 10 مليون مشاهدة شورتس";const f=g("tiktok_followers");if(f){$("tt-f").value=f.value;$("tt-m").textContent="آخر تحديث "+new Date(f.at).toLocaleDateString("ar-BH",{day:"numeric",month:"short"})}}).catch(()=>{});}
@@ -411,7 +411,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();if($("go").disable
 SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>boot(session||null),0)});setTimeout(()=>{if(!BOOTING&&$("login").hidden&&$("app").hidden)boot()},1500);
 // DW-166: long episodes status (data/long-status.json, built by shno-publisher/long_status.py)
 const LQS={missed:"⚠️ فاتها موعدها",ready:"✅ جاهزة",scheduled:"🗓️ مجدولة",fix:"🔧 تحتاج تصليح",uploaded:"📺 منشورة"};
-(async function(){const L=$("lqL");if(!L)return;try{const r=await fetch("data/long-status.json",{cache:"no-store"});const j=await r.json();
+(async function(){const L=$("lqL");if(!L)return;try{const r=await SALFA_FETCH("long-status.json");const j=await r.json();
  const sc=v=>v==null?"—":v;const d=x=>x?new Date(x).toLocaleDateString("ar-BH",{day:"numeric",month:"short"}):"";
  L.innerHTML=j.episodes.map(e=>`<li><b>${esc(LQS[e.status]||e.status)}</b> · ${esc(e.title)}<br><span class="hint">${e.videoId?`<a href="https://youtu.be/${esc(e.videoId)}" target="_blank" rel="noopener">على يوتيوب</a>`:`الصريح ${esc(sc(e.honest))} · الناقد ${esc(sc(e.critic))}${e.auto?"":" · الفحص الآلي ما عدّى"}${e.publishAt?" · موعدها "+esc(d(e.publishAt)):""} · ${esc(e.mb)}MB`}</span></li>`).join("")}
  catch(e){L.innerHTML='<li class="hint">ما قدرنا نقرا حالة الحلقات.</li>'}})();
