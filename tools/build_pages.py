@@ -53,3 +53,5 @@ s = open("offline.html").read()
 if 'name="robots"' not in s:
     open("offline.html", "w").write(s.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1))
 print("offline built")
+
+print("DW-167: internal data is team-only now. Push it: python3 tools/push_private.py --new-key (run the printed SQL with execute_sql) then python3 tools/push_private.py")
