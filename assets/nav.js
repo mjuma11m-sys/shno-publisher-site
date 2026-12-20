@@ -45,8 +45,21 @@
   (function(){var hd=document.querySelector("header.top .wrap");if(!hd||en)return;
     var b=document.createElement("button");b.type="button";b.className="bellbtn";b.setAttribute("aria-label","نبّهني بحلقة جديدة");b.setAttribute("aria-expanded","false");b.textContent="🔔";
     var pop=document.createElement("div");pop.className="bellpop";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","تنبيه حلقة جديدة");
-    pop.innerHTML='<p>نبّهني أول ما تنزل حلقة:</p><a href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" target="_blank" rel="noopener">اشترك بيوتيوب وفعّل الجرس</a><a href="feed.xml">RSS الحلقات</a><a href="feed-shorts.xml">RSS الشورتس</a><small>التنبيه يوصلك من يوتيوب أو قارئ RSS، مو من الموقع.</small>';
+    pop.innerHTML='<p>نبّهني أول ما تنزل حلقة:</p><a href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" target="_blank" rel="noopener">اشترك بيوتيوب وفعّل الجرس</a><a href="feed.xml">RSS الحلقات</a><a href="feed-shorts.xml">RSS الشورتس</a><button type="button" class="pushbtn" hidden>🔔 فعّل تنبيه الحلقات على هالجهاز</button><small class="pushmsg" role="status">أو من يوتيوب / RSS.</small>';
     hd.appendChild(b);hd.appendChild(pop);
+    /* Web Push opt-in: the key comes from the salfa-push function; nothing is stored until the user taps and allows */
+    var pb=pop.querySelector(".pushbtn"),pm=pop.querySelector(".pushmsg"),FN="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-push";
+    function call(o){return fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+    function b64(s){var p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+    if("serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window){
+      pb.hidden=false;
+      navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(sub){pb.textContent="🔕 أوقف التنبيه على هالجهاز";pb.dataset.on="1"}}).catch(function(){});
+      pb.addEventListener("click",function(){pb.disabled=true;
+        navigator.serviceWorker.ready.then(function(reg){
+          if(pb.dataset.on){return reg.pushManager.getSubscription().then(function(sub){if(!sub)return;var ep=sub.endpoint;return sub.unsubscribe().then(function(){return call({action:"unsubscribe",endpoint:ep})})}).then(function(){pb.dataset.on="";pb.textContent="🔔 فعّل تنبيه الحلقات على هالجهاز";pm.textContent="انوقف."})}
+          return Notification.requestPermission().then(function(p){if(p!=="granted"){pm.textContent="ما انسمح بالتنبيهات. تقدر تفعّلها من إعدادات المتصفح.";return}
+            return call({action:"key"}).then(function(k){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.pub)})}).then(function(sub){return call({action:"subscribe",sub:sub.toJSON()})}).then(function(){pb.dataset.on="1";pb.textContent="🔕 أوقف التنبيه على هالجهاز";pm.textContent="تمام. بنبّهك لما تنزل حلقة جديدة."})})
+        }).catch(function(){pm.textContent="ما اشتغل التنبيه على هالمتصفح. استخدم يوتيوب أو RSS."}).then(function(){pb.disabled=false})})}
     b.addEventListener("click",function(ev){ev.stopPropagation();var o=pop.hidden;pop.hidden=!o;b.setAttribute("aria-expanded",String(o))});
     document.addEventListener("click",function(ev){if(!pop.hidden&&!ev.target.closest(".bellpop")){pop.hidden=true;b.setAttribute("aria-expanded","false")}});
     document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!pop.hidden){pop.hidden=true;b.setAttribute("aria-expanded","false");b.focus()}});
