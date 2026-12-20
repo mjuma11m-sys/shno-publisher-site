@@ -73,3 +73,4 @@
 .rvl p{margin:0;overflow-wrap:anywhere}.rvl .rp{grid-column:2;font-size:.85rem;color:var(--mut)}.rvl .ac{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.rvl .ac button{padding:4px 10px;font-size:.82rem}
 @media (hover:none){.rvkeys{display:none}}
 #cmP [aria-pressed="true"]{background:var(--ac);color:#0b1626;border-color:var(--ac)}
+ .shub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.shub a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-weight:600}
