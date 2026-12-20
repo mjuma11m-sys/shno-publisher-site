@@ -10,3 +10,6 @@ data/dashboard-data.js
 data/team-intel.json
 data/long-status.json
 data/long-queue.json
+ios-app/www/
+ios-app/node_modules/
+ios-app/ios/

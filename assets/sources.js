@@ -16,6 +16,7 @@ inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0
     var row=b.closest(".srow"),u=new URL(b.getAttribute("data-u"),location.href).href,
         t=(row.querySelector(".sc")||{}).textContent||"";
     var txt=t+" — المصادر: "+[].map.call(row.querySelectorAll(".sl a"),function(a){return a.textContent}).join("، ");
+    var CP=window.Capacitor&&window.Capacitor.Plugins;if(CP&&CP.Share){CP.Share.share({title:"شنو السالفة؟",text:txt,url:u}).catch(function(){});return}
     if(navigator.share){navigator.share({title:"شنو السالفة؟",text:txt,url:u}).catch(function(){});return}
     var done=function(){b.textContent="اننسخ ✓";setTimeout(function(){b.textContent="شارك ↗"},1800)};
     if(navigator.clipboard)navigator.clipboard.writeText(txt+"\n"+u).then(done,function(){});});
@@ -39,5 +40,5 @@ inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0
   inp.addEventListener("input",function(){setTimeout(apply,0)});
   bar.addEventListener("click",function(){only=!only;bar.setAttribute("aria-pressed",only);apply()});
   list.addEventListener("click",function(e){var b=e.target.closest(".ssave");if(!b)return;var r=b.closest(".srow"),i=saved.indexOf(r.id);
-    if(i>-1)saved.splice(i,1);else saved.push(r.id);put();paint(r);cnt();if(only)apply()});
+    if(i>-1)saved.splice(i,1);else saved.push(r.id);put();paint(r);cnt();var H=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Haptics;if(H)H.impact({style:"LIGHT"}).catch(function(){});if(only)apply()});
 })();
