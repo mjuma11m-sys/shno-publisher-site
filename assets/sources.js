@@ -24,3 +24,20 @@ inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0
   var h=location.hash;if(/^#n-/.test(h)){var r=document.getElementById(h.slice(1));
     if(r){r.hidden=false;r.classList.add("hit");r.scrollIntoView({block:"center"})}}
 })();
+/* DW-167 r6: «محفوظاتي» — save numbers on this device (localStorage), filter to them, works offline via the SW cache */
+(function(){
+  var list=document.getElementById("srcs-list"),inp=document.querySelector("input.sfilter");if(!list||!inp)return;
+  var K="salfa_saved",saved=[];try{saved=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+  function put(){try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}}
+  var rows=[].slice.call(list.querySelectorAll(".srow[id^=n-]"));
+  function paint(r){var b=r.querySelector(".ssave");if(!b)return;var on=saved.indexOf(r.id)>-1;b.setAttribute("aria-pressed",on);b.textContent=on?"★ محفوظ":"☆ احفظ"}
+  rows.forEach(paint);
+  var bar=document.createElement("button");bar.type="button";bar.className="sfav";bar.setAttribute("aria-pressed","false");
+  function cnt(){bar.textContent="⭐ محفوظاتي ("+saved.length+")"}cnt();inp.after(bar);
+  var only=false,msg=document.createElement("p");msg.className="lead";msg.hidden=true;msg.textContent="ما حفظت شي للحين. اضغط «☆ احفظ» على أي رقم.";bar.after(msg);
+  function apply(){var n=0;rows.forEach(function(r){var q=inp.value.trim().toLowerCase(),ok=(!q||r.textContent.toLowerCase().indexOf(q)>-1)&&(!only||saved.indexOf(r.id)>-1);r.hidden=!ok;if(ok)n++});msg.hidden=!(only&&!saved.length)}
+  inp.addEventListener("input",function(){setTimeout(apply,0)});
+  bar.addEventListener("click",function(){only=!only;bar.setAttribute("aria-pressed",only);apply()});
+  list.addEventListener("click",function(e){var b=e.target.closest(".ssave");if(!b)return;var r=b.closest(".srow"),i=saved.indexOf(r.id);
+    if(i>-1)saved.splice(i,1);else saved.push(r.id);put();paint(r);cnt();if(only)apply()});
+})();
