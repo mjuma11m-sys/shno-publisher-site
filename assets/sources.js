@@ -8,3 +8,19 @@ list.id="srcs-list";list.before(nav,inp);
 var rows=[].slice.call(list.querySelectorAll(".srow")),msg=document.createElement("p");msg.className="lead";msg.hidden=true;msg.textContent="ما لقينا شي. جرّب كلمة ثانية.";list.after(msg);
 inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase(),n=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;r.hidden=!ok;if(ok)n++});msg.hidden=n>0});
 })();
+/* DW-167 r3: share one number with its sources (Web Share, else copy link) + deep link #n-<id> / ?q= */
+(function(){
+  var list=document.getElementById("srcs-list");if(!list)return;
+  var inp=document.querySelector("input.sfilter");
+  list.addEventListener("click",function(e){var b=e.target.closest(".sshare");if(!b)return;
+    var row=b.closest(".srow"),u=new URL(b.getAttribute("data-u"),location.href).href,
+        t=(row.querySelector(".sc")||{}).textContent||"";
+    var txt=t+" — المصادر: "+[].map.call(row.querySelectorAll(".sl a"),function(a){return a.textContent}).join("، ");
+    if(navigator.share){navigator.share({title:"شنو السالفة؟",text:txt,url:u}).catch(function(){});return}
+    var done=function(){b.textContent="اننسخ ✓";setTimeout(function(){b.textContent="شارك ↗"},1800)};
+    if(navigator.clipboard)navigator.clipboard.writeText(txt+"\n"+u).then(done,function(){});});
+  var q=new URLSearchParams(location.search).get("q");
+  if(q&&inp){inp.value=q;inp.dispatchEvent(new Event("input"))}
+  var h=location.hash;if(/^#n-/.test(h)){var r=document.getElementById(h.slice(1));
+    if(r){r.hidden=false;r.classList.add("hit");r.scrollIntoView({block:"center"})}}
+})();

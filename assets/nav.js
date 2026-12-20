@@ -41,4 +41,14 @@
   document.addEventListener("error",function(e){if(e.target&&e.target.tagName==="IMG")fb(e.target)},true);
   function sweep(){Array.prototype.forEach.call(document.querySelectorAll("img[src]"),function(i){if(i.complete&&i.naturalWidth===0)fb(i)})}
   sweep();window.addEventListener("load",sweep);
+  /* DW-167 r3: bell on every page — YouTube bell subscribe + RSS (no push server, so we say so) */
+  (function(){var hd=document.querySelector("header.top .wrap");if(!hd||en)return;
+    var b=document.createElement("button");b.type="button";b.className="bellbtn";b.setAttribute("aria-label","نبّهني بحلقة جديدة");b.setAttribute("aria-expanded","false");b.textContent="🔔";
+    var pop=document.createElement("div");pop.className="bellpop";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","تنبيه حلقة جديدة");
+    pop.innerHTML='<p>نبّهني أول ما تنزل حلقة:</p><a href="https://www.youtube.com/@shnoalsalfa_bh?sub_confirmation=1" target="_blank" rel="noopener">اشترك بيوتيوب وفعّل الجرس</a><a href="feed.xml">RSS الحلقات</a><a href="feed-shorts.xml">RSS الشورتس</a><small>التنبيه يوصلك من يوتيوب أو قارئ RSS، مو من الموقع.</small>';
+    hd.appendChild(b);hd.appendChild(pop);
+    b.addEventListener("click",function(ev){ev.stopPropagation();var o=pop.hidden;pop.hidden=!o;b.setAttribute("aria-expanded",String(o))});
+    document.addEventListener("click",function(ev){if(!pop.hidden&&!ev.target.closest(".bellpop")){pop.hidden=true;b.setAttribute("aria-expanded","false")}});
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!pop.hidden){pop.hidden=true;b.setAttribute("aria-expanded","false");b.focus()}});
+  })();
 })();
