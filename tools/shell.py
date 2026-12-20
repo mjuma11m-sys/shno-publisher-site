@@ -14,7 +14,7 @@ EN = [
     ('aria-label="القائمة"', 'aria-label="Menu"'),
     (">الحلقات</a>", ">Episodes</a>"), (">الشورتس</a>", ">Shorts</a>"), (">بحث</a>", ">Search</a>"),
     (">أفضل ما عندنا</a>", ">Best of</a>"), (">الجدول</a>", ">Schedule</a>"), (">من نحن</a>", ">About</a>"),
-    (">أفكار</a>", ">Ideas</a>"), (">لوحة التحكم</a>", ">Dashboard</a>"), (">لوحة النشر</a>", ">Publisher</a>"),
+    (">أفكار</a>", ">Ideas</a>"), (">لوحة التحكم</a>", ">Dashboard</a>"), (">لوحة النشر</a>", ">Publisher</a>"), (">المكتب</a>", ">Office</a>"), (">دخول</a>", ">Sign in</a>"),
     ('aria-label="المزيد من الروابط"', 'aria-label="More links"'),
     (">اشترك بالقناة</a>", ">Subscribe</a>"),
     ("© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»", "© 2026 Salfa Studio · in-house tool for the «Shno Alsalfa?» channel"),

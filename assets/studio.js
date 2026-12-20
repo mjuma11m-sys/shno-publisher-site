@@ -409,4 +409,10 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();if($("go").disable
   for(let i=0;i<20;i++){await new Promise(z=>setTimeout(z,4000));const s=await call({action:"status",publish_id:j.publish_id});if(s.status==="PUBLISH_COMPLETE"){$("msg").textContent="انتشر ✓";break}if(s.status==="FAILED"){$("msg").className="msg err";$("msg").textContent="تيك توك رفض الفيديو: "+(s.fail_reason||"");break}}
   const m=[$("msg").className,$("msg").textContent];await load();$("msg").className=m[0];$("msg").textContent=m[1]}catch(err){$("msg").className="msg err";$("msg").textContent=err.message;refresh()}});
 SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>boot(session||null),0)});setTimeout(()=>{if(!BOOTING&&$("login").hidden&&$("app").hidden)boot()},1500);
+// DW-166: long episodes status (data/long-status.json, built by shno-publisher/long_status.py)
+const LQS={missed:"⚠️ فاتها موعدها",ready:"✅ جاهزة",scheduled:"🗓️ مجدولة",fix:"🔧 تحتاج تصليح",uploaded:"📺 منشورة"};
+(async function(){const L=$("lqL");if(!L)return;try{const r=await fetch("data/long-status.json",{cache:"no-store"});const j=await r.json();
+ const sc=v=>v==null?"—":v;const d=x=>x?new Date(x).toLocaleDateString("ar-BH",{day:"numeric",month:"short"}):"";
+ L.innerHTML=j.episodes.map(e=>`<li><b>${esc(LQS[e.status]||e.status)}</b> · ${esc(e.title)}<br><span class="hint">${e.videoId?`<a href="https://youtu.be/${esc(e.videoId)}" target="_blank" rel="noopener">على يوتيوب</a>`:`الصريح ${esc(sc(e.honest))} · الناقد ${esc(sc(e.critic))}${e.auto?"":" · الفحص الآلي ما عدّى"}${e.publishAt?" · موعدها "+esc(d(e.publishAt)):""} · ${esc(e.mb)}MB`}</span></li>`).join("")}
+ catch(e){L.innerHTML='<li class="hint">ما قدرنا نقرا حالة الحلقات.</li>'}})();
 })();

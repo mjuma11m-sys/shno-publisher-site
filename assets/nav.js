@@ -3,6 +3,7 @@
   function owner(){try{if(localStorage.getItem("salfa_session"))return true;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))return true}}catch(e){}return false}
   var own=owner();
   Array.prototype.forEach.call(document.querySelectorAll(".own"),function(a){a.hidden=!own});
+  Array.prototype.forEach.call(document.querySelectorAll(".guest"),function(a){a.hidden=own});
   var nv=document.querySelector("header.top nav.links"),mb=nv&&nv.querySelector(".more"),sheet=null,back=null;
   var en=/^en/i.test((nv&&nv.closest("header")||{}).lang||""),T=en?{more:"More links",close:"Close"}:{more:"المزيد من الروابط",close:"إغلاق"};
   function closeMenu(focus){if(!mb)return;nv.classList.remove("open");mb.setAttribute("aria-expanded","false");mb.textContent="⋯";if(sheet)sheet.hidden=true;if(back)back.hidden=true;if(focus)mb.focus()}
