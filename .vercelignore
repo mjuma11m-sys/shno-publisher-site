@@ -6,3 +6,10 @@ tools/
 shno-publisher-site-upgrade.zip
 .github/
 *.py
+data/office.json
+data/office-data.js
+data/dashboard.json
+data/dashboard-data.js
+data/team-intel.json
+data/long-status.json
+data/long-queue.json
