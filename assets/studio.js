@@ -421,3 +421,11 @@ const LQS={missed:"⚠️ فاتها موعدها",ready:"✅ جاهزة",schedu
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent=t});else b.textContent=t});
 })();
 })();
+// DW-167 r8: owner button for Web Push (salfa-push edge function; asks for confirmation, sends to every subscriber)
+(function(){const F=$("pnF");if(!F)return;const PF="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-push";
+ const cnt=()=>call({action:"count"},PF).then(j=>{$("pnC").textContent=j&&j.subscribers!=null?"المشتركين بالتنبيه: "+j.subscribers:"ما قدرنا نقرا العدد."}).catch(()=>{$("pnC").textContent="ما قدرنا نقرا العدد."});
+ setTimeout(cnt,2500);
+ F.addEventListener("submit",async ev=>{ev.preventDefault();const t=$("pnT").value.trim(),b=$("pnB").value.trim();if(!t){$("pnM").className="msg err";$("pnM").textContent="اكتب العنوان.";return}
+  if(!confirm("بيوصل التنبيه لكل المشتركين فعلياً:\n«"+t+"»\nمتأكد؟"))return;
+  $("pnS").disabled=true;try{const j=await call({action:"notify",title:t,body:b,url:"/episodes.html"},PF);$("pnM").className="msg";$("pnM").textContent=j.error?"فشل: "+j.error:"انرسل لـ "+j.sent+" جهاز"+(j.removed?" (انحذف "+j.removed+" منتهي)":"");if(!j.error){$("pnT").value="";$("pnB").value=""}}
+  catch(e){$("pnM").className="msg err";$("pnM").textContent=e.message}$("pnS").disabled=false;cnt()})})();
