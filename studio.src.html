@@ -14,12 +14,14 @@
  </div>
 
  <div class="ueecfdd" id="app" hidden data-tab="tp-post">
+  <nav class="shub" aria-label="أقسام الاستوديو"><a href="dashboard.html">لوحة التحكم</a><a href="office.html">المكتب</a><a href="ideas.html">أفكار</a><a href="schedule.html">الجدول</a></nav>
   <div class="row ua562f4"><div class="sbox who u3b7ef0"><div class="av" id="av"></div><div><b id="nick"></b><span id="user"></span></div></div><button class="btn3" type="button" id="out">تسجيل خروج</button></div>
   <div class="sbox u9aa121" id="today"><h2>ملخص اليوم</h2>
    <div class="u08cde5" id="tdg">
     <a class="sbox ub2cb0b" href="dashboard.html"><b class="u5b70e8" id="td-subs">—</b><span class="hint">مشتركين يوتيوب</span></a>
     <button type="button" class="sbox uaa5b7a" data-go="tp-msg"><b class="u5b70e8" id="td-msg">—</b><span class="hint">رسائل جديدة</span></button>
     <button type="button" class="sbox uaa5b7a" data-go="tp-cmt"><b class="u5b70e8" id="td-cmt">—</b><span class="hint">تعليقات تنتظر رد</span></button>
+    <button type="button" class="sbox uaa5b7a" data-go="tp-rv"><b class="u5b70e8" id="td-rv">—</b><span class="hint">ملاحظات مراجعة مفتوحة</span></button>
     <button type="button" class="sbox uaa5b7a" data-go="tp-post"><b class="u9d0961" id="td-next">—</b><span class="hint">النشر الجاي · 8:43 بالليل</span></button>
    </div>
    <form id="ttf" class="row uc24182" novalidate><label class="f u8084b0">متابعين تيك توك (من TikTok Studio)<input type="text" inputmode="numeric" id="tt-f" placeholder="مثلاً 250" autocomplete="off"></label><button class="btn3" type="submit">احفظ</button><span class="hint" id="tt-m" role="status"></span></form>
@@ -214,6 +216,10 @@
    <p class="hint">كل حلقة عندنا وين واقفة: لازم الصريح ≥9 والناقد ≥9 على نفس الملف قبل ما تدخل طابور يوتيوب.</p>
    <ol class="ql" id="lqL"><li class="hint">يحمّل…</li></ol>
    <button class="btn3" type="button" id="yqR">تحديث</button>
+   <h3 class="h3">🔔 تنبيه الحلقة الجديدة (للمشتركين بالجرس)</h3>
+   <p class="hint" id="pnC">يحمّل عدد المشتركين…</p>
+   <form id="pnF" class="row" novalidate><label class="f">العنوان<input type="text" id="pnT" maxlength="80" autocomplete="off"></label><label class="f">النص (اختياري)<input type="text" id="pnB" maxlength="160" autocomplete="off"></label><button class="btn3" type="submit" id="pnS">أرسل التنبيه</button></form>
+   <p class="msg" id="pnM" role="status"></p>
   </section>
   <section class="sbox rvwrap" data-tp="tp-rv" id="rv"><h2>🎞️ مراجعة الفيديو</h2>
    <p class="hint">شغّل الفيديو، وأي شي تبيه يتصلّح اكتبه وثبّته على الوقت. كلود يقرا الملاحظات المفتوحة قبل الرندر الجاي ويعلّم عليها «تصلّحت» مع الرد.</p>

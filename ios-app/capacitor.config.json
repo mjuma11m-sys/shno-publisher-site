@@ -1,0 +1,7 @@
+{
+  "appId": "com.shnoalsalfa.salfastudio",
+  "appName": "سالفة ستوديو",
+  "webDir": "www",
+  "ios": { "contentInset": "always", "limitsNavigationsToAppBoundDomains": false },
+  "server": { "iosScheme": "salfa" }
+}

@@ -43,3 +43,4 @@
 .hk{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hk div{min-width:0}.hk a{grid-column:1/-1;justify-self:end;padding:0}
 @media (max-width:760px){.hk{gap:8px}.hk div{padding:8px 10px}.hk b{font-size:1.15rem}.hk span{font-size:.78rem}}
 @media (max-width:760px){.hk{margin-top:24px}}
+ .aboutx{margin:16px 0;border:1px solid var(--line);border-radius:14px;padding:0 14px}.aboutx>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}.aboutx[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}

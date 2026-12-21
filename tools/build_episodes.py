@@ -356,8 +356,8 @@ def build():
         if not sx:
             continue
         hs = lambda u: re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u))
-        rows.append(f'<li class="srow"><a class="st" href="short-{x["id"]}.html">{e_(x["title"])}</a><span class="sc">{e_(sx["claim"])}</span>'
-                    f'<span class="sl">' + " · ".join(f'<a href="{e_(u)}" target="_blank" rel="noopener nofollow">{e_(hs(u))}</a>' for u in sx["sources"]) + f'</span><small>{ardate(x["published"])}</small></li>')
+        rows.append(f'<li class="srow" id="n-{x["id"]}"><a class="st" href="short-{x["id"]}.html">{e_(x["title"])}</a><span class="sc">{e_(sx["claim"])}</span>'
+                    f'<span class="sl">' + " · ".join(f'<a href="{e_(u)}" target="_blank" rel="noopener nofollow">{e_(hs(u))}</a>' for u in sx["sources"]) + f'</span><small>{ardate(x["published"])}</small><button type="button" class="ssave" aria-pressed="false" aria-label="احفظ هالرقم">☆ احفظ</button><button type="button" class="sshare" data-u="sources.html#n-{x["id"]}" aria-label="شارك هالرقم بمصدره">شارك ↗</button></li>')
     cors = json.load(open("data/corrections.json")) if os.path.exists("data/corrections.json") else []
     corbox = ('<h2 class="ud978b2" id="corrections">التصحيحات والتوضيحات</h2>'
               '<p class="lead ubf5eac">لو طلع إن معلومة نشرناها ناقصة أو غلط، نكتبها هني بتاريخها وبصفحة الشورت.</p>'

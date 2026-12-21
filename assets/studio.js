@@ -323,7 +323,7 @@ let RV=null,RVU=null,RVN=[],RVP=null,RVPX=1,RVIN=null,RVOUT=null,RVSEL=null,RVRA
 const rvf=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),x=t-m*60;return m+":"+(x<10?"0":"")+x.toFixed(1)};
 const rvMsg=(c,t)=>{const x=$("rvM");x.className="msg "+(c||"");x.textContent=t||""};
 const RVST={open:"مفتوحة",fixed:"✅ تصلّحت",wontfix:"ما راح تتصلّح"};const rvS=x=>RVST.hasOwnProperty(x)?x:"open";
-async function loadRV(){const sel=$("rvSel");try{const j=await call({action:"list"},RVFN);const rs=j.reviews||[];$("tcr").textContent=rs.reduce((a,r)=>a+(r.open||0),0)||"";
+async function loadRV(){const sel=$("rvSel");try{const j=await call({action:"list"},RVFN);const rs=j.reviews||[];{const n=rs.reduce((a,r)=>a+(r.open||0),0);$("tcr").textContent=n||"";if($("td-rv"))$("td-rv").textContent=String(n)}
  if(!rs.length){sel.innerHTML='<option value="">ما فيه فيديو للمراجعة بعد</option>';return}
  const keep=sel.value||(RV&&String(RV.id))||String(rs[0].id);sel.innerHTML=rs.map(r=>'<option value="'+(+r.id)+'">'+esc(r.title)+(r.open?" · "+esc(r.open)+" مفتوحة":"")+'</option>').join("");
  sel.value=rs.some(r=>String(r.id)===keep)?keep:String(rs[0].id);if(!RV||String(RV.id)!==sel.value)await openRV(sel.value)}catch(e){rvMsg("bad",e.message)}}
@@ -413,6 +413,19 @@ SB.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>boot(session||null),0)})
 const LQS={missed:"⚠️ فاتها موعدها",ready:"✅ جاهزة",scheduled:"🗓️ مجدولة",fix:"🔧 تحتاج تصليح",uploaded:"📺 منشورة"};
 (async function(){const L=$("lqL");if(!L)return;try{const r=await SALFA_FETCH("long-status.json");const j=await r.json();
  const sc=v=>v==null?"—":v;const d=x=>x?new Date(x).toLocaleDateString("ar-BH",{day:"numeric",month:"short"}):"";
- L.innerHTML=j.episodes.map(e=>`<li><b>${esc(LQS[e.status]||e.status)}</b> · ${esc(e.title)}<br><span class="hint">${e.videoId?`<a href="https://youtu.be/${esc(e.videoId)}" target="_blank" rel="noopener">على يوتيوب</a>`:`الصريح ${esc(sc(e.honest))} · الناقد ${esc(sc(e.critic))}${e.auto?"":" · الفحص الآلي ما عدّى"}${e.publishAt?" · موعدها "+esc(d(e.publishAt)):""} · ${esc(e.mb)}MB`}</span></li>`).join("")}
- catch(e){L.innerHTML='<li class="hint">ما قدرنا نقرا حالة الحلقات.</li>'}})();
+ L.innerHTML=j.episodes.map(e=>`<li><b>${esc(LQS[e.status]||e.status)}</b> · ${esc(e.title)}<br><span class="hint">${e.videoId?`<a href="https://youtu.be/${esc(e.videoId)}" target="_blank" rel="noopener">على يوتيوب</a>`:`الصريح ${esc(sc(e.honest))} · الناقد ${esc(sc(e.critic))}${e.auto?"":" · الفحص الآلي ما عدّى"}${e.publishAt?" · موعدها "+esc(d(e.publishAt)):""} · ${esc(e.mb)}MB`}</span>${e.pass&&e.auto&&!e.videoId&&(e.status==="missed"||e.status==="ready")?` <button type="button" class="btn3 lqadd" data-id="${esc(e.id)}" data-t="${esc(e.title)}" data-m="${esc(e.md5||"")}">أضف للطابور (انسخ الطلب)</button>`:""}</li>`).join("")}
+ catch(e){L.innerHTML='<li class="hint">ما قدرنا نقرا حالة الحلقات.</li>'}
+ L.addEventListener("click",ev=>{const b=ev.target.closest(".lqadd");if(!b)return;
+  const t=`أضف الحلقة «${b.dataset.t}» (${b.dataset.id}، md5 ${b.dataset.m}) لطابور يوتيوب. عدّت gate PASS (الصريح ≥9 والناقد ≥9). بدون نشر قبل موعدها.`;
+  const ok=()=>{b.textContent="اننسخ الطلب ✓ الصقه لكلود"};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{b.textContent=t});else b.textContent=t});
+})();
+// DW-167 r8: owner button for Web Push (salfa-push edge function; asks for confirmation, sends to every subscriber)
+(function(){const F=$("pnF");if(!F)return;const PF="https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-push";
+ const cnt=()=>call({action:"count"},PF).then(j=>{$("pnC").textContent=j&&j.subscribers!=null?"المشتركين بالتنبيه: "+j.subscribers:"ما قدرنا نقرا العدد."}).catch(()=>{$("pnC").textContent="ما قدرنا نقرا العدد."});
+ setTimeout(cnt,2500);
+ F.addEventListener("submit",async ev=>{ev.preventDefault();const t=$("pnT").value.trim(),b=$("pnB").value.trim();if(!t){$("pnM").className="msg err";$("pnM").textContent="اكتب العنوان.";return}
+  if(!confirm("بيوصل التنبيه لكل المشتركين فعلياً:\n«"+t+"»\nمتأكد؟"))return;
+  $("pnS").disabled=true;try{const j=await call({action:"notify",title:t,body:b,url:"/episodes.html"},PF);$("pnM").className="msg";$("pnM").textContent=j.error?"فشل: "+j.error:"انرسل لـ "+j.sent+" جهاز"+(j.removed?" (انحذف "+j.removed+" منتهي)":"");if(!j.error){$("pnT").value="";$("pnB").value=""}}
+  catch(e){$("pnM").className="msg err";$("pnM").textContent=e.message}$("pnS").disabled=false;cnt()})})();
 })();
