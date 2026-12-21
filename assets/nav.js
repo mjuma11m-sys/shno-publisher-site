@@ -64,4 +64,18 @@
     document.addEventListener("click",function(ev){if(!pop.hidden&&!ev.target.closest(".bellpop")){pop.hidden=true;b.setAttribute("aria-expanded","false")}});
     document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!pop.hidden){pop.hidden=true;b.setAttribute("aria-expanded","false");b.focus()}});
   })();
+  /* DW-167 r13: «أضف للشاشة الرئيسية» — iPhone (Safari) shows steps, Android/Chrome uses the install prompt. Shown from the 2nd visit, dismissible, never in the app. */
+  (function(){if(en||window.matchMedia&&matchMedia("(display-mode:standalone)").matches||navigator.standalone||window.Capacitor)return;
+    var K="salfa_install",st;try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){st={}}
+    if(st.no)return;st.n=(st.n||0)+1;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+    if(st.n<2)return;
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&/safari/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent),dp=null;
+    function bar(txt,act){var d=document.createElement("div");d.className="instbar";d.setAttribute("role","region");d.setAttribute("aria-label","تثبيت التطبيق");
+      var p=document.createElement("p");p.textContent=txt;d.appendChild(p);
+      if(act){var a=document.createElement("button");a.type="button";a.className="instgo";a.textContent="ثبّته";a.addEventListener("click",function(){act(d)});d.appendChild(a)}
+      var x=document.createElement("button");x.type="button";x.className="instx";x.setAttribute("aria-label","إغلاق");x.textContent="✕";
+      x.addEventListener("click",function(){st.no=1;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}d.remove()});d.appendChild(x);document.body.appendChild(d)}
+    if(ios)bar("تبي تفتحه مثل تطبيق؟ اضغط زر المشاركة ⬆︎ بسفاري ثم «إضافة إلى الشاشة الرئيسية».");
+    else window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;bar("ثبّت سالفة ستوديو على جوالك واحفظ أرقامك.",function(d){dp.prompt();dp.userChoice.then(function(){d.remove()})})});
+  })();
 })();

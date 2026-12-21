@@ -185,3 +185,7 @@ footer.bot .fl a{font-size:.88rem;padding-inline:2px;min-height:32px!important}
  .sub-btn,.btn.pri,.chip.pri{color:#1a1300}
 }
  .pushbtn{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--ac);color:#1a1300;font-weight:700;padding:0 10px;cursor:pointer}.pushbtn[hidden]{display:none}.pushbtn[data-on]{background:transparent;color:var(--fg)}
+ .instbar{position:fixed;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+ .instbar p{margin:0;flex:1;font-size:.92rem;line-height:1.6}
+ .instgo,.instx{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-weight:700}
+ .instgo{background:var(--ac);color:#1a1300;border-color:var(--ac);padding:0 14px}
