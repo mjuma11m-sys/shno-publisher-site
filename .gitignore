@@ -13,3 +13,4 @@ data/long-queue.json
 ios-app/www/
 ios-app/node_modules/
 ios-app/ios/
+data/upload-kits.json

@@ -6,7 +6,7 @@ salfa-private edge function; the pages read them back there (owner + salfa_admin
 import hashlib, json, os, secrets, sys, urllib.request
 
 NAMES = ["office-data.js", "office.json", "dashboard-data.js", "dashboard.json", "team-intel.json",
-         "publish-queue.json", "tiktok-queue.json", "long-status.json", "long-queue.json"]
+         "publish-queue.json", "tiktok-queue.json", "long-status.json", "long-queue.json", "upload-kits.json"]
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FN = "https://frowdhbazytcmwhrlnmv.supabase.co/functions/v1/salfa-private"
 KEYF = os.path.expanduser("~/.salfa_upload_key")
