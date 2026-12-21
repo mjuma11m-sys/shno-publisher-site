@@ -54,6 +54,7 @@
    <button type="button" role="tab" data-t="tp-ideas" aria-selected="false">الأفكار <span class="tc" id="tci"></span></button>
    <button type="button" role="tab" data-t="tp-hits" aria-selected="false">الزيارات</button>
    <button type="button" role="tab" data-t="tp-tools" aria-selected="false">أدوات يوتيوب</button>
+   <button type="button" role="tab" data-t="tp-cover" aria-selected="false">🖼️ كفر</button>
    <button type="button" role="tab" data-t="tp-hayati" aria-selected="false">📱 حياتي <span class="tc" id="tch"></span></button>
    <button type="button" role="tab" data-t="tp-gen" aria-selected="false">التوليد <span class="tc" id="tcg"></span></button>
    <button type="button" role="tab" data-t="tp-admins" aria-selected="false" id="tab-admins" hidden>المشرفين</button>
@@ -206,6 +207,14 @@
     <p class="hint" id="gnote">صور وفيديو الذكاء الاصطناعي ما تنزل بالقناة إلا لمواضيع GTA، وكل شي ينزل عليه علامة الذكاء الاصطناعي.</p>
     <div class="row"><button class="btn2" type="submit" id="gb">اطلب</button></div><p class="msg" id="gmsg" role="status"></p></form>
    <h3 class="ud757a2">طلباتك</h3><ul class="u33ec94" id="gl"></ul></section>
+  <section class="sbox cvx" data-tp="tp-cover"><h2>محرر الكفر</h2><p class="hint">اختار قالب، ارفع صورة حقيقية للموضوع، واكتب كلمتين. الكفر يتسوى داخل المتصفح بهوية القناة، وما ينرفع لأي مكان.</p>
+   <div class="row tp" id="cvT"><button type="button" class="btn" data-k="num" aria-pressed="true">رقم كبير</button><button type="button" class="btn" data-k="vs" aria-pressed="false">قبل ↔ بعد</button><button type="button" class="btn" data-k="q" aria-pressed="false">سؤال</button></div>
+   <div class="row"><button type="button" class="btn" data-f="h" aria-pressed="true" id="cvH">16:9 حلقة</button><button type="button" class="btn" data-f="v" aria-pressed="false" id="cvV">9:16 شورت</button></div>
+   <div class="row"><label>الصورة <input type="file" id="cvI" accept="image/*"></label><label id="cvI2w" hidden>الصورة الثانية <input type="file" id="cvI2" accept="image/*"></label></div>
+   <div class="row"><label>النص الكبير (≤ 4 كلمات) <input id="cvA" maxlength="28" value="43.5 مليون"></label><label>السطر الأصفر <input id="cvB" maxlength="32" value="بس ثلثهم يلعب"></label></div>
+   <p class="hint" id="cvW" aria-live="polite"></p>
+   <canvas id="cvC" width="1280" height="720" aria-label="معاينة الكفر"></canvas>
+   <div class="row"><button type="button" class="btn" id="cvD">⬇️ نزّل PNG</button></div></section>
   <section class="sbox u6788b4" data-tp="tp-tools"><h2>فاحص العنوان والكفر</h2><p class="hint">يقيس الطول (الكمبيوتر يقص عند 60 حرف والجوال عند 40)، ويدوّر الكلام العام، ويتأكد إن الكفر ما يكرر العنوان.</p>
    <label class="f">العنوان<input type="text" id="yt-t" maxlength="150"></label>
    <label class="f">كلام الكفر (اختياري)<input type="text" id="yt-h" maxlength="80"></label>
@@ -259,6 +268,7 @@
 </section></div>
 <script src="assets/supabase-2.45.4.min.js" defer></script>
 <script src="assets/yttools.js" defer></script>
+<script src="assets/cover-editor.js" defer></script>
 <script src="assets/private.js" defer></script><script src="assets/studio.js" defer></script>
 </main>
 <footer class="bot"><div class="wrap"><p class="cp">© 2026 سالفة ستوديو · أداة داخلية لقناة «شنو السالفة؟»</p><nav class="fl" aria-label="روابط الموقع"><a href="contact.html">تواصل</a><a href="advertise.html">أعلن معنا</a><a href="seerat.html">سيرة آل البيت</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">الشروط</a><a href="data-deletion.html">حذف البيانات</a><a href="https://www.youtube.com/@shnoalsalfa_bh" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>يوتيوب <bdi dir="ltr">@shnoalsalfa_bh</bdi></a><a href="https://www.tiktok.com/@shnoalsalfa_bh" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.4 7.4 0 0 0 4.2 1.3V6.7A4.3 4.3 0 0 1 16.6 2z"/></svg>تيك توك</a><a class="team" href="studio.html">للفريق</a></nav></div></footer>

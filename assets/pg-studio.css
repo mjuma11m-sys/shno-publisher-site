@@ -50,7 +50,7 @@
 .tabs3 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .tc{display:inline-block;min-width:1.4em;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.75rem;text-align:center}.tc:empty{display:none}
 #app[data-tab] [data-tp]{display:none!important}
-#app[data-tab="tp-up"] [data-tp="tp-up"],#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"],#app[data-tab="tp-yt"] [data-tp="tp-yt"],#app[data-tab="tp-rv"] [data-tp="tp-rv"]{display:revert!important}
+#app[data-tab="tp-up"] [data-tp="tp-up"],#app[data-tab="tp-post"] [data-tp="tp-post"]:not([hidden]),#app[data-tab="tp-msg"] [data-tp="tp-msg"],#app[data-tab="tp-ideas"] [data-tp="tp-ideas"],#app[data-tab="tp-hits"] [data-tp="tp-hits"],#app[data-tab="tp-tools"] [data-tp="tp-tools"],#app[data-tab="tp-cover"] [data-tp="tp-cover"],#app[data-tab="tp-gen"] [data-tp="tp-gen"],#app[data-tab="tp-cmt"] [data-tp="tp-cmt"],#app[data-tab="tp-admins"] [data-tp="tp-admins"],#app[data-tab="tp-hayati"] [data-tp="tp-hayati"],#app[data-tab="tp-yt"] [data-tp="tp-yt"],#app[data-tab="tp-rv"] [data-tp="tp-rv"]{display:revert!important}
 #app[data-tab="tp-post"] form[data-tp]:not([hidden]){display:grid!important}
 @media (max-width:760px){.sgrid2{grid-template-columns:1fr}}
 
@@ -74,3 +74,5 @@
 @media (hover:none){.rvkeys{display:none}}
 #cmP [aria-pressed="true"]{background:var(--ac);color:#0b1626;border-color:var(--ac)}
  .shub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.shub a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font-weight:600}
+
+.cvx{display:grid;gap:12px}.cvx .row{display:flex;flex-wrap:wrap;gap:8px}.cvx canvas{width:100%;max-width:640px;height:auto;border-radius:10px;background:#0C1422}.cvx label{display:grid;gap:4px;min-width:0;flex:1 1 220px}.cvx .tp button[aria-pressed="true"]{outline:2px solid #ffbe28}
