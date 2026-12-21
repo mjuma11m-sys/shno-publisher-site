@@ -1,0 +1,18 @@
+{
+ "md5": "9e6ed7e8f050a8d970b39adee68e0b58",
+ "size": 118636317,
+ "parts": [
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/gold-9e6ed7e8f0/gold.part.00",
+   "size": 52428800
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/gold-9e6ed7e8f0/gold.part.01",
+   "size": 52428800
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/gold-9e6ed7e8f0/gold.part.02",
+   "size": 13778717
+  }
+ ]
+}
