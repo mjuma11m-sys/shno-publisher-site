@@ -1,0 +1,348 @@
+1
+00:00:00,289 --> 00:00:01,491
+A Formula 1 team...
+
+2
+00:00:01,531 --> 00:00:03,060
+mostly owned by Bahrain.
+
+3
+00:00:03,100 --> 00:00:05,912
+And one... owned by an energy drink company.
+
+4
+00:00:06,504 --> 00:00:08,143
+Today's question: who owns them?
+
+5
+00:00:08,183 --> 00:00:10,018
+And how much are these teams worth?
+
+6
+00:00:11,186 --> 00:00:14,439
+Let's understand what a Formula 1 team actually is.
+
+7
+00:00:14,479 --> 00:00:16,182
+A team is not just drivers.
+
+8
+00:00:16,222 --> 00:00:21,154
+Every team has to design and build its own car, which is why teams are called
+
+9
+00:00:21,194 --> 00:00:22,033
+constructors.
+
+10
+00:00:22,810 --> 00:00:25,337
+So where do teams get their money?
+
+11
+00:00:25,377 --> 00:00:28,961
+From two main sources: sponsors and prize money.
+
+12
+00:00:29,001 --> 00:00:34,211
+Reports say teams split over 1.2 billion dollars for the 2024 season.
+
+13
+00:00:34,998 --> 00:00:40,169
+To prevent the rich from dominating, a cost cap was introduced in 2021.
+
+14
+00:00:40,209 --> 00:00:43,952
+The cap for the 2026 season is 215 million dollars.
+
+15
+00:00:44,498 --> 00:00:46,637
+So a team is ultimately a company.
+
+16
+00:00:46,677 --> 00:00:47,854
+Like any company...
+
+17
+00:00:47,894 --> 00:00:48,751
+it has owners.
+
+18
+00:00:48,791 --> 00:00:49,817
+So who are they?
+
+19
+00:00:50,576 --> 00:00:55,198
+Eleven teams, divided into four groups: car manufacturers, the brand that became a
+
+20
+00:00:55,238 --> 00:00:56,943
+team, investors, and the Gulf.
+
+21
+00:00:59,352 --> 00:01:01,282
+Let's start with the car manufacturers.
+
+22
+00:01:01,987 --> 00:01:07,025
+Ferrari. The oldest team in Formula 1 and a publicly traded company.
+
+23
+00:01:07,065 --> 00:01:11,952
+Its largest shareholder is Exor, owned by Italy's Agnelli family.
+
+24
+00:01:11,992 --> 00:01:18,244
+After selling part of its stake in 2025, it holds about 20% of the shares and about
+
+25
+00:01:18,284 --> 00:01:20,063
+30% of the voting power.
+
+26
+00:01:20,103 --> 00:01:23,363
+The founder's son, Piero Ferrari, owns 10%.
+
+27
+00:01:24,120 --> 00:01:30,743
+Mercedes. Here is a strange story: the team named Mercedes is only one-third owned by
+
+28
+00:01:30,783 --> 00:01:31,854
+Mercedes-Benz.
+
+29
+00:01:31,894 --> 00:01:38,518
+The second third belongs to the British company INEOS since 2020, and team principal
+
+30
+00:01:38,558 --> 00:01:40,620
+Toto Wolff owns about 28%.
+
+31
+00:01:41,318 --> 00:01:46,216
+In November 2025, a fourth partner entered: George Kurtz, with a 5% stake.
+
+32
+00:01:46,256 --> 00:01:49,726
+The deal valued the team at about 6 billion dollars.
+
+33
+00:01:50,453 --> 00:01:57,250
+Audi. The German company bought the Swiss Sauber team and entered with its own team from 2026.
+
+34
+00:01:57,290 --> 00:02:03,493
+The Qatar Investment Authority bought a large minority stake, which reports estimate
+
+35
+00:02:03,533 --> 00:02:04,573
+at around 30%.
+
+36
+00:02:05,298 --> 00:02:13,373
+Alpine. The team is owned by France's Renault, but it sold about 24% to American investors,
+
+37
+00:02:13,413 --> 00:02:17,201
+reportedly for around 220 million dollars.
+
+38
+00:02:17,931 --> 00:02:21,668
+Cadillac. The newest team on the grid and the 11th team.
+
+39
+00:02:21,708 --> 00:02:25,033
+The first new team to enter Formula 1 since 2016.
+
+40
+00:02:25,073 --> 00:02:30,320
+It is owned by an alliance between an American investment firm called TWG and
+
+41
+00:02:30,360 --> 00:02:31,390
+General Motors.
+
+42
+00:02:32,031 --> 00:02:35,608
+So these are car companies, it's natural for them to be in racing.
+
+43
+00:02:35,648 --> 00:02:36,868
+But the second group...
+
+44
+00:02:36,908 --> 00:02:38,826
+has nothing to do with cars at all.
+
+45
+00:02:39,598 --> 00:02:44,466
+Before we carry on: this story is sponsored by Hayati, the channel's official
+
+46
+00:02:44,506 --> 00:02:46,123
+sponsor, our Bahraini app.
+
+47
+00:02:46,163 --> 00:02:49,693
+An estimate from your own numbers, not financial advice.
+
+48
+00:02:49,733 --> 00:02:51,263
+Hayati on the App Store.
+
+49
+00:02:53,701 --> 00:02:59,578
+Red Bull. An Austrian energy drink company that owns two full teams: Red Bull Racing, and a
+
+50
+00:02:59,618 --> 00:03:05,337
+second team today called Racing Bulls, which it bought from Minardi for the 2006 season.
+
+51
+00:03:06,041 --> 00:03:10,811
+So a company that sells cans of a drink ended up with two Formula 1 teams and won
+
+52
+00:03:10,851 --> 00:03:12,533
+multiple world championships.
+
+53
+00:03:12,573 --> 00:03:17,699
+Why? Because Red Bull doesn't just sell a drink, it sells an image: speed and adventure.
+
+54
+00:03:17,739 --> 00:03:21,183
+And Formula 1 is the biggest advertisement for this image.
+
+55
+00:03:23,520 --> 00:03:27,191
+And the third group: people who saw the team like any other investment.
+
+56
+00:03:27,966 --> 00:03:33,566
+Williams. A historic British team that remained owned by the Williams family for decades,
+
+57
+00:03:33,606 --> 00:03:38,822
+until August 2020, when it was sold to an American investment firm called Dorilton
+
+58
+00:03:38,862 --> 00:03:41,169
+Capital for about 152 million euros.
+
+59
+00:03:41,896 --> 00:03:42,787
+Aston Martin.
+
+60
+00:03:42,827 --> 00:03:48,800
+In 2018, Canadian billionaire Lawrence Stroll led a consortium that bought the Force
+
+61
+00:03:48,840 --> 00:03:53,811
+India team, renaming it Racing Point, and then Aston Martin from 2021.
+
+62
+00:03:53,851 --> 00:03:57,073
+Its main title sponsor today is Saudi Aramco.
+
+63
+00:03:57,833 --> 00:04:02,949
+Haas. The American team owned by businessman Gene Haas through his company.
+
+64
+00:04:02,989 --> 00:04:08,732
+Starting in 2026, Toyota became its title sponsor following a technical partnership
+
+65
+00:04:08,772 --> 00:04:10,096
+that began in 2024.
+
+66
+00:04:10,820 --> 00:04:12,161
+And one team remains...
+
+67
+00:04:12,201 --> 00:04:13,702
+the one that concerns us.
+
+68
+00:04:15,985 --> 00:04:20,467
+McLaren. The orange British team is one of the most successful in history.
+
+69
+00:04:20,507 --> 00:04:25,547
+Bahrain's Mumtalakat sovereign wealth fund invested in it starting in 2007, and by
+
+70
+00:04:25,587 --> 00:04:28,375
+March 2024, it fully owned the McLaren Group.
+
+71
+00:04:29,098 --> 00:04:34,887
+In 2025, a deal valued the racing team at about 5 billion dollars, with Mumtalakat
+
+72
+00:04:34,927 --> 00:04:39,051
+remaining the majority owner alongside a minority partner.
+
+73
+00:04:39,787 --> 00:04:44,517
+Notice the Gulf in the bigger picture: Bahrain owns a majority of McLaren.
+
+74
+00:04:44,557 --> 00:04:46,709
+Qatar holds a large stake in Audi.
+
+75
+00:04:46,749 --> 00:04:49,933
+Saudi Aramco is the title sponsor of Aston Martin.
+
+76
+00:04:49,973 --> 00:04:53,285
+This means the Gulf today doesn't just host races...
+
+77
+00:04:53,325 --> 00:04:55,904
+the Gulf is inside the teams themselves.
+
+78
+00:04:58,276 --> 00:05:00,337
+So how much are these teams worth?
+
+79
+00:05:00,377 --> 00:05:04,663
+Years ago, a team like Williams was sold for around 152 million euros.
+
+80
+00:05:04,703 --> 00:05:10,450
+Today, deals have valued Mercedes at around 6 billion dollars, and McLaren at about 5 billion.
+
+81
+00:05:11,264 --> 00:05:15,990
+Why the jump? Because the number of teams is limited, and entering is difficult and costly.
+
+82
+00:05:16,030 --> 00:05:20,174
+And because the audience has grown, a team has become like a rare painting: the
+
+83
+00:05:20,214 --> 00:05:22,332
+higher the demand, the higher the price.
+
+84
+00:05:24,764 --> 00:05:29,938
+In conclusion: eleven teams, backed by car companies, a drink company, investors,
+
+85
+00:05:29,978 --> 00:05:30,903
+and Gulf funds.
+
+86
+00:05:30,943 --> 00:05:34,740
+And one of the most famous ones is mostly owned by Bahrain.
+
+87
+00:05:35,498 --> 00:05:39,170
+The question is for you: if you had the money to buy a team, which one would you choose?
+
