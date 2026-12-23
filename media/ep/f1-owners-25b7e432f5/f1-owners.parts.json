@@ -1,0 +1,18 @@
+{
+ "md5": "25b7e432f5d0894cd71a14914d15ee34",
+ "size": 150963449,
+ "parts": [
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/f1-owners-25b7e432f5/f1-owners.part.00",
+   "size": 52428800
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/f1-owners-25b7e432f5/f1-owners.part.01",
+   "size": 52428800
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mjuma11m-sys/shno-publisher-site/main/media/ep/f1-owners-25b7e432f5/f1-owners.part.02",
+   "size": 46105849
+  }
+ ]
+}
