@@ -3,7 +3,7 @@
    Static assets: stale-while-revalidate. Data JSON: network first. Never touched: other origins
    (Supabase, YouTube, fonts), POST requests, video files, studio.html (always live), requests that carry credentials
    (Authorization header, auth/OAuth query params) and responses marked no-store/private/Set-Cookie. */
-const V = "salfa-v8";
+const V = "salfa-v9";
 const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/u.css", "/assets/icon-192.png", "/assets/offline.js", "/favicon.ico"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

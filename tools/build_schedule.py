@@ -1,8 +1,10 @@
 """Build data/schedule.json from Buffer (sent/sending/scheduled/error, 7 days back → 28 days ahead).
 The Buffer key is injected by the proxy for api.buffer.com; nothing secret is written.
-YouTube jobs of our own uploader are read live by the page itself (RPC salfa_schedule).
+YouTube jobs of our own uploader are written in too (RPC salfa_schedule), so the page is complete even when the live
+read does not reach a phone; the page then refreshes them live. schedule.html gets a new ?v= each build, so no phone
+keeps an old copy.
 Usage: python3 tools/build_schedule.py"""
-import json, os, subprocess, datetime as dt
+import hashlib, json, os, re, subprocess, datetime as dt
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ORG = "6afad9ee0661b733a573be03"
 CH = {"6afada11ece6dfde5fe259c9": "tiktok", "6afadea4ece6dfde5fe27ceb": "youtube"}
@@ -44,9 +46,26 @@ while True:
     if not p["pageInfo"]["hasNextPage"]: break
     after = p["pageInfo"]["endCursor"]
 if not items and os.path.exists("data/schedule.json"): raise SystemExit("buffer returned nothing; keeping old schedule")
+K2 = "sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla"  # public key, same one the page uses
+jr = subprocess.run(["curl", "-sS", "-f", "-m", "60", "-X", "POST", "https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_schedule",
+                     "-H", "Content-Type: application/json", "-H", "apikey: " + K2, "-d", "{}"], capture_output=True)
+if jr.returncode: raise SystemExit("youtube jobs: " + jr.stderr.decode()[:200])
+seen = {m.group(1) for i in items if (m := re.search(r"(?:shorts/|[?&]v=)([\w-]{11})", i["link"] or ""))}
+for j in json.loads(jr.stdout):
+    if j["channel"] != "shno" or j["video_id"] in seen: continue
+    vid = j["video_id"]
+    items.append({"id": f"yt{j['id']}", "platform": "youtube", "kind": j["kind"] if j["kind"] in ("episode", "podcast") else "short",
+                  "title": j["title"].replace("#Shorts", "").strip(), "status": j["status"], "at": j["at"].replace("+00:00", "Z"),
+                  "link": vid and "https://www.youtube.com/" + ("shorts/" if j["kind"] == "short" else "watch?v=") + vid,
+                  "thumb": vid and f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"})
 items.sort(key=lambda x: x["at"])
 json.dump({"updated": now.isoformat(timespec="minutes").replace("+00:00", "Z"), "items": items}, open("data/schedule.json", "w"), ensure_ascii=False, indent=1)
 js = open("assets/schedule.js", encoding="utf-8").read().split("\n", 1)[1]  # first line is the data, the rest is code
 data = json.dumps({"updated": now.isoformat(timespec="minutes").replace("+00:00", "Z"), "items": items}, ensure_ascii=False).replace("</", "<\\/")
 open("assets/schedule.js", "w", encoding="utf-8").write("window.SCHED=" + data + ";\n" + js)
+h = open("schedule.html", encoding="utf-8").read()
+v = hashlib.md5(open("assets/schedule.js", "rb").read()).hexdigest()[:8]
+h2, n = re.subn(r'assets/schedule\.js(\?v=\w+)?"', f'assets/schedule.js?v={v}"', h)
+assert n == 1, "schedule.html must load assets/schedule.js once"
+open("schedule.html", "w", encoding="utf-8").write(h2)
 print("schedule:", len(items), "items")
