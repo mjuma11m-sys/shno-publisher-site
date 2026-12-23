@@ -1,5 +1,6 @@
 """Build data/schedule.json from Buffer (sent/sending/scheduled/error, 7 days back → 28 days ahead).
 The Buffer key is injected by the proxy for api.buffer.com; nothing secret is written.
+YouTube jobs of our own uploader are read live by the page itself (RPC salfa_schedule).
 Usage: python3 tools/build_schedule.py"""
 import json, os, subprocess, datetime as dt
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,4 +46,7 @@ while True:
 if not items and os.path.exists("data/schedule.json"): raise SystemExit("buffer returned nothing; keeping old schedule")
 items.sort(key=lambda x: x["at"])
 json.dump({"updated": now.isoformat(timespec="minutes").replace("+00:00", "Z"), "items": items}, open("data/schedule.json", "w"), ensure_ascii=False, indent=1)
+js = open("assets/schedule.js", encoding="utf-8").read().split("\n", 1)[1]  # first line is the data, the rest is code
+data = json.dumps({"updated": now.isoformat(timespec="minutes").replace("+00:00", "Z"), "items": items}, ensure_ascii=False).replace("</", "<\\/")
+open("assets/schedule.js", "w", encoding="utf-8").write("window.SCHED=" + data + ";\n" + js)
 print("schedule:", len(items), "items")

@@ -3,7 +3,7 @@
    Static assets: stale-while-revalidate. Data JSON: network first. Never touched: other origins
    (Supabase, YouTube, fonts), POST requests, video files, studio.html (always live), requests that carry credentials
    (Authorization header, auth/OAuth query params) and responses marked no-store/private/Set-Cookie. */
-const V = "salfa-v7";
+const V = "salfa-v8";
 const SHELL = ["/", "/episodes.html", "/offline.html", "/assets/site.css", "/assets/u.css", "/assets/icon-192.png", "/assets/offline.js", "/favicon.ico"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -28,7 +28,7 @@ self.addEventListener("fetch", (e) => {
       caches.match(r, { ignoreSearch: true }).then((m) => m || caches.match("/offline.html"))));
     return;
   }
-  if (u.pathname.startsWith("/data/") || u.pathname.endsWith(".json") || u.pathname.endsWith(".xml")) {
+  if (u.pathname.startsWith("/data/") || u.pathname === "/assets/schedule.js" || u.pathname.endsWith(".json") || u.pathname.endsWith(".xml")) {
     e.respondWith(fetch(r).then((res) => put(r, res)).catch(() => caches.match(r)));
     return;
   }
