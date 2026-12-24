@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:12Z",
+ "updated": "2026-12-24T22:13Z",
  "items": [
   {
    "id": "6b25759bda94783ccbc8d1b2",
@@ -730,17 +730,6 @@
    "thumb": null
   },
   {
-   "id": "yt31",
-   "ch": "shno",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
-   "status": "scheduled",
-   "at": "2027-01-08T17:00:00Z",
-   "link": null,
-   "thumb": null
-  },
-  {
    "id": "yt32",
    "ch": "seerat",
    "platform": "youtube",
@@ -750,6 +739,17 @@
    "at": "2027-01-08T17:00:00Z",
    "link": null,
    "thumb": "media/seerat/covers/32.webp"
+  },
+  {
+   "id": "yt31",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
+   "link": null,
+   "thumb": null
   },
   {
    "id": "yt12",
@@ -792,6 +792,17 @@
    "title": "منو يملك فرق الفورمولا 1؟ من حصة البحرين بمكلارين لريد بول",
    "status": "scheduled",
    "at": "2027-01-11T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt43",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "شلون تشتري نادي أوروبي؟ وكم بتدفع صج؟",
+   "status": "scheduled",
+   "at": "2027-01-13T17:00:00Z",
    "link": null,
    "thumb": null
   },
