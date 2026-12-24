@@ -86,3 +86,31 @@ var dd=document.createElement("span");dd.className="d";dd.textContent=o.date;
 li.append(h,x,dd);ul.appendChild(li);});
 if(!n)ul.innerHTML='<li><span class="t">التقويم الجاي ينضاف قريب.</span></li>';
 })();
+
+/* DW-176: episodes of this channel, read live from our own uploader (public calendar, only what passed the Islamic checks); data/seerat.json keeps the archive */
+(function(){
+ var RPC="https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_schedule",K2="sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla",TZ="Asia/Bahrain";
+ var KN={episode:"حلقة",short:"شورت",podcast:"بودكاست"},note=document.getElementById("sr-note");
+ var fd=new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}),ft=new Intl.DateTimeFormat("ar-BH",{timeZone:TZ,hour:"numeric",minute:"2-digit"});
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function card(v,cv){
+  var out=v.status==="sent"&&/^[\w-]{11}$/.test(v.video_id||""),a=el(out?"a":"div","v"+(out?"":" soon"));
+  if(out){a.href="https://www.youtube.com/"+(v.kind==="short"?"shorts/":"watch?v=")+v.video_id;a.target="_blank";a.rel="noopener"}
+  var th=el("span","vt"),src=cv[v.id]||(out?"https://i.ytimg.com/vi/"+v.video_id+"/hqdefault.jpg":"");
+  if(src){var im=el("img");im.alt="";im.loading="lazy";im.decoding="async";im.width=320;im.height=180;im.onerror=function(){im.remove()};im.src=src;th.appendChild(im)}
+  var b=el("span","vx"),d=new Date(v.at);
+  b.append(el("b",null,v.title.replace(/\s*#\S+/g,"").trim()),el("span","vd",(KN[v.kind]||"حلقة")+" · "+fd.format(d)+(out?"":" · "+ft.format(d))));
+  a.append(th,b);return a}
+ function draw(list,cv){
+  var up=list.filter(function(v){return v.status==="scheduled"}).sort(function(a,b){return new Date(a.at)-new Date(b.at)}),
+      out=list.filter(function(v){return v.status==="sent"}).sort(function(a,b){return new Date(b.at)-new Date(a.at)});
+  [["sr-soon","الجاية",up],["sr-out","انتشرت",out]].forEach(function(r){var x=document.getElementById(r[0]);x.textContent="";if(!r[2].length)return;
+   x.appendChild(el("h3",null,r[1]));var g=el("div","vg");r[2].forEach(function(v){g.appendChild(card(v,cv))});x.appendChild(g)});
+  note.hidden=!!(up.length+out.length);if(!note.hidden)note.textContent="ما فيه حلقات مجدولة الحين."}
+ function js(r){if(!r.ok)throw new Error(r.status);return r.json()}
+ var arc=fetch("data/seerat.json").then(js).catch(function(){return{}}),
+     live=fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json",apikey:K2},body:"{}"}).then(js).then(function(a){return a.filter(function(j){return j.channel==="seerat"})}).catch(function(){return null});
+ Promise.all([arc,live]).then(function(r){var by={};(r[0].videos||[]).forEach(function(v){by[v.id]=v});
+  if(r[1]){Object.keys(by).forEach(function(k){if(by[k].status!=="sent")delete by[k]});r[1].forEach(function(v){by[v.id]=v})}
+  draw(Object.keys(by).map(function(k){return by[k]}),r[0].covers||{})});
+})();

@@ -50,14 +50,21 @@ K2 = "sb_publishable_-ZhbJ86HAd40XTHqx1iWcg_088ibnla"  # public key, same one th
 jr = subprocess.run(["curl", "-sS", "-f", "-m", "60", "-X", "POST", "https://frowdhbazytcmwhrlnmv.supabase.co/rest/v1/rpc/salfa_schedule",
                      "-H", "Content-Type: application/json", "-H", "apikey: " + K2, "-d", "{}"], capture_output=True)
 if jr.returncode: raise SystemExit("youtube jobs: " + jr.stderr.decode()[:200])
+CV = json.load(open("data/seerat.json", encoding="utf-8")).get("covers", {})
 seen = {m.group(1) for i in items if (m := re.search(r"(?:shorts/|[?&]v=)([\w-]{11})", i["link"] or ""))}
 for j in json.loads(jr.stdout):
-    if j["channel"] != "shno" or j["video_id"] in seen: continue
+    if j["channel"] not in ("shno", "seerat") or j["video_id"] in seen: continue
     vid = j["video_id"]
-    items.append({"id": f"yt{j['id']}", "platform": "youtube", "kind": j["kind"] if j["kind"] in ("episode", "podcast") else "short",
+    items.append({"id": f"yt{j['id']}", "ch": j["channel"], "platform": "youtube", "kind": j["kind"] if j["kind"] in ("episode", "podcast") else "short",
                   "title": j["title"].replace("#Shorts", "").strip(), "status": j["status"], "at": j["at"].replace("+00:00", "Z"),
                   "link": vid and "https://www.youtube.com/" + ("shorts/" if j["kind"] == "short" else "watch?v=") + vid,
-                  "thumb": vid and f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"})
+                  "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else CV.get(str(j["id"]))})
+# Seerat page archive: what was published stays, what is scheduled is replaced each build
+sr = json.load(open("data/seerat.json", encoding="utf-8"))
+keep = {v["id"]: v for v in sr.get("videos", []) if v["status"] == "sent"}
+keep.update({j["id"]: j for j in json.loads(jr.stdout) if j["channel"] == "seerat"})
+sr["videos"] = sorted(keep.values(), key=lambda v: v["at"])
+json.dump(sr, open("data/seerat.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 items.sort(key=lambda x: x["at"])
 json.dump({"updated": now.isoformat(timespec="minutes").replace("+00:00", "Z"), "items": items}, open("data/schedule.json", "w"), ensure_ascii=False, indent=1)
 js = open("assets/schedule.js", encoding="utf-8").read().split("\n", 1)[1]  # first line is the data, the rest is code

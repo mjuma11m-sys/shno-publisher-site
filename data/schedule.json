@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:28Z",
+ "updated": "2026-12-24T08:24Z",
  "items": [
   {
    "id": "6b242281b39652c37ae3a8c7",
@@ -162,6 +162,17 @@
    "thumb": "https://images.buffer.com/thumbnail/1nTL2sxEOM4TLwymgCxNIsI8ueJi2QiSuODeLEkyPR8?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b2a3a8ff5e6de0f491cfc9c&offset=1500"
   },
   {
+   "id": "yt3",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "أصحاب السبت: احتالوا على أمر الله فصاروا قردة | قصص القرآن",
+   "status": "sent",
+   "at": "2026-12-22T17:00:00Z",
+   "link": "https://www.youtube.com/shorts/D27n2FIIvPI",
+   "thumb": "https://i.ytimg.com/vi/D27n2FIIvPI/hqdefault.jpg"
+  },
+  {
    "id": "6b2ab74c8172c626b19ff4b3",
    "platform": "tiktok",
    "kind": "short",
@@ -273,6 +284,7 @@
   },
   {
    "id": "yt5",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "ليش سمّوا محمد منير «الكينج»؟ 👑",
@@ -313,6 +325,7 @@
   },
   {
    "id": "yt7",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "فلم زيلدا يعدّي المليار؟ 🎬",
@@ -323,6 +336,7 @@
   },
   {
    "id": "yt10",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "برج يمسك صاروخ من الهوا… مرتين بنفس الرحلة! 🚀",
@@ -342,7 +356,19 @@
    "thumb": "https://images.buffer.com/thumbnail/grpcsmPwlAdeqepuhmajEZqYywWOYVGYnbaUHoo6wvU?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b2b88e2d1371cd651b32860&offset=1500"
   },
   {
+   "id": "yt29",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "زينب (ع): «لا تمحو ذِكرَنا» | كلمتها في مجلس الشام",
+   "status": "scheduled",
+   "at": "2026-12-25T17:00:00Z",
+   "link": null,
+   "thumb": "media/seerat/covers/29.webp"
+  },
+  {
    "id": "yt11",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "ليش الشاحنة الأمريكية لها خشم… والأوروبية لا؟ 🚛",
@@ -363,6 +389,7 @@
   },
   {
    "id": "yt6",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "جماهير الملاعب: ليش الفرحة أحياناً تنقلب عنف؟",
@@ -382,7 +409,29 @@
    "thumb": "https://images.buffer.com/thumbnail/LNAerhXjq38wiUKE4KPOv8BJRFuXDEnInp-ijRAClrk?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b2afa3d084b6bffa11d6a9d&offset=1000"
   },
   {
+   "id": "yt25",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "فلم الأوديسة تسرّب! شلون يعرفون من وين؟ 🎬",
+   "status": "scheduled",
+   "at": "2026-12-27T09:30:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "6b2c6aa9b187c1e57c8ae464",
+   "platform": "tiktok",
+   "kind": "short",
+   "title": "فلم الأوديسة تسرّب! شلون يعرفون من أي سينما طلع؟ 🎬 لو تدري بنهاية فلم، تقولها؟",
+   "status": "scheduled",
+   "at": "2026-12-27T15:00:00.000Z",
+   "link": null,
+   "thumb": "https://images.buffer.com/thumbnail/PuD26sMOo_IWjuD_ZD_NuQy7CysPyHyE2qpvqs2DYdE?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b2c6a5e2b17905d139d5825&offset=1500"
+  },
+  {
    "id": "yt13",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "podcast",
    "title": "نص وظايف المستشفيات الخاصة للبحرينيين؟ بودكاست «شنو السالفة؟»",
@@ -403,6 +452,7 @@
   },
   {
    "id": "yt8",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "قطار هرّب الناس من أول سينما؟ ما كان بالعرض أصلاً! 🚂",
@@ -413,6 +463,7 @@
   },
   {
    "id": "yt15",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "من يملي مدرج الطائرة بالبحرين؟ المحرق وداركليب والأهلي | شنو السالفة؟",
@@ -433,6 +484,7 @@
   },
   {
    "id": "yt14",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "ليش السن الثالث بالفيش أطول؟ 🔌",
@@ -443,6 +495,7 @@
   },
   {
    "id": "yt17",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "من أشهر جماهير السلة بالبحرين؟ المنامة والمحرق والأهلي بصوتهم | شنو السالفة؟",
@@ -463,6 +516,7 @@
   },
   {
    "id": "yt16",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "أكبر قذيفة ألعاب نارية بالعالم: رأس الخيمة ضد كولورادو",
@@ -473,6 +527,7 @@
   },
   {
    "id": "yt12",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "الخليج بعد النفط: منو جاهز؟",
@@ -493,6 +548,7 @@
   },
   {
    "id": "yt23",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "short",
    "title": "مصيدة سمك بحرينية انعدّت من الفضاء! 1,656 بالخليج 🐟",
@@ -503,6 +559,7 @@
   },
   {
    "id": "yt18",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "من أشهر جماهير كرة اليد؟ باربار والأهلي والنجمة، وأكبر جمهور بالتاريخ | شنو السالفة؟",
@@ -513,6 +570,7 @@
   },
   {
    "id": "yt21",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "شلون فلت إبستين؟ 60 تهمة ما وصلت للمحكمة",
@@ -523,6 +581,7 @@
   },
   {
    "id": "yt20",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "ليش الشركات تدفع مليارات للأندية؟",
@@ -533,6 +592,7 @@
   },
   {
    "id": "yt22",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "منو يملك فرق الفورمولا 1؟ من حصة البحرين بمكلارين لريد بول",
@@ -542,7 +602,85 @@
    "thumb": null
   },
   {
+   "id": "yt24",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "ليش اسمها «البحرين»؟ ومنو قال إن الاسم كان لجزيرتنا أصلاً؟",
+   "status": "scheduled",
+   "at": "2027-01-04T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt27",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "خطأ ولا صح؟ 12 لقطة بالطائرة والحكم يقرر",
+   "status": "scheduled",
+   "at": "2027-01-05T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt28",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "مارشالية البحرين: ليش كرّمتهم FIA بعد نار غروجان 2020؟",
+   "status": "scheduled",
+   "at": "2027-01-06T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt26",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "منتزه مائي داخل مول؟ سالفة واهو ولوست باراديس وعذاري",
+   "status": "scheduled",
+   "at": "2027-01-07T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt32",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "أسئلةٌ لا تُقلِّدُ فيها أحداً",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
+   "link": null,
+   "thumb": "media/seerat/covers/32.webp"
+  },
+  {
+   "id": "yt31",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt30",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "لماذا نتّبع أهل البيت (ع)؟",
+   "status": "scheduled",
+   "at": "2027-01-09T17:00:00Z",
+   "link": null,
+   "thumb": "media/seerat/covers/30.webp"
+  },
+  {
    "id": "yt2",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
    "title": "البحرين ما فيها منجم ذهب… فمن وين يجي ذهبها؟",

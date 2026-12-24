@@ -72,5 +72,48 @@
    "note": ""
   }
  ],
- "channel_id": "UC9cRb1ZtQKdpVh8-2bLxZtw"
+ "channel_id": "UC9cRb1ZtQKdpVh8-2bLxZtw",
+ "covers": {
+  "29": "media/seerat/covers/29.webp",
+  "30": "media/seerat/covers/30.webp",
+  "32": "media/seerat/covers/32.webp"
+ },
+ "videos": [
+  {
+   "id": 3,
+   "channel": "seerat",
+   "kind": "short",
+   "title": "أصحاب السبت: احتالوا على أمر الله فصاروا قردة | قصص القرآن",
+   "at": "2026-12-22T17:00:00+00:00",
+   "status": "sent",
+   "video_id": "D27n2FIIvPI"
+  },
+  {
+   "id": 29,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "زينب (ع): «لا تمحو ذِكرَنا» | كلمتها في مجلس الشام",
+   "at": "2026-12-25T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 32,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "أسئلةٌ لا تُقلِّدُ فيها أحداً",
+   "at": "2027-01-08T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 30,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "لماذا نتّبع أهل البيت (ع)؟",
+   "at": "2027-01-09T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  }
+ ]
 }
