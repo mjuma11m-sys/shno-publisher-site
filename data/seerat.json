@@ -123,6 +123,15 @@
    "at": "2027-01-09T17:00:00+00:00",
    "status": "scheduled",
    "video_id": null
+  },
+  {
+   "id": 42,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "لماذا 313 و110؟",
+   "at": "2027-01-23T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
   }
  ]
 }
