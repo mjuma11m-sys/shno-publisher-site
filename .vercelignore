@@ -13,3 +13,6 @@ data/dashboard-data.js
 data/team-intel.json
 data/long-status.json
 data/long-queue.json
+# episode parts and work files: the uploader reads them from raw.githubusercontent, never from the site (8 GB per deploy)
+media/ep/
+media/wip/
