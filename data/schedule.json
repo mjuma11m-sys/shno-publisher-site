@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:57Z",
+ "updated": "2026-12-24T07:35Z",
  "items": [
   {
    "id": "6b242281b39652c37ae3a8c7",
@@ -568,6 +568,36 @@
    "title": "ليش اسمها «البحرين»؟ ومنو قال إن الاسم كان لجزيرتنا أصلاً؟",
    "status": "scheduled",
    "at": "2027-01-04T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt27",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "خطأ ولا صح؟ 12 لقطة بالطائرة والحكم يقرر",
+   "status": "scheduled",
+   "at": "2027-01-05T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt28",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "مارشالية البحرين: ليش كرّمتهم FIA بعد نار غروجان 2020؟",
+   "status": "scheduled",
+   "at": "2027-01-06T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt26",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "منتزه مائي داخل مول؟ سالفة واهو ولوست باراديس وعذاري",
+   "status": "scheduled",
+   "at": "2027-01-07T17:00:00Z",
    "link": null,
    "thumb": null
   },
