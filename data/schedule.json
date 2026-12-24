@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:24Z",
+ "updated": "2026-12-24T08:45Z",
  "items": [
   {
    "id": "6b242281b39652c37ae3a8c7",
@@ -646,17 +646,6 @@
    "thumb": null
   },
   {
-   "id": "yt32",
-   "ch": "seerat",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "أسئلةٌ لا تُقلِّدُ فيها أحداً",
-   "status": "scheduled",
-   "at": "2027-01-08T17:00:00Z",
-   "link": null,
-   "thumb": "media/seerat/covers/32.webp"
-  },
-  {
    "id": "yt31",
    "ch": "shno",
    "platform": "youtube",
@@ -668,6 +657,17 @@
    "thumb": null
   },
   {
+   "id": "yt32",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "أسئلةٌ لا تُقلِّدُ فيها أحداً",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
+   "link": null,
+   "thumb": "media/seerat/covers/32.webp"
+  },
+  {
    "id": "yt30",
    "ch": "seerat",
    "platform": "youtube",
@@ -677,6 +677,17 @@
    "at": "2027-01-09T17:00:00Z",
    "link": null,
    "thumb": "media/seerat/covers/30.webp"
+  },
+  {
+   "id": "yt33",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "البحرين كبرت أكثر من 100 كم²… من البحر!",
+   "status": "scheduled",
+   "at": "2027-01-10T17:00:00Z",
+   "link": null,
+   "thumb": null
   },
   {
    "id": "yt2",
