@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:35Z",
+ "updated": "2026-12-24T07:49Z",
  "items": [
   {
    "id": "6b242281b39652c37ae3a8c7",
@@ -598,6 +598,16 @@
    "title": "منتزه مائي داخل مول؟ سالفة واهو ولوست باراديس وعذاري",
    "status": "scheduled",
    "at": "2027-01-07T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt31",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
    "link": null,
    "thumb": null
   },
