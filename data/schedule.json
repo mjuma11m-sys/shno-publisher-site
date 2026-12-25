@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:13Z",
+ "updated": "2026-12-25T05:12Z",
  "items": [
   {
    "id": "6b25759bda94783ccbc8d1b2",
@@ -708,6 +708,17 @@
    "thumb": null
   },
   {
+   "id": "yt44",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "المبعث النبوي الشريف: من غار حراء إلى العالمين | 27 رجب",
+   "status": "scheduled",
+   "at": "2027-01-06T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
    "id": "yt28",
    "ch": "shno",
    "platform": "youtube",
@@ -752,17 +763,6 @@
    "thumb": null
   },
   {
-   "id": "yt12",
-   "ch": "shno",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "الخليج بعد النفط: منو جاهز؟",
-   "status": "scheduled",
-   "at": "2027-01-09T17:00:00Z",
-   "link": null,
-   "thumb": null
-  },
-  {
    "id": "yt30",
    "ch": "seerat",
    "platform": "youtube",
@@ -772,6 +772,17 @@
    "at": "2027-01-09T17:00:00Z",
    "link": null,
    "thumb": "media/seerat/covers/30.webp"
+  },
+  {
+   "id": "yt12",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "الخليج بعد النفط: منو جاهز؟",
+   "status": "scheduled",
+   "at": "2027-01-09T17:00:00Z",
+   "link": null,
+   "thumb": null
   },
   {
    "id": "yt33",
