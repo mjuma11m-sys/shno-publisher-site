@@ -107,6 +107,15 @@
    "video_id": null
   },
   {
+   "id": 45,
+   "channel": "seerat",
+   "kind": "short",
+   "title": "المبعث النبوي الشريف: بيت واحد فيه ثلاثة فقط",
+   "at": "2027-01-05T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
    "id": 44,
    "channel": "seerat",
    "kind": "episode",
@@ -130,6 +139,15 @@
    "kind": "episode",
    "title": "لماذا نتّبع أهل البيت (ع)؟",
    "at": "2027-01-09T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 46,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "مواليد شعبان: الإمام الحسين والعباس وزين العابدين (ع)",
+   "at": "2027-01-11T17:00:00+00:00",
    "status": "scheduled",
    "video_id": null
   },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:12Z",
+ "updated": "2026-12-25T06:25Z",
  "items": [
   {
    "id": "6b25759bda94783ccbc8d1b2",
@@ -697,6 +697,17 @@
    "thumb": null
   },
   {
+   "id": "yt45",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "short",
+   "title": "المبعث النبوي الشريف: بيت واحد فيه ثلاثة فقط",
+   "status": "scheduled",
+   "at": "2027-01-05T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
    "id": "yt27",
    "ch": "shno",
    "platform": "youtube",
@@ -801,6 +812,17 @@
    "platform": "youtube",
    "kind": "episode",
    "title": "منو يملك فرق الفورمولا 1؟ من حصة البحرين بمكلارين لريد بول",
+   "status": "scheduled",
+   "at": "2027-01-11T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt46",
+   "ch": "seerat",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "مواليد شعبان: الإمام الحسين والعباس وزين العابدين (ع)",
    "status": "scheduled",
    "at": "2027-01-11T17:00:00Z",
    "link": null,
