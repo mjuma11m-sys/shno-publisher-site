@@ -415,13 +415,13 @@ def build():
           f"- [RSS]({BASE}feed.xml)", ""]
     open("llms.txt", "w").write("\n".join(L))
     # sitemap
+    from sitemap import merge
+    dated = {"episodes.html": eps[0]["published"][:10], "sources.html": shorts[0]["published"][:10]}
+    dated.update({f"episode-{e['id']}.html": e["published"][:10] for e in eps})
+    dated.update({f"short-{x['id']}.html": x["published"][:10] for x in shorts})
+    dated.update({f"topic-{v[0]}.html": eps[0]["published"][:10] for k, v in TOPIC_PAGES.items() if any(topic(x["title"]) == k for x in eps + shorts)})
     sm = open("sitemap.xml").read()
-    sm = re.sub(r"<url><loc>[^<]*(?:episodes|episode-|topic-|short-|sources\\.html|en\\.html)[^<]*</loc>.*?</url>", "", sm)
-    add = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod></url>" for p, d in
-                  [("episodes.html", eps[0]["published"][:10]), ("sources.html", shorts[0]["published"][:10]), ("en.html", "2026-11-23")] + [(f"episode-{e['id']}.html", e["published"][:10]) for e in eps]
-                  + [(f"short-{x['id']}.html", x["published"][:10]) for x in shorts]
-                  + [(f"topic-{v[0]}.html", eps[0]["published"][:10]) for k, v in TOPIC_PAGES.items() if any(topic(x["title"]) == k for x in eps + shorts)])
-    open("sitemap.xml", "w").write(sm.replace("</urlset>", add + "</urlset>"))
+    open("sitemap.xml", "w").write(merge(sm, BASE, dated, defaults={"en.html": "2026-11-23"}))
     print("built", len(eps), "episode pages")
 
 

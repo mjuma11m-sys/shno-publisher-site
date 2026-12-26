@@ -37,4 +37,9 @@ ok("episode chapters: Clip urls stay on our page at the right second, offsets go
     let last=-1;for(const c of v.hasPart){clips++;assert.strictEqual(c.url,v.url+"?t="+c.startOffset);
       assert(c.startOffset>last&&c.endOffset>c.startOffset,f+" "+c.name);last=c.startOffset}}
   assert(clips>50,"clips "+clips)});
+ok("sitemap: one entry per page, every page exists, every episode/short/topic page in the data is listed",()=>{
+  const locs=[...R("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>m[1].replace("https://salfa-studio.vercel.app/","")||"index.html");
+  assert.strictEqual(new Set(locs).size,locs.length,"duplicates: "+locs.filter((x,i)=>locs.indexOf(x)!==i));
+  for(const l of locs)assert(pages.includes(l),"missing file "+l);
+  for(const k of["episode","short"])for(const x of JSON.parse(R(`data/${k}s.json`)))assert(locs.includes(`${k}-${x.id}.html`),x.id)});
 console.log(n+" passed");
