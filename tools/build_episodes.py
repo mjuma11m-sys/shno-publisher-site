@@ -70,6 +70,17 @@ def parse(desc):
     return summary, chapters, credits, tags
 
 
+def clips(chapters, secs, url):
+    """Chapters as schema.org Clip items. The url is our own page at that second (Google asks for the page that holds the
+    video, not youtube.com). Offsets go up strictly; a repeated or out-of-range chapter is left out."""
+    ch, last = [], -1
+    for c in chapters:
+        if last < c["t"] < secs:
+            ch.append(c); last = c["t"]
+    return [{"@type": "Clip", "name": c["title"], "startOffset": c["t"], "endOffset": ch[i + 1]["t"] if i + 1 < len(ch) else secs,
+             "url": f"{url}?t={c['t']}"} for i, c in enumerate(ch)]
+
+
 TOPICS = {"GTA والألعاب": ["gta", "minecraft", "روكستار"], "إيران والخليج": ["إيران", "هرمز", "ايران"], "الموناليزا": ["الموناليزا", "بيكاسو", "اللوفر"],
           "اقتصاد": ["دينار", "ضريبة", "دولار", "ألمنيوم", "الألمنيوم"], "تاريخ البحرين": ["البحرين", "المنامة", "اللؤلؤ", "نفط", "هولمز", "الغواص"]}
 
@@ -199,9 +210,7 @@ def build():
               "thumbnailUrl": [thumb], "uploadDate": e["published"], "duration": e["duration"], "inLanguage": "ar",
               "embedUrl": f"https://www.youtube.com/embed/{e['id']}", "url": url,
               "publisher": {"@type": "Organization", "name": "شنو السالفة؟", "url": BASE},
-              "hasPart": [{"@type": "Clip", "name": c["title"], "startOffset": c["t"],
-                           "endOffset": (chapters[i + 1]["t"] if i + 1 < len(chapters) else e["secs"]),
-                           "url": f"{watch}&t={c['t']}s"} for i, c in enumerate(chapters)]}
+              "hasPart": clips(chapters, e["secs"], url)}
         ld.update(stat(e["id"]))
         rel = [x for x in shorts if topic(x["title"]) == topic(e["title"]) != "أخرى"][:6]
         rel_html = ("" if not rel else '<section class="box"><h2>شورتس من نفس الموضوع</h2><div class="sgrid">'
@@ -340,7 +349,7 @@ def build():
         sm, ch, _, _ = parse(x["description"])
         tr = transcript(x["id"], ch)
         idx.append({"u": f"episode-{x['id']}.html", "k": "حلقة", "t": x["title"], "s": sm,
-                    "c": " · ".join(c["title"] for c in ch), "x": " ".join(y["text"] for y in tr)})
+                    "c": " · ".join(c["title"] for c in ch), "ch": [[c["startOffset"], c["name"]] for c in clips(ch, x["secs"], "")], "x": " ".join(y["text"] for y in tr)})
     for k, (slug, name, intro) in TOPIC_PAGES.items():
         if any(topic(x["title"]) == k for x in eps + shorts):
             idx.append({"u": f"topic-{slug}.html", "k": "موضوع", "t": name, "s": intro, "c": "", "x": ""})
