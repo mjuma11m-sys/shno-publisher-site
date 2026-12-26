@@ -3,7 +3,10 @@
 import glob, os, re, subprocess, sys
 BASE = "https://salfa-studio.vercel.app/"
 
+SHALLOW = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
+
 def git_day(f):
+    if SHALLOW: return None    # a shallow clone dates every old file to its first commit; keep the date already in the sitemap
     out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", f], capture_output=True, text=True).stdout.strip()
     return out or None
 
