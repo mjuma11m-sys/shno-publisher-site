@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:29Z",
+ "updated": "2026-12-28T10:54Z",
  "items": [
   {
    "id": "6b296a13881abb166b94a150",
@@ -492,11 +492,11 @@
    "id": "6b323a02566862e1b5c10fef",
    "platform": "tiktok",
    "kind": "short",
-   "title": "بفريجنا كل باب يعرف الصج: تصدق يصير أخضر، وتكذب يصير أحمر 🚪 إلا باب واحد. برايك، منو ورا الباب؟ 👀",
+   "title": "بفريجنا كل باب يعرف الصج: تصدق يصير أخضر، وتكذب يصير أحمر 🚪 إلا باب واحد. منو ورا الباب؟ 👀 وتبون نواصل هالقصص،",
    "status": "scheduled",
    "at": "2026-12-30T18:00:00.000Z",
    "link": null,
-   "thumb": "https://images.buffer.com/thumbnail/h4yzgK7UiIGnfrPH3MeT_DhTI_kEz22mK4Mj0j4YtkE?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b3239ccd1b0069b8e1a65a3&offset=200"
+   "thumb": "https://images.buffer.com/thumbnail/v_yFwF6erRh4bXHKEGNyxsnCgie_4PSY-_7L_JcEY2c?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b323bd9d1b0069b8e1a692f&offset=200"
   },
   {
    "id": "6b2d1cfecf4001168b7cda11",
@@ -849,17 +849,6 @@
    "thumb": "https://images.buffer.com/thumbnail/3sTbExMTJmXY1niUxlaoje4fsk5Aw5vRq1WQ2HcAGHY?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6afad9ee0661b733a573be03%2F6b2f6051065091f2aaffdc3b&offset=700"
   },
   {
-   "id": "yt31",
-   "ch": "shno",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
-   "status": "scheduled",
-   "at": "2027-01-08T17:00:00Z",
-   "link": null,
-   "thumb": null
-  },
-  {
    "id": "yt32",
    "ch": "seerat",
    "platform": "youtube",
@@ -869,6 +858,17 @@
    "at": "2027-01-08T17:00:00Z",
    "link": null,
    "thumb": "media/seerat/covers/32.webp"
+  },
+  {
+   "id": "yt31",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "شاعر لفّ البحرين بقارب سنة 1826… وكتب اللي شافه",
+   "status": "scheduled",
+   "at": "2027-01-08T17:00:00Z",
+   "link": null,
+   "thumb": null
   },
   {
    "id": "yt49",
@@ -882,17 +882,6 @@
    "thumb": null
   },
   {
-   "id": "yt12",
-   "ch": "shno",
-   "platform": "youtube",
-   "kind": "episode",
-   "title": "الخليج بعد النفط: منو جاهز؟",
-   "status": "scheduled",
-   "at": "2027-01-09T17:00:00Z",
-   "link": null,
-   "thumb": null
-  },
-  {
    "id": "yt30",
    "ch": "seerat",
    "platform": "youtube",
@@ -902,6 +891,17 @@
    "at": "2027-01-09T17:00:00Z",
    "link": null,
    "thumb": "media/seerat/covers/30.webp"
+  },
+  {
+   "id": "yt12",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "الخليج بعد النفط: منو جاهز؟",
+   "status": "scheduled",
+   "at": "2027-01-09T17:00:00Z",
+   "link": null,
+   "thumb": null
   },
   {
    "id": "yt50",
@@ -937,22 +937,22 @@
    "thumb": null
   },
   {
-   "id": "yt22",
-   "ch": "shno",
+   "id": "yt46",
+   "ch": "seerat",
    "platform": "youtube",
    "kind": "episode",
-   "title": "منو يملك فرق الفورمولا 1؟ من حصة البحرين بمكلارين لريد بول",
+   "title": "مواليد شعبان: الإمام الحسين والعباس وزين العابدين (ع)",
    "status": "scheduled",
    "at": "2027-01-11T17:00:00Z",
    "link": null,
    "thumb": null
   },
   {
-   "id": "yt46",
-   "ch": "seerat",
+   "id": "yt22",
+   "ch": "shno",
    "platform": "youtube",
    "kind": "episode",
-   "title": "مواليد شعبان: الإمام الحسين والعباس وزين العابدين (ع)",
+   "title": "منو يملك فرق الفورمولا 1؟ من حصة البحرين بمكلارين لريد بول",
    "status": "scheduled",
    "at": "2027-01-11T17:00:00Z",
    "link": null,
@@ -1076,6 +1076,28 @@
    "title": "ذهب البحرين… والبلد ما فيها ولا منجم!",
    "status": "scheduled",
    "at": "2027-01-24T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt63",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "أول نفط بالخليج طلع من البحرين؟ مو دقيق… وهذي القصة",
+   "status": "scheduled",
+   "at": "2027-02-02T17:00:00Z",
+   "link": null,
+   "thumb": null
+  },
+  {
+   "id": "yt62",
+   "ch": "shno",
+   "platform": "youtube",
+   "kind": "episode",
+   "title": "خام الألمنيوم من أستراليا… ليش يتصهر بالبحرين؟",
+   "status": "scheduled",
+   "at": "2027-02-03T17:00:00Z",
    "link": null,
    "thumb": null
   }
