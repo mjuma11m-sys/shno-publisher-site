@@ -17,8 +17,14 @@ function run(){const words=N(q.value.trim()).split(/\s+/).filter(Boolean);
  C.textContent=hits.length?hits.length+" نتيجة":"ما لقينا شي. جرّب كلمة ثانية، أو شوف هذي:";
  if(!hits.length){R.innerHTML="";sug().then(g=>{if(q.value===cur&&!R.children.length)R.innerHTML=sugHtml(g)});return}
  R.innerHTML=hits.slice(0,30).map(({d})=>{const w=words[0];const sn=snip(d.s,w)||snip(d.c,w)||snip(d.x,w)||esc(d.s.slice(0,140));const ext=/^https:\/\//i.test(d.u),ok=ext||!/^[a-z][a-z0-9+.-]*:/i.test(d.u);
-  return`<li><a href="${ok?esc(d.u):"#"}"${ext?' target="_blank" rel="noopener"':""}><small>${esc(d.k)}</small><b>${esc(d.t)}</b>${sn?`<p>${sn}</p>`:""}</a></li>`}).join("")}
+  return`<li><a href="${ok?esc(d.u):"#"}"${ext?' target="_blank" rel="noopener"':""}><small>${esc(d.k)}</small><b>${esc(d.t)}</b>${sn?`<p>${sn}</p>`:""}</a>${chs(d,words)}</li>`}).join("")}
 q.addEventListener("input",run);
+/* up to 3 chapters whose title has a searched word (most words first), each opening the episode at its second */
+function chs(d,words){if(!Array.isArray(d.ch)||!/^episode-[\w-]+\.html$/.test(d.u))return"";
+ const long=words.filter(w=>w.length>2),n=c=>(long.length?long:words).filter(w=>N(c[1]).includes(w)).length;
+ const m=d.ch.map(c=>[c[0],c[1],n(c)]).filter(c=>c[2]).sort((a,b)=>b[2]-a[2]||a[0]-b[0]);
+ if(!m.length)return"";const t=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ return`<ul class="shc" aria-label="فصول من الحلقة">${m.slice(0,3).map(c=>`<li><a href="${d.u}?t=${+c[0]}"><bdi dir="ltr">${t(+c[0])}</bdi><span>${esc(c[1])}</span></a></li>`).join("")}</ul>`}
 fetch("data/search.json").then(r=>r.json()).then(j=>{I=j;const h=location.hash.slice(1);if(h){try{q.value=decodeURIComponent(h)}catch(e){}}else{try{q.value=new URLSearchParams(location.search).get("q")||""}catch(e){}}run()}).catch(()=>{C.textContent="البحث ما اشتغل، حدّث الصفحة."});
 document.getElementById("sf").addEventListener("submit",e=>e.preventDefault());
 })();
