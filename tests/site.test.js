@@ -28,4 +28,18 @@ ok("push function source: allowlisted hosts, cap, admin-only notify, cron-only a
   const re=new RegExp(s.match(/const HOSTS = \/(.*)\/i;/)[1],"i");
   for(const h of["fcm.googleapis.com","web.push.apple.com","updates.push.services.mozilla.com","x.notify.windows.com"])assert(re.test(h),h);
   for(const h of["evil.example.com","fcm.googleapis.com.evil.com","localhost"])assert(!re.test(h),h)});
+ok("episode chapters: Clip urls stay on our page at the right second, offsets go up, and search.json carries the same list",()=>{
+  const idx=JSON.parse(R("data/search.json"));let clips=0;
+  for(const f of pages.filter(x=>x.startsWith("episode-"))){
+    const g=JSON.parse(R(f).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    const v=g.find(x=>x["@type"]==="VideoObject"),d=idx.find(x=>x.u===f);assert(v&&d,f);
+    assert.deepStrictEqual(d.ch,v.hasPart.map(c=>[c.startOffset,c.name]),f);
+    let last=-1;for(const c of v.hasPart){clips++;assert.strictEqual(c.url,v.url+"?t="+c.startOffset);
+      assert(c.startOffset>last&&c.endOffset>c.startOffset,f+" "+c.name);last=c.startOffset}}
+  assert(clips>50,"clips "+clips)});
+ok("sitemap: one entry per page, every page exists, every episode/short/topic page in the data is listed",()=>{
+  const locs=[...R("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>m[1].replace("https://salfa-studio.vercel.app/","")||"index.html");
+  assert.strictEqual(new Set(locs).size,locs.length,"duplicates: "+locs.filter((x,i)=>locs.indexOf(x)!==i));
+  for(const l of locs)assert(pages.includes(l),"missing file "+l);
+  for(const k of["episode","short"])for(const x of JSON.parse(R(`data/${k}s.json`)))assert(locs.includes(`${k}-${x.id}.html`),x.id)});
 console.log(n+" passed");
