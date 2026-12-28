@@ -94,8 +94,8 @@
    "kind": "episode",
    "title": "زينب (ع): «لا تمحو ذِكرَنا» | كلمتها في مجلس الشام",
    "at": "2026-12-25T17:00:00+00:00",
-   "status": "scheduled",
-   "video_id": null
+   "status": "sent",
+   "video_id": "398NyDW6-C0"
   },
   {
    "id": 36,
@@ -103,6 +103,24 @@
    "kind": "episode",
    "title": "الإمام الكاظم (ع): السجدة الطويلة | من المدينة إلى بغداد",
    "at": "2027-01-04T16:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 45,
+   "channel": "seerat",
+   "kind": "short",
+   "title": "المبعث النبوي الشريف: بيت واحد فيه ثلاثة فقط",
+   "at": "2027-01-05T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 44,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "المبعث النبوي الشريف: من غار حراء إلى العالمين | 27 رجب",
+   "at": "2027-01-06T17:00:00+00:00",
    "status": "scheduled",
    "video_id": null
   },
@@ -121,6 +139,24 @@
    "kind": "episode",
    "title": "لماذا نتّبع أهل البيت (ع)؟",
    "at": "2027-01-09T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 46,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "مواليد شعبان: الإمام الحسين والعباس وزين العابدين (ع)",
+   "at": "2027-01-11T17:00:00+00:00",
+   "status": "scheduled",
+   "video_id": null
+  },
+  {
+   "id": 42,
+   "channel": "seerat",
+   "kind": "episode",
+   "title": "لماذا 313 و110؟",
+   "at": "2027-01-23T17:00:00+00:00",
    "status": "scheduled",
    "video_id": null
   }
