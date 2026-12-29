@@ -82,3 +82,5 @@ iframe.sh{aspect-ratio:9/16;max-width:260px;margin-inline:auto}
 @media (max-width:899px){.box>.sgrid:has(>:nth-child(6):last-child),.box>.sgrid:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.box>.sgrid .sh span{font-size:15px;line-height:1.45;padding:36px 10px 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:calc(3*1.45em + 46px)}}
 .box:has(>.chap){align-self:start}
+/* the chapter a ?t= link points to */
+.chap a[aria-current]{background:var(--bg2);border-radius:10px;box-shadow:inset 3px 0 0 var(--ac)}
